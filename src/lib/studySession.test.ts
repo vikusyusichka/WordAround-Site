@@ -117,3 +117,36 @@ describe('card CRUD', () => {
     expect(d.currentCardIndex).toBeLessThanOrEqual(1);
   });
 });
+
+describe('BACK', () => {
+  it('does nothing on the first card', () => {
+    const s = init();
+    expect(studyReducer(s, { type: 'BACK' })).toBe(s);
+  });
+
+  it('returns to the previous card and takes its answer back', () => {
+    const s = run(init(), { type: 'KNOWN' }, { type: 'UNKNOWN' }, { type: 'BACK' });
+    expect(activeCard(s)?.id).toBe('b');
+    expect(s.learningCardIDs.has('b')).toBe(false);
+    expect(s.studiedCardIDs.has('a')).toBe(true);
+    expect(roundStats(s).answered).toBe(1);
+    expect(s.isShowingTranslation).toBe(false);
+  });
+
+  it('steps back from the round-end summary to the last card', () => {
+    const s = run(init(), { type: 'KNOWN' }, { type: 'KNOWN' }, { type: 'KNOWN' });
+    expect(s.isShowingRoundFinish).toBe(true);
+    const back = studyReducer(s, { type: 'BACK' });
+    expect(back.isShowingRoundFinish).toBe(false);
+    expect(activeCard(back)?.id).toBe('c');
+    expect(back.studiedCardIDs.has('c')).toBe(false);
+    expect(roundStats(back).answered).toBe(2);
+  });
+
+  it('can be pressed repeatedly back to the start', () => {
+    const s = run(init(), { type: 'KNOWN' }, { type: 'KNOWN' }, { type: 'BACK' }, { type: 'BACK' });
+    expect(activeCard(s)?.id).toBe('a');
+    expect(roundStats(s).answered).toBe(0);
+    expect(studyReducer(s, { type: 'BACK' })).toBe(s);
+  });
+});

@@ -26,6 +26,7 @@ export type StudyAction =
   | { type: 'UNKNOWN' }
   | { type: 'GO_NEXT' }
   | { type: 'GO_PREV' }
+  | { type: 'BACK' }
   | { type: 'SELECT_FILTER'; filter: CardFilter }
   | { type: 'TOGGLE_MASTERED'; cardId: string }
   | { type: 'SHUFFLE' }
@@ -100,6 +101,11 @@ export const roundStats = (s: StudyState) => {
   return { total, known, learning, answered, progress: total > 0 ? answered / total : 0 };
 };
 
+/** True when BACK has a card to return to: an earlier card in the round, or
+    the last card while the round-end summary is showing. */
+export const canGoBack = (s: StudyState): boolean =>
+  roundCards(s).length > 0 && (s.isShowingRoundFinish || s.currentCardIndex > 0);
+
 // MARK: - Advance helper
 
 const advanced = (s: StudyState): Partial<StudyState> => {
@@ -169,6 +175,26 @@ export const studyReducer = (s: StudyState, action: StudyAction): StudyState => 
     case 'GO_PREV':
       if (s.currentCardIndex <= 0) return s;
       return { ...s, currentCardIndex: s.currentCardIndex - 1, isShowingTranslation: false };
+
+    /* Step back to the card answered last and take that answer back, so it can
+       be answered again and the "3 / 10" counter steps back with it. From the
+       round-end summary that card is the last one, which the index still
+       points at. The mastered star is left alone — it is set by hand, not by
+       answering. */
+    case 'BACK': {
+      if (!canGoBack(s)) return s;
+      const index = s.isShowingRoundFinish ? s.currentCardIndex : s.currentCardIndex - 1;
+      const rc = roundCards(s);
+      const card = rc[Math.min(index, rc.length - 1)];
+      return {
+        ...s,
+        currentCardIndex: Math.min(index, rc.length - 1),
+        studiedCardIDs: s.trackProgress ? withDelete(s.studiedCardIDs, card.id) : s.studiedCardIDs,
+        learningCardIDs: s.trackProgress ? withDelete(s.learningCardIDs, card.id) : s.learningCardIDs,
+        isShowingTranslation: false,
+        isShowingRoundFinish: false,
+      };
+    }
 
     case 'SELECT_FILTER':
       return { ...s, selectedFilter: action.filter, currentCardIndex: 0, isShowingTranslation: false };

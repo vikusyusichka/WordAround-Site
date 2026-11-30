@@ -14,14 +14,20 @@
 import { useCallback, useEffect, useState } from 'react';
 import { motion, useAnimationControls, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { SpeakerHigh, X } from '@phosphor-icons/react';
+import { ArrowUUpLeft, SpeakerHigh, X } from '@phosphor-icons/react';
 
 import { Icon } from '@/components/primitives/Icon';
 import { RoundFinish } from '@/components/study/RoundFinish';
 import { dealFromOutcome, dealMotion, type DealFrom } from '@/lib/cardDeal';
 import { swipeOutcome } from '@/lib/cardSwipe';
 import { speak } from '@/lib/speech';
-import { activeCard, roundStats, type StudyAction, type StudyState } from '@/lib/studySession';
+import {
+  activeCard,
+  canGoBack,
+  roundStats,
+  type StudyAction,
+  type StudyState,
+} from '@/lib/studySession';
 import type { SetTheme } from '@/lib/setColors';
 
 interface ExpandedCardProps {
@@ -59,6 +65,16 @@ export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: Expanded
     [card, dispatch],
   );
 
+  const hasPrevious = canGoBack(state);
+
+  /* The previous card comes back in from the left, the way you would pull it
+     back off the pile you had dealt it onto. */
+  const goBack = useCallback(() => {
+    if (!hasPrevious) return;
+    setDealFrom('left');
+    dispatch({ type: 'BACK' });
+  }, [hasPrevious, dispatch]);
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -73,6 +89,9 @@ export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: Expanded
       } else if (event.key === 'ArrowLeft') {
         event.preventDefault();
         answer('unknown');
+      } else if (event.key === 'Backspace') {
+        event.preventDefault();
+        goBack();
       } else if (event.key === ' ' || event.key === 'Spacebar') {
         event.preventDefault();
         dispatch({ type: 'FLIP' });
@@ -80,7 +99,7 @@ export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: Expanded
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [open, answer, dispatch, onClose]);
+  }, [open, answer, goBack, dispatch, onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -222,6 +241,17 @@ export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: Expanded
             style={{ background: theme.fieldBackground, color: theme.titleColor }}
           >
             <X size={16} weight="bold" />
+          </button>
+          <button
+            type="button"
+            onClick={goBack}
+            disabled={!hasPrevious}
+            aria-label={t('study.previousCard')}
+            title={t('study.previousCard')}
+            className="grid size-10 place-items-center rounded-full shadow-[0_5px_10px_rgba(0,0,0,0.06)] transition-[transform,opacity] hover:-translate-y-0.5 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none lg:size-12"
+            style={{ background: theme.fieldBackground, color: theme.titleColor }}
+          >
+            <ArrowUUpLeft size={18} weight="bold" />
           </button>
         </div>
 

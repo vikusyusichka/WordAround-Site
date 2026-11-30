@@ -113,6 +113,31 @@ describe('ExpandedCard', () => {
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 
+  it('has a back button that is off on the first card', () => {
+    renderExpanded();
+    expect(screen.getByRole('button', { name: /previous card/i })).toBeDisabled();
+  });
+
+  it('goes back to the previous card with the button and with Backspace', async () => {
+    const user = userEvent.setup();
+    const { dispatch } = renderExpanded({
+      currentCardIndex: 1,
+      studiedCardIDs: new Set(['c1']),
+    });
+    await user.click(screen.getByRole('button', { name: /previous card/i }));
+    fireEvent.keyDown(document, { key: 'Backspace' });
+    expect(dispatch).toHaveBeenCalledTimes(2);
+    expect(dispatch).toHaveBeenNthCalledWith(1, { type: 'BACK' });
+    expect(dispatch).toHaveBeenNthCalledWith(2, { type: 'BACK' });
+  });
+
+  it('can go back from the round summary', async () => {
+    const user = userEvent.setup();
+    const { dispatch } = renderExpanded({ isShowingRoundFinish: true, currentCardIndex: 1 });
+    await user.click(screen.getByRole('button', { name: /previous card/i }));
+    expect(dispatch).toHaveBeenCalledWith({ type: 'BACK' });
+  });
+
   it('shows the round summary instead of a card once the round is over', () => {
     renderExpanded({ isShowingRoundFinish: true });
     expect(screen.queryByText('Word')).not.toBeInTheDocument();
