@@ -60,7 +60,7 @@ const set: FlashcardSet = {
   description: '',
   privacy: 'private',
   colorHex: '#2F5BFF',
-  icon: { kind: 'systemName', name: 'star.fill' } as FlashcardSet['icon'],
+  icon: { type: 'systemName', value: 'star.fill' },
   cards: [
     { id: 'c1', word: 'casa', translation: 'house', example: '' },
     { id: 'c2', word: 'mesa', translation: 'table', example: '' },
