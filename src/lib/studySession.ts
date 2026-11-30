@@ -98,7 +98,10 @@ export const roundStats = (s: StudyState) => {
   const known = rc.filter((c) => s.studiedCardIDs.has(c.id)).length;
   const learning = rc.filter((c) => s.learningCardIDs.has(c.id)).length;
   const answered = Math.min(known + learning, total);
-  return { total, known, learning, answered, progress: total > 0 ? answered / total : 0 };
+  /* 1-based place of the card on screen — the "3 / 10" counter. Not
+     `answered + 1`: the arrows under the small card move without answering. */
+  const position = Math.min(s.currentCardIndex, Math.max(total - 1, 0)) + 1;
+  return { total, known, learning, answered, position, progress: total > 0 ? answered / total : 0 };
 };
 
 /** True when BACK has a card to return to: an earlier card in the round, or
@@ -157,19 +160,12 @@ export const studyReducer = (s: StudyState, action: StudyAction): StudyState => 
       };
     }
 
+    /* GO_NEXT / GO_PREV only page through the round — the arrows under the
+       small card. Nothing is recorded; answering is KNOWN / UNKNOWN. */
     case 'GO_NEXT': {
       const rc = roundCards(s);
       if (s.currentCardIndex >= rc.length - 1) return s;
-      const card = activeCard(s);
-      const studied = s.trackProgress && card ? withAdd(s.studiedCardIDs, card.id) : s.studiedCardIDs;
-      const learning = s.trackProgress && card ? withDelete(s.learningCardIDs, card.id) : s.learningCardIDs;
-      return {
-        ...s,
-        studiedCardIDs: studied,
-        learningCardIDs: learning,
-        currentCardIndex: s.currentCardIndex + 1,
-        isShowingTranslation: false,
-      };
+      return { ...s, currentCardIndex: s.currentCardIndex + 1, isShowingTranslation: false };
     }
 
     case 'GO_PREV':

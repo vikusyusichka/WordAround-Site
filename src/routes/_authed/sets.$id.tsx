@@ -17,7 +17,7 @@ import { CardListRow } from '@/components/study/CardListRow';
 import { CardEditDialog } from '@/components/study/CardEditDialog';
 import { useDeleteSet, useSetsQuery } from '@/hooks/useSets';
 import { useStudySession } from '@/hooks/useStudySession';
-import { dealFromOutcome, type DealFrom } from '@/lib/cardDeal';
+import { type DealFrom } from '@/lib/cardDeal';
 import { activeCard, counts, filteredCards, roundStats } from '@/lib/studySession';
 import { recordOpenedSet } from '@/lib/recentSets';
 import { speak } from '@/lib/speech';
@@ -118,11 +118,16 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
   const [dialogOpen, setDialogOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   /* Which side the next card gets dealt in from. Lives here because both the
-     card's own swipe and the buttons under it answer, and they must agree. */
+     card's own swipe and the arrows under it move, and they must agree.
+     Paging here records nothing — answering is the full-screen card's job. */
   const [dealFrom, setDealFrom] = useState<DealFrom>(null);
-  const answer = (outcome: 'known' | 'unknown') => {
-    setDealFrom(dealFromOutcome(outcome));
-    dispatch({ type: outcome === 'known' ? 'KNOWN' : 'UNKNOWN' });
+  const goNext = () => {
+    setDealFrom('right');
+    dispatch({ type: 'GO_NEXT' });
+  };
+  const goPrev = () => {
+    setDealFrom('left');
+    dispatch({ type: 'GO_PREV' });
   };
   const [pendingCardDelete, setPendingCardDelete] = useState<Flashcard | null>(null);
   const [isConfirmingSetDelete, setIsConfirmingSetDelete] = useState(false);
@@ -130,6 +135,8 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
   const theme = themeForHex(set.colorHex);
   const card = activeCard(state);
   const stats = roundStats(state);
+  const canPrev = stats.position > 1;
+  const canNext = stats.position < stats.total;
   const c = counts(state);
 
   const openAdd = () => {
@@ -250,20 +257,22 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
             showTranslation={state.isShowingTranslation}
             theme={theme}
             isMastered={state.masteredCardIDs.has(card.id)}
-            index={stats.answered + 1}
+            index={stats.position}
             total={stats.total}
             onFlip={() => dispatch({ type: 'FLIP' })}
             onToggleMastered={() => dispatch({ type: 'TOGGLE_MASTERED', cardId: card.id })}
             onSpeak={speak}
             onExpand={() => setIsExpanded(true)}
-            onKnown={() => answer('known')}
-            onUnknown={() => answer('unknown')}
+            onSwipeLeft={() => canNext && goNext()}
+            onSwipeRight={() => canPrev && goPrev()}
             dealFrom={dealFrom}
           />
           <StudyControls
-            onKnown={() => answer('known')}
-            onUnknown={() => answer('unknown')}
+            onPrev={goPrev}
+            onNext={goNext}
             onFlip={() => dispatch({ type: 'FLIP' })}
+            canPrev={canPrev}
+            canNext={canNext}
             isSuspended={isExpanded}
           />
 

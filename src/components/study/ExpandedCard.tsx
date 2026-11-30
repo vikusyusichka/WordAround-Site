@@ -403,7 +403,7 @@ const ProgressSection = ({
         className="text-[19px] font-bold tabular-nums lg:text-[24px]"
         style={{ color: theme.mutedTextColor }}
       >
-        {stats.answered + 1} / {Math.max(stats.total, 1)}
+        {stats.position} / {Math.max(stats.total, 1)}
       </span>
       <div className="flex w-full items-center gap-3.5 lg:gap-5">
         {counter(stats.learning, t('study.learning'))}

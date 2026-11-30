@@ -150,3 +150,24 @@ describe('BACK', () => {
     expect(studyReducer(s, { type: 'BACK' })).toBe(s);
   });
 });
+
+describe('GO_NEXT / GO_PREV page without recording', () => {
+  it('moves forward and back and records nothing', () => {
+    const s = run(init(), { type: 'GO_NEXT' }, { type: 'GO_NEXT' });
+    expect(activeCard(s)?.id).toBe('c');
+    expect(s.studiedCardIDs.size).toBe(0);
+    expect(s.learningCardIDs.size).toBe(0);
+    expect(roundStats(s).answered).toBe(0);
+    expect(roundStats(s).position).toBe(3);
+    const back = studyReducer(s, { type: 'GO_PREV' });
+    expect(activeCard(back)?.id).toBe('b');
+    expect(roundStats(back).position).toBe(2);
+  });
+
+  it('stops at either end and never opens the round summary', () => {
+    const s = run(init(), { type: 'GO_NEXT' }, { type: 'GO_NEXT' });
+    expect(studyReducer(s, { type: 'GO_NEXT' })).toBe(s);
+    expect(s.isShowingRoundFinish).toBe(false);
+    expect(studyReducer(init(), { type: 'GO_PREV' })).toEqual(init());
+  });
+});

@@ -1,22 +1,34 @@
-/* Known / Unknown / Flip controls for the study card. Keyboard: ← unknown,
-   → known, Space flips. */
+/* Previous / Flip / Next under the study card. Keyboard: ← previous, → next,
+   Space flips.
+
+   These only page through the set — nothing is recorded. Answering ("I knew
+   it" / "Still learning") lives in the full-screen card, which counts the
+   round and ends it with a summary. Here you just leaf through the words, so
+   the arrows are neutral: no red and green that would read as right and
+   wrong. */
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowsClockwise, Check, X } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, ArrowsClockwise } from '@phosphor-icons/react';
 
 interface StudyControlsProps {
-  onKnown: () => void;
-  onUnknown: () => void;
+  onPrev: () => void;
+  onNext: () => void;
   onFlip: () => void;
+  /** False on the first card — there is nothing before it. */
+  canPrev?: boolean;
+  /** False on the last card — there is nothing after it. */
+  canNext?: boolean;
   /** True while the full-screen card is up. That overlay listens for the same
-      keys, and with both handlers live one press of → answered two cards. */
+      keys, and with both handlers live one press of → moved two cards. */
   isSuspended?: boolean;
 }
 
 export const StudyControls = ({
-  onKnown,
-  onUnknown,
+  onPrev,
+  onNext,
   onFlip,
+  canPrev = true,
+  canNext = true,
   isSuspended = false,
 }: StudyControlsProps) => {
   const { t } = useTranslation();
@@ -28,10 +40,10 @@ export const StudyControls = ({
       if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        onKnown();
+        if (canNext) onNext();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        onUnknown();
+        if (canPrev) onPrev();
       } else if (e.key === ' ' || e.key === 'Spacebar') {
         e.preventDefault();
         onFlip();
@@ -39,20 +51,22 @@ export const StudyControls = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onKnown, onUnknown, onFlip, isSuspended]);
+  }, [onPrev, onNext, onFlip, canPrev, canNext, isSuspended]);
+
+  const arrowClass =
+    'flex h-[54px] max-w-[220px] flex-1 items-center justify-center rounded-full bg-(--color-surface) text-(--color-cs-text-muted) shadow-[0_4px_10px_rgba(0,0,0,0.06)] transition-[transform,opacity] hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none';
 
   return (
     <div className="flex items-center justify-center gap-2.5">
-      {/* Soft rounded pills matching the card's aesthetic — no hard borders. */}
       <button
         type="button"
-        onClick={onUnknown}
-        className="flex h-[54px] flex-1 max-w-[220px] items-center justify-center gap-2 rounded-full bg-(--color-cs-soft-red) text-[15px] font-bold text-(--color-cs-red-label) shadow-[0_4px_10px_rgba(255,87,89,0.14)] transition-transform hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none"
+        onClick={onPrev}
+        disabled={!canPrev}
+        aria-label={t('study.previousCard')}
+        title={t('study.previousCard')}
+        className={arrowClass}
       >
-        <span className="grid size-6 place-items-center rounded-full bg-(--color-cs-red)/12">
-          <X size={14} weight="bold" />
-        </span>
-        {t('study.unknown')}
+        <ArrowLeft size={22} weight="bold" />
       </button>
 
       <button
@@ -66,13 +80,13 @@ export const StudyControls = ({
 
       <button
         type="button"
-        onClick={onKnown}
-        className="flex h-[54px] flex-1 max-w-[220px] items-center justify-center gap-2 rounded-full bg-(--color-green-soft-bg) text-[15px] font-bold text-(--color-green-title) shadow-[0_4px_10px_rgba(41,186,102,0.14)] transition-transform hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none"
+        onClick={onNext}
+        disabled={!canNext}
+        aria-label={t('study.nextCard')}
+        title={t('study.nextCard')}
+        className={arrowClass}
       >
-        <span className="grid size-6 place-items-center rounded-full bg-(--color-green-accent)/15">
-          <Check size={14} weight="bold" />
-        </span>
-        {t('study.known')}
+        <ArrowRight size={22} weight="bold" />
       </button>
     </div>
   );

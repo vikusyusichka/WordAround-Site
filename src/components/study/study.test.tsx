@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -74,16 +74,33 @@ describe('StudyCard', () => {
 });
 
 describe('StudyControls', () => {
-  it('fires known / unknown / flip', async () => {
+  it('pages with plain arrows — no known / unknown text', async () => {
     const user = userEvent.setup();
-    const onKnown = vi.fn();
-    const onUnknown = vi.fn();
+    const onPrev = vi.fn();
+    const onNext = vi.fn();
     const onFlip = vi.fn();
-    render(<StudyControls onKnown={onKnown} onUnknown={onUnknown} onFlip={onFlip} />);
-    await user.click(screen.getByRole('button', { name: /I knew it/i }));
-    await user.click(screen.getByRole('button', { name: /Still learning/i }));
-    expect(onKnown).toHaveBeenCalledOnce();
-    expect(onUnknown).toHaveBeenCalledOnce();
+    render(<StudyControls onPrev={onPrev} onNext={onNext} onFlip={onFlip} />);
+    expect(screen.queryByText(/I knew it/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Still learning/i)).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /next card/i }));
+    await user.click(screen.getByRole('button', { name: /previous card/i }));
+    await user.click(screen.getByRole('button', { name: /flip/i }));
+    expect(onNext).toHaveBeenCalledOnce();
+    expect(onPrev).toHaveBeenCalledOnce();
+    expect(onFlip).toHaveBeenCalledOnce();
+  });
+
+  it('pages with the arrow keys and greys out an arrow at either end', () => {
+    const onPrev = vi.fn();
+    const onNext = vi.fn();
+    render(
+      <StudyControls onPrev={onPrev} onNext={onNext} onFlip={() => {}} canPrev={false} />,
+    );
+    expect(screen.getByRole('button', { name: /previous card/i })).toBeDisabled();
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(onPrev).not.toHaveBeenCalled();
+    expect(onNext).toHaveBeenCalledOnce();
   });
 });
 

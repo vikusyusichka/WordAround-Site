@@ -6,10 +6,11 @@
    the full-screen view (ExpandedCard) — this card stays a clean two-sided
    flashcard, as iOS's does. A mastered (heart) toggle sits in the corner.
 
-   On touch, dragging the card sideways answers it: right = known, left = still
-   learning, the same directions the arrow keys use. The Known/Unknown buttons
-   below stay regardless — there is no swipe on a desktop, and a beginner
-   should not have to discover a gesture to use the app. */
+   On touch, dragging the card sideways pages through the set, like a photo
+   carousel: drag left for the next card, right for the previous one. Nothing is
+   recorded — answering lives in the full-screen card. The arrow buttons below
+   stay regardless — there is no swipe on a desktop, and a beginner should not
+   have to discover a gesture to use the app. */
 import { useEffect } from 'react';
 import { motion, useAnimationControls, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
@@ -35,10 +36,11 @@ interface StudyCardProps {
   /** Opens the full-screen card (iOS onExpand). */
   onExpand?: () => void;
   /** Which side the next card is dealt in from — the caller knows, because it
-      is the caller that answers. Omitted for a static preview of this card. */
+      is the caller that moves to it. Omitted for a static preview of this card. */
   dealFrom?: DealFrom;
-  onKnown?: () => void;
-  onUnknown?: () => void;
+  /** The card was dragged to the left / right. */
+  onSwipeLeft?: () => void;
+  onSwipeRight?: () => void;
 }
 
 // iOS TopRightWaveShape, factors ×100 for a 0..100 viewBox.
@@ -62,8 +64,8 @@ export const StudyCard = ({
   onToggleMastered,
   onSpeak,
   onExpand,
-  onKnown,
-  onUnknown,
+  onSwipeLeft,
+  onSwipeRight,
   dealFrom = null,
 }: StudyCardProps) => {
   const { t } = useTranslation();
@@ -190,13 +192,15 @@ export const StudyCard = ({
         aria-label={t('study.flip')}
         /* Only draggable when the caller can act on it, so a read-only preview
            of this card can't be flung around to no effect. */
-        drag={onKnown && onUnknown ? 'x' : false}
+        drag={onSwipeLeft && onSwipeRight ? 'x' : false}
         dragSnapToOrigin
         dragElastic={0.5}
         onDragEnd={(_, info) => {
+          /* swipeOutcome names the directions after the answers the
+             full-screen card gives them: 'known' is a drag to the right. */
           const outcome = swipeOutcome({ dx: info.offset.x, dy: info.offset.y });
-          if (outcome === 'known') onKnown?.();
-          else if (outcome === 'unknown') onUnknown?.();
+          if (outcome === 'known') onSwipeRight?.();
+          else if (outcome === 'unknown') onSwipeLeft?.();
         }}
       >
         {/* Front — word. Opacity is bound to the flip state so the reverse face
