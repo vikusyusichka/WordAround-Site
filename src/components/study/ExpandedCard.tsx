@@ -261,7 +261,7 @@ export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: Expanded
               known={stats.known}
               total={stats.total}
               learning={stats.learning}
-              accent={theme.accent}
+              theme={theme}
               onRepeatUnknown={() => dispatch({ type: 'REPEAT_UNKNOWN' })}
               onRestart={() => dispatch({ type: 'RESTART' })}
             />

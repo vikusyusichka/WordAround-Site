@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import '@/lib/i18n';
 import { StudyCard } from './StudyCard';
 import { StudyControls } from './StudyControls';
+import { RoundFinish } from './RoundFinish';
 import { FilterTabs } from './FilterTabs';
 import { CardListRow } from './CardListRow';
 import * as speech from '@/lib/speech';
@@ -101,6 +102,56 @@ describe('StudyControls', () => {
     fireEvent.keyDown(window, { key: 'ArrowRight' });
     expect(onPrev).not.toHaveBeenCalled();
     expect(onNext).toHaveBeenCalledOnce();
+  });
+});
+
+describe('RoundFinish', () => {
+  it('shows the iOS layout: title, three counts and two actions', async () => {
+    const user = userEvent.setup();
+    const onRepeatUnknown = vi.fn();
+    const onRestart = vi.fn();
+    render(
+      <RoundFinish
+        known={2}
+        learning={18}
+        total={22}
+        theme={theme}
+        onRepeatUnknown={onRepeatUnknown}
+        onRestart={onRestart}
+      />,
+    );
+    expect(screen.getByRole('heading', { name: 'Round completed!' })).toBeInTheDocument();
+    for (const [count, label] of [
+      ['2', 'Known'],
+      ['22', 'Total'],
+      ['18', 'Learning'],
+    ]) {
+      expect(screen.getByText(count)).toBeInTheDocument();
+      expect(screen.getByText(label)).toBeInTheDocument();
+    }
+    expect(screen.getByText('Go through only the words you are still learning')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Review learning words/ }));
+    await user.click(screen.getByRole('button', { name: /Restart all words/ }));
+    expect(onRepeatUnknown).toHaveBeenCalledOnce();
+    expect(onRestart).toHaveBeenCalledOnce();
+  });
+
+  it('still offers a review with nothing left to learn, and says a full round opens', () => {
+    render(
+      <RoundFinish
+        known={5}
+        learning={0}
+        total={5}
+        theme={theme}
+        onRepeatUnknown={() => {}}
+        onRestart={() => {}}
+      />,
+    );
+    expect(screen.getByRole('button', { name: /Review learning words/ })).toBeInTheDocument();
+    expect(
+      screen.getByText('No learning words left, so a full round will open'),
+    ).toBeInTheDocument();
   });
 });
 

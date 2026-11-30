@@ -246,7 +246,7 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
           known={stats.known}
           total={stats.total}
           learning={stats.learning}
-          accent={theme.accent}
+          theme={theme}
           onRepeatUnknown={() => dispatch({ type: 'REPEAT_UNKNOWN' })}
           onRestart={() => dispatch({ type: 'RESTART' })}
         />
