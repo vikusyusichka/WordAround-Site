@@ -86,9 +86,13 @@ describe('setService', () => {
     expect(fs.orderBy).toHaveBeenCalledWith('createdAt', 'desc');
   });
 
-  it('deleteSet targets the right doc', async () => {
+  it('deleteSet removes the set and the progress document under it', async () => {
     await deleteSet('set1', 'u1');
-    expect(fs.deleteDoc.mock.calls[0][0].path).toBe('users/u1/flashcardSets/set1');
+    const paths = fs.deleteDoc.mock.calls.map((call) => (call[0] as { path: string }).path);
+    expect(paths).toContain('users/u1/flashcardSets/set1');
+    /* Firestore keeps a subcollection when its parent goes, so it is deleted
+       explicitly (the doc mock here drops the last path segment). */
+    expect(paths).toContain('users/u1/flashcardSets/set1/progress');
   });
 
   it('updateSetCards writes only cards + updatedAt', async () => {

@@ -74,6 +74,55 @@ describe('StudyCard', () => {
   });
 });
 
+describe('StudyControls — progress tracked', () => {
+  const renderAnswer = () => {
+    const handlers = {
+      onKnow: vi.fn(),
+      onDontKnow: vi.fn(),
+      onUndo: vi.fn(),
+      onFlip: vi.fn(),
+      onPrev: vi.fn(),
+      onNext: vi.fn(),
+    };
+    render(<StudyControls mode="answer" {...handlers} />);
+    return handlers;
+  };
+
+  it("swaps the arrows for Don't know and Know", async () => {
+    const user = userEvent.setup();
+    const h = renderAnswer();
+    expect(screen.queryByRole('button', { name: /next card/i })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /don't know/i }));
+    await user.click(screen.getByRole('button', { name: /^know/i }));
+    expect(h.onDontKnow).toHaveBeenCalledOnce();
+    expect(h.onKnow).toHaveBeenCalledOnce();
+  });
+
+  it('answers with ← and →, flips with Space and undoes with Ctrl/Cmd+Z', () => {
+    const h = renderAnswer();
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    fireEvent.keyDown(window, { key: ' ' });
+    fireEvent.keyDown(window, { key: 'z', ctrlKey: true });
+    fireEvent.keyDown(window, { key: 'Z', metaKey: true });
+    expect(h.onDontKnow).toHaveBeenCalledOnce();
+    expect(h.onKnow).toHaveBeenCalledOnce();
+    expect(h.onFlip).toHaveBeenCalledOnce();
+    expect(h.onUndo).toHaveBeenCalledTimes(2);
+    expect(h.onNext).not.toHaveBeenCalled();
+    expect(h.onPrev).not.toHaveBeenCalled();
+  });
+
+  it('leaves the keys alone while typing in a field', () => {
+    const h = renderAnswer();
+    const input = document.createElement('input');
+    document.body.appendChild(input);
+    fireEvent.keyDown(input, { key: 'ArrowRight' });
+    expect(h.onKnow).not.toHaveBeenCalled();
+    input.remove();
+  });
+});
+
 describe('StudyControls', () => {
   it('pages with plain arrows — no known / unknown text', async () => {
     const user = userEvent.setup();
@@ -108,15 +157,16 @@ describe('StudyControls', () => {
 describe('RoundFinish', () => {
   it('shows the iOS layout: title, three counts and two actions', async () => {
     const user = userEvent.setup();
-    const onRepeatUnknown = vi.fn();
+    const onStudyLearning = vi.fn();
     const onRestart = vi.fn();
     render(
       <RoundFinish
         known={2}
         learning={18}
         total={22}
+        canStudyLearning
         theme={theme}
-        onRepeatUnknown={onRepeatUnknown}
+        onStudyLearning={onStudyLearning}
         onRestart={onRestart}
       />,
     );
@@ -129,29 +179,28 @@ describe('RoundFinish', () => {
       expect(screen.getByText(count)).toBeInTheDocument();
       expect(screen.getByText(label)).toBeInTheDocument();
     }
-    expect(screen.getByText('Go through only the words you are still learning')).toBeInTheDocument();
+    expect(screen.getByText('Go through only the cards in Studied')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Review learning words/ }));
-    await user.click(screen.getByRole('button', { name: /Restart all words/ }));
-    expect(onRepeatUnknown).toHaveBeenCalledOnce();
+    await user.click(screen.getByRole('button', { name: /Study learning cards again/ }));
+    await user.click(screen.getByRole('button', { name: /^Restart/ }));
+    expect(onStudyLearning).toHaveBeenCalledOnce();
     expect(onRestart).toHaveBeenCalledOnce();
   });
 
-  it('still offers a review with nothing left to learn, and says a full round opens', () => {
+  it('greys out "study again" when no card is left in Studied, and says so', () => {
     render(
       <RoundFinish
         known={5}
         learning={0}
         total={5}
+        canStudyLearning={false}
         theme={theme}
-        onRepeatUnknown={() => {}}
+        onStudyLearning={() => {}}
         onRestart={() => {}}
       />,
     );
-    expect(screen.getByRole('button', { name: /Review learning words/ })).toBeInTheDocument();
-    expect(
-      screen.getByText('No learning words left, so a full round will open'),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Study learning cards again/ })).toBeDisabled();
+    expect(screen.getByText('No cards left in Studied')).toBeInTheDocument();
   });
 });
 

@@ -14,6 +14,7 @@ import {
 
 import { db } from '@/lib/firebase';
 import { sortByOrder } from '@/lib/collectionOrder';
+import { deleteCardProgress } from '@/lib/cardProgressService';
 import type { Flashcard, FlashcardSet, SetIconType } from '@/lib/models';
 import {
   flashcardSetDoc,
@@ -118,6 +119,10 @@ export const reorderSets = async (uid: string, ids: string[]): Promise<void> => 
 };
 
 export const deleteSet = async (id: string, ownerUID: string): Promise<void> => {
+  /* The progress document sits under the set, and Firestore does not delete a
+     subcollection with its parent. Best effort: a set with no progress yet, or
+     an offline delete, must still go. */
+  await deleteCardProgress(ownerUID, id).catch(() => undefined);
   await deleteDoc(flashcardSetDoc(ownerUID, id));
 };
 

@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { ArrowsClockwise, CaretLeft, PencilSimple, Plus, Trash } from '@phosphor-icons/react';
+import {
+  ArrowUUpLeft,
+  ArrowsClockwise,
+  Brain,
+  CaretLeft,
+  PencilSimple,
+  Plus,
+  Trash,
+} from '@phosphor-icons/react';
 
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
@@ -11,20 +19,25 @@ import { Icon } from '@/components/primitives/Icon';
 import { ExpandedCard } from '@/components/study/ExpandedCard';
 import { StudyCard } from '@/components/study/StudyCard';
 import { StudyControls } from '@/components/study/StudyControls';
+import { StudyProgress } from '@/components/study/StudyProgress';
 import { RoundFinish } from '@/components/study/RoundFinish';
 import { FilterTabs } from '@/components/study/FilterTabs';
 import { CardListRow } from '@/components/study/CardListRow';
 import { CardEditDialog } from '@/components/study/CardEditDialog';
+import { useCardProgress } from '@/hooks/useCardProgress';
 import { useDeleteSet, useSetsQuery } from '@/hooks/useSets';
 import { useStudySession } from '@/hooks/useStudySession';
-import { type DealFrom } from '@/lib/cardDeal';
-import { activeCard, counts, filteredCards, roundStats } from '@/lib/studySession';
+import { dealFromOutcome, type DealFrom } from '@/lib/cardDeal';
+import type { AnswerOutcome } from '@/lib/cardProgress';
 import { recordOpenedSet } from '@/lib/recentSets';
 import { speak } from '@/lib/speech';
 import { themeForHex, type SetTheme } from '@/lib/setColors';
 import type { Flashcard, FlashcardSet } from '@/lib/models';
 
-export const Route = createFileRoute('/_authed/sets/$id')({
+/* `sets.$id.index` rather than `sets.$id`: Memorize lives at /sets/$id/memorize,
+   and a flat `sets.$id.tsx` beside it would become its parent layout — with no
+   Outlet, the set page would render in place of Memorize. */
+export const Route = createFileRoute('/_authed/sets/$id/')({
   /* ?edit=true opens straight into the form, so the pencil on a set card can
      get here without a second copy of the form on the list screen. */
   validateSearch: (search: Record<string, unknown>): { edit?: boolean } => ({
@@ -106,38 +119,78 @@ function SetDetailPage() {
   if (isEditing) return <EditSetScreen set={set} onClose={closeEditor} />;
 
   /* Keyed by set.id so the study session re-seeds only when the set changes. */
-  return <StudyScreen key={set.id} set={set} onEdit={() => setIsEditing(true)} />;
+  return <StudyScreenLoader key={set.id} set={set} onEdit={() => setIsEditing(true)} />;
+}
+
+/* The round opens where the learner left off, so it needs the saved progress
+   before it starts. Usually already cached; a moment's wait otherwise. */
+function StudyScreenLoader({ set, onEdit }: { set: FlashcardSet; onEdit: () => void }) {
+  const { t } = useTranslation();
+  const progress = useCardProgress(set.id);
+  if (progress.isLoading) {
+    return (
+      <ContentContainer>
+        <p className="text-[15px] font-medium text-(--color-text-secondary)">{t('sets.loading')}</p>
+      </ContentContainer>
+    );
+  }
+  return <StudyScreen set={set} onEdit={onEdit} />;
 }
 
 function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const deleteSet = useDeleteSet();
-  const { state, dispatch, addCard, saveEdit, deleteCard } = useStudySession(set);
+  const study = useStudySession(set);
+  const { state, card, stats, addCard, saveEdit, deleteCard } = study;
   const [dialogCard, setDialogCard] = useState<Flashcard | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isConfirmingRestart, setIsConfirmingRestart] = useState(false);
   /* Which side the next card gets dealt in from. Lives here because both the
-     card's own swipe and the arrows under it move, and they must agree.
-     Paging here records nothing — answering is the full-screen card's job. */
+     card's own swipe and the buttons under it move, and they must agree. */
   const [dealFrom, setDealFrom] = useState<DealFrom>(null);
   const goNext = () => {
     setDealFrom('right');
-    dispatch({ type: 'GO_NEXT' });
+    study.goNext();
   };
   const goPrev = () => {
     setDealFrom('left');
-    dispatch({ type: 'GO_PREV' });
+    study.goPrev();
+  };
+  /* The same answer the full-screen card gives, through the same controller —
+     so the two can never sort a card differently. */
+  const answer = (outcome: AnswerOutcome) => {
+    if (!card || state.isShowingRoundFinish) return;
+    setDealFrom(dealFromOutcome(outcome));
+    study.answer(outcome);
+  };
+  const undo = () => {
+    if (!study.canGoBack) return;
+    setDealFrom('left');
+    study.back();
   };
   const [pendingCardDelete, setPendingCardDelete] = useState<Flashcard | null>(null);
   const [isConfirmingSetDelete, setIsConfirmingSetDelete] = useState(false);
 
   const theme = themeForHex(set.colorHex);
-  const card = activeCard(state);
-  const stats = roundStats(state);
+  const isAnswering = state.trackProgress;
+  const showRoundFinish = isAnswering && state.isShowingRoundFinish;
   const canPrev = stats.position > 1;
   const canNext = stats.position < stats.total;
-  const c = counts(state);
+  const c = study.counts;
+  /* Something on top owns the keyboard: the arrows must not sort cards behind
+     a dialog or behind the full-screen card. */
+  const keysSuspended =
+    isExpanded ||
+    dialogOpen ||
+    isConfirmingRestart ||
+    isConfirmingSetDelete ||
+    pendingCardDelete !== null;
+  const confirmRestart = () => {
+    study.restart();
+    setIsConfirmingRestart(false);
+  };
 
   const openAdd = () => {
     setDialogCard(null);
@@ -241,40 +294,55 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
           </span>
           <AddCardButton theme={theme} onClick={openAdd} />
         </div>
-      ) : state.isShowingRoundFinish ? (
-        <RoundFinish
-          known={stats.known}
-          total={stats.total}
-          learning={stats.learning}
-          theme={theme}
-          onRepeatUnknown={() => dispatch({ type: 'REPEAT_UNKNOWN' })}
-          onRestart={() => dispatch({ type: 'RESTART' })}
-        />
       ) : card ? (
         <div className="mx-auto flex max-w-2xl flex-col gap-6">
-          <StudyCard
-            card={card}
-            showTranslation={state.isShowingTranslation}
-            theme={theme}
-            isMastered={state.masteredCardIDs.has(card.id)}
-            index={stats.position}
-            total={stats.total}
-            onFlip={() => dispatch({ type: 'FLIP' })}
-            onToggleMastered={() => dispatch({ type: 'TOGGLE_MASTERED', cardId: card.id })}
-            onSpeak={speak}
-            onExpand={() => setIsExpanded(true)}
-            onSwipeLeft={() => canNext && goNext()}
-            onSwipeRight={() => canPrev && goPrev()}
-            dealFrom={dealFrom}
-          />
-          <StudyControls
-            onPrev={goPrev}
-            onNext={goNext}
-            onFlip={() => dispatch({ type: 'FLIP' })}
-            canPrev={canPrev}
-            canNext={canNext}
-            isSuspended={isExpanded}
-          />
+          {showRoundFinish ? (
+            /* Every card of the round is sorted. The summary takes the card's
+               place, while the switch and the buttons below stay where they
+               are, so turning progress off is still one click away. */
+            <RoundFinish
+              known={stats.known}
+              total={stats.total}
+              learning={stats.learning}
+              canStudyLearning={study.learningCount > 0}
+              theme={theme}
+              onStudyLearning={study.studyLearning}
+              onRestart={() => setIsConfirmingRestart(true)}
+            />
+          ) : (
+            <>
+              <StudyCard
+                card={card}
+                showTranslation={state.isShowingTranslation}
+                theme={theme}
+                isMastered={study.statuses[card.id] === 'mastered'}
+                index={stats.position}
+                total={stats.total}
+                onFlip={study.flip}
+                onToggleMastered={() => study.toggleMastered(card.id)}
+                onSpeak={speak}
+                onExpand={() => setIsExpanded(true)}
+                /* Answering: right = Know, left = Don't know (as full screen).
+                   Paging: a carousel, where left brings the next card. */
+                onSwipeLeft={() => (isAnswering ? answer('unknown') : canNext && goNext())}
+                onSwipeRight={() => (isAnswering ? answer('known') : canPrev && goPrev())}
+                dealFrom={dealFrom}
+              />
+              <StudyControls
+                mode={isAnswering ? 'answer' : 'page'}
+                onPrev={goPrev}
+                onNext={goNext}
+                onFlip={study.flip}
+                onKnow={() => answer('known')}
+                onDontKnow={() => answer('unknown')}
+                onUndo={undo}
+                canPrev={canPrev}
+                canNext={canNext}
+                isSuspended={keysSuspended}
+              />
+              {isAnswering && <StudyProgress stats={stats} theme={theme} compact />}
+            </>
+          )}
 
           {/* Controls row — Track progress toggle (left), shuffle + edit
               (right), 1:1 with FlashcardSetDetailControlsView. */}
@@ -286,7 +354,7 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
                 role="switch"
                 aria-checked={state.trackProgress}
                 aria-label={t('study.trackProgress')}
-                onClick={() => dispatch({ type: 'SET_TRACK_PROGRESS', value: !state.trackProgress })}
+                onClick={() => study.setTrackProgress(!state.trackProgress)}
                 className="relative h-7 w-12 shrink-0 rounded-full transition-colors focus-visible:outline-none"
                 style={{ background: state.trackProgress ? theme.accent : 'rgba(0,0,0,0.15)' }}
               >
@@ -297,9 +365,21 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
               </button>
             </div>
             <div className="flex items-center">
+              {isAnswering && (
+                <button
+                  type="button"
+                  onClick={undo}
+                  disabled={!study.canGoBack}
+                  aria-label={t('study.previousCard')}
+                  title={`${t('study.previousCard')} (Ctrl+Z)`}
+                  className="grid size-10 place-items-center rounded-full hover:bg-(--color-hover-wash) focus-visible:outline-none disabled:pointer-events-none disabled:opacity-35"
+                >
+                  <ArrowUUpLeft size={18} weight="bold" />
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => dispatch({ type: 'SHUFFLE' })}
+                onClick={study.shuffle}
                 aria-label={t('study.shuffle')}
                 className="grid size-10 place-items-center rounded-full hover:bg-(--color-hover-wash) focus-visible:outline-none"
               >
@@ -316,6 +396,18 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
               </button>
             </div>
           </div>
+
+          {/* Memorize: a guided session (choice, then typing) that writes to
+              the same progress as the cards above. */}
+          <button
+            type="button"
+            onClick={() => void navigate({ to: '/sets/$id/memorize', params: { id: set.id } })}
+            className="flex h-[52px] w-full items-center justify-center gap-2.5 rounded-[18px] text-[16px] font-bold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none"
+            style={{ background: theme.accent, boxShadow: `0 8px 16px ${theme.shadowColor}` }}
+          >
+            <Brain size={20} weight="fill" aria-hidden />
+            {t('memorize.open')}
+          </button>
         </div>
       ) : null}
 
@@ -325,14 +417,14 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
           value={state.selectedFilter}
           counts={c}
           theme={theme}
-          onChange={(filter) => dispatch({ type: 'SELECT_FILTER', filter })}
+          onChange={study.selectFilter}
         />
 
         <div
           className="overflow-hidden rounded-[22px]"
           style={{ background: theme.sectionBackground, boxShadow: `0 6px 12px ${theme.shadowColor}` }}
         >
-          {filteredCards(state).map((fc, i) => (
+          {study.listedCards.map((fc, i) => (
             <div key={fc.id}>
               {i > 0 && (
                 <div className="mx-4 h-px" style={{ background: theme.borderColor, opacity: 0.3 }} />
@@ -341,8 +433,8 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
                 card={fc}
                 index={i}
                 theme={theme}
-                isMastered={state.masteredCardIDs.has(fc.id)}
-                onToggleMastered={() => dispatch({ type: 'TOGGLE_MASTERED', cardId: fc.id })}
+                isMastered={study.statuses[fc.id] === 'mastered'}
+                onToggleMastered={() => study.toggleMastered(fc.id)}
                 onEdit={() => openEdit(fc)}
                 onDelete={() => setPendingCardDelete(fc)}
               />
@@ -365,11 +457,24 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
       {/* The only place a card's image and example sentence are ever shown. */}
       <ExpandedCard
         open={isExpanded}
-        state={state}
+        study={study}
         theme={theme}
-        dispatch={dispatch}
         onClose={() => setIsExpanded(false)}
+        onRequestRestart={() => setIsConfirmingRestart(true)}
+        isSuspended={isConfirmingRestart}
       />
+
+      {isConfirmingRestart && (
+        <ConfirmDialog
+          title={t('study.restartConfirmTitle')}
+          body={t('study.restartConfirmBody')}
+          confirmLabel={t('study.restartConfirmAction')}
+          /* Above the full-screen card (z-[70]), which can ask for it too. */
+          layerClassName="z-[80]"
+          onConfirm={confirmRestart}
+          onCancel={() => setIsConfirmingRestart(false)}
+        />
+      )}
 
       {pendingCardDelete && (
         <ConfirmDialog

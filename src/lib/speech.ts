@@ -1,14 +1,34 @@
 /* Text-to-speech via the Web Speech API — web substitute for iOS
    AVSpeechSynthesizer. No-op where speechSynthesis is unavailable. */
 
-const pickVoice = (lang: string): SpeechSynthesisVoice | undefined => {
-  const voices = window.speechSynthesis.getVoices();
-  return (
-    voices.find((v) => v.lang === lang) ??
-    voices.find((v) => v.lang.startsWith(lang.split('-')[0])) ??
-    undefined
-  );
+/* iOS picks the best installed voice for the language — premium, then
+   enhanced, then any (FlashcardSetDetailViewModel.bestVoice). Browsers expose
+   no quality flag, but the good voices say so in their names: Edge's
+   "… Online (Natural)", Chrome's "Google …", Safari's "(Premium)" and
+   "(Enhanced)". Those go first; the basic system voice is the fallback. */
+const QUALITY_HINTS = ['natural', 'premium', 'enhanced', 'neural', 'google'];
+
+const voiceRank = (voice: SpeechSynthesisVoice): number => {
+  const name = voice.name.toLowerCase();
+  const hint = QUALITY_HINTS.findIndex((h) => name.includes(h));
+  return hint === -1 ? QUALITY_HINTS.length : hint;
 };
+
+export const pickVoice = (
+  lang: string,
+  voices: SpeechSynthesisVoice[] = window.speechSynthesis.getVoices(),
+): SpeechSynthesisVoice | undefined => {
+  const exact = voices.filter((v) => v.lang.replace('_', '-') === lang);
+  const prefix = lang.split('-')[0];
+  const pool =
+    exact.length > 0 ? exact : voices.filter((v) => v.lang.split(/[-_]/)[0] === prefix);
+  return [...pool].sort((a, b) => voiceRank(a) - voiceRank(b))[0];
+};
+
+/* iOS reads cards at AVSpeechUtterance rate 0.38 against a default of 0.5 —
+   noticeably slower than normal speech, so a learner can follow each sound.
+   0.8 is the same feel on the Web Speech scale, where 1 is normal. */
+const CARD_RATE = 0.8;
 
 export const isSpeechSupported = (): boolean =>
   typeof window !== 'undefined' && 'speechSynthesis' in window;
@@ -22,7 +42,7 @@ export const speak = (text: string, lang = 'en-US'): void => {
   utterance.lang = lang;
   const voice = pickVoice(lang);
   if (voice) utterance.voice = voice;
-  utterance.rate = 0.9;
+  utterance.rate = CARD_RATE;
   utterance.pitch = 1.02;
   window.speechSynthesis.speak(utterance);
 };
@@ -60,7 +80,7 @@ export const speakSequence = (parts: SpokenPart[]): void => {
     utterance.lang = part.lang;
     const voice = pickVoice(part.lang);
     if (voice) utterance.voice = voice;
-    utterance.rate = 0.9;
+    utterance.rate = CARD_RATE;
     utterance.pitch = 1.02;
     /* `error` fires when a voice is missing or the utterance is cancelled;
        moving on regardless means one silent part never strands the rest. */

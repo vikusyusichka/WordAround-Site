@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { speak } from './speech';
+import { pickVoice, speak } from './speech';
 
 describe('speak', () => {
   const cancel = vi.fn();
@@ -39,5 +39,34 @@ describe('speak', () => {
   it('is a no-op for blank text', () => {
     speak('   ', 'en-US');
     expect(speakFn).not.toHaveBeenCalled();
+  });
+
+  it('reads slower than normal speech, as the iOS app does', () => {
+    speak('hello', 'en-US');
+    expect(speakFn.mock.calls[0][0].rate).toBeLessThan(1);
+  });
+});
+
+const voice = (name: string, lang: string) => ({ name, lang }) as SpeechSynthesisVoice;
+
+describe('pickVoice — the best voice, as iOS bestVoice does', () => {
+  it('prefers a natural or premium voice over the basic one', () => {
+    const voices = [
+      voice('Microsoft David - English (United States)', 'en-US'),
+      voice('Microsoft Aria Online (Natural) - English (United States)', 'en-US'),
+      voice('Google US English', 'en-US'),
+    ];
+    expect(pickVoice('en-US', voices)?.name).toContain('Natural');
+  });
+
+  it('keeps to the exact language when it has one', () => {
+    const voices = [voice('Google UK English Female', 'en-GB'), voice('Microsoft Zira', 'en-US')];
+    expect(pickVoice('en-US', voices)?.name).toBe('Microsoft Zira');
+  });
+
+  it('falls back to the same language in another region, then to nothing', () => {
+    const voices = [voice('Google UK English Female', 'en-GB')];
+    expect(pickVoice('en-US', voices)?.name).toBe('Google UK English Female');
+    expect(pickVoice('uk-UA', voices)).toBeUndefined();
   });
 });

@@ -358,11 +358,11 @@
     "statKnown": "Known",
     "statTotal": "Total",
     "statLearning": "Learning",
-    "reviewLearning": "Review learning words",
-    "reviewLearningSubtitle": "Go through only the words you are still learning",
-    "noLearningLeft": "No learning words left, so a full round will open",
-    "restartAll": "Restart all words",
-    "restartAllSubtitle": "Start a new round with every word",
+    "reviewLearning": "Study learning cards again",
+    "reviewLearningSubtitle": "Go through only the cards in Studied",
+    "noLearningLeft": "No cards left in Studied",
+    "restartAll": "Restart",
+    "restartAllSubtitle": "Clear this set's progress and start from the first card",
     "exampleFormat": "Example: {{text}}",
     "cardSubWord": "Word",
     "cardSubTranslation": "Translation",
@@ -371,7 +371,13 @@
     "knownShort": "Known",
     "deleteCardTitle": "Delete card?",
     "imageUploading": "Uploading…",
-    "imageFailed": "The picture couldn't be uploaded. Try again, or remove it and save the text on its own."
+    "imageFailed": "The picture couldn't be uploaded. Try again, or remove it and save the text on its own.",
+    "know": "Know",
+    "dontKnow": "Don't know",
+    "roundProgress": "Round progress",
+    "restartConfirmTitle": "Restart this set?",
+    "restartConfirmBody": "Every card goes back to Remaining, and the Studied and Mastered marks of this set are cleared.",
+    "restartConfirmAction": "Restart"
   },
   "writing": {
     "today": {
@@ -2199,6 +2205,77 @@
         "full": "Full test",
         "sample": "Sample task"
       }
+    }
+  },
+  "memorize": {
+    "open": "Memorize",
+    "title": "Memorize",
+    "exit": "Back to set",
+    "backToSet": "Back to set",
+    "roundLabel": "Round {{round}}",
+    "progressLabel": "Session progress",
+    "learnedOf": "{{learned}} / {{total}} learned",
+    "instruction": {
+      "choice": {
+        "translation": "Choose the translation",
+        "word": "Choose the word"
+      },
+      "written": {
+        "translation": "Type the translation",
+        "word": "Type the word"
+      }
+    },
+    "typeAnswer": "Type your answer",
+    "dontKnow": "Don't know",
+    "check": "Check",
+    "correct": "Correct!",
+    "notQuite": "Not quite",
+    "correctAnswer": "Correct answer",
+    "yourAnswer": "You answered",
+    "noAnswer": "(no answer)",
+    "iWasRight": "I was right",
+    "continue": "Continue",
+    "resume": {
+      "title": "Continue where you left off?",
+      "body": "Round {{round}} · {{learned}} of {{total}} cards learned",
+      "continue": "Continue",
+      "startOver": "Start over"
+    },
+    "empty": {
+      "noCards": "This set has no cards yet",
+      "allMastered": "Every card here is mastered",
+      "allMasteredBody": "Mastered cards are skipped. Include them to practise the whole set.",
+      "includeMastered": "Include mastered cards"
+    },
+    "round": {
+      "title": "Round {{round}} complete",
+      "body": "{{learned}} of {{total}} cards learned so far",
+      "learned": "Learned this round",
+      "stillLearning": "Still learning",
+      "next": "Next round"
+    },
+    "finish": {
+      "title": "Session complete!",
+      "correctOf": "{{correct}} of {{total}} answers correct",
+      "hardWords": "Hard words",
+      "mistakes_one": "{{count}} mistake",
+      "mistakes_other": "{{count}} mistakes",
+      "practiceHard": "Practice hard words"
+    },
+    "settings": {
+      "title": "Memorize settings",
+      "answerWith": "Answer with",
+      "withTranslation": "Translation",
+      "withWord": "Word",
+      "questionTypes": "Question types",
+      "choice": "Multiple choice",
+      "written": "Written",
+      "options": "Options",
+      "includeMastered": "Include mastered cards",
+      "sound": "Read questions aloud",
+      "restartNote": "These changes start the session over.",
+      "save": "Save",
+      "saveAndRestart": "Save and start over"
     }
   }
 }

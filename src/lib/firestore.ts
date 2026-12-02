@@ -28,6 +28,13 @@ export const flashcardSetsCollection = (uid: string): CollectionReference<Docume
 export const folderDoc = (uid: string, id: string) => doc(foldersCollection(uid), id);
 export const flashcardSetDoc = (uid: string, id: string) => doc(flashcardSetsCollection(uid), id);
 
+/* One document per set with the learner's card progress. A subcollection of the
+   set rather than fields on it: iOS rewrites the whole set document and knows
+   nothing of progress, and the live rules already cover
+   flashcardSets/{setId}/{document=**}. */
+export const cardProgressDoc = (uid: string, setId: string) =>
+  doc(flashcardSetDoc(uid, setId), 'progress', 'cards');
+
 /* Grammar notes (Phase 4D): topics under the user, notes as a subcollection. */
 export const grammarTopicsCollection = (uid: string): CollectionReference<DocumentData> =>
   collection(db, 'users', uid, 'grammarNoteTopics');

@@ -11,6 +11,8 @@ interface ConfirmDialogProps {
   /** Defaults to the shared "Delete" label. */
   confirmLabel?: string;
   isBusy?: boolean;
+  /** Stacking layer. Raise it to open over a full-screen overlay (z-[70]). */
+  layerClassName?: string;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -20,6 +22,7 @@ export const ConfirmDialog = ({
   body,
   confirmLabel,
   isBusy = false,
+  layerClassName = 'z-50',
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) => {
@@ -39,7 +42,7 @@ export const ConfirmDialog = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className={`fixed inset-0 ${layerClassName} flex items-center justify-center p-4`}
       style={{ background: 'rgba(20, 24, 40, 0.28)' }}
       onClick={onCancel}
     >

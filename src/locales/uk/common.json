@@ -364,11 +364,11 @@
     "statKnown": "Відомі",
     "statTotal": "Усього",
     "statLearning": "Вивчаю",
-    "reviewLearning": "Повторити слова на вивченні",
-    "reviewLearningSubtitle": "Пройдіть лише слова, які ви ще вивчаєте",
-    "noLearningLeft": "Слів на вивченні не залишилось, тож відкриється повний раунд",
-    "restartAll": "Перезапустити всі слова",
-    "restartAllSubtitle": "Почати новий раунд з усіма словами",
+    "reviewLearning": "Повторити картки, що вивчаю",
+    "reviewLearningSubtitle": "Лише картки з вкладки «Вивчені»",
+    "noLearningLeft": "У «Вивчених» не лишилося карток",
+    "restartAll": "Почати заново",
+    "restartAllSubtitle": "Скинути прогрес цього набору й почати з першої картки",
     "exampleFormat": "Приклад: {{text}}",
     "cardSubWord": "Слово",
     "cardSubTranslation": "Переклад",
@@ -377,7 +377,13 @@
     "knownShort": "Знаю",
     "deleteCardTitle": "Видалити картку?",
     "imageUploading": "Завантаження…",
-    "imageFailed": "Не вдалося завантажити зображення. Спробуйте ще раз або приберіть його і збережіть лише текст."
+    "imageFailed": "Не вдалося завантажити зображення. Спробуйте ще раз або приберіть його і збережіть лише текст.",
+    "know": "Знаю",
+    "dontKnow": "Не знаю",
+    "roundProgress": "Прогрес раунду",
+    "restartConfirmTitle": "Почати набір заново?",
+    "restartConfirmBody": "Усі картки повернуться в «Залишилось», а позначки «Вивчені» й «Опановані» цього набору зникнуть.",
+    "restartConfirmAction": "Почати заново"
   },
   "writing": {
     "today": {
@@ -2284,6 +2290,79 @@
         "full": "Повний тест",
         "sample": "Приклад завдання"
       }
+    }
+  },
+  "memorize": {
+    "open": "Запам’ятовування",
+    "title": "Запам’ятовування",
+    "exit": "Назад до набору",
+    "backToSet": "Назад до набору",
+    "roundLabel": "Раунд {{round}}",
+    "progressLabel": "Прогрес сесії",
+    "learnedOf": "Вивчено {{learned}} / {{total}}",
+    "instruction": {
+      "choice": {
+        "translation": "Оберіть переклад",
+        "word": "Оберіть слово"
+      },
+      "written": {
+        "translation": "Напишіть переклад",
+        "word": "Напишіть слово"
+      }
+    },
+    "typeAnswer": "Введіть відповідь",
+    "dontKnow": "Не знаю",
+    "check": "Перевірити",
+    "correct": "Правильно!",
+    "notQuite": "Не зовсім",
+    "correctAnswer": "Правильна відповідь",
+    "yourAnswer": "Ваша відповідь",
+    "noAnswer": "(без відповіді)",
+    "iWasRight": "Я відповів(-ла) правильно",
+    "continue": "Далі",
+    "resume": {
+      "title": "Продовжити з того місця, де зупинились?",
+      "body": "Раунд {{round}} · вивчено {{learned}} з {{total}} карток",
+      "continue": "Продовжити",
+      "startOver": "Почати заново"
+    },
+    "empty": {
+      "noCards": "У цьому наборі ще немає карток",
+      "allMastered": "Усі картки тут уже опановані",
+      "allMasteredBody": "Опановані картки пропускаються. Увімкніть їх, щоб пройти весь набір.",
+      "includeMastered": "Додати опановані картки"
+    },
+    "round": {
+      "title": "Раунд {{round}} завершено",
+      "body": "Поки що вивчено {{learned}} з {{total}} карток",
+      "learned": "Вивчено в цьому раунді",
+      "stillLearning": "Ще вивчаю",
+      "next": "Наступний раунд"
+    },
+    "finish": {
+      "title": "Сесію завершено!",
+      "correctOf": "Правильних відповідей: {{correct}} з {{total}}",
+      "hardWords": "Складні слова",
+      "mistakes_one": "{{count}} помилка",
+      "mistakes_few": "{{count}} помилки",
+      "mistakes_many": "{{count}} помилок",
+      "mistakes_other": "{{count}} помилки",
+      "practiceHard": "Потренувати складні слова"
+    },
+    "settings": {
+      "title": "Налаштування",
+      "answerWith": "Відповідати",
+      "withTranslation": "Перекладом",
+      "withWord": "Словом",
+      "questionTypes": "Типи запитань",
+      "choice": "Вибір відповіді",
+      "written": "Письмова відповідь",
+      "options": "Параметри",
+      "includeMastered": "Додати опановані картки",
+      "sound": "Читати запитання вголос",
+      "restartNote": "Ці зміни почнуть сесію заново.",
+      "save": "Зберегти",
+      "saveAndRestart": "Зберегти й почати заново"
     }
   }
 }

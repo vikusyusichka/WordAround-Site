@@ -3,8 +3,9 @@
 
    Top to bottom, as on iOS: a party-popper badge on two soft rings, "Round
    completed!" with a line under it, a card with three counts (known / total /
-   learning), and two wide action cards — review the learning words, or start
-   every word over.
+   learning), and two wide action cards — study the learning cards again, or
+   restart (which clears the set's saved progress, so the caller confirms it
+   first).
 
    iOS gives this its own close button. Here it sits inside screens that already
    have one (the full-screen card's top bar) or need none (the set page), so it
@@ -28,8 +29,10 @@ interface RoundFinishProps {
   known: number;
   total: number;
   learning: number;
+  /** False when no card is saved as Studied — nothing to study again. */
+  canStudyLearning: boolean;
   theme: SetTheme;
-  onRepeatUnknown: () => void;
+  onStudyLearning: () => void;
   onRestart: () => void;
 }
 
@@ -41,8 +44,9 @@ export const RoundFinish = ({
   known,
   total,
   learning,
+  canStudyLearning,
   theme,
-  onRepeatUnknown,
+  onStudyLearning,
   onRestart,
 }: RoundFinishProps) => {
   const { t } = useTranslation();
@@ -118,16 +122,17 @@ export const RoundFinish = ({
         />
       </div>
 
-      {/* Actions. iOS always offers both: with nothing left to learn, the
-          first one says so and opens a full round instead. */}
+      {/* Actions. With no card left to learn the first one stays in place,
+          says so and is greyed out, so the screen does not change shape. */}
       <div className="flex w-full flex-col gap-3.5 lg:gap-[18px]">
         <ActionCard
           title={t('study.reviewLearning')}
-          subtitle={learning > 0 ? t('study.reviewLearningSubtitle') : t('study.noLearningLeft')}
+          subtitle={canStudyLearning ? t('study.reviewLearningSubtitle') : t('study.noLearningLeft')}
           icon={<ArrowsClockwise weight="bold" />}
           theme={theme}
           isPrimary
-          onClick={onRepeatUnknown}
+          disabled={!canStudyLearning}
+          onClick={onStudyLearning}
         />
         <ActionCard
           title={t('study.restartAll')}
@@ -194,6 +199,7 @@ const ActionCard = ({
   icon,
   theme,
   isPrimary = false,
+  disabled = false,
   onClick,
 }: {
   title: string;
@@ -201,12 +207,14 @@ const ActionCard = ({
   icon: ReactNode;
   theme: SetTheme;
   isPrimary?: boolean;
+  disabled?: boolean;
   onClick: () => void;
 }) => (
   <button
     type="button"
     onClick={onClick}
-    className="flex w-full items-center gap-4 rounded-3xl px-5 py-5 text-left transition-transform hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none lg:gap-5 lg:rounded-[30px] lg:px-7 lg:py-6"
+    disabled={disabled}
+    className="flex w-full items-center gap-4 rounded-3xl px-5 py-5 text-left transition-transform hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-55 lg:gap-5 lg:rounded-[30px] lg:px-7 lg:py-6"
     style={{
       background: isPrimary ? theme.sectionBackground : fade(theme.fieldBackground, 72),
       border: `1.3px solid ${fade(theme.softBorderColor, isPrimary ? 95 : 55)}`,

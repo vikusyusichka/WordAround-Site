@@ -7,10 +7,10 @@
    appears. (iOS does not show the example here either; there is room for it at
    this size and nowhere else on the web, so it is a deliberate addition.)
 
-   No state of its own: the caller passes the study session's `state` and
-   `dispatch`, so a card marked known here is the same card marked known behind
-   the overlay. Swipes and the arrow keys go through the same actions the
-   buttons on the small card use. */
+   No state of its own: the caller passes the set page's study controller
+   (useStudySession), so a card answered here is the same card answered behind
+   the overlay, and both save through the one progress store. Swipes and keys
+   go through the same calls the buttons under the small card use. */
 import { useCallback, useEffect, useState } from 'react';
 import { motion, useAnimationControls, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
@@ -18,30 +18,36 @@ import { ArrowUUpLeft, SpeakerHigh, X } from '@phosphor-icons/react';
 
 import { Icon } from '@/components/primitives/Icon';
 import { RoundFinish } from '@/components/study/RoundFinish';
+import { StudyProgress } from '@/components/study/StudyProgress';
+import type { CardStudy } from '@/hooks/useStudySession';
 import { dealFromOutcome, dealMotion, type DealFrom } from '@/lib/cardDeal';
 import { swipeOutcome } from '@/lib/cardSwipe';
+import type { Flashcard } from '@/lib/models';
 import { speak } from '@/lib/speech';
-import {
-  activeCard,
-  canGoBack,
-  roundStats,
-  type StudyAction,
-  type StudyState,
-} from '@/lib/studySession';
+import { isTypingTarget, isUndoKey } from '@/lib/studyKeys';
 import type { SetTheme } from '@/lib/setColors';
 
 interface ExpandedCardProps {
   open: boolean;
-  state: StudyState;
+  study: CardStudy;
   theme: SetTheme;
-  dispatch: (action: StudyAction) => void;
   onClose: () => void;
+  /** Asks before clearing the set's progress — the page owns that dialog. */
+  onRequestRestart: () => void;
+  /** True while a dialog sits on top and owns the keyboard. */
+  isSuspended?: boolean;
 }
 
-export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: ExpandedCardProps) => {
+export const ExpandedCard = ({
+  open,
+  study,
+  theme,
+  onClose,
+  onRequestRestart,
+  isSuspended = false,
+}: ExpandedCardProps) => {
   const { t } = useTranslation();
-  const card = activeCard(state);
-  const stats = roundStats(state);
+  const { state, card, stats } = study;
 
   /* Which side the next card should be dealt in from. */
   const [dealFrom, setDealFrom] = useState<DealFrom>(null);
@@ -56,30 +62,36 @@ export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: Expanded
   const slide = useAnimationControls();
   const cardId = card?.id ?? 'empty';
 
+  const { answer: answerCard, back, flip } = study;
   const answer = useCallback(
     (outcome: 'known' | 'unknown') => {
-      if (!card) return;
+      if (!card || state.isShowingRoundFinish) return;
       setDealFrom(dealFromOutcome(outcome));
-      dispatch({ type: outcome === 'known' ? 'KNOWN' : 'UNKNOWN' });
+      answerCard(outcome);
     },
-    [card, dispatch],
+    [card, state.isShowingRoundFinish, answerCard],
   );
 
-  const hasPrevious = canGoBack(state);
+  const hasPrevious = study.canGoBack;
 
   /* The previous card comes back in from the left, the way you would pull it
      back off the pile you had dealt it onto. */
   const goBack = useCallback(() => {
     if (!hasPrevious) return;
     setDealFrom('left');
-    dispatch({ type: 'BACK' });
-  }, [hasPrevious, dispatch]);
+    back();
+  }, [hasPrevious, back]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || isSuspended) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      if (isTypingTarget(event.target)) return;
+      if (isUndoKey(event)) {
+        event.preventDefault();
+        goBack();
+        return;
+      }
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
@@ -94,12 +106,12 @@ export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: Expanded
         goBack();
       } else if (event.key === ' ' || event.key === 'Spacebar') {
         event.preventDefault();
-        dispatch({ type: 'FLIP' });
+        flip();
       }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [open, answer, goBack, dispatch, onClose]);
+  }, [open, isSuspended, answer, goBack, flip, onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -109,6 +121,11 @@ export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: Expanded
        direction changed. */
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardId, open, slide, prefersReducedMotion]);
+
+  /* The summary belongs to a tracked round only (iOS shows it when
+     trackProgress && isShowingRoundFinish). It is the same round as the small
+     card's, so a round finished there opens here on its summary too. */
+  const showRoundFinish = state.trackProgress && state.isShowingRoundFinish;
 
   /* The page behind must not scroll while a full-screen overlay is up. */
   useEffect(() => {
@@ -255,15 +272,16 @@ export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: Expanded
           </button>
         </div>
 
-        {state.isShowingRoundFinish ? (
+        {showRoundFinish ? (
           <div className="flex flex-1 items-center justify-center overflow-y-auto p-5">
             <RoundFinish
               known={stats.known}
               total={stats.total}
               learning={stats.learning}
+              canStudyLearning={study.learningCount > 0}
               theme={theme}
-              onRepeatUnknown={() => dispatch({ type: 'REPEAT_UNKNOWN' })}
-              onRestart={() => dispatch({ type: 'RESTART' })}
+              onStudyLearning={study.studyLearning}
+              onRestart={onRequestRestart}
             />
           </div>
         ) : (
@@ -287,7 +305,7 @@ export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: Expanded
                   });
                   if (outcome) answer(outcome);
                 }}
-                onClick={() => dispatch({ type: 'FLIP' })}
+                onClick={flip}
                 animate={slide}
               >
                 <motion.div
@@ -296,7 +314,12 @@ export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: Expanded
                   transition={{ type: 'spring', stiffness: 220, damping: 26 }}
                 >
                   {face(card?.word ?? '', t('study.cardSubWord'), 'en-US', !isFlipped)}
-                  <div className="absolute inset-0 [transform:rotateY(180deg)]">
+                  {/* pointer-events-none: this wrapper lies over the front
+                      face, so without it every press on the word side —
+                      the speaker included — landed here and flipped the
+                      card. The face inside turns its own events back on
+                      while it is the one showing. */}
+                  <div className="pointer-events-none absolute inset-0 [transform:rotateY(180deg)]">
                     {face(
                       card?.translation ?? '',
                       t('study.cardSubTranslation'),
@@ -310,7 +333,7 @@ export const ExpandedCard = ({ open, state, theme, dispatch, onClose }: Expanded
 
             {state.trackProgress && (
               <div className="shrink-0 px-6 pt-2 pb-7 lg:px-16 lg:pb-4">
-                <ProgressSection stats={stats} theme={theme} />
+                <StudyProgress stats={stats} theme={theme} />
               </div>
             )}
           </>
@@ -326,7 +349,7 @@ const CardImageArea = ({
   card,
   theme,
 }: {
-  card: ReturnType<typeof activeCard>;
+  card: Flashcard | null;
   theme: SetTheme;
 }) => (
   /* Height comes from the flex slot, not from an aspect ratio — an aspect
@@ -366,58 +389,3 @@ const CardImageArea = ({
     )}
   </div>
 );
-
-const ProgressSection = ({
-  stats,
-  theme,
-}: {
-  stats: ReturnType<typeof roundStats>;
-  theme: SetTheme;
-}) => {
-  const { t } = useTranslation();
-  const progress = stats.total > 0 ? stats.answered / stats.total : 0;
-
-  const counter = (count: number, label: string) => (
-    <span
-      className="flex h-12 w-[72px] shrink-0 flex-col items-center justify-center rounded-full bg-(--color-surface)/95 shadow-[0_5px_10px_rgba(0,0,0,0.05)] lg:h-14 lg:w-[92px]"
-      style={{ border: '1px solid color-mix(in srgb, var(--color-surface) 85%, transparent)' }}
-    >
-      <span
-        className="text-[15px] font-bold tabular-nums lg:text-[18px]"
-        style={{ color: theme.titleColor }}
-      >
-        {count}
-      </span>
-      <span
-        className="truncate text-[9px] font-semibold lg:text-[11px]"
-        style={{ color: theme.mutedTextColor }}
-      >
-        {label}
-      </span>
-    </span>
-  );
-
-  return (
-    <div className="flex flex-col items-center gap-3 lg:gap-4">
-      <span
-        className="text-[19px] font-bold tabular-nums lg:text-[24px]"
-        style={{ color: theme.mutedTextColor }}
-      >
-        {stats.position} / {Math.max(stats.total, 1)}
-      </span>
-      <div className="flex w-full items-center gap-3.5 lg:gap-5">
-        {counter(stats.learning, t('study.learning'))}
-        <span
-          className="h-3 flex-1 overflow-hidden rounded-full"
-          style={{ background: theme.softAccent }}
-        >
-          <span
-            className="block h-full rounded-full transition-[width] duration-200"
-            style={{ width: `${Math.round(progress * 100)}%`, background: theme.accent }}
-          />
-        </span>
-        {counter(stats.known, t('study.knownShort'))}
-      </div>
-    </div>
-  );
-};

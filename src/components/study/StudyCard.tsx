@@ -6,11 +6,12 @@
    the full-screen view (ExpandedCard) — this card stays a clean two-sided
    flashcard, as iOS's does. A mastered (heart) toggle sits in the corner.
 
-   On touch, dragging the card sideways pages through the set, like a photo
-   carousel: drag left for the next card, right for the previous one. Nothing is
-   recorded — answering lives in the full-screen card. The arrow buttons below
-   stay regardless — there is no swipe on a desktop, and a beginner should not
-   have to discover a gesture to use the app. */
+   Dragging the card sideways calls onSwipeLeft / onSwipeRight; the set page
+   decides what that means. With progress tracked it answers, as in the
+   full-screen card (right = Know, left = Don't know); with progress off it
+   pages like a photo carousel. The buttons below do the same either way —
+   there is no swipe with a mouse, and a beginner should not have to discover
+   a gesture to use the app. */
 import { useEffect } from 'react';
 import { motion, useAnimationControls, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
