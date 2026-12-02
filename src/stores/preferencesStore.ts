@@ -115,12 +115,6 @@ export type NotificationToggle =
   | 'weeklySummaryEnabled'
   | 'streakAlertsEnabled';
 
-export const NOTIFICATION_TOGGLES: NotificationToggle[] = [
-  'dailyReminderEnabled',
-  'weeklySummaryEnabled',
-  'streakAlertsEnabled',
-];
-
 interface PreferencesState extends Preferences {
   setTheme: (theme: AppearanceTheme) => void;
   setAvatarColor: (color: ProfileAvatarColorId) => void;
@@ -167,16 +161,3 @@ export const usePreferences = create<PreferencesState>((set) => ({
     set({ ...PREFERENCES_DEFAULTS });
   },
 }));
-
-/** Snapshot for non-React callers (the reminder scheduler). */
-export const preferencesSnapshot = (): Preferences => {
-  const s = usePreferences.getState();
-  return {
-    theme: s.theme,
-    avatarColor: s.avatarColor,
-    dailyReminderEnabled: s.dailyReminderEnabled,
-    dailyReminderTime: s.dailyReminderTime,
-    weeklySummaryEnabled: s.weeklySummaryEnabled,
-    streakAlertsEnabled: s.streakAlertsEnabled,
-  };
-};

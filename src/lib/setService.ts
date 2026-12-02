@@ -182,13 +182,3 @@ export const fetchSetsByFolder = async (
   );
   return snapshot.docs.map((d) => fromFirestore(d.data(), d.id)).sort((a, b) => b.createdAt - a.createdAt);
 };
-
-export const fetchSetsByFolderName = async (
-  folderName: string,
-  uid: string,
-): Promise<FlashcardSet[]> => {
-  const snapshot = await getDocs(
-    query(flashcardSetsCollection(uid), where('folderName', '==', folderName)),
-  );
-  return snapshot.docs.map((d) => fromFirestore(d.data(), d.id)).sort((a, b) => b.createdAt - a.createdAt);
-};

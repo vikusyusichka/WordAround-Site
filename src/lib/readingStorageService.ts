@@ -184,10 +184,6 @@ export const markReadingCompleted = async (
   });
 };
 
-export const updateReadingLastOpened = async (uid: string, id: string): Promise<void> => {
-  await updateDoc(readingItemDoc(uid, id), { lastOpenedAt: millisToTs(Date.now()) });
-};
-
 export const renameReadingItem = async (
   uid: string,
   id: string,

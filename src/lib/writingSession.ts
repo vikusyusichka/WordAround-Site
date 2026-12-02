@@ -110,8 +110,6 @@ export const correctAnswer = (s: WritingState): string => {
   return s.trainingMode === 'wordToTranslation' ? ex.translation : ex.word;
 };
 
-export const totalCount = (s: WritingState): number => s.exercises.length;
-
 export const progressText = (s: WritingState): string =>
   `${Math.min(s.currentIndex + 1, Math.max(s.exercises.length, 1))} / ${Math.max(
     s.exercises.length,

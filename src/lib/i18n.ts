@@ -17,7 +17,6 @@ import { DEFAULT_LANGUAGE, LANGUAGE_CODES } from '@/lib/languages';
    Only English is bundled. The other 29 files are ~60 KB each, so they load on
    demand — the initial download stays one locale, not thirty. */
 export const supportedLngs = LANGUAGE_CODES;
-export type SupportedLng = string;
 
 /* Vite resolves this glob at build time into one lazy chunk per locale. */
 const localeLoaders = import.meta.glob<Record<string, unknown>>('../locales/*/common.json', {

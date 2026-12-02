@@ -7,7 +7,7 @@
    (`queueProgressSave`); leaving the tab sends anything still waiting. The map
    is written whole, so a card taken out of it (undo, restart) is gone on the
    server too. */
-import { deleteDoc, getDoc, setDoc } from 'firebase/firestore';
+import { getDoc, setDoc } from 'firebase/firestore';
 
 import { isCardStatus, type CardStatus, type CardStatuses } from '@/lib/cardProgress';
 import { cardProgressDoc, millisToTs } from '@/lib/firestore';
@@ -37,11 +37,6 @@ export const saveCardProgress = async (
     statuses: { ...statuses },
     updatedAt: millisToTs(Date.now()),
   });
-};
-
-export const deleteCardProgress = async (uid: string, setId: string): Promise<void> => {
-  cancelProgressSave(uid, setId);
-  await deleteDoc(cardProgressDoc(uid, setId));
 };
 
 // MARK: - Debounced saving

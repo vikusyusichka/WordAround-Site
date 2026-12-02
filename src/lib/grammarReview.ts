@@ -49,9 +49,6 @@ const GRADE: Record<GrammarReviewResult, 1 | 2 | 3 | 4> = {
    but short-term memory. */
 export const FIRST_REVIEW_INTERVAL_MS = DAY;
 
-export const isCorrectResult = (result: GrammarReviewResult) =>
-  result === 'easy' || result === 'good';
-
 /* Deterministic ids so re-adding the same source upserts instead of duping. */
 export const reviewItemIdForNote = (topicId: string, noteId: string) =>
   `note_${topicId}_${noteId}`;

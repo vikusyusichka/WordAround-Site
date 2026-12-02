@@ -3,20 +3,6 @@
 
 export const DEFAULT_SET_ICON = 'rectangle.stack.fill';
 
-/** Preset icons offered in the wizard's icon picker. */
-export const PREVIEW_ICONS: string[] = [
-  'rectangle.stack.fill',
-  'book.closed.fill',
-  'graduationcap.fill',
-  'brain.head.profile',
-  'globe.europe.africa.fill',
-  'star.fill',
-  'heart.fill',
-  'bolt.fill',
-  'pencil.and.outline',
-  'text.book.closed.fill',
-];
-
 /** Keyword → icon, mirroring CreateSetIconSuggester. */
 export const suggestIcon = (title: string): string => {
   const text = title.toLowerCase();

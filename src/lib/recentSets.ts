@@ -21,11 +21,3 @@ export const lastOpenedSetId = (): string | null => {
     return null;
   }
 };
-
-export const forgetOpenedSet = (): void => {
-  try {
-    localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    /* ignore */
-  }
-};

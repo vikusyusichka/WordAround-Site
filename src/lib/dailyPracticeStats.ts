@@ -13,13 +13,6 @@ import { addLocalDays, startOfLocalDay } from '@/lib/localDay';
 
 export type DailyPracticeSkill = 'speaking' | 'listening' | 'reading' | 'writing';
 
-export const DAILY_PRACTICE_SKILLS: DailyPracticeSkill[] = [
-  'speaking',
-  'listening',
-  'reading',
-  'writing',
-];
-
 export interface DailyPracticeEntry {
   id: string;
   skill: DailyPracticeSkill;

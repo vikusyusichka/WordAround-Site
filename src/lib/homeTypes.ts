@@ -4,22 +4,7 @@
 
 export type HomeTab = 'home' | 'folders' | 'create' | 'flashcards' | 'profile';
 
-export const HOME_TABS: HomeTab[] = [
-  'home',
-  'folders',
-  'create',
-  'flashcards',
-  'profile',
-];
-
 export type HomeCategory = 'speaking' | 'listening' | 'reading' | 'writing';
-
-export const HOME_CATEGORIES: HomeCategory[] = [
-  'speaking',
-  'listening',
-  'reading',
-  'writing',
-];
 
 /* SF Symbol names (resolved to Phosphor by <Icon>) — mirror HomeCategory.icon. */
 export const CATEGORY_ICON: Record<HomeCategory, string> = {
@@ -27,14 +12,6 @@ export const CATEGORY_ICON: Record<HomeCategory, string> = {
   listening: 'headphones',
   reading: 'book',
   writing: 'pencil.and.scribble',
-};
-
-/* i18n key suffix for each category's UPPERCASE sidebar label. */
-export const CATEGORY_LABEL_KEY: Record<HomeCategory, string> = {
-  speaking: 'home.category.speaking',
-  listening: 'home.category.listening',
-  reading: 'home.category.reading',
-  writing: 'home.category.writing',
 };
 
 export interface StatCardItem {

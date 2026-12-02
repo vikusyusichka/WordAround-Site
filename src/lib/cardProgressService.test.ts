@@ -25,7 +25,7 @@ const fs = vi.hoisted(() => {
 vi.mock('firebase/firestore', () => fs);
 
 import {
-  deleteCardProgress,
+  cancelProgressSave,
   fetchCardProgress,
   flushProgressSaves,
   hasPendingProgressSave,
@@ -102,11 +102,11 @@ describe('cardProgressService', () => {
     expect(fs.setDoc).toHaveBeenCalledOnce();
   });
 
-  it('deleting drops a waiting save, so it cannot bring the document back', async () => {
+  it('cancelling drops a waiting save, so a deleted set cannot get its progress back', async () => {
     queueProgressSave('u1', 's1', { a: 'mastered' });
-    await deleteCardProgress('u1', 's1');
+    cancelProgressSave('u1', 's1');
     await vi.advanceTimersByTimeAsync(1000);
-    expect(fs.deleteDoc).toHaveBeenCalledWith({ path: PATH });
+    expect(hasPendingProgressSave('u1', 's1')).toBe(false);
     expect(fs.setDoc).not.toHaveBeenCalled();
   });
 });

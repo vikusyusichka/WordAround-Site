@@ -159,20 +159,6 @@ export const displayProgress = (s: ListeningPersistedSession): number => {
 
 /* --- Setup (ListenFromText) --- */
 
-export interface ListeningTextSetup {
-  languageId: string;
-  level: string;
-  title: string;
-  text: string;
-  voiceSpeed: ListeningVoiceSpeed;
-  voiceType: ListeningVoiceType;
-  showTextWhileListening: boolean;
-  addQuestions: boolean;
-  questionCount: number;
-  questionTypes: ListeningQuestionType[];
-  estimatedMinutes: number;
-}
-
 /* iOS validation constants. */
 export const LISTENING_MIN_CHARACTERS = 40;
 export const LISTENING_MAX_CHARACTERS = 5000;
