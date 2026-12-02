@@ -8,7 +8,7 @@
 import { useCallback } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import {
   applyStatusPatch,
   EMPTY_STATUSES,

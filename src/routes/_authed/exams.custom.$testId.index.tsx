@@ -14,7 +14,7 @@ import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { useCustomTest, useDeleteTest, useMyAttempts, useTestAttempts } from '@/hooks/useCustomTests';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import type { CustomTestAttempt } from '@/lib/customTests/customTestStorage';
 import { questionCount } from '@/lib/customTests/model';
 import { findLanguage } from '@/lib/essayTypes';

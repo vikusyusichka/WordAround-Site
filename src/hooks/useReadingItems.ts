@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import * as storage from '@/lib/readingStorageService';
 import type { ReadingLibraryItem } from '@/lib/models';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 
 export const readingItemsKey = (uid: string | null, modeID?: string) =>
   ['readingItems', uid, modeID ?? 'all'] as const;

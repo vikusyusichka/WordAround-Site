@@ -11,7 +11,7 @@ import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { useSaveTest } from '@/hooks/useCustomTests';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import { newSection, SECTION_KINDS, type CustomSectionKind, type CustomTest } from '@/lib/customTests/model';
 import { findExam } from '@/lib/exams/registry';
 import { isExamSkill } from '@/lib/exams/skills';

@@ -19,7 +19,7 @@ import { Icon } from '@/components/primitives/Icon';
 import { ListeningQuestionList } from '@/components/listening/ListeningQuestionList';
 import { ListeningResultView } from '@/components/listening/ListeningResultView';
 import { ListeningWordSheet } from '@/components/listening/ListeningWordSheet';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import { useSessionStore } from '@/stores/sessionStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { findLanguage } from '@/lib/essayTypes';

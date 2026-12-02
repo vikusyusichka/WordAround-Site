@@ -13,7 +13,7 @@ const uploadCardImage = vi.fn(async () => 'https://example.com/uploaded.jpg');
 vi.mock('@/lib/setImageService', () => ({
   uploadCardImage: (...args: unknown[]) => uploadCardImage(...(args as [])),
 }));
-vi.mock('@/hooks/useFolders', () => ({ useUid: () => 'uid-1' }));
+vi.mock('@/hooks/useUid', () => ({ useUid: () => 'uid-1' }));
 
 const withImage: Flashcard = {
   id: 'c1',

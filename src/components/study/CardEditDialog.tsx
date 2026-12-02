@@ -11,7 +11,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { ImageSquare, X } from '@phosphor-icons/react';
 
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import { uploadCardImage } from '@/lib/setImageService';
 import type { Flashcard } from '@/lib/models';
 

@@ -9,7 +9,7 @@ import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { useCustomTest, useSaveTest } from '@/hooks/useCustomTests';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 
 export const Route = createFileRoute('/_authed/exams/custom/$testId/edit')({
   component: EditTestPage,

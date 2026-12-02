@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useCardProgress } from '@/hooks/useCardProgress';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import type { Flashcard, FlashcardSet } from '@/lib/models';
 import {
   answerOf,

@@ -16,7 +16,7 @@ import {
 } from '@/lib/grammarReview';
 import { grammarSettingsSnapshot } from '@/stores/grammarSettingsStore';
 import type { GrammarNote, GrammarNoteTopic } from '@/lib/models';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 
 export const grammarNotesKey = (uid: string | null, topicId: string) =>
   ['grammarNotes', uid, topicId] as const;

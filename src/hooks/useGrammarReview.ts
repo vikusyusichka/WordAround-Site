@@ -27,7 +27,7 @@ import type {
   GrammarReviewResult,
   GrammarReviewSourceType,
 } from '@/lib/models';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 
 export const grammarReviewKey = (uid: string | null) => ['grammarReview', uid] as const;
 

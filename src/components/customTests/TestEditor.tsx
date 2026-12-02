@@ -10,7 +10,7 @@ import { CARD, FIELD, PRIMARY_BUTTON, SECONDARY_BUTTON, SECTION_TITLE } from '@/
 import { ManualQuestionForm } from '@/components/grammar/ManualQuestionForm';
 import { LanguagePicker } from '@/components/practice/LanguagePicker';
 import { Icon } from '@/components/primitives/Icon';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import { AudioUploadError, uploadTestAudio } from '@/lib/customTests/customTestStorage';
 import { EXAMS, findExam } from '@/lib/exams/registry';
 import { isExamSkill, SKILL_ORDER, SKILLS } from '@/lib/exams/skills';

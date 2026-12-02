@@ -9,7 +9,7 @@ const service = vi.hoisted(() => ({
   queueProgressSave: vi.fn(),
 }));
 vi.mock('@/lib/cardProgressService', () => service);
-vi.mock('@/hooks/useFolders', () => ({ useUid: () => 'u1' }));
+vi.mock('@/hooks/useUid', () => ({ useUid: () => 'u1' }));
 vi.mock('@/lib/speech', () => ({ speak: vi.fn() }));
 
 import '@/lib/i18n';

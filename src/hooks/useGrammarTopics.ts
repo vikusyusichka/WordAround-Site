@@ -15,7 +15,7 @@ import {
 } from '@/lib/grammarTemplates';
 import type { GrammarNoteTopic } from '@/lib/models';
 import { useGrammarSettings } from '@/stores/grammarSettingsStore';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 
 export const grammarTopicsKey = (uid: string | null) => ['grammarTopics', uid] as const;
 

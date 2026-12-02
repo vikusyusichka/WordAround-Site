@@ -7,7 +7,7 @@ import * as quizService from '@/lib/grammarQuizService';
 import { reviewItemIdForQuiz } from '@/lib/grammarReview';
 import * as reviewService from '@/lib/grammarReviewService';
 import type { GrammarNoteQuiz } from '@/lib/models';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 
 export const grammarQuizzesKey = (uid: string | null, topicId: string, noteId: string) =>
   ['grammarQuizzes', uid, topicId, noteId] as const;

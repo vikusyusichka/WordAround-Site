@@ -10,7 +10,7 @@ import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { useAttempt } from '@/hooks/useCustomTests';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 
 export const Route = createFileRoute('/_authed/exams/custom/$testId/results/$attemptId')({
   component: ResultPage,

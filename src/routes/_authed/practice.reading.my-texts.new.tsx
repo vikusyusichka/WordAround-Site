@@ -11,7 +11,7 @@ import { ReadingLanguagePicker } from '@/components/reading/ReadingLanguagePicke
 import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { useSaveReadingItem } from '@/hooks/useReadingItems';
 import { useReadingLanguage } from '@/hooks/useReadingLanguage';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
 import { detectTextLanguage } from '@/lib/textLanguageDetect';
 import { extractTextFromImage, extractTextFromPDF } from '@/lib/readingImport';

@@ -10,7 +10,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
 import { saveMistake, type MistakePayload } from '@/lib/grammarMistakeService';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 
 export type MistakeSaveState = 'idle' | 'saving' | 'saved' | 'duplicate' | 'failed';
 

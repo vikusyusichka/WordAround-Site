@@ -1,7 +1,7 @@
 /* Own tests data hooks (TanStack Query), same pattern as useExams. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import {
   deleteTest,
   fetchAttempt,

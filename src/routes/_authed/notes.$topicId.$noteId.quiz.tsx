@@ -18,7 +18,7 @@ import { GrammarNotesEmptyState } from '@/components/grammar/GrammarNotesEmptySt
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
 import { useGrammarNotesQuery } from '@/hooks/useGrammarNotes';
 import { useCreateQuiz, useDeleteQuiz, useGrammarQuizzesQuery } from '@/hooks/useGrammarQuizzes';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import {
   answeredQuestions,
   correctCount,

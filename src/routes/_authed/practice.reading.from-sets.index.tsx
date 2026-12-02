@@ -24,7 +24,7 @@ import {
   useRenameReadingItem,
   useSaveReadingItem,
 } from '@/hooks/useReadingItems';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import { useReadingLanguage } from '@/hooks/useReadingLanguage';
 import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
 import { READING_ACCENT, READING_ACCENT_TEXT } from '@/lib/readingTheme';

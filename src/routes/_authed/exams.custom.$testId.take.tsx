@@ -16,7 +16,7 @@ import { Icon } from '@/components/primitives/Icon';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { useCustomTest, useSaveAttempt } from '@/hooks/useCustomTests';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import type { CustomTestAttempt } from '@/lib/customTests/customTestStorage';
 import { formatClock, markTest, secondsLeft, type CustomTest } from '@/lib/customTests/model';
 import { stopListeningSpeech } from '@/lib/speech';

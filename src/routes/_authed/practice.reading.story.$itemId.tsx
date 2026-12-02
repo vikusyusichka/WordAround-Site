@@ -12,7 +12,7 @@ import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { ReadingQuestionSection } from '@/components/reading/ReadingQuestionSection';
 import { GrammarNotesEmptyState } from '@/components/grammar/GrammarNotesEmptyState';
 import { useReadingItemsQuery, useSaveReadingItem } from '@/hooks/useReadingItems';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import { generateReadingQuestions, type ReadingQuestion } from '@/lib/readingQuestionService';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { readingParagraphs } from '@/lib/readingTextAnalyzer';

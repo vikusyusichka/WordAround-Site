@@ -15,7 +15,7 @@ import { ReadingLanguagePicker } from '@/components/reading/ReadingLanguagePicke
 import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { ReadingQuestionSection } from '@/components/reading/ReadingQuestionSection';
 import { useReadingItemsQuery, useSaveReadingItem } from '@/hooks/useReadingItems';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import { useReadingLanguage } from '@/hooks/useReadingLanguage';
 import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
 import { Icon } from '@/components/primitives/Icon';

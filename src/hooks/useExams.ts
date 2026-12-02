@@ -1,7 +1,7 @@
 /* Exam prep data hooks (TanStack Query), same pattern as useSets. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import {
   fetchAttempts,
   fetchGoal,

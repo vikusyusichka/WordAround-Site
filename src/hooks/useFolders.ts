@@ -3,12 +3,9 @@
    rest of Phase 3. Current uid comes from the session store. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { useUid } from '@/hooks/useUid';
 import * as folderService from '@/lib/folderService';
 import type { Folder } from '@/lib/models';
-import { useSessionStore } from '@/stores/sessionStore';
-
-export const useUid = (): string | null =>
-  useSessionStore((s) => (s.state.kind === 'authenticated' ? s.state.user.uid : null));
 
 export const foldersKey = (uid: string | null) => ['folders', uid] as const;
 

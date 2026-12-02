@@ -19,7 +19,7 @@ import { LanguageSelect } from '@/components/grammar/LanguageSelect';
 import { TagsInput } from '@/components/grammar/TagsInput';
 import { NoteToSetSheet } from '@/components/grammar/NoteToSetSheet';
 import { TemplateLibraryModal } from '@/components/grammar/TemplateLibraryModal';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 import {
   useCreateNote,
   useDeleteNote,

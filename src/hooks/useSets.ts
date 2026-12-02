@@ -15,7 +15,7 @@ import {
 import { resolveIcon } from '@/lib/iconSuggester';
 import { SET_COLOR_HEX } from '@/lib/setColors';
 import type { Flashcard, FlashcardSet } from '@/lib/models';
-import { useUid } from '@/hooks/useFolders';
+import { useUid } from '@/hooks/useUid';
 
 export const setsKey = (uid: string | null) => ['sets', uid] as const;
 

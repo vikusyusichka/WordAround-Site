@@ -8,7 +8,7 @@ const service = vi.hoisted(() => ({
   queueProgressSave: vi.fn(),
 }));
 vi.mock('@/lib/cardProgressService', () => service);
-vi.mock('@/hooks/useFolders', () => ({ useUid: () => 'u1' }));
+vi.mock('@/hooks/useUid', () => ({ useUid: () => 'u1' }));
 const mutate = vi.hoisted(() => vi.fn());
 vi.mock('@/hooks/useSets', () => ({
   useUpdateSetCards: () => ({ mutate, isPending: false }),
