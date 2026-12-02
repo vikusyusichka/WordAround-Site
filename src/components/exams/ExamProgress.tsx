@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
+import { DatePicker } from '@/components/shell/DatePicker';
 import { useExamAttempts, useExamGoal, useSaveGoal } from '@/hooks/useExams';
 import { attemptScore, daysUntil, formatSectionScore } from '@/lib/exams/display';
 import type { ExamAttempt } from '@/lib/exams/examStorage';
@@ -63,10 +64,12 @@ export const ExamGoalCard = ({ exam, variant }: { exam: ExamSpec; variant: ExamV
             </select>
           </label>
         )}
-        <label className="flex flex-col gap-1.5">
-          <span className="text-[13px] font-semibold text-(--color-muted-text)">{t('exams.goal.date')}</span>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={FIELD} />
-        </label>
+        <div className="flex flex-col gap-1.5">
+          <span aria-hidden className="text-[13px] font-semibold text-(--color-muted-text)">
+            {t('exams.goal.date')}
+          </span>
+          <DatePicker value={date} onChange={setDate} label={t('exams.goal.date')} />
+        </div>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <button
