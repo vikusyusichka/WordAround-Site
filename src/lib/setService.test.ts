@@ -21,6 +21,8 @@ const fs = vi.hoisted(() => {
     updateDoc: vi.fn().mockResolvedValue(undefined),
     getDocs: vi.fn(),
     deleteDoc: vi.fn().mockResolvedValue(undefined),
+    batch: { delete: vi.fn(), set: vi.fn(), commit: vi.fn().mockResolvedValue(undefined) },
+    writeBatch: vi.fn(),
     collection: vi.fn((_db: unknown, ...segs: string[]) => ({ path: segs.join('/') })),
     doc: vi.fn((col: { path: string }, id: string) => ({ path: `${col.path}/${id}` })),
     query: vi.fn((col: unknown, ...rest: unknown[]) => ({ col, rest })),
@@ -51,7 +53,10 @@ const set: FlashcardSet = {
 };
 
 describe('setService', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    fs.writeBatch.mockReturnValue(fs.batch);
+  });
 
   it('createSet writes cards, icon, and Timestamps to the set doc', async () => {
     await createSet(set);
@@ -86,13 +91,15 @@ describe('setService', () => {
     expect(fs.orderBy).toHaveBeenCalledWith('createdAt', 'desc');
   });
 
-  it('deleteSet removes the set and the progress document under it', async () => {
+  it('deleteSet removes the set and the progress document under it in one batch', async () => {
     await deleteSet('set1', 'u1');
-    const paths = fs.deleteDoc.mock.calls.map((call) => (call[0] as { path: string }).path);
+    const paths = fs.batch.delete.mock.calls.map((call) => (call[0] as { path: string }).path);
     expect(paths).toContain('users/u1/flashcardSets/set1');
     /* Firestore keeps a subcollection when its parent goes, so it is deleted
        explicitly (the doc mock here drops the last path segment). */
     expect(paths).toContain('users/u1/flashcardSets/set1/progress');
+    expect(fs.batch.commit).toHaveBeenCalledTimes(1);
+    expect(fs.deleteDoc).not.toHaveBeenCalled();
   });
 
   it('updateSetCards writes only cards + updatedAt', async () => {

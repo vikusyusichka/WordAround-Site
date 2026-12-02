@@ -2,7 +2,6 @@
    Converts embedded cards, the icon enum, and Timestamps at the boundary so the
    app deals in plain objects + millis. */
 import {
-  deleteDoc,
   getDocs,
   orderBy,
   query,
@@ -14,9 +13,10 @@ import {
 
 import { db } from '@/lib/firebase';
 import { sortByOrder } from '@/lib/collectionOrder';
-import { deleteCardProgress } from '@/lib/cardProgressService';
+import { cancelProgressSave } from '@/lib/cardProgressService';
 import type { Flashcard, FlashcardSet, SetIconType } from '@/lib/models';
 import {
+  cardProgressDoc,
   flashcardSetDoc,
   flashcardSetsCollection,
   millisToTs,
@@ -120,10 +120,15 @@ export const reorderSets = async (uid: string, ids: string[]): Promise<void> => 
 
 export const deleteSet = async (id: string, ownerUID: string): Promise<void> => {
   /* The progress document sits under the set, and Firestore does not delete a
-     subcollection with its parent. Best effort: a set with no progress yet, or
-     an offline delete, must still go. */
-  await deleteCardProgress(ownerUID, id).catch(() => undefined);
-  await deleteDoc(flashcardSetDoc(ownerUID, id));
+     subcollection with its parent. Both go in one batch, so the set can never
+     be deleted while its progress survives (or the other way round); deleting
+     a progress document that was never written is not an error. A save still
+     waiting to go out is dropped first so it cannot bring the progress back. */
+  cancelProgressSave(ownerUID, id);
+  const batch = writeBatch(db);
+  batch.delete(cardProgressDoc(ownerUID, id));
+  batch.delete(flashcardSetDoc(ownerUID, id));
+  await batch.commit();
 };
 
 /* Persist card edits only (mirrors iOS FlashcardSetDetailViewModel.persistCards). */
