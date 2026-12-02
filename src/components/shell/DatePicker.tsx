@@ -137,8 +137,8 @@ export const DatePicker = ({ value, onChange, label, id }: DatePickerProps) => {
         aria-controls={open ? dialogId : undefined}
         aria-label={label ? `${label}${selected ? `: ${display(selected)}` : ''}` : undefined}
         onClick={() => (open ? close(false) : openPicker())}
-        className={`flex w-full items-center justify-between gap-3 rounded-2xl border bg-(--color-surface) px-4 py-3 text-left text-[15px] font-medium outline-none transition-colors focus-visible:border-(--color-home-brand) ${
-          open ? 'border-(--color-home-brand)' : 'border-(--color-surface-border)'
+        className={`flex w-full items-center justify-between gap-3 rounded-2xl border-[1.5px] bg-(--color-surface) px-4 py-3 text-left text-[15px] font-medium outline-none transition-colors hover:border-(--color-primary-blue) focus-visible:border-(--color-primary-blue) focus-visible:ring-2 focus-visible:ring-(--color-primary-blue)/15 ${
+          open ? 'border-(--color-primary-blue)' : 'border-(--color-primary-blue)/45'
         }`}
       >
         <span className={selected ? 'text-(--color-primary-blue-dark)' : 'text-(--color-muted-text)'}>

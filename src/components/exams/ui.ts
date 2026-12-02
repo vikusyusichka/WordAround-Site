@@ -13,5 +13,7 @@ export const PRIMARY_BUTTON =
 export const SECONDARY_BUTTON =
   'inline-flex h-12 items-center justify-center gap-2 rounded-full border border-(--color-surface-border) bg-(--color-surface-card) px-6 text-[15px] font-bold text-(--color-primary-blue-dark) transition-colors hover:bg-(--color-hover-wash) disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none';
 
+/* Outlined in the brand blue so an empty field reads as a field on the white
+   card; full strength on hover and focus. */
 export const FIELD =
-  'w-full rounded-2xl border border-(--color-surface-border) bg-(--color-surface) px-4 py-3 text-[15px] font-medium text-(--color-primary-blue-dark) outline-none focus-visible:border-(--color-home-brand)';
+  'w-full rounded-2xl border-[1.5px] border-(--color-primary-blue)/45 bg-(--color-surface) px-4 py-3 text-[15px] font-medium text-(--color-primary-blue-dark) outline-none transition-colors hover:border-(--color-primary-blue) focus-visible:border-(--color-primary-blue) focus-visible:ring-2 focus-visible:ring-(--color-primary-blue)/15';
