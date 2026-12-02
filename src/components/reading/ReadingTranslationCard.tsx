@@ -8,8 +8,8 @@ import { Icon } from '@/components/primitives/Icon';
 import { ESSAY_LANGUAGES, findLanguage } from '@/lib/essayTypes';
 
 // Reading My-Texts mode accent (teal).
-const ACCENT = 'var(--color-accent-cyan)';
-const ACCENT_DARK = 'var(--color-accent-cyan-text)';
+const ACCENT = 'var(--reading-accent)';
+const ACCENT_DARK = 'var(--reading-accent-text)';
 
 interface ReadingTranslationCardProps {
   word: string;

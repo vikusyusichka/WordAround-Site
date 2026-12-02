@@ -1378,7 +1378,13 @@
       "completeBody_other": "Has acabat {{count}} capítols. Bona lectura!",
       "backToStories": "Torna a les històries"
     },
-    "saveFailed": "La teva puntuació està desada, però no hem pogut marcar aquest text com a acabat."
+    "saveFailed": "La teva puntuació està desada, però no hem pogut marcar aquest text com a acabat.",
+    "language": {
+      "more": "Més idiomes ({{count}})",
+      "less": "Menys idiomes",
+      "detected": "Detectat al teu text",
+      "fromSet": "Detectat al conjunt"
+    }
   },
   "listening": {
     "sectionTitle": "Modes de pràctica",

@@ -1401,7 +1401,13 @@
       "backToStories": "Atgal į istorijas",
       "completeBody_few": "Perskaitėte {{count}} skyrius. Puikus skaitymas!"
     },
-    "saveFailed": "Tavo rezultatas išsaugotas, bet teksto nepavyko pažymėti kaip perskaityto."
+    "saveFailed": "Tavo rezultatas išsaugotas, bet teksto nepavyko pažymėti kaip perskaityto.",
+    "language": {
+      "more": "Daugiau kalbų ({{count}})",
+      "less": "Mažiau kalbų",
+      "detected": "Atpažinta iš jūsų teksto",
+      "fromSet": "Atpažinta iš rinkinio"
+    }
   },
   "listening": {
     "sectionTitle": "Praktikos režimai",

@@ -79,7 +79,7 @@ describe('metrics', () => {
 
 describe('prompt', () => {
   it('iOS-verbatim structure', () => {
-    const prompt = buildSpeedReadingPrompt({ ...config, length: 'five' }, 'English');
+    const prompt = buildSpeedReadingPrompt({ ...config, length: 'five' }, 'english');
     expect(prompt).toContain(
       'Write a self-contained non-fiction reading passage in English for a speed-reading practice session.',
     );

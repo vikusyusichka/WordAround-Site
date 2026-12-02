@@ -6,17 +6,21 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { ContentContainer } from '@/components/shell/ContentContainer';
 import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { SetupSection } from '@/components/practice/SetupSection';
 import { OptionPillGroup } from '@/components/practice/OptionPill';
 import { StartButton } from '@/components/practice/StartButton';
+import { ReadingLanguagePicker } from '@/components/reading/ReadingLanguagePicker';
+import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { ReadingQuestionSection } from '@/components/reading/ReadingQuestionSection';
 import { useReadingItemsQuery, useSaveReadingItem } from '@/hooks/useReadingItems';
 import { useUid } from '@/hooks/useFolders';
+import { useReadingLanguage } from '@/hooks/useReadingLanguage';
+import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
 import { Icon } from '@/components/primitives/Icon';
 import { recordPractice } from '@/lib/dailyPracticeStats';
+import { findLanguage } from '@/lib/essayTypes';
 import { generateReadingQuestions } from '@/lib/readingQuestionService';
 import { formatReadingTime } from '@/lib/readingScoring';
 import {
@@ -71,7 +75,10 @@ function SpeedReadingScreen() {
   const [screen, setScreen] = useState<'setup' | 'session'>('setup');
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const generatedRef = useRef<SpeedGenerated | null>(null);
+  const language = useReadingLanguage('speed', uid);
+  /* The text and the language it was generated in travel together, so a
+     "Try again" on the same text saves the language it is really in. */
+  const generatedRef = useRef<(SpeedGenerated & { languageId: string }) | null>(null);
   const [session, dispatch] = useReducer(speedSessionReducer, config, initialSpeedSessionState);
   const persistedRef = useRef(false);
 
@@ -127,7 +134,7 @@ function SpeedReadingScreen() {
         history: JSON.stringify([session.result]),
       },
       toggles: assistanceToToggles(DEFAULT_ASSISTANCE),
-      languageCode: 'english',
+      languageCode: generated.languageId,
       wordCount,
       characterCount: generated.text.length,
       detectedDifficulty: detectLevel(generated.text),
@@ -146,8 +153,12 @@ function SpeedReadingScreen() {
       const generated =
         reuseText && generatedRef.current
           ? generatedRef.current
-          : await generateSpeedReadingText(config, 'English');
+          : {
+              ...(await generateSpeedReadingText(config, language.languageId)),
+              languageId: language.languageId,
+            };
       generatedRef.current = generated;
+      if (!reuseText) void saveModeLanguage(uid, 'speed', language.languageId).catch(() => {});
       const questions = generateReadingQuestions({
         content: generated.text,
         title: 'Speed reading',
@@ -172,7 +183,7 @@ function SpeedReadingScreen() {
   const limit = chunkSeconds(session.config);
 
   return (
-    <ContentContainer accent={{ accent: 'var(--color-accent-coral)', accentDark: 'var(--color-accent-coral-text)' }} fluid className="max-w-(--size-setup-max)">
+    <ReadingModePage mode="speed" className="max-w-(--size-setup-max)">
       <PageHeader
         title={t('reading.speed.title')}
         subtitle={t('reading.speed.subtitle')}
@@ -191,6 +202,10 @@ function SpeedReadingScreen() {
 
         {screen === 'setup' && (
           <>
+            <SetupSection title={t('reading.addText.language')}>
+              <ReadingLanguagePicker value={language.languageId} onChange={language.pick} />
+            </SetupSection>
+
             <SetupSection title={t('reading.speed.section.target')}>
               <OptionPillGroup
                 options={SPEED_TARGETS.map((o) => ({ id: o, label: t(`reading.speed.target.${o}`) }))}
@@ -263,6 +278,7 @@ function SpeedReadingScreen() {
                       {item.title}
                     </span>
                     <span className="text-[13px] font-medium text-(--color-text-secondary)">
+                      {findLanguage(item.languageCode).title} ·{' '}
                       {Math.round((item.comprehensionScore ?? 0) * 100)}% ·{' '}
                       {formatReadingTime(item.readingTimeSeconds ?? 0)}
                     </span>
@@ -275,7 +291,7 @@ function SpeedReadingScreen() {
 
         {screen === 'session' && session.phase === 'countdown' && (
           <div className="grid place-items-center py-24">
-            <span className="text-[96px] font-extrabold text-(--color-accent-coral)">
+            <span className="text-[96px] font-extrabold text-(--reading-accent)">
               {session.countdownValue}
             </span>
           </div>
@@ -302,9 +318,9 @@ function SpeedReadingScreen() {
                 </span>
               )}
             </div>
-            <div className="h-[5px] w-full overflow-hidden rounded-full bg-(--color-goal-bg)">
+            <div className="h-[5px] w-full overflow-hidden rounded-full bg-(--reading-accent-soft)">
               <div
-                className="h-full rounded-full bg-(--color-accent-coral) transition-[width]"
+                className="h-full rounded-full bg-(--reading-accent) transition-[width]"
                 style={{
                   width: `${((session.chunkIndex + 1) / Math.max(session.chunks.length, 1)) * 100}%`,
                 }}
@@ -454,6 +470,6 @@ function SpeedReadingScreen() {
           </div>
         )}
       </div>
-    </ContentContainer>
+    </ReadingModePage>
   );
 }

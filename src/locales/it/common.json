@@ -1378,7 +1378,13 @@
       "completeBody_other": "Hai finito {{count}} capitoli. Bella lettura!",
       "backToStories": "Torna alle storie"
     },
-    "saveFailed": "Il tuo punteggio è salvo, ma non siamo riusciti a segnare questo testo come completato."
+    "saveFailed": "Il tuo punteggio è salvo, ma non siamo riusciti a segnare questo testo come completato.",
+    "language": {
+      "more": "Altre lingue ({{count}})",
+      "less": "Meno lingue",
+      "detected": "Rilevata dal tuo testo",
+      "fromSet": "Rilevata dal set"
+    }
   },
   "listening": {
     "sectionTitle": "Modalità di pratica",

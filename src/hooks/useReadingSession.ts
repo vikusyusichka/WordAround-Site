@@ -4,10 +4,12 @@
    on unmount, and completion persistence. */
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { translate } from '@/lib/essayAssistance';
-import { ESSAY_LANGUAGES, findLanguage } from '@/lib/essayTypes';
+import { findLanguage } from '@/lib/essayTypes';
+import { textLanguageByIso } from '@/lib/textLanguages';
 import { generateReadingQuestions, maxQuestionsForFocus } from '@/lib/readingQuestionService';
 import {
   initialReadingSessionState,
@@ -18,23 +20,25 @@ import { markReadingCompleted, updateReadingProgress } from '@/lib/readingStorag
 import { assistanceFromToggles } from '@/lib/readingTypes';
 import type { ReadingLibraryItem } from '@/lib/models';
 
-/** iOS defaultTargetLanguage: device language if supported and ≠ text
-    language; else English; else Ukrainian (when the text is English). */
-export const defaultTranslationTarget = (textLanguageId: string): string => {
-  const device = (navigator.language ?? 'en').slice(0, 2).toLowerCase();
-  const match = ESSAY_LANGUAGES.find((l) => l.shortTitle.toLowerCase() === device);
-  if (match && match.id !== textLanguageId) return match.id;
+/** Tap-to-translate goes FROM the text's language INTO the app's interface
+    language (iOS uses the device language — on the web the interface language
+    is the learner's explicit choice, so it wins). When the two are the same:
+    English, else Ukrainian (when the text is English). */
+export const defaultTranslationTarget = (textLanguageId: string, uiLanguage?: string): string => {
+  const ui = textLanguageByIso(uiLanguage ?? navigator.language ?? 'en');
+  if (ui && ui.id !== textLanguageId) return ui.id;
   if (textLanguageId !== 'english') return 'english';
   return 'ukrainian';
 };
 
 export const useReadingSession = (item: ReadingLibraryItem) => {
   const qc = useQueryClient();
+  const { i18n } = useTranslation();
   const [state, dispatch] = useReducer(readingSessionReducer, initialReadingSessionState);
   const assistance = assistanceFromToggles(item.toggles);
 
   const [targetLanguageId, setTargetLanguageId] = useState(() =>
-    defaultTranslationTarget(item.languageCode),
+    defaultTranslationTarget(item.languageCode, i18n.resolvedLanguage),
   );
   const [translation, setTranslation] = useState<string | null>(null);
   const [isTranslating, setIsTranslating] = useState(false);

@@ -18,8 +18,8 @@ export const ContinueReadingCard = ({ item, onContinue }: ContinueReadingCardPro
   return (
     <section className="flex flex-col gap-3 rounded-3xl border border-(--color-surface) bg-(--color-surface)/95 p-5 shadow-[0_4px_10px_rgba(0,0,0,0.045)]">
       <div className="flex items-center gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-(--color-accent-cyan)/12">
-          <Icon name="book.fill" className="size-[20px] text-(--color-accent-cyan)" />
+        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-(--reading-accent-soft)">
+          <Icon name="book.fill" className="size-[20px] text-(--reading-accent)" />
         </span>
         <div className="flex min-w-0 flex-col">
           <span className="text-[11px] font-bold uppercase tracking-wide text-(--color-muted-text)">
@@ -44,9 +44,9 @@ export const ContinueReadingCard = ({ item, onContinue }: ContinueReadingCardPro
         <span className="shrink-0 text-[12px] font-semibold text-(--color-text-secondary)">
           {t('reading.continue.percent', { percent })}
         </span>
-        <div className="h-[6px] w-full overflow-hidden rounded-full bg-(--color-goal-bg)">
+        <div className="h-[6px] w-full overflow-hidden rounded-full bg-(--reading-accent-soft)">
           <div
-            className="h-full rounded-full bg-(--color-accent-cyan)"
+            className="h-full rounded-full bg-(--reading-accent)"
             style={{ width: `${Math.max(percent, 4)}%` }}
           />
         </div>
@@ -55,7 +55,7 @@ export const ContinueReadingCard = ({ item, onContinue }: ContinueReadingCardPro
       <button
         type="button"
         onClick={onContinue}
-        className="h-11 w-fit rounded-2xl bg-(--color-primary-blue-solid) px-6 text-[14px] font-semibold text-white shadow-[0_8px_14px_color-mix(in_srgb,var(--color-primary-blue-solid)_22%,transparent)] transition-transform hover:brightness-105 active:scale-[0.98]"
+        className="h-11 w-fit rounded-2xl bg-(--reading-accent) px-6 text-[14px] font-semibold text-white shadow-[0_8px_14px_color-mix(in_srgb,var(--reading-accent)_22%,transparent)] transition-transform hover:brightness-105 active:scale-[0.98]"
       >
         {t('reading.continue.button')} →
       </button>

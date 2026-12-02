@@ -1378,7 +1378,13 @@
       "completeBody_other": "Vi finis {{count}} ĉapitrojn. Bona legado!",
       "backToStories": "Reen al la rakontoj"
     },
-    "saveFailed": "Via poentaro estas konservita, sed ni ne povis marki tiun tekston kiel finitan."
+    "saveFailed": "Via poentaro estas konservita, sed ni ne povis marki tiun tekston kiel finitan.",
+    "language": {
+      "more": "Pliaj lingvoj ({{count}})",
+      "less": "Malpli da lingvoj",
+      "detected": "Rekonita el via teksto",
+      "fromSet": "Rekonita el la aro"
+    }
   },
   "listening": {
     "sectionTitle": "Ekzercaj reĝimoj",

@@ -29,7 +29,7 @@ export const ReadingQuestionSection = ({
     <div className="flex flex-col gap-4">
       <div className="rounded-3xl border border-(--color-auth-field-border) bg-(--color-surface) p-5">
         <div className="flex items-center justify-between">
-          <span className="text-[12px] font-bold uppercase tracking-wide text-(--color-accent-cyan)">
+          <span className="text-[12px] font-bold uppercase tracking-wide text-(--reading-accent)">
             {t(`reading.questionType.${question.type}`)}
           </span>
           <span className="text-[12px] font-semibold text-(--color-muted-text)">
@@ -56,13 +56,13 @@ export const ReadingQuestionSection = ({
               onClick={() => onSelect(option)}
               className={`flex items-start gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
                 selected
-                  ? 'border-(--color-accent-cyan)/50 bg-(--color-accent-cyan)/8'
-                  : 'border-(--color-auth-field-border) bg-(--color-surface) hover:border-(--color-accent-cyan)/30'
+                  ? 'border-(--reading-accent)/50 bg-(--reading-accent)/8'
+                  : 'border-(--color-auth-field-border) bg-(--color-surface) hover:border-(--reading-accent)/30'
               }`}
             >
               <span
                 className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-[12px] font-bold ${
-                  selected ? 'bg-(--color-accent-cyan) text-white' : 'bg-(--color-goal-bg) text-(--color-text-secondary)'
+                  selected ? 'bg-(--reading-accent) text-white' : 'bg-(--color-goal-bg) text-(--color-text-secondary)'
                 }`}
               >
                 {OPTION_LETTERS[Math.min(i, 5)]}

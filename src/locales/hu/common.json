@@ -1378,7 +1378,13 @@
       "completeBody_other": "Elolvastál {{count}} fejezetet. Szép olvasás!",
       "backToStories": "Vissza a történetekhez"
     },
-    "saveFailed": "Az eredményed megvan, de a szöveget nem tudtuk késznek jelölni."
+    "saveFailed": "Az eredményed megvan, de a szöveget nem tudtuk késznek jelölni.",
+    "language": {
+      "more": "További nyelvek ({{count}})",
+      "less": "Kevesebb nyelv",
+      "detected": "A szövegedből felismerve",
+      "fromSet": "A szettből felismerve"
+    }
   },
   "listening": {
     "sectionTitle": "Gyakorlómódok",

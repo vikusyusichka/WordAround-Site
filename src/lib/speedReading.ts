@@ -6,6 +6,7 @@
 import { generateText } from '@/lib/aiClient';
 import { normalizeReadingText, readingWordCount } from '@/lib/readingTextAnalyzer';
 import { isReadingAnswerCorrect } from '@/lib/readingScoring';
+import { languageRule, requireGenerationLanguage } from '@/lib/textLanguages';
 import type { ReadingQuestion } from '@/lib/readingQuestionService';
 
 /* --- Configuration --- */
@@ -112,10 +113,13 @@ export const makeChunks = (text: string, wordsPerChunk: number): string[] => {
 
 /* --- Prompt (SpeedReadingPromptBuilder, verbatim; task `speed_reading`) --- */
 
-export const buildSpeedReadingPrompt = (config: SpeedConfiguration, languageTitle: string): string => {
+export const buildSpeedReadingPrompt = (config: SpeedConfiguration, languageId: string): string => {
   const [lo, hi] = LENGTH_META[config.length].wordCountRange;
+  const language = requireGenerationLanguage(languageId);
+  const languageTitle = language.name;
   return [
     `Write a self-contained non-fiction reading passage in ${languageTitle} for a speed-reading practice session.`,
+    languageRule(language),
     `Target length: about ${targetWordCount(config)} words (between ${lo} and ${hi}).`,
     'Pick an engaging everyday topic — science, culture, history, technology, nature, or daily life.',
     'Use clear paragraphs separated by a blank line. Avoid lists, headings, dialogue, and quoted speech.',
@@ -137,11 +141,11 @@ export interface SpeedGenerated {
 
 export const generateSpeedReadingText = async (
   config: SpeedConfiguration,
-  languageTitle: string,
+  languageId: string,
   signal?: AbortSignal,
 ): Promise<SpeedGenerated> => {
   const raw = await generateText(
-    { prompt: buildSpeedReadingPrompt(config, languageTitle), task: 'speed_reading' },
+    { prompt: buildSpeedReadingPrompt(config, languageId), task: 'speed_reading' },
     signal,
   );
   const text = normalizeReadingText(raw);

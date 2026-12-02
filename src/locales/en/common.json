@@ -1454,7 +1454,13 @@
       "completeBody_other": "You finished {{count}} chapters. Great reading!",
       "backToStories": "Back to stories"
     },
-    "saveFailed": "Your score is safe, but we couldn't mark this text as finished."
+    "saveFailed": "Your score is safe, but we couldn't mark this text as finished.",
+    "language": {
+      "more": "More languages ({{count}})",
+      "less": "Fewer languages",
+      "detected": "Detected from your text",
+      "fromSet": "Detected from the set"
+    }
   },
   "listening": {
     "sectionTitle": "Practice modes",

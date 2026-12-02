@@ -7,9 +7,6 @@ import { ArrowRight, PencilSimple, Trash } from '@phosphor-icons/react';
 import { findLanguage } from '@/lib/essayTypes';
 import type { ReadingLibraryItem } from '@/lib/models';
 
-// Reading My-Texts mode accent (teal).
-const ACCENT = 'var(--color-accent-cyan)';
-
 interface ReadingTextCardProps {
   item: ReadingLibraryItem;
   onOpen: () => void;
@@ -47,23 +44,19 @@ export const ReadingTextCard = ({ item, onOpen, onRename, onDelete }: ReadingTex
       </div>
 
       {item.progress > 0 && (
-        <div
-          className="h-[6px] w-full overflow-hidden rounded-full"
-          style={{ background: `color-mix(in srgb, ${ACCENT} 14%, transparent)` }}
-        >
+        <div className="h-[6px] w-full overflow-hidden rounded-full bg-(--reading-accent-soft)">
           <div
-            className="h-full rounded-full"
-            style={{ width: `${Math.max(item.progress * 100, 4)}%`, background: ACCENT }}
+            className="h-full rounded-full bg-(--reading-accent)"
+            style={{ width: `${Math.max(item.progress * 100, 4)}%` }}
           />
         </div>
       )}
 
-      {/* iOS uses a compact teal capsule, not a full-width button. */}
+      {/* iOS uses a compact capsule in the mode's colour, not a full-width button. */}
       <button
         type="button"
         onClick={onOpen}
-        className="flex h-10 w-fit items-center gap-1.5 rounded-full px-[18px] text-[14px] font-bold text-white transition-transform hover:brightness-105 active:scale-[0.98]"
-        style={{ background: ACCENT }}
+        className="flex h-10 w-fit items-center gap-1.5 rounded-full bg-(--reading-accent) px-[18px] text-[14px] font-bold text-white transition-transform hover:brightness-105 active:scale-[0.98]"
       >
         {t(`reading.card.${actionKey}`)}
         <ArrowRight size={13} weight="bold" />

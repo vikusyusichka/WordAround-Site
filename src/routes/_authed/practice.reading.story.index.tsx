@@ -5,13 +5,14 @@ import { useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { ContentContainer } from '@/components/shell/ContentContainer';
 import { ItemActionDialogs } from '@/components/shell/ItemActionDialogs';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { SetupSection } from '@/components/practice/SetupSection';
 import { OptionPillGroup } from '@/components/practice/OptionPill';
 import { StartButton } from '@/components/practice/StartButton';
 import { ReadingTextCard } from '@/components/reading/ReadingTextCard';
+import { ReadingLanguagePicker } from '@/components/reading/ReadingLanguagePicker';
+import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { GrammarNotesEmptyState } from '@/components/grammar/GrammarNotesEmptyState';
 import {
   useDeleteReadingItem,
@@ -20,6 +21,8 @@ import {
   useSaveReadingItem,
 } from '@/hooks/useReadingItems';
 import { useUid } from '@/hooks/useFolders';
+import { useReadingLanguage } from '@/hooks/useReadingLanguage';
+import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
 import {
   generateChapter,
   STORY_DIFFICULTIES,
@@ -56,6 +59,7 @@ function StorySetupScreen() {
   const [difficulty, setDifficulty] = useState<ReadingDifficulty>('B1');
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const language = useReadingLanguage('story', uid);
 
   const startStory = async () => {
     if (isGenerating || !uid) return;
@@ -63,13 +67,14 @@ function StorySetupScreen() {
     setError(null);
     try {
       const config: StoryConfiguration = {
-        languageId: 'english',
+        languageId: language.languageId,
         storyType,
         storyLength,
         difficulty,
       };
       const chapter = await generateChapter(config, [], null);
       const item = storyItemFromSession({ ownerUID: uid, config, chapters: [chapter] });
+      void saveModeLanguage(uid, 'story', config.languageId).catch(() => {});
       saveItem.mutate(item, {
         onSuccess: () =>
           void navigate({ to: '/practice/reading/story/$itemId', params: { itemId: item.id } }),
@@ -85,10 +90,14 @@ function StorySetupScreen() {
     void navigate({ to: '/practice/reading/story/$itemId', params: { itemId: item.id } });
 
   return (
-    <ContentContainer accent={{ accent: 'var(--color-accent-rose)', accentDark: 'var(--color-accent-rose-text)' }} fluid className="max-w-(--size-setup-max)">
+    <ReadingModePage mode="story" className="max-w-(--size-setup-max)">
       <PageHeader title={t('reading.story.title')} subtitle={t('reading.story.subtitle')} />
 
       <div className="flex w-full max-w-(--size-setup-max) flex-col gap-6">
+        <SetupSection title={t('reading.addText.language')}>
+          <ReadingLanguagePicker value={language.languageId} onChange={language.pick} />
+        </SetupSection>
+
         <SetupSection title={t('reading.story.typeSection')}>
           <OptionPillGroup
             options={STORY_TYPES.map((type) => ({ id: type, label: t(`reading.story.type.${type}`) }))}
@@ -182,6 +191,6 @@ function StorySetupScreen() {
         }}
         onCancel={closeDialogs}
       />
-    </ContentContainer>
+    </ReadingModePage>
   );
 }

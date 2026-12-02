@@ -1457,7 +1457,13 @@
       "completeBody_other": "Du hast {{count}} Kapitel geschafft. Tolles Lesen!",
       "backToStories": "Zurück zu den Geschichten"
     },
-    "saveFailed": "Dein Ergebnis ist gespeichert, aber wir konnten diesen Text nicht als abgeschlossen markieren."
+    "saveFailed": "Dein Ergebnis ist gespeichert, aber wir konnten diesen Text nicht als abgeschlossen markieren.",
+    "language": {
+      "more": "Weitere Sprachen ({{count}})",
+      "less": "Weniger Sprachen",
+      "detected": "Aus deinem Text erkannt",
+      "fromSet": "Aus dem Set erkannt"
+    }
   },
   "listening": {
     "sectionTitle": "Übungsmodi",

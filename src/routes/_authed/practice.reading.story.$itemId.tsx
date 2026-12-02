@@ -6,9 +6,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { ContentContainer } from '@/components/shell/ContentContainer';
 import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
+import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { ReadingQuestionSection } from '@/components/reading/ReadingQuestionSection';
 import { GrammarNotesEmptyState } from '@/components/grammar/GrammarNotesEmptyState';
 import { useReadingItemsQuery, useSaveReadingItem } from '@/hooks/useReadingItems';
@@ -42,31 +42,31 @@ function StorySessionScreen() {
 
   if (isLoading) {
     return (
-      <ContentContainer accent={{ accent: 'var(--color-accent-rose)', accentDark: 'var(--color-accent-rose-text)' }} fluid>
+      <ReadingModePage mode="story">
         <p className="py-16 text-center text-[15px] font-medium text-(--color-text-secondary)">
           {t('reading.loading')}
         </p>
-      </ContentContainer>
+      </ReadingModePage>
     );
   }
   /* "Not found" would tell the reader a story they are in the middle of was
      deleted, when the network simply blinked. */
   if (isError) {
     return (
-      <ContentContainer accent={{ accent: 'var(--color-accent-rose)', accentDark: 'var(--color-accent-rose-text)' }} fluid>
+      <ReadingModePage mode="story">
         <p role="alert" className="py-16 text-center text-[15px] font-medium text-(--color-cs-red)">
           {t('reading.loadError')}
         </p>
-      </ContentContainer>
+      </ReadingModePage>
     );
   }
   if (!item || !uid) {
     return (
-      <ContentContainer accent={{ accent: 'var(--color-accent-rose)', accentDark: 'var(--color-accent-rose-text)' }} fluid>
+      <ReadingModePage mode="story">
         <p role="alert" className="py-16 text-center text-[15px] font-medium text-(--color-cs-red)">
           {t('reading.notFound')}
         </p>
-      </ContentContainer>
+      </ReadingModePage>
     );
   }
   return <StorySession key={item.id} itemSnapshot={item} uid={uid} onExit={() => void navigate({ to: '/practice/reading/story' })} />;
@@ -201,7 +201,7 @@ function StorySession({
   const isComplete = progress.isStoryComplete || storyEnded;
 
   return (
-    <ContentContainer accent={{ accent: 'var(--color-accent-rose)', accentDark: 'var(--color-accent-rose-text)' }} fluid>
+    <ReadingModePage mode="story">
       <PageHeader
         title={itemSnapshot.title}
         subtitle={
@@ -223,9 +223,9 @@ function StorySession({
 
         {/* Progress bar */}
         {chapter && (
-          <div className="h-[5px] w-full overflow-hidden rounded-full bg-(--color-goal-bg)">
+          <div className="h-[5px] w-full overflow-hidden rounded-full bg-(--reading-accent-soft)">
             <div
-              className="h-full rounded-full bg-(--color-accent-rose) transition-[width]"
+              className="h-full rounded-full bg-(--reading-accent) transition-[width]"
               style={{ width: `${Math.max(progress.overallProgress * 100, 4)}%` }}
             />
           </div>
@@ -252,7 +252,7 @@ function StorySession({
         {chapter && !isComplete && phase === 'reading' && (
           <>
             <div className="flex flex-col gap-2 rounded-3xl border border-(--color-surface) bg-(--color-surface)/95 p-5 shadow-[0_4px_10px_rgba(0,0,0,0.045)] md:p-6">
-              <span className="w-fit rounded-full bg-(--color-accent-rose)/12 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-(--color-accent-rose)">
+              <span className="w-fit rounded-full bg-(--reading-accent-soft) px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-(--reading-accent-text)">
                 {t('reading.story.chapterN', { n: chapter.chapterIndex })}
               </span>
               {readingParagraphs(chapter.text).map((paragraph, i) => (
@@ -318,10 +318,10 @@ function StorySession({
                     type="button"
                     disabled={isGeneratingNext}
                     onClick={() => void chooseNext(choice.label)}
-                    className="flex items-center justify-between rounded-2xl border border-(--color-auth-field-border) bg-(--color-surface) px-4 py-3 text-left text-[15px] font-semibold text-(--color-primary-blue-dark) transition-colors hover:border-(--color-accent-rose)/40 disabled:opacity-60"
+                    className="flex items-center justify-between rounded-2xl border border-(--color-auth-field-border) bg-(--color-surface) px-4 py-3 text-left text-[15px] font-semibold text-(--color-primary-blue-dark) transition-colors hover:border-(--reading-accent)/40 disabled:opacity-60"
                   >
                     {choice.label}
-                    <span className="text-(--color-accent-rose)">→</span>
+                    <span className="text-(--reading-accent)">→</span>
                   </button>
                 ))}
                 {isGeneratingNext && (
@@ -361,6 +361,6 @@ function StorySession({
           </div>
         )}
       </div>
-    </ContentContainer>
+    </ReadingModePage>
   );
 }

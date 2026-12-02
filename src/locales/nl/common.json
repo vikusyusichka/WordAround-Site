@@ -1378,7 +1378,13 @@
       "completeBody_other": "Je hebt {{count}} hoofdstukken afgerond. Goed gelezen!",
       "backToStories": "Terug naar verhalen"
     },
-    "saveFailed": "Je score is bewaard, maar we konden deze tekst niet als afgerond markeren."
+    "saveFailed": "Je score is bewaard, maar we konden deze tekst niet als afgerond markeren.",
+    "language": {
+      "more": "Meer talen ({{count}})",
+      "less": "Minder talen",
+      "detected": "Herkend in je tekst",
+      "fromSet": "Herkend in de set"
+    }
   },
   "listening": {
     "sectionTitle": "Oefenvormen",

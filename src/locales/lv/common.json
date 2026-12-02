@@ -1401,7 +1401,13 @@
       "backToStories": "Atpakaļ uz stāstiem",
       "completeBody_zero": "Jūs izlasījāt {{count}} nodaļu. Lielisks lasījums!"
     },
-    "saveFailed": "Tavs rezultāts ir saglabāts, bet tekstu neizdevās atzīmēt kā pabeigtu."
+    "saveFailed": "Tavs rezultāts ir saglabāts, bet tekstu neizdevās atzīmēt kā pabeigtu.",
+    "language": {
+      "more": "Vairāk valodu ({{count}})",
+      "less": "Mazāk valodu",
+      "detected": "Noteikta no jūsu teksta",
+      "fromSet": "Noteikta no kopas"
+    }
   },
   "listening": {
     "sectionTitle": "Prakses režīmi",

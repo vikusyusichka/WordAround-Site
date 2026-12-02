@@ -1378,7 +1378,13 @@
       "completeBody_other": "Du leste {{count}} kapitler. Fin lesing!",
       "backToStories": "Tilbake til historiene"
     },
-    "saveFailed": "Resultatet ditt er lagret, men vi klarte ikke å merke teksten som fullført."
+    "saveFailed": "Resultatet ditt er lagret, men vi klarte ikke å merke teksten som fullført.",
+    "language": {
+      "more": "Flere språk ({{count}})",
+      "less": "Færre språk",
+      "detected": "Gjenkjent fra teksten din",
+      "fromSet": "Gjenkjent fra settet"
+    }
   },
   "listening": {
     "sectionTitle": "Øvingsmåter",

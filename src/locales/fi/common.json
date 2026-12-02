@@ -1378,7 +1378,13 @@
       "completeBody_other": "Luit {{count}} lukua. Hienoa lukemista!",
       "backToStories": "Takaisin tarinoihin"
     },
-    "saveFailed": "Tuloksesi on tallessa, mutta tekstiä ei voitu merkitä valmiiksi."
+    "saveFailed": "Tuloksesi on tallessa, mutta tekstiä ei voitu merkitä valmiiksi.",
+    "language": {
+      "more": "Lisää kieliä ({{count}})",
+      "less": "Vähemmän kieliä",
+      "detected": "Tunnistettu tekstistäsi",
+      "fromSet": "Tunnistettu sarjasta"
+    }
   },
   "listening": {
     "sectionTitle": "Harjoittelutavat",

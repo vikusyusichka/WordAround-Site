@@ -4,7 +4,7 @@
    parsing with fallbacks, per-length progress rules, and readingItems
    serialization (chapters as JSON in fullText). */
 import { generateText } from '@/lib/aiClient';
-import { findLanguage } from '@/lib/essayTypes';
+import { languageRule, requireGenerationLanguage } from '@/lib/textLanguages';
 import {
   normalizeReadingText,
   readingPreview,
@@ -103,9 +103,10 @@ const difficultyInstruction = (level: ReadingDifficulty): string => {
 };
 
 export const buildFirstChapterPrompt = (config: StoryConfiguration): string => {
-  const language = findLanguage(config.languageId).title;
+  const language = requireGenerationLanguage(config.languageId);
   return [
-    `Write the opening ${unitNoun(config.storyLength)} of an interactive ${STORY_TYPE_TITLES[config.storyType].toLowerCase()} story in ${language}.`,
+    `Write the opening ${unitNoun(config.storyLength)} of an interactive ${STORY_TYPE_TITLES[config.storyType].toLowerCase()} story in ${language.name}.`,
+    languageRule(language),
     lengthInstruction(config.storyLength),
     difficultyInstruction(config.difficulty),
     'Introduce a main character and a clear situation. End at a natural decision point so the reader can choose what happens next.',
@@ -131,9 +132,10 @@ export const buildNextChapterPrompt = (
   chapters: StoryChapter[],
   choiceLabel: string,
 ): string => {
-  const language = findLanguage(config.languageId).title;
+  const language = requireGenerationLanguage(config.languageId);
   return [
-    `Continue an interactive ${STORY_TYPE_TITLES[config.storyType].toLowerCase()} story in ${language}.`,
+    `Continue an interactive ${STORY_TYPE_TITLES[config.storyType].toLowerCase()} story in ${language.name}.`,
+    languageRule(language),
     lengthInstruction(config.storyLength),
     difficultyInstruction(config.difficulty),
     '',
@@ -152,10 +154,10 @@ export const buildChoicesPrompt = (
   chapterText: string,
   count = 3,
 ): string => {
-  const language = findLanguage(config.languageId).title;
+  const language = requireGenerationLanguage(config.languageId);
   return [
     `Based on the ${STORY_TYPE_TITLES[config.storyType].toLowerCase()} story passage below, suggest exactly ${count} distinct things the main character could do next.`,
-    `Write each option in ${language}, as a short action phrase (3 to 8 words).`,
+    `Write each option ONLY in ${language.name}, as a short action phrase (3 to 8 words).`,
     'Return only the options, one per line. No numbering, no bullets, no extra text.',
     '',
     'Passage:',

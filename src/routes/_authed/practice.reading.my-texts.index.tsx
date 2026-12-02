@@ -6,10 +6,10 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Plus } from '@phosphor-icons/react';
 
-import { ContentContainer } from '@/components/shell/ContentContainer';
 import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { ItemActionDialogs } from '@/components/shell/ItemActionDialogs';
 import { PageHeader } from '@/components/shell/PageHeader';
+import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { ContinueReadingCard } from '@/components/reading/ContinueReadingCard';
 import { ReadingTextCard } from '@/components/reading/ReadingTextCard';
 import { GrammarNotesEmptyState } from '@/components/grammar/GrammarNotesEmptyState';
@@ -48,7 +48,7 @@ function MyTextsScreen() {
   };
 
   return (
-    <ContentContainer accent={{ accent: 'var(--color-accent-cyan)', accentDark: 'var(--color-accent-cyan-text)' }} fluid>
+    <ReadingModePage mode="myTexts">
       <PageHeader
         title={t('reading.myTexts.title')}
         subtitle={t('reading.myTexts.subtitle')}
@@ -125,6 +125,6 @@ function MyTextsScreen() {
         }}
         onCancel={closeDialogs}
       />
-    </ContentContainer>
+    </ReadingModePage>
   );
 }

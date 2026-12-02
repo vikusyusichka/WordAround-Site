@@ -1378,7 +1378,13 @@
       "completeBody_other": "Lugesid läbi {{count}} peatükki. Tubli lugemine!",
       "backToStories": "Tagasi lugude juurde"
     },
-    "saveFailed": "Sinu tulemus on salvestatud, kuid teksti ei õnnestunud lõpetatuks märkida."
+    "saveFailed": "Sinu tulemus on salvestatud, kuid teksti ei õnnestunud lõpetatuks märkida.",
+    "language": {
+      "more": "Rohkem keeli ({{count}})",
+      "less": "Vähem keeli",
+      "detected": "Tuvastatud sinu tekstist",
+      "fromSet": "Tuvastatud komplektist"
+    }
   },
   "listening": {
     "sectionTitle": "Harjutusviisid",

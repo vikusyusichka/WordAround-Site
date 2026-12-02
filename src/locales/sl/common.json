@@ -1424,7 +1424,13 @@
       "completeBody_two": "Prebrali ste {{count}} poglavji. Odlično branje!",
       "completeBody_few": "Prebrali ste {{count}} poglavja. Odlično branje!"
     },
-    "saveFailed": "Tvoj rezultat je shranjen, vendar besedila nismo mogli označiti kot dokončano."
+    "saveFailed": "Tvoj rezultat je shranjen, vendar besedila nismo mogli označiti kot dokončano.",
+    "language": {
+      "more": "Več jezikov ({{count}})",
+      "less": "Manj jezikov",
+      "detected": "Prepoznano iz vašega besedila",
+      "fromSet": "Prepoznano iz nabora"
+    }
   },
   "listening": {
     "sectionTitle": "Načini vadbe",

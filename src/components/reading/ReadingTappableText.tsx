@@ -35,11 +35,11 @@ export const ReadingTappableText = memo(
             const isVocab = vocabularyTerms.length > 0 && isVocabularyTerm(token.text, vocabularyTerms);
             const isUnknown = highlightUnknownWords && isHighlightableWord(token.text);
             const cls = isSelected
-              ? 'bg-(--color-accent-cyan)/30 rounded'
+              ? 'bg-(--reading-accent)/30 rounded'
               : isVocab
-                ? 'bg-(--color-orange-accent)/20 rounded'
+                ? 'bg-(--reading-accent)/20 rounded font-semibold'
                 : isUnknown
-                  ? 'bg-(--color-accent-cyan)/10 rounded'
+                  ? 'bg-(--reading-accent)/10 rounded'
                   : '';
             return (
               <button

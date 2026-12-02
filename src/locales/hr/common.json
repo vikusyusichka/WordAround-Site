@@ -1401,7 +1401,13 @@
       "backToStories": "Natrag na priče",
       "completeBody_few": "Pročitali ste {{count}} poglavlja. Odlično čitanje!"
     },
-    "saveFailed": "Tvoj rezultat je spremljen, ali tekst nismo mogli označiti kao dovršen."
+    "saveFailed": "Tvoj rezultat je spremljen, ali tekst nismo mogli označiti kao dovršen.",
+    "language": {
+      "more": "Više jezika ({{count}})",
+      "less": "Manje jezika",
+      "detected": "Prepoznato iz vašeg teksta",
+      "fromSet": "Prepoznato iz skupa"
+    }
   },
   "listening": {
     "sectionTitle": "Načini vježbanja",

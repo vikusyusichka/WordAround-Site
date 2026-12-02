@@ -1378,7 +1378,13 @@
       "completeBody_other": "Has terminado {{count}} capítulos. ¡Buena lectura!",
       "backToStories": "Volver a las historias"
     },
-    "saveFailed": "Tu puntuación está guardada, pero no hemos podido marcar este texto como terminado."
+    "saveFailed": "Tu puntuación está guardada, pero no hemos podido marcar este texto como terminado.",
+    "language": {
+      "more": "Más idiomas ({{count}})",
+      "less": "Menos idiomas",
+      "detected": "Detectado en tu texto",
+      "fromSet": "Detectado en el set"
+    }
   },
   "listening": {
     "sectionTitle": "Modos de práctica",

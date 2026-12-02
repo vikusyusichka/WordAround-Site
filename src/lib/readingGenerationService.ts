@@ -3,7 +3,7 @@
    and MyTextsExploreReadingService (Wikipedia REST summary; the placeholder
    sources are dropped on web). */
 import { generateText } from '@/lib/aiClient';
-import { findLanguage } from '@/lib/essayTypes';
+import { languageRule, requireGenerationLanguage } from '@/lib/textLanguages';
 import { normalizeReadingText } from '@/lib/readingTextAnalyzer';
 import type { ReadingDifficulty, ReadingFocus } from '@/lib/models';
 
@@ -71,9 +71,10 @@ export interface GenerateReadingTextParams {
 export const buildMyTextsPrompt = (params: GenerateReadingTextParams): string => {
   const topic = params.topic.trim() || 'an interesting everyday topic';
   const [lo, hi] = LENGTH_WORD_RANGES[params.length];
-  const language = findLanguage(params.languageId).title;
+  const language = requireGenerationLanguage(params.languageId);
   return [
-    `Write a self-contained reading passage in ${language} about: ${topic}.`,
+    `Write a self-contained reading passage in ${language.name} about: ${topic}.`,
+    languageRule(language),
     `Tone / style: ${STYLE_INSTRUCTION[params.style]}.`,
     `CEFR level ${params.level}: ${levelInstruction(params.level)}.`,
     `Target length: about ${targetWordCountFor(params.length)} words (between ${lo} and ${hi}).`,
@@ -136,7 +137,7 @@ export const exploreWikipedia = async (
   const trimmed = topic.trim();
   if (trimmed.length === 0) throw new ExploreError('emptyTopic', 'Topic is empty');
 
-  const lang2 = findLanguage(languageId).shortTitle.toLowerCase() || 'en';
+  const lang2 = requireGenerationLanguage(languageId).iso;
   const path = encodeURIComponent(trimmed.replace(/\s+/g, '_'));
   const url = `https://${lang2}.wikipedia.org/api/rest_v1/page/summary/${path}`;
 

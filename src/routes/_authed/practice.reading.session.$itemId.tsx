@@ -7,9 +7,9 @@ import { useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { ContentContainer } from '@/components/shell/ContentContainer';
 import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
+import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { ReadingQuestionSection } from '@/components/reading/ReadingQuestionSection';
 import { ReadingResultView } from '@/components/reading/ReadingResultView';
 import { ReadingTappableText } from '@/components/reading/ReadingTappableText';
@@ -17,6 +17,7 @@ import { ReadingTranslationCard } from '@/components/reading/ReadingTranslationC
 import { useReadingItemsQuery } from '@/hooks/useReadingItems';
 import { useReadingSession } from '@/hooks/useReadingSession';
 import { vocabularyTermsFor } from '@/lib/readingFromSets';
+import { readingThemeKeyForModeId } from '@/lib/readingTheme';
 import {
   currentReadingQuestion,
   isLastReadingQuestion,
@@ -37,11 +38,11 @@ function ReadingItemScreen() {
 
   if (isLoading) {
     return (
-      <ContentContainer accent={{ accent: 'var(--color-accent-cyan)', accentDark: 'var(--color-accent-cyan-text)' }} fluid>
+      <ReadingModePage mode="myTexts">
         <p className="py-16 text-center text-[15px] font-medium text-(--color-text-secondary)">
           {t('reading.loading')}
         </p>
-      </ContentContainer>
+      </ReadingModePage>
     );
   }
 
@@ -49,21 +50,21 @@ function ReadingItemScreen() {
      deleted, when the network simply blinked. */
   if (isError) {
     return (
-      <ContentContainer accent={{ accent: 'var(--color-accent-cyan)', accentDark: 'var(--color-accent-cyan-text)' }} fluid>
+      <ReadingModePage mode="myTexts">
         <p role="alert" className="py-16 text-center text-[15px] font-medium text-(--color-cs-red)">
           {t('reading.loadError')}
         </p>
-      </ContentContainer>
+      </ReadingModePage>
     );
   }
 
   if (!item) {
     return (
-      <ContentContainer accent={{ accent: 'var(--color-accent-cyan)', accentDark: 'var(--color-accent-cyan-text)' }} fluid>
+      <ReadingModePage mode="myTexts">
         <p role="alert" className="py-16 text-center text-[15px] font-medium text-(--color-cs-red)">
           {t('reading.notFound')}
         </p>
-      </ContentContainer>
+      </ReadingModePage>
     );
   }
 
@@ -113,7 +114,7 @@ function ReadingSessionScreen({ item, onReadAgain }: ReadingSessionScreenProps) 
   const seconds = state.elapsedSeconds % 60;
 
   return (
-    <ContentContainer accent={{ accent: 'var(--color-accent-cyan)', accentDark: 'var(--color-accent-cyan-text)' }} fluid>
+    <ReadingModePage mode={readingThemeKeyForModeId(item.modeID)}>
       <PageHeader
         title={item.title}
         subtitle={libraryTitle}
@@ -132,7 +133,7 @@ function ReadingSessionScreen({ item, onReadAgain }: ReadingSessionScreenProps) 
         {state.phase === 'reading' && (
           <>
             <div className="flex flex-col gap-2.5 rounded-3xl border border-(--color-surface) bg-(--color-surface)/95 p-5 shadow-[0_4px_10px_rgba(0,0,0,0.045)] md:p-6">
-              <span className="text-[14px] font-bold text-(--color-accent-cyan-text)">{t('reading.session.textLabel')}</span>
+              <span className="text-[14px] font-bold text-(--reading-accent-text)">{t('reading.session.textLabel')}</span>
               <ReadingTappableText
                 text={item.fullText}
                 selectedWord={state.selectedWord}
@@ -226,6 +227,6 @@ function ReadingSessionScreen({ item, onReadAgain }: ReadingSessionScreenProps) 
           </>
         )}
       </div>
-    </ContentContainer>
+    </ReadingModePage>
   );
 }

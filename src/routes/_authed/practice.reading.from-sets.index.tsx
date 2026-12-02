@@ -2,12 +2,11 @@
    readings + the creation flow (pick a flashcard set → vocab preview →
    config → AI generate). Web port of ReadingFromSetCreationView +
    ReadingModeLibraryView. */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Plus } from '@phosphor-icons/react';
 
-import { ContentContainer } from '@/components/shell/ContentContainer';
 import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { ItemActionDialogs } from '@/components/shell/ItemActionDialogs';
 import { PageHeader } from '@/components/shell/PageHeader';
@@ -15,6 +14,8 @@ import { SetupSection } from '@/components/practice/SetupSection';
 import { OptionPillGroup } from '@/components/practice/OptionPill';
 import { StartButton } from '@/components/practice/StartButton';
 import { ReadingTextCard } from '@/components/reading/ReadingTextCard';
+import { ReadingLanguagePicker } from '@/components/reading/ReadingLanguagePicker';
+import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { GrammarNotesEmptyState } from '@/components/grammar/GrammarNotesEmptyState';
 import { SetSelectionModal } from '@/components/writing/SetSelectionModal';
 import {
@@ -24,6 +25,10 @@ import {
   useSaveReadingItem,
 } from '@/hooks/useReadingItems';
 import { useUid } from '@/hooks/useFolders';
+import { useReadingLanguage } from '@/hooks/useReadingLanguage';
+import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
+import { READING_ACCENT, READING_ACCENT_TEXT } from '@/lib/readingTheme';
+import { detectTextLanguage } from '@/lib/textLanguageDetect';
 import {
   extractVocabulary,
   FROM_SET_DIFFICULTIES,
@@ -42,9 +47,14 @@ export const Route = createFileRoute('/_authed/practice/reading/from-sets/')({
   component: FromSetsScreen,
 });
 
-// Reading From Sets is the orange reading mode.
-const ACCENT = 'var(--color-orange-accent)';
-const ACCENT_DARK = 'var(--color-orange-title)';
+// Colours come from READING_MODE_THEME.fromSets via ReadingModePage.
+const ACCENT = READING_ACCENT;
+const ACCENT_DARK = READING_ACCENT_TEXT;
+
+/** The language a set's terms are written in. Sets carry no language
+    field (iOS has none either), so it is read from the words themselves. */
+const detectSetLanguage = (set: FlashcardSet): string | null =>
+  detectTextLanguage(set.cards.map((c) => c.word).join(' \n '));
 
 function FromSetsScreen() {
   const { t } = useTranslation();
@@ -68,6 +78,16 @@ function FromSetsScreen() {
   const [mode, setMode] = useState<ReadingGenerationStyle>('natural');
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const language = useReadingLanguage('fromSets', uid);
+  const setLanguageId = useMemo(
+    () => (selectedSet ? detectSetLanguage(selectedSet) : null),
+    [selectedSet],
+  );
+  /* A new set brings its own language, unless the learner picked one by hand. */
+  const { suggest } = language;
+  useEffect(() => {
+    if (setLanguageId) suggest(setLanguageId);
+  }, [setLanguageId, suggest]);
 
   const vocabulary: ReadingFromSetVocabulary | null = useMemo(() => {
     if (!selectedSet) return null;
@@ -89,7 +109,7 @@ function FromSetsScreen() {
       const item = await generateFromSetItem(
         {
           vocabulary,
-          targetLanguageId: 'english',
+          targetLanguageId: language.languageId,
           difficulty,
           length,
           generationMode: mode,
@@ -97,6 +117,7 @@ function FromSetsScreen() {
         },
         uid as string,
       );
+      void saveModeLanguage(uid, 'fromSets', language.languageId).catch(() => {});
       saveItem.mutate(item, {
         onSuccess: () =>
           void navigate({
@@ -115,7 +136,7 @@ function FromSetsScreen() {
     void navigate({ to: '/practice/reading/session/$itemId', params: { itemId: item.id } });
 
   return (
-    <ContentContainer accent={{ accent: ACCENT, accentDark: ACCENT_DARK }} fluid className="max-w-(--size-setup-max)">
+    <ReadingModePage mode="fromSets" className="max-w-(--size-setup-max)">
       <PageHeader
         title={t('reading.fromSets.title')}
         subtitle={t('reading.fromSets.subtitle')}
@@ -161,7 +182,7 @@ function FromSetsScreen() {
                     {vocabulary.words.slice(0, 14).map((w) => (
                       <span
                         key={w.term}
-                        className="rounded-full bg-(--color-orange-accent)/12 px-2.5 py-1 text-[12px] font-bold text-(--color-orange-title)"
+                        className="rounded-full bg-(--reading-accent-soft) px-2.5 py-1 text-[12px] font-bold text-(--reading-accent-text)"
                       >
                         {w.term}
                       </span>
@@ -172,6 +193,18 @@ function FromSetsScreen() {
                       </span>
                     )}
                   </div>
+
+                  <SetupSection title={t('reading.addText.language')} accentDark={ACCENT_DARK}>
+                    <ReadingLanguagePicker
+                      value={language.languageId}
+                      onChange={language.pick}
+                      note={
+                        !language.isManual && setLanguageId === language.languageId
+                          ? t('reading.language.fromSet')
+                          : undefined
+                      }
+                    />
+                  </SetupSection>
 
                   <SetupSection title={t('reading.fromSets.mode')} accentDark={ACCENT_DARK}>
                     <OptionPillGroup
@@ -289,6 +322,6 @@ function FromSetsScreen() {
           setError(null);
         }}
       />
-    </ContentContainer>
+    </ReadingModePage>
   );
 }

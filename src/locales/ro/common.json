@@ -1404,7 +1404,13 @@
       "backToStories": "Înapoi la povești",
       "completeBody_few": "Ai terminat {{count}} capitole. Lectură pe cinste!"
     },
-    "saveFailed": "Scorul tău este salvat, dar nu am putut marca acest text ca finalizat."
+    "saveFailed": "Scorul tău este salvat, dar nu am putut marca acest text ca finalizat.",
+    "language": {
+      "more": "Mai multe limbi ({{count}})",
+      "less": "Mai puține limbi",
+      "detected": "Detectată din textul tău",
+      "fromSet": "Detectată din set"
+    }
   },
   "listening": {
     "sectionTitle": "Moduri de exersare",

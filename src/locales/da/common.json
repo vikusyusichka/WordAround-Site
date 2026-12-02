@@ -1378,7 +1378,13 @@
       "completeBody_other": "Du læste {{count}} kapitler. Flot læsning!",
       "backToStories": "Tilbage til historierne"
     },
-    "saveFailed": "Dit resultat er gemt, men vi kunne ikke markere teksten som færdig."
+    "saveFailed": "Dit resultat er gemt, men vi kunne ikke markere teksten som færdig.",
+    "language": {
+      "more": "Flere sprog ({{count}})",
+      "less": "Færre sprog",
+      "detected": "Genkendt fra din tekst",
+      "fromSet": "Genkendt fra sættet"
+    }
   },
   "listening": {
     "sectionTitle": "Træningsformer",

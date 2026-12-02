@@ -1378,7 +1378,13 @@
       "completeBody_other": "{{count}} bölüm bitirdin. İyi okumalar!",
       "backToStories": "Hikâyelere dön"
     },
-    "saveFailed": "Puanın kayıtlı, ancak bu metni tamamlandı olarak işaretleyemedik."
+    "saveFailed": "Puanın kayıtlı, ancak bu metni tamamlandı olarak işaretleyemedik.",
+    "language": {
+      "more": "Daha fazla dil ({{count}})",
+      "less": "Daha az dil",
+      "detected": "Metninden algılandı",
+      "fromSet": "Setten algılandı"
+    }
   },
   "listening": {
     "sectionTitle": "Pratik modları",

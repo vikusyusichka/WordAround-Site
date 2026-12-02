@@ -1378,7 +1378,13 @@
       "completeBody_other": "Vous avez terminé {{count}} chapitres. Belle lecture !",
       "backToStories": "Retour aux histoires"
     },
-    "saveFailed": "Ton score est enregistré, mais nous n'avons pas pu marquer ce texte comme terminé."
+    "saveFailed": "Ton score est enregistré, mais nous n'avons pas pu marquer ce texte comme terminé.",
+    "language": {
+      "more": "Plus de langues ({{count}})",
+      "less": "Moins de langues",
+      "detected": "Détectée dans votre texte",
+      "fromSet": "Détectée dans la liste"
+    }
   },
   "listening": {
     "sectionTitle": "Modes de pratique",

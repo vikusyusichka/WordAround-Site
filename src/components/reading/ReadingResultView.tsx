@@ -8,8 +8,8 @@ import { Icon } from '@/components/primitives/Icon';
 import { formatReadingTime, type ReadingResult } from '@/lib/readingScoring';
 
 // Reading My-Texts mode accent (teal).
-const ACCENT = 'var(--color-accent-cyan)';
-const ACCENT_DARK = 'var(--color-accent-cyan-text)';
+const ACCENT = 'var(--reading-accent)';
+const ACCENT_DARK = 'var(--reading-accent-text)';
 
 interface ReadingResultViewProps {
   result: ReadingResult;

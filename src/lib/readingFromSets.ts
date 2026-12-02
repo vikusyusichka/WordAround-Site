@@ -4,7 +4,7 @@
    contain every vocabulary word; the saved item runs through the shared
    5B session engine with vocab-term highlighting. */
 import { generateText } from '@/lib/aiClient';
-import { findLanguage } from '@/lib/essayTypes';
+import { languageRule, requireGenerationLanguage } from '@/lib/textLanguages';
 import {
   detectLevel,
   estimatedReadingMinutes,
@@ -107,9 +107,10 @@ const LENGTH_TITLES: Record<FromSetLength, string> = {
 export const buildFromSetPrompt = (req: FromSetGenerationRequest): string => {
   const { vocabulary } = req;
   const n = vocabulary.words.length;
-  const language = findLanguage(req.targetLanguageId).title;
+  const language = requireGenerationLanguage(req.targetLanguageId);
   const lines: string[] = [];
-  lines.push(`Generate a ${req.difficulty} level reading text in ${language}.`);
+  lines.push(`Generate a ${req.difficulty} level reading text in ${language.name}.`);
+  lines.push(languageRule(language));
   lines.push(
     `Target length: about ${effectiveTargetWordCount(req)} words (${LENGTH_TITLES[req.length]}), but write longer if needed to include every vocabulary word.`,
   );
@@ -122,6 +123,9 @@ export const buildFromSetPrompt = (req: FromSetGenerationRequest): string => {
   lines.push('');
   lines.push(
     'CRITICAL: Every vocabulary word listed above must appear at least once in the reading text. Do not skip any word.',
+  );
+  lines.push(
+    'Use each vocabulary word in its original form and language, exactly as listed (before the parentheses). Never replace it with its translation.',
   );
   lines.push(MODE_INSTRUCTION[req.generationMode]);
   lines.push(`Reading focus: ${FOCUS_TITLES[req.readingFocus]}.`);

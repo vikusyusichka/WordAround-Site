@@ -1378,7 +1378,13 @@
       "completeBody_other": "Du läste {{count}} kapitel. Fin läsning!",
       "backToStories": "Tillbaka till berättelserna"
     },
-    "saveFailed": "Ditt resultat är sparat, men vi kunde inte markera texten som klar."
+    "saveFailed": "Ditt resultat är sparat, men vi kunde inte markera texten som klar.",
+    "language": {
+      "more": "Fler språk ({{count}})",
+      "less": "Färre språk",
+      "detected": "Identifierat från din text",
+      "fromSet": "Identifierat från setet"
+    }
   },
   "listening": {
     "sectionTitle": "Övningslägen",

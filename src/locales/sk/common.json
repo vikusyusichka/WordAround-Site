@@ -1404,7 +1404,13 @@
       "backToStories": "Späť na príbehy",
       "completeBody_few": "Dočítali ste {{count}} kapitoly. Skvelé čítanie!"
     },
-    "saveFailed": "Vaše skóre je uložené, ale text sa nepodarilo označiť ako dokončený."
+    "saveFailed": "Vaše skóre je uložené, ale text sa nepodarilo označiť ako dokončený.",
+    "language": {
+      "more": "Ďalšie jazyky ({{count}})",
+      "less": "Menej jazykov",
+      "detected": "Rozpoznané z vášho textu",
+      "fromSet": "Rozpoznané zo sady"
+    }
   },
   "listening": {
     "sectionTitle": "Režimy precvičovania",

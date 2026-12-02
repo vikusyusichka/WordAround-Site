@@ -5,12 +5,15 @@ import { useMemo, useRef, useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { ContentContainer } from '@/components/shell/ContentContainer';
 import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
+import { ReadingLanguagePicker } from '@/components/reading/ReadingLanguagePicker';
+import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { useSaveReadingItem } from '@/hooks/useReadingItems';
+import { useReadingLanguage } from '@/hooks/useReadingLanguage';
 import { useUid } from '@/hooks/useFolders';
-import { ESSAY_LANGUAGES } from '@/lib/essayTypes';
+import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
+import { detectTextLanguage } from '@/lib/textLanguageDetect';
 import { extractTextFromImage, extractTextFromPDF } from '@/lib/readingImport';
 import {
   exploreWikipedia,
@@ -89,7 +92,10 @@ function AddTextScreen() {
 
   const [content, setContent] = useState('');
   const [title, setTitle] = useState('');
-  const [languageId, setLanguageId] = useState('english');
+  const language = useReadingLanguage('myTexts', uid);
+  const languageId = language.languageId;
+  /** The language last detected in pasted / imported text (null = none). */
+  const [detectedLanguageId, setDetectedLanguageId] = useState<string | null>(null);
   const [source, setSource] = useState<ImportSource>('pasteText');
   /** Effective source of the CURRENT content (a generate/import fills this). */
   const [contentSource, setContentSource] = useState<ImportSource>('pasteText');
@@ -126,9 +132,26 @@ function AddTextScreen() {
 
   const goBack = () => void navigate({ to: '/practice/reading/my-texts' });
 
+  /* Pasted or imported text: pre-select the language it is written in. A
+     language the learner picked by hand wins (the hook ignores the suggestion). */
+  const autoDetectLanguage = (text: string) => {
+    if (text.trim().length < 12) return;
+    const detected = detectTextLanguage(text);
+    if (!detected) return;
+    setDetectedLanguageId(detected);
+    language.suggest(detected);
+  };
+
+  const handleContentChange = (text: string) => {
+    setContent(text);
+    autoDetectLanguage(text);
+  };
+
   /* iOS applyImportedText: set editor content + remember its source. */
   const applyImported = (text: string, from: ImportSource, meta: Record<string, string>) => {
     setContent(text);
+    /* Generated / Wikipedia text is already in the picked language. */
+    if (from === 'pdf' || from === 'pasteText') autoDetectLanguage(text);
     setContentSource(from);
     setSourceMeta(meta);
     setImportError(null);
@@ -180,6 +203,7 @@ function AddTextScreen() {
         style: genStyle,
         focus,
       });
+      void saveModeLanguage(uid, 'myTexts', languageId).catch(() => {});
       applyImported(result.body, 'generate', {
         'source.topic': result.topic,
         'source.style': genStyle,
@@ -222,6 +246,7 @@ function AddTextScreen() {
       return;
     }
     setValidation(null);
+    void saveModeLanguage(uid, 'myTexts', languageId).catch(() => {});
 
     const normalized = normalizeReadingText(content);
     const finalWordCount = readingWordCount(normalized);
@@ -271,7 +296,7 @@ function AddTextScreen() {
   };
 
   return (
-    <ContentContainer accent={{ accent: 'var(--color-accent-cyan)', accentDark: 'var(--color-accent-cyan-text)' }} fluid className="max-w-(--size-setup-max)">
+    <ReadingModePage mode="myTexts" className="max-w-(--size-setup-max)">
       <PageHeader
         title={t('reading.addText.title')}
         subtitle={t('reading.addText.subtitle')}
@@ -279,6 +304,21 @@ function AddTextScreen() {
 
       <div className="flex w-full max-w-(--size-setup-max) flex-col gap-5">
         <MobileBackButton label={t('reading.myTexts.title')} onClick={goBack} />
+
+        {/* Language — first: Generate / Explore write in it, Photo reads it,
+            and for pasted text it is the text's language (auto-detected). */}
+        <div className="flex flex-col gap-1.5">
+          <span className={sectionTitle}>{t('reading.addText.language')}</span>
+          <ReadingLanguagePicker
+            value={languageId}
+            onChange={language.pick}
+            note={
+              !language.isManual && detectedLanguageId === languageId
+                ? t('reading.language.detected')
+                : undefined
+            }
+          />
+        </div>
 
         {/* Import source */}
         <div className="flex flex-wrap gap-1.5">
@@ -420,7 +460,7 @@ function AddTextScreen() {
         {/* Text */}
         <textarea
           value={content}
-          onChange={(e) => setContent(e.target.value)}
+          onChange={(e) => handleContentChange(e.target.value)}
           placeholder={t('reading.addText.pastePlaceholder')}
           rows={8}
           className="w-full resize-y rounded-2xl border border-(--color-auth-field-border) bg-(--color-surface) px-4 py-3 text-[15px] font-medium leading-relaxed text-(--color-primary-blue-dark) outline-none focus-visible:border-(--color-home-brand)"
@@ -438,7 +478,7 @@ function AddTextScreen() {
             ~{estimatedReadingMinutes(wordCount)} {t('reading.addText.stats.min')}
           </span>
           {content.trim().length > 0 && (
-            <span className="rounded-full bg-(--color-accent-cyan)/12 px-2.5 py-1 text-[12px] font-bold text-(--color-accent-cyan)">
+            <span className="rounded-full bg-(--reading-accent-soft) px-2.5 py-1 text-[12px] font-bold text-(--reading-accent-text)">
               {t('reading.addText.stats.detected', { level: detected })}
             </span>
           )}
@@ -454,23 +494,6 @@ function AddTextScreen() {
             className="w-full rounded-2xl border border-(--color-auth-field-border) bg-(--color-surface) px-4 py-3 text-[15px] font-semibold text-(--color-primary-blue-dark) outline-none focus-visible:border-(--color-home-brand)"
           />
         </label>
-
-        {/* Language */}
-        <div className="flex flex-col gap-1.5">
-          <span className={sectionTitle}>{t('reading.addText.language')}</span>
-          <div className="flex flex-wrap gap-1.5">
-            {ESSAY_LANGUAGES.map((lang) => (
-              <button
-                key={lang.id}
-                type="button"
-                onClick={() => setLanguageId(lang.id)}
-                className={pill(languageId === lang.id)}
-              >
-                {lang.title}
-              </button>
-            ))}
-          </div>
-        </div>
 
         {/* Difficulty */}
         <div className="flex flex-col gap-1.5">
@@ -592,6 +615,6 @@ function AddTextScreen() {
           </p>
         )}
       </div>
-    </ContentContainer>
+    </ReadingModePage>
   );
 }
