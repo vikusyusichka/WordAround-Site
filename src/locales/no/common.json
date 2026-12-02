@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Visning",
+        "general": "Generelt",
+        "own": "Egne"
+      },
+      "continue": "Fortsett",
+      "newTab": "åpnes i en ny fane",
+      "noTestsYet": "Ingen tester ennå",
+      "createTest": "Lag en test",
+      "progress": "{{done}} av {{total}} fullført",
+      "lastBand": "Siste band",
+      "lastScore": "Siste resultat",
+      "mixed": "Blandet",
+      "mixedHint": "Testene dine for denne eksamenen uten ferdighet",
+      "ownIntro": "Dine egne tester for {{exam}}, etter ferdighet.",
+      "notInVariant": "Denne delen finnes ikke i denne versjonen av eksamenen.",
+      "statusUnavailable": "Fremgangen din på disse oppgavene kan ikke lagres akkurat nå.",
+      "recent": {
+        "title": "Siste resultater",
+        "overall": "Samlet",
+        "seeAll": "Se alle",
+        "showLess": "Vis færre"
+      },
+      "status": {
+        "notStarted": "Ikke startet",
+        "opened": "Åpnet",
+        "done": "Fullført"
+      },
+      "markDone": "Merk som fullført",
+      "markNotDone": "Merk som ikke fullført",
+      "enterResult": "Legg inn resultat",
+      "closeResult": "Lukk",
+      "kind": {
+        "full": "Full test",
+        "sample": "Eksempeloppgave"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Eksamen",
+        "examNone": "Ikke for en eksamen",
+        "skill": "Ferdighet"
+      }
     }
   }
 }

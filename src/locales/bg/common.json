@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Изглед",
+        "general": "Общи",
+        "own": "Собствени"
+      },
+      "continue": "Продължи",
+      "newTab": "отваря се в нов раздел",
+      "noTestsYet": "Още няма тестове",
+      "createTest": "Създай тест",
+      "progress": "Готови {{done}} от {{total}}",
+      "lastBand": "Последна степен",
+      "lastScore": "Последен резултат",
+      "mixed": "Смесени",
+      "mixedHint": "Вашите тестове за този изпит без умение",
+      "ownIntro": "Вашите собствени тестове за {{exam}} по умения.",
+      "notInVariant": "Тази част я няма в тази версия на изпита.",
+      "statusUnavailable": "В момента напредъкът ви по тези задачи не може да бъде запазен.",
+      "recent": {
+        "title": "Последни резултати",
+        "overall": "Общо",
+        "seeAll": "Виж всички",
+        "showLess": "Покажи по-малко"
+      },
+      "status": {
+        "notStarted": "Не е започнато",
+        "opened": "Отворено",
+        "done": "Готово"
+      },
+      "markDone": "Отбележи като готово",
+      "markNotDone": "Отбележи като неготово",
+      "enterResult": "Въведи резултат",
+      "closeResult": "Затвори",
+      "kind": {
+        "full": "Пълен тест",
+        "sample": "Примерна задача"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Изпит",
+        "examNone": "Не е за изпит",
+        "skill": "Умение"
+      }
     }
   }
 }

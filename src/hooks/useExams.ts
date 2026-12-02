@@ -5,14 +5,19 @@ import { useUid } from '@/hooks/useFolders';
 import {
   fetchAttempts,
   fetchGoal,
+  fetchItemStatuses,
   saveAttempt,
   saveGoal,
+  saveItemStatus,
   type ExamAttempt,
   type ExamGoal,
+  type ExamItemStatus,
+  type ItemStatusMap,
 } from '@/lib/exams/examStorage';
 
 export const attemptsKey = (uid: string | null, examId: string) => ['examAttempts', uid, examId] as const;
 const goalKey = (uid: string | null, examId: string) => ['examGoal', uid, examId] as const;
+const itemStatusKey = (uid: string | null, examId: string) => ['examItemStatus', uid, examId] as const;
 
 export const useExamAttempts = (examId: string) => {
   const uid = useUid();
@@ -51,5 +56,36 @@ export const useSaveGoal = () => {
   return useMutation({
     mutationFn: (goal: ExamGoal) => saveGoal(uid as string, goal),
     onSuccess: (_data, goal) => queryClient.setQueryData(goalKey(uid, goal.examId), goal),
+  });
+};
+
+/** Which official items the learner opened or finished, by catalog id. */
+export const useItemStatuses = (examId: string) => {
+  const uid = useUid();
+  return useQuery({
+    queryKey: itemStatusKey(uid, examId),
+    queryFn: () => fetchItemStatuses(uid as string, examId),
+    enabled: !!uid,
+    retry: 1,
+  });
+};
+
+/* Optimistic: the chip changes as the official site opens, and goes back if
+   the write fails. */
+export const useSetItemStatus = () => {
+  const uid = useUid();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (item: ExamItemStatus) => saveItemStatus(uid as string, item),
+    onMutate: (item) => {
+      const key = itemStatusKey(uid, item.examId);
+      const previous = queryClient.getQueryData<ItemStatusMap>(key);
+      queryClient.setQueryData<ItemStatusMap>(key, { ...(previous ?? {}), [item.itemId]: item.status });
+      return { previous };
+    },
+    onError: (_error, item, context) => {
+      /* `undefined` would be ignored by setQueryData and leave the guess. */
+      queryClient.setQueryData<ItemStatusMap>(itemStatusKey(uid, item.examId), context?.previous ?? {});
+    },
   });
 };

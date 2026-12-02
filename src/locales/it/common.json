@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Vista",
+        "general": "Generale",
+        "own": "Personali"
+      },
+      "continue": "Continua",
+      "newTab": "si apre in una nuova scheda",
+      "noTestsYet": "Ancora nessun test",
+      "createTest": "Crea un test",
+      "progress": "{{done}} su {{total}} completati",
+      "lastBand": "Ultima banda",
+      "lastScore": "Ultimo punteggio",
+      "mixed": "Misti",
+      "mixedHint": "I tuoi test per questo esame senza abilità",
+      "ownIntro": "I tuoi test personali per {{exam}}, per abilità.",
+      "notInVariant": "Questa parte non è presente in questa versione dell'esame.",
+      "statusUnavailable": "Al momento non è possibile salvare i tuoi progressi su queste attività.",
+      "recent": {
+        "title": "Risultati recenti",
+        "overall": "Complessivo",
+        "seeAll": "Vedi tutti",
+        "showLess": "Mostra meno"
+      },
+      "status": {
+        "notStarted": "Non iniziato",
+        "opened": "Aperto",
+        "done": "Completato"
+      },
+      "markDone": "Segna come completato",
+      "markNotDone": "Segna come non completato",
+      "enterResult": "Inserisci risultato",
+      "closeResult": "Chiudi",
+      "kind": {
+        "full": "Test completo",
+        "sample": "Compito di esempio"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Esame",
+        "examNone": "Non per un esame",
+        "skill": "Abilità"
+      }
     }
   }
 }

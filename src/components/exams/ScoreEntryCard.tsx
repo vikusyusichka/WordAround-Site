@@ -1,22 +1,37 @@
 /* "I did an official test — here is what I got." Correct answers for reading
    and listening, the score itself for writing and speaking; the exam's own
    rules turn that into section scores and, when everything is filled in, the
-   overall result, which goes into the progress history. */
+   overall result, which goes into the progress history.
+
+   Opened from a practice item's "Enter result", it starts with that test's
+   name and shows only its skill's field; the marking is the same. */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useSaveAttempt } from '@/hooks/useExams';
 import { formatSectionScore, sectionMax } from '@/lib/exams/display';
 import { computeEntry, entryFieldFor, isValidEntry, parseEntry } from '@/lib/exams/scoreEntry';
-import type { ExamSpec, ExamVariant } from '@/lib/exams/types';
+import type { ExamSkill, ExamSpec, ExamVariant } from '@/lib/exams/types';
 
 import { CARD, FIELD, PRIMARY_BUTTON, SECTION_TITLE } from './ui';
 
-export const ScoreEntryCard = ({ exam, variant }: { exam: ExamSpec; variant: ExamVariant }) => {
+interface ScoreEntryCardProps {
+  exam: ExamSpec;
+  variant: ExamVariant;
+  /** Prefills "Which test". */
+  initialLabel?: string;
+  /** Show only this skill's field (a one-skill practice item). */
+  onlySkill?: ExamSkill;
+  onSaved?: () => void;
+  id?: string;
+}
+
+export const ScoreEntryCard = ({ exam, variant, initialLabel, onlySkill, onSaved, id }: ScoreEntryCardProps) => {
   const { t } = useTranslation();
   const saveAttempt = useSaveAttempt();
   const [raw, setRaw] = useState<Record<string, string>>({});
-  const [label, setLabel] = useState('');
+  const [label, setLabel] = useState(initialLabel ?? '');
+  const shown = onlySkill ? variant.sections.filter((s) => s.skill === onlySkill) : variant.sections;
   const [saved, setSaved] = useState(false);
 
   const values = Object.fromEntries(variant.sections.map((s) => [s.id, parseEntry(raw[s.id] ?? '')]));
@@ -43,15 +58,16 @@ export const ScoreEntryCard = ({ exam, variant }: { exam: ExamSpec; variant: Exa
       {
         onSuccess: () => {
           setRaw({});
-          setLabel('');
+          setLabel(initialLabel ?? '');
           setSaved(true);
+          onSaved?.();
         },
       },
     );
   };
 
   return (
-    <section className={`${CARD} flex flex-col gap-4`}>
+    <section id={id} className={`${CARD} flex flex-col gap-4`}>
       <div className="flex flex-col gap-1">
         <h2 className={SECTION_TITLE}>{t('exams.entry.title')}</h2>
         <p className="text-[14px] font-medium text-(--color-muted-text)">{t('exams.entry.subtitle')}</p>
@@ -69,7 +85,7 @@ export const ScoreEntryCard = ({ exam, variant }: { exam: ExamSpec; variant: Exa
       </label>
 
       <div className="flex flex-col gap-3">
-        {variant.sections.map((section) => {
+        {shown.map((section) => {
           const field = entryFieldFor(section);
           const value = values[section.id];
           const bad = value !== undefined && !isValidEntry(field, value);

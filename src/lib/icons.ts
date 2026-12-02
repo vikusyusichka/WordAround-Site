@@ -10,6 +10,7 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
+  ArrowSquareOut,
   ArrowsLeftRight,
   ArrowUp,
   Bell,
@@ -197,6 +198,8 @@ const SF_TO_PHOSPHOR: Record<string, PhosphorIcon> = {
   circle: Circle,
   'arrow.left': ArrowLeft,
   'arrow.right': ArrowRight,
+  /* Opens on another site, in a new tab. */
+  'arrow.up.right.square': ArrowSquareOut,
   'chevron.left': CaretLeft,
   'chevron.right': CaretRight,
   'chevron.down': CaretDown,

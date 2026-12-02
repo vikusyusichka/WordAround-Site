@@ -49,6 +49,11 @@ rules_version = '2';
  * entitlements/{uid} (read-only for its owner). NOT live until published —
  * see docs/EXAMS-SETUP.md, step 1.
  *
+ * ── 2026-12-02: exam page per-item status ─────────────────────────────────────
+ * Added users/{uid}/examItemStatus: which official practice items the learner
+ * opened or marked done. Owner-only, like the other exam collections. NOT live
+ * until published.
+ *
  * To change these: see docs/SECURITY-RULES.md.
  */
 
@@ -146,6 +151,13 @@ service cloud.firestore {
 
     // Exam prep: the learner's target score and exam date, one doc per exam
     match /users/{userId}/examGoals/{examId} {
+      allow read, write: if request.auth != null
+                           && request.auth.uid == userId;
+    }
+
+    // Exam prep: official practice items opened / marked done, one doc per
+    // catalog item (added 2026-12-02)
+    match /users/{userId}/examItemStatus/{itemId} {
       allow read, write: if request.auth != null
                            && request.auth.uid == userId;
     }

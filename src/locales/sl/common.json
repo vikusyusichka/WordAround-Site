@@ -1999,6 +1999,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Pogled",
+        "general": "Splošno",
+        "own": "Lastni"
+      },
+      "continue": "Nadaljuj",
+      "newTab": "odpre se v novem zavihku",
+      "noTestsYet": "Testov še ni",
+      "createTest": "Ustvari test",
+      "progress": "Opravljeno {{done}} od {{total}}",
+      "lastBand": "Zadnji band",
+      "lastScore": "Zadnji rezultat",
+      "mixed": "Mešano",
+      "mixedHint": "Vaši testi za ta izpit brez spretnosti",
+      "ownIntro": "Vaši lastni testi za {{exam}} po spretnostih.",
+      "notInVariant": "Tega dela v tej različici izpita ni.",
+      "statusUnavailable": "Vašega napredka pri teh nalogah trenutno ni mogoče shraniti.",
+      "recent": {
+        "title": "Nedavni rezultati",
+        "overall": "Skupno",
+        "seeAll": "Pokaži vse",
+        "showLess": "Pokaži manj"
+      },
+      "status": {
+        "notStarted": "Ni začeto",
+        "opened": "Odprto",
+        "done": "Opravljeno"
+      },
+      "markDone": "Označi kot opravljeno",
+      "markNotDone": "Označi kot neopravljeno",
+      "enterResult": "Vnesi rezultat",
+      "closeResult": "Zapri",
+      "kind": {
+        "full": "Celoten test",
+        "sample": "Vzorčna naloga"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Izpit",
+        "examNone": "Ni za izpit",
+        "skill": "Spretnost"
+      }
     }
   }
 }

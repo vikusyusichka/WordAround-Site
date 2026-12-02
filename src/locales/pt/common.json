@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Vista",
+        "general": "Geral",
+        "own": "Próprios"
+      },
+      "continue": "Continuar",
+      "newTab": "abre num novo separador",
+      "noTestsYet": "Ainda não há testes",
+      "createTest": "Criar um teste",
+      "progress": "{{done}} de {{total}} concluídos",
+      "lastBand": "Última banda",
+      "lastScore": "Última pontuação",
+      "mixed": "Mistos",
+      "mixedHint": "Os seus testes para este exame sem competência",
+      "ownIntro": "Os seus próprios testes para {{exam}}, por competência.",
+      "notInVariant": "Esta parte não existe nesta versão do exame.",
+      "statusUnavailable": "Não é possível guardar o seu progresso nestas tarefas agora.",
+      "recent": {
+        "title": "Resultados recentes",
+        "overall": "Global",
+        "seeAll": "Ver tudo",
+        "showLess": "Ver menos"
+      },
+      "status": {
+        "notStarted": "Não iniciado",
+        "opened": "Aberto",
+        "done": "Concluído"
+      },
+      "markDone": "Marcar como concluído",
+      "markNotDone": "Marcar como não concluído",
+      "enterResult": "Inserir resultado",
+      "closeResult": "Fechar",
+      "kind": {
+        "full": "Teste completo",
+        "sample": "Tarefa de exemplo"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Exame",
+        "examNone": "Não é para um exame",
+        "skill": "Competência"
+      }
     }
   }
 }

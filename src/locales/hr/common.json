@@ -1976,6 +1976,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Prikaz",
+        "general": "Općenito",
+        "own": "Vlastiti"
+      },
+      "continue": "Nastavi",
+      "newTab": "otvara se u novoj kartici",
+      "noTestsYet": "Još nema testova",
+      "createTest": "Izradi test",
+      "progress": "Gotovo {{done}} od {{total}}",
+      "lastBand": "Posljednji band",
+      "lastScore": "Posljednji rezultat",
+      "mixed": "Mješovito",
+      "mixedHint": "Vaši testovi za ovaj ispit bez vještine",
+      "ownIntro": "Vaši vlastiti testovi za {{exam}} po vještinama.",
+      "notInVariant": "Ovog dijela nema u ovoj verziji ispita.",
+      "statusUnavailable": "Vaš napredak na ovim zadacima trenutačno se ne može spremiti.",
+      "recent": {
+        "title": "Nedavni rezultati",
+        "overall": "Ukupno",
+        "seeAll": "Prikaži sve",
+        "showLess": "Prikaži manje"
+      },
+      "status": {
+        "notStarted": "Nije započeto",
+        "opened": "Otvoreno",
+        "done": "Gotovo"
+      },
+      "markDone": "Označi kao gotovo",
+      "markNotDone": "Označi kao nedovršeno",
+      "enterResult": "Unesi rezultat",
+      "closeResult": "Zatvori",
+      "kind": {
+        "full": "Cijeli test",
+        "sample": "Primjer zadatka"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Ispit",
+        "examNone": "Nije za ispit",
+        "skill": "Vještina"
+      }
     }
   }
 }

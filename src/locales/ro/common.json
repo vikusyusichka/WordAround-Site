@@ -1979,6 +1979,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Vizualizare",
+        "general": "Generale",
+        "own": "Proprii"
+      },
+      "continue": "Continuă",
+      "newTab": "se deschide într-o filă nouă",
+      "noTestsYet": "Încă nu există teste",
+      "createTest": "Creează un test",
+      "progress": "{{done}} din {{total}} gata",
+      "lastBand": "Ultima bandă",
+      "lastScore": "Ultimul scor",
+      "mixed": "Mixte",
+      "mixedHint": "Testele tale pentru acest examen fără abilitate",
+      "ownIntro": "Testele tale proprii pentru {{exam}}, pe abilități.",
+      "notInVariant": "Această parte nu există în această versiune a examenului.",
+      "statusUnavailable": "Progresul tău la aceste sarcini nu poate fi salvat acum.",
+      "recent": {
+        "title": "Rezultate recente",
+        "overall": "Total",
+        "seeAll": "Vezi tot",
+        "showLess": "Arată mai puțin"
+      },
+      "status": {
+        "notStarted": "Neînceput",
+        "opened": "Deschis",
+        "done": "Gata"
+      },
+      "markDone": "Marchează ca gata",
+      "markNotDone": "Marchează ca negata",
+      "enterResult": "Introdu rezultatul",
+      "closeResult": "Închide",
+      "kind": {
+        "full": "Test complet",
+        "sample": "Sarcină exemplu"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Examen",
+        "examNone": "Nu pentru un examen",
+        "skill": "Abilitate"
+      }
     }
   }
 }

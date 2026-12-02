@@ -1976,6 +1976,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Rodinys",
+        "general": "Bendri",
+        "own": "Savi"
+      },
+      "continue": "Tęsti",
+      "newTab": "atsidaro naujame skirtuke",
+      "noTestsYet": "Testų dar nėra",
+      "createTest": "Sukurti testą",
+      "progress": "Atlikta {{done}} iš {{total}}",
+      "lastBand": "Paskutinis balas",
+      "lastScore": "Paskutinis rezultatas",
+      "mixed": "Mišrūs",
+      "mixedHint": "Jūsų šio egzamino testai be įgūdžio",
+      "ownIntro": "Jūsų pačių testai egzaminui {{exam}} pagal įgūdžius.",
+      "notInVariant": "Šios dalies nėra šioje egzamino versijoje.",
+      "statusUnavailable": "Šiuo metu nepavyksta išsaugoti jūsų pažangos šiose užduotyse.",
+      "recent": {
+        "title": "Naujausi rezultatai",
+        "overall": "Bendras",
+        "seeAll": "Rodyti viską",
+        "showLess": "Rodyti mažiau"
+      },
+      "status": {
+        "notStarted": "Nepradėta",
+        "opened": "Atidaryta",
+        "done": "Atlikta"
+      },
+      "markDone": "Pažymėti atliktu",
+      "markNotDone": "Pažymėti neatliktu",
+      "enterResult": "Įvesti rezultatą",
+      "closeResult": "Uždaryti",
+      "kind": {
+        "full": "Visas testas",
+        "sample": "Pavyzdinė užduotis"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Egzaminas",
+        "examNone": "Ne egzaminui",
+        "skill": "Įgūdis"
+      }
     }
   }
 }

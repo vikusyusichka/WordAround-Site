@@ -1976,6 +1976,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Skats",
+        "general": "Vispārīgie",
+        "own": "Savi"
+      },
+      "continue": "Turpināt",
+      "newTab": "atveras jaunā cilnē",
+      "noTestsYet": "Testu vēl nav",
+      "createTest": "Izveidot testu",
+      "progress": "Paveikti {{done}} no {{total}}",
+      "lastBand": "Pēdējā josla",
+      "lastScore": "Pēdējais rezultāts",
+      "mixed": "Jaukti",
+      "mixedHint": "Jūsu šī eksāmena testi bez prasmes",
+      "ownIntro": "Jūsu pašu testi eksāmenam {{exam}} pa prasmēm.",
+      "notInVariant": "Šīs daļas nav šajā eksāmena versijā.",
+      "statusUnavailable": "Pašlaik nevar saglabāt jūsu progresu šajos uzdevumos.",
+      "recent": {
+        "title": "Jaunākie rezultāti",
+        "overall": "Kopā",
+        "seeAll": "Rādīt visus",
+        "showLess": "Rādīt mazāk"
+      },
+      "status": {
+        "notStarted": "Nav sākts",
+        "opened": "Atvērts",
+        "done": "Paveikts"
+      },
+      "markDone": "Atzīmēt kā paveiktu",
+      "markNotDone": "Atzīmēt kā nepaveiktu",
+      "enterResult": "Ievadīt rezultātu",
+      "closeResult": "Aizvērt",
+      "kind": {
+        "full": "Pilns tests",
+        "sample": "Uzdevuma paraugs"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Eksāmens",
+        "examNone": "Nav eksāmenam",
+        "skill": "Prasme"
+      }
     }
   }
 }

@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Visning",
+        "general": "Generelt",
+        "own": "Egne"
+      },
+      "continue": "Fortsæt",
+      "newTab": "åbner i en ny fane",
+      "noTestsYet": "Ingen test endnu",
+      "createTest": "Opret en test",
+      "progress": "{{done}} af {{total}} færdige",
+      "lastBand": "Seneste band",
+      "lastScore": "Seneste resultat",
+      "mixed": "Blandet",
+      "mixedHint": "Dine test til denne eksamen uden færdighed",
+      "ownIntro": "Dine egne test til {{exam}}, efter færdighed.",
+      "notInVariant": "Denne del findes ikke i denne version af eksamen.",
+      "statusUnavailable": "Dine fremskridt med disse opgaver kan ikke gemmes lige nu.",
+      "recent": {
+        "title": "Seneste resultater",
+        "overall": "Samlet",
+        "seeAll": "Se alle",
+        "showLess": "Vis færre"
+      },
+      "status": {
+        "notStarted": "Ikke startet",
+        "opened": "Åbnet",
+        "done": "Færdig"
+      },
+      "markDone": "Markér som færdig",
+      "markNotDone": "Markér som ikke færdig",
+      "enterResult": "Indtast resultat",
+      "closeResult": "Luk",
+      "kind": {
+        "full": "Fuld test",
+        "sample": "Eksempelopgave"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Eksamen",
+        "examNone": "Ikke til en eksamen",
+        "skill": "Færdighed"
+      }
     }
   }
 }

@@ -8,6 +8,7 @@
 
    Phase 1 has reading and listening sections; writing and speaking come next
    and slot into `CustomSection` as further kinds. */
+import type { ExamSkill } from '@/lib/exams/types';
 import { isAnswerCorrect } from '@/lib/grammarQuizSession';
 import type { GrammarQuizQuestion } from '@/lib/models';
 
@@ -52,6 +53,11 @@ export interface CustomTest {
   /** Whole-test time limit; null = no timer. */
   timeLimitMinutes: number | null;
   sections: CustomSection[];
+  /** The exam the test practises (a registry id, e.g. 'ielts'). null = not
+      for an exam; undefined = written before tests had this field. */
+  exam?: string | null;
+  /** The exam skill it practises; null / undefined = mixed. */
+  skill?: ExamSkill | null;
   createdAt: number;
   updatedAt: number;
 }

@@ -2118,7 +2118,10 @@
         "plays": "Wie oft darf man es abspielen?",
         "playsUnlimited": "So oft man will",
         "playsOnce": "Einmal",
-        "playsTwice": "Zweimal"
+        "playsTwice": "Zweimal",
+        "exam": "Prüfung",
+        "examNone": "Für keine Prüfung",
+        "skill": "Fertigkeit"
       },
       "problem": {
         "titleRequired": "Gib dem Test einen Titel.",
@@ -2160,6 +2163,44 @@
         "rightAnswer": "Richtige Antwort:",
         "noAnswer": "keine Antwort",
         "again": "Noch einmal machen"
+      }
+    },
+    "page": {
+      "view": {
+        "label": "Ansicht",
+        "general": "Allgemein",
+        "own": "Eigene"
+      },
+      "continue": "Weiter",
+      "newTab": "öffnet in neuem Tab",
+      "noTestsYet": "Noch keine Tests",
+      "createTest": "Test erstellen",
+      "progress": "{{done}} von {{total}} erledigt",
+      "lastBand": "Letztes Band",
+      "lastScore": "Letztes Ergebnis",
+      "mixed": "Gemischt",
+      "mixedHint": "Deine Tests für diese Prüfung ohne Fertigkeit",
+      "ownIntro": "Deine eigenen Tests für {{exam}}, nach Fertigkeit.",
+      "notInVariant": "Dieser Teil gehört nicht zu dieser Prüfungsversion.",
+      "statusUnavailable": "Dein Fortschritt bei diesen Aufgaben kann gerade nicht gespeichert werden.",
+      "recent": {
+        "title": "Letzte Ergebnisse",
+        "overall": "Gesamt",
+        "seeAll": "Alle anzeigen",
+        "showLess": "Weniger anzeigen"
+      },
+      "status": {
+        "notStarted": "Nicht begonnen",
+        "opened": "Geöffnet",
+        "done": "Erledigt"
+      },
+      "markDone": "Als erledigt markieren",
+      "markNotDone": "Als nicht erledigt markieren",
+      "enterResult": "Ergebnis eintragen",
+      "closeResult": "Schließen",
+      "kind": {
+        "full": "Vollständiger Test",
+        "sample": "Beispielaufgabe"
       }
     }
   }

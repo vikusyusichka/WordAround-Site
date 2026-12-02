@@ -1976,6 +1976,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Приказ",
+        "general": "Опште",
+        "own": "Сопствени"
+      },
+      "continue": "Настави",
+      "newTab": "отвара се у новој картици",
+      "noTestsYet": "Још нема тестова",
+      "createTest": "Направи тест",
+      "progress": "Урађено {{done}} од {{total}}",
+      "lastBand": "Последњи бенд",
+      "lastScore": "Последњи резултат",
+      "mixed": "Мешовито",
+      "mixedHint": "Ваши тестови за овај испит без вештине",
+      "ownIntro": "Ваши сопствени тестови за {{exam}} по вештинама.",
+      "notInVariant": "Овог дела нема у овој верзији испита.",
+      "statusUnavailable": "Ваш напредак на овим задацима тренутно не може да се сачува.",
+      "recent": {
+        "title": "Недавни резултати",
+        "overall": "Укупно",
+        "seeAll": "Прикажи све",
+        "showLess": "Прикажи мање"
+      },
+      "status": {
+        "notStarted": "Није започето",
+        "opened": "Отворено",
+        "done": "Урађено"
+      },
+      "markDone": "Означи као урађено",
+      "markNotDone": "Означи као неурађено",
+      "enterResult": "Унеси резултат",
+      "closeResult": "Затвори",
+      "kind": {
+        "full": "Цео тест",
+        "sample": "Пример задатка"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Испит",
+        "examNone": "Није за испит",
+        "skill": "Вештина"
+      }
     }
   }
 }

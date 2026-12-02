@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Nézet",
+        "general": "Általános",
+        "own": "Saját"
+      },
+      "continue": "Folytatás",
+      "newTab": "új lapon nyílik meg",
+      "noTestsYet": "Még nincs teszt",
+      "createTest": "Teszt létrehozása",
+      "progress": "{{done}}/{{total}} kész",
+      "lastBand": "Utolsó sáv",
+      "lastScore": "Utolsó eredmény",
+      "mixed": "Vegyes",
+      "mixedHint": "A vizsgához tartozó tesztjeid készség nélkül",
+      "ownIntro": "Saját tesztjeid a(z) {{exam}} vizsgához, készségenként.",
+      "notInVariant": "Ez a rész nem szerepel a vizsga ezen változatában.",
+      "statusUnavailable": "Az ezekben a feladatokban elért haladásod most nem menthető.",
+      "recent": {
+        "title": "Legutóbbi eredmények",
+        "overall": "Összesen",
+        "seeAll": "Összes",
+        "showLess": "Kevesebb"
+      },
+      "status": {
+        "notStarted": "Nincs elkezdve",
+        "opened": "Megnyitva",
+        "done": "Kész"
+      },
+      "markDone": "Megjelölés készként",
+      "markNotDone": "Megjelölés nem készként",
+      "enterResult": "Eredmény megadása",
+      "closeResult": "Bezárás",
+      "kind": {
+        "full": "Teljes teszt",
+        "sample": "Mintafeladat"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Vizsga",
+        "examNone": "Nem vizsgához",
+        "skill": "Készség"
+      }
     }
   }
 }

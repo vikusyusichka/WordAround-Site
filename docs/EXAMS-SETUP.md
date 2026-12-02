@@ -51,7 +51,8 @@ covered by `scripts/update-official-tests.test.mjs`).
 
 ## Firestore
 
-`users/{uid}/examAttempts` (entered results) and `users/{uid}/examGoals`
-must be allowed in the published rules — see `firestore.rules`. The
+`users/{uid}/examAttempts` (entered results), `users/{uid}/examGoals` and
+`users/{uid}/examItemStatus` (which official practice items were opened or
+marked done on the exam page) must be allowed in the published rules — see `firestore.rules`. The
 `entitlements/{uid}` rule is a leftover of the dropped Premium plan; it only
 allows the owner to read and nobody to write, so it is harmless.

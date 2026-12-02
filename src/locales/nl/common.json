@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Weergave",
+        "general": "Algemeen",
+        "own": "Eigen"
+      },
+      "continue": "Verder",
+      "newTab": "opent in een nieuw tabblad",
+      "noTestsYet": "Nog geen toetsen",
+      "createTest": "Toets maken",
+      "progress": "{{done}} van {{total}} klaar",
+      "lastBand": "Laatste band",
+      "lastScore": "Laatste score",
+      "mixed": "Gemengd",
+      "mixedHint": "Je toetsen voor dit examen zonder vaardigheid",
+      "ownIntro": "Je eigen toetsen voor {{exam}}, per vaardigheid.",
+      "notInVariant": "Dit onderdeel zit niet in deze versie van het examen.",
+      "statusUnavailable": "Je voortgang bij deze opdrachten kan nu niet worden opgeslagen.",
+      "recent": {
+        "title": "Recente resultaten",
+        "overall": "Totaal",
+        "seeAll": "Alles bekijken",
+        "showLess": "Minder tonen"
+      },
+      "status": {
+        "notStarted": "Niet begonnen",
+        "opened": "Geopend",
+        "done": "Klaar"
+      },
+      "markDone": "Markeren als klaar",
+      "markNotDone": "Markeren als niet klaar",
+      "enterResult": "Resultaat invoeren",
+      "closeResult": "Sluiten",
+      "kind": {
+        "full": "Volledige toets",
+        "sample": "Voorbeeldopdracht"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Examen",
+        "examNone": "Niet voor een examen",
+        "skill": "Vaardigheid"
+      }
     }
   }
 }

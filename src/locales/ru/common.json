@@ -2010,6 +2010,51 @@
     "tasks_few": "{{count}} задания",
     "tasks_many": "{{count}} заданий",
     "items_few": "{{count}} вопроса",
-    "items_many": "{{count}} вопросов"
+    "items_many": "{{count}} вопросов",
+    "page": {
+      "view": {
+        "label": "Раздел",
+        "general": "Общие",
+        "own": "Свои"
+      },
+      "continue": "Продолжить",
+      "newTab": "откроется в новой вкладке",
+      "noTestsYet": "Тестов пока нет",
+      "createTest": "Создать тест",
+      "progress": "Выполнено {{done}} из {{total}}",
+      "lastBand": "Последний балл",
+      "lastScore": "Последний результат",
+      "mixed": "Смешанные",
+      "mixedHint": "Ваши тесты к этому экзамену без навыка",
+      "ownIntro": "Ваши собственные тесты к {{exam}} по навыкам.",
+      "notInVariant": "Этой части нет в этой версии экзамена.",
+      "statusUnavailable": "Сейчас не удаётся сохранить ваш прогресс по этим заданиям.",
+      "recent": {
+        "title": "Последние результаты",
+        "overall": "Итог",
+        "seeAll": "Показать все",
+        "showLess": "Свернуть"
+      },
+      "status": {
+        "notStarted": "Не начато",
+        "opened": "Открыто",
+        "done": "Выполнено"
+      },
+      "markDone": "Отметить выполненным",
+      "markNotDone": "Снять отметку",
+      "enterResult": "Ввести результат",
+      "closeResult": "Закрыть",
+      "kind": {
+        "full": "Полный тест",
+        "sample": "Пример задания"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Экзамен",
+        "examNone": "Не для экзамена",
+        "skill": "Навык"
+      }
+    }
   }
 }

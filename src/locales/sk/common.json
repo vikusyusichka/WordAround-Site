@@ -1979,6 +1979,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Zobrazenie",
+        "general": "Všeobecné",
+        "own": "Vlastné"
+      },
+      "continue": "Pokračovať",
+      "newTab": "otvorí sa na novej karte",
+      "noTestsYet": "Zatiaľ žiadne testy",
+      "createTest": "Vytvoriť test",
+      "progress": "Hotovo {{done}} z {{total}}",
+      "lastBand": "Posledný band",
+      "lastScore": "Posledný výsledok",
+      "mixed": "Zmiešané",
+      "mixedHint": "Vaše testy k tejto skúške bez zručnosti",
+      "ownIntro": "Vaše vlastné testy k {{exam}} podľa zručností.",
+      "notInVariant": "Táto časť v tejto verzii skúšky nie je.",
+      "statusUnavailable": "Váš postup v týchto úlohách teraz nemožno uložiť.",
+      "recent": {
+        "title": "Nedávne výsledky",
+        "overall": "Celkovo",
+        "seeAll": "Zobraziť všetko",
+        "showLess": "Zobraziť menej"
+      },
+      "status": {
+        "notStarted": "Nezačaté",
+        "opened": "Otvorené",
+        "done": "Hotovo"
+      },
+      "markDone": "Označiť ako hotové",
+      "markNotDone": "Označiť ako nehotové",
+      "enterResult": "Zadať výsledok",
+      "closeResult": "Zavrieť",
+      "kind": {
+        "full": "Celý test",
+        "sample": "Ukážková úloha"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Skúška",
+        "examNone": "Nie pre skúšku",
+        "skill": "Zručnosť"
+      }
     }
   }
 }

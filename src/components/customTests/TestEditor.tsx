@@ -12,6 +12,8 @@ import { LanguagePicker } from '@/components/practice/LanguagePicker';
 import { Icon } from '@/components/primitives/Icon';
 import { useUid } from '@/hooks/useFolders';
 import { AudioUploadError, uploadTestAudio } from '@/lib/customTests/customTestStorage';
+import { EXAMS, findExam } from '@/lib/exams/registry';
+import { isExamSkill, SKILL_ORDER, SKILLS } from '@/lib/exams/skills';
 import {
   MAX_TIME_LIMIT_MINUTES,
   newSection,
@@ -98,6 +100,44 @@ export const TestEditor = ({ initial, isSaving, saveFailed, onSave, onCancel }: 
         <div className="flex flex-col gap-1.5">
           <span className={LABEL}>{t('exams.custom.editor.language')}</span>
           <LanguagePicker value={test.languageId} onChange={(languageId) => patch({ languageId })} />
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="flex flex-col gap-1.5">
+            <span className={LABEL}>{t('exams.custom.editor.exam')}</span>
+            <select
+              value={test.exam ?? ''}
+              onChange={(e) => {
+                const exam = findExam(e.target.value);
+                /* An exam's test is in the exam's language. */
+                patch(exam ? { exam: exam.id, languageId: exam.languageId } : { exam: null, skill: null });
+              }}
+              className={FIELD}
+            >
+              <option value="">{t('exams.custom.editor.examNone')}</option>
+              {EXAMS.map((exam) => (
+                <option key={exam.id} value={exam.id}>
+                  {exam.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          {test.exam && (
+            <label className="flex flex-col gap-1.5">
+              <span className={LABEL}>{t('exams.custom.editor.skill')}</span>
+              <select
+                value={test.skill ?? ''}
+                onChange={(e) => patch({ skill: isExamSkill(e.target.value) ? e.target.value : null })}
+                className={FIELD}
+              >
+                <option value="">{t('exams.page.mixed')}</option>
+                {SKILL_ORDER.map((skill) => (
+                  <option key={skill} value={skill}>
+                    {t(SKILLS[skill].labelKey)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex cursor-pointer items-center gap-2.5">

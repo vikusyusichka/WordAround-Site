@@ -4,6 +4,7 @@
    cards do. */
 
 import type { ExamAttempt } from './examStorage';
+import { SKILLS } from './skills';
 import type { ExamSkill, ExamVariant, SectionSpec } from './types';
 
 export interface ExamAccent {
@@ -23,19 +24,20 @@ const DEFAULT_ACCENT: ExamAccent = {
 
 export const examAccent = (examId: string): ExamAccent => EXAM_ACCENTS[examId] ?? DEFAULT_ACCENT;
 
-/* Same icons and labels the sidebar uses for the four practice modes. */
+/* Same icons and labels the sidebar uses for the four practice modes — read
+   from the one skill config in ./skills. */
 export const SKILL_ICONS: Record<ExamSkill, string> = {
-  reading: 'book',
-  listening: 'headphones',
-  writing: 'pencil.and.scribble',
-  speaking: 'bubble.left.and.bubble.right',
+  reading: SKILLS.reading.icon,
+  listening: SKILLS.listening.icon,
+  writing: SKILLS.writing.icon,
+  speaking: SKILLS.speaking.icon,
 };
 
 export const SKILL_LABEL_KEYS: Record<ExamSkill, string> = {
-  reading: 'nav.reading',
-  listening: 'nav.listening',
-  writing: 'nav.writing',
-  speaking: 'nav.speaking',
+  reading: SKILLS.reading.labelKey,
+  listening: SKILLS.listening.labelKey,
+  writing: SKILLS.writing.labelKey,
+  speaking: SKILLS.speaking.labelKey,
 };
 
 /** Minutes a candidate spends on the whole exam, prep time included. */

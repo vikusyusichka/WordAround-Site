@@ -2115,7 +2115,10 @@
         "plays": "How many times can it be played?",
         "playsUnlimited": "As often as you like",
         "playsOnce": "Once",
-        "playsTwice": "Twice"
+        "playsTwice": "Twice",
+        "exam": "Exam",
+        "examNone": "Not for an exam",
+        "skill": "Skill"
       },
       "problem": {
         "titleRequired": "Give the test a title.",
@@ -2157,6 +2160,44 @@
         "rightAnswer": "Correct answer:",
         "noAnswer": "no answer",
         "again": "Take it again"
+      }
+    },
+    "page": {
+      "view": {
+        "label": "View",
+        "general": "General",
+        "own": "Own"
+      },
+      "continue": "Continue",
+      "newTab": "opens in a new tab",
+      "noTestsYet": "No tests yet",
+      "createTest": "Create a test",
+      "progress": "{{done}} of {{total}} done",
+      "lastBand": "Last band",
+      "lastScore": "Last score",
+      "mixed": "Mixed",
+      "mixedHint": "Your tests for this exam without a skill",
+      "ownIntro": "Your own tests for {{exam}}, by skill.",
+      "notInVariant": "This part is not in this version of the exam.",
+      "statusUnavailable": "Your progress on these items can't be saved right now.",
+      "recent": {
+        "title": "Recent results",
+        "overall": "Overall",
+        "seeAll": "See all",
+        "showLess": "Show less"
+      },
+      "status": {
+        "notStarted": "Not started",
+        "opened": "Opened",
+        "done": "Done"
+      },
+      "markDone": "Mark as done",
+      "markNotDone": "Mark as not done",
+      "enterResult": "Enter result",
+      "closeResult": "Close",
+      "kind": {
+        "full": "Full test",
+        "sample": "Sample task"
       }
     }
   }

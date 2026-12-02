@@ -29,6 +29,7 @@ import {
 } from 'firebase/firestore';
 import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
 
+import { isExamSkill } from '@/lib/exams/skills';
 import { db, storage } from '@/lib/firebase';
 import { millisToTs, tsToMillis } from '@/lib/firestore';
 
@@ -112,6 +113,10 @@ export const testFromFirestore = (data: Record<string, unknown>, id: string): Cu
   sections: arr(data.sections)
     .map(sectionFrom)
     .filter((s): s is CustomSection => s !== null),
+  /* Missing on tests saved before exams had own tests: left undefined so the
+     exam page can tell "older test" from "not for an exam" (null). */
+  ...(typeof data.exam === 'string' && data.exam ? { exam: data.exam } : data.exam === null ? { exam: null } : {}),
+  ...(isExamSkill(data.skill) ? { skill: data.skill } : {}),
   createdAt: tsToMillis(data.createdAt),
   updatedAt: tsToMillis(data.updatedAt),
 });

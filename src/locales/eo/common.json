@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Vido",
+        "general": "Ĝeneralaj",
+        "own": "Propraj"
+      },
+      "continue": "Daŭrigi",
+      "newTab": "malfermiĝas en nova langeto",
+      "noTestsYet": "Ankoraŭ neniuj testoj",
+      "createTest": "Krei teston",
+      "progress": "{{done}} el {{total}} faritaj",
+      "lastBand": "Lasta bendo",
+      "lastScore": "Lasta rezulto",
+      "mixed": "Miksitaj",
+      "mixedHint": "Viaj testoj por ĉi tiu ekzameno sen kapablo",
+      "ownIntro": "Viaj propraj testoj por {{exam}}, laŭ kapablo.",
+      "notInVariant": "Ĉi tiu parto ne estas en ĉi tiu versio de la ekzameno.",
+      "statusUnavailable": "Via progreso en ĉi tiuj taskoj ne povas esti konservita nun.",
+      "recent": {
+        "title": "Lastaj rezultoj",
+        "overall": "Entute",
+        "seeAll": "Vidi ĉiujn",
+        "showLess": "Montri malpli"
+      },
+      "status": {
+        "notStarted": "Ne komencita",
+        "opened": "Malfermita",
+        "done": "Farita"
+      },
+      "markDone": "Marki kiel farita",
+      "markNotDone": "Marki kiel ne farita",
+      "enterResult": "Enigi rezulton",
+      "closeResult": "Fermi",
+      "kind": {
+        "full": "Plena testo",
+        "sample": "Ekzempla tasko"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Ekzameno",
+        "examNone": "Ne por ekzameno",
+        "skill": "Kapablo"
+      }
     }
   }
 }

@@ -1953,6 +1953,51 @@
       "trend": "Resultados globales",
       "unavailable": "Tu historial no está disponible ahora.",
       "officialTest": "Examen de práctica oficial"
+    },
+    "page": {
+      "view": {
+        "label": "Vista",
+        "general": "General",
+        "own": "Propios"
+      },
+      "continue": "Continuar",
+      "newTab": "se abre en una pestaña nueva",
+      "noTestsYet": "Aún no hay tests",
+      "createTest": "Crear un test",
+      "progress": "{{done}} de {{total}} hechos",
+      "lastBand": "Última banda",
+      "lastScore": "Última puntuación",
+      "mixed": "Mixtos",
+      "mixedHint": "Tus tests para este examen sin destreza",
+      "ownIntro": "Tus propios tests para {{exam}}, por destreza.",
+      "notInVariant": "Esta parte no está en esta versión del examen.",
+      "statusUnavailable": "Ahora no se puede guardar tu progreso en estas tareas.",
+      "recent": {
+        "title": "Resultados recientes",
+        "overall": "Global",
+        "seeAll": "Ver todo",
+        "showLess": "Ver menos"
+      },
+      "status": {
+        "notStarted": "Sin empezar",
+        "opened": "Abierto",
+        "done": "Hecho"
+      },
+      "markDone": "Marcar como hecho",
+      "markNotDone": "Marcar como no hecho",
+      "enterResult": "Introducir resultado",
+      "closeResult": "Cerrar",
+      "kind": {
+        "full": "Test completo",
+        "sample": "Tarea de ejemplo"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Examen",
+        "examNone": "No es para un examen",
+        "skill": "Destreza"
+      }
     }
   }
 }

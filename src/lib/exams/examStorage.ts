@@ -3,9 +3,12 @@
    users/{uid}/examAttempts/{id}   a result the learner entered after doing an
                                    official practice test
    users/{uid}/examGoals/{examId}  the learner's target score and exam date
+   users/{uid}/examItemStatus/{id} one official practice item (a test or a
+                                   sample task from the catalog) the learner
+                                   opened or marked done; id = the catalog id
 
-   Both collections are allowed in firestore.rules; if they ever are not,
-   reads and writes fail and the screens say so instead of crashing. */
+   All three collections are allowed in firestore.rules; if they ever are
+   not, reads and writes fail and the screens say so instead of crashing. */
 import { collection, doc, getDoc, getDocs, query, setDoc, where } from 'firebase/firestore';
 
 import { db } from '@/lib/firebase';
@@ -100,4 +103,47 @@ export const fetchGoal = async (uid: string, examId: string): Promise<ExamGoal |
 
 export const saveGoal = async (uid: string, goal: ExamGoal): Promise<void> => {
   await setDoc(goalDoc(uid, goal.examId), { ...goal, userId: uid, updatedAt: millisToTs(Date.now()) });
+};
+
+/* ── Official item status ───────────────────────────────────────────────── */
+
+export type ItemStatus = 'opened' | 'done';
+
+export interface ExamItemStatus {
+  examId: string;
+  /** The official catalog id (OfficialTest.id). */
+  itemId: string;
+  status: ItemStatus;
+  updatedAt: number;
+}
+
+/** catalog id → status; an item missing from the map is not started. */
+export type ItemStatusMap = Record<string, ItemStatus>;
+
+/** Catalog ids are slugs, but a "/" would split the document path. */
+export const itemStatusDocId = (itemId: string): string => itemId.replace(/\//g, '_');
+
+const itemStatusCollection = (uid: string) => collection(db, 'users', uid, 'examItemStatus');
+
+/** Opening an item never takes it back from Done. */
+export const statusAfterOpen = (current: ItemStatus | undefined): ItemStatus =>
+  current === 'done' ? 'done' : 'opened';
+
+export const fetchItemStatuses = async (uid: string, examId: string): Promise<ItemStatusMap> => {
+  const snapshot = await getDocs(query(itemStatusCollection(uid), where('examId', '==', examId)));
+  const out: ItemStatusMap = {};
+  for (const d of snapshot.docs) {
+    const data = d.data();
+    const itemId = typeof data.itemId === 'string' ? data.itemId : d.id;
+    if (data.status === 'opened' || data.status === 'done') out[itemId] = data.status;
+  }
+  return out;
+};
+
+export const saveItemStatus = async (uid: string, item: ExamItemStatus): Promise<void> => {
+  await setDoc(doc(itemStatusCollection(uid), itemStatusDocId(item.itemId)), {
+    ...item,
+    userId: uid,
+    updatedAt: millisToTs(item.updatedAt),
+  });
 };

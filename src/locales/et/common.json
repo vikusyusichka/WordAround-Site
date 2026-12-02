@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Vaade",
+        "general": "Üldine",
+        "own": "Omad"
+      },
+      "continue": "Jätka",
+      "newTab": "avaneb uuel vahelehel",
+      "noTestsYet": "Teste veel pole",
+      "createTest": "Loo test",
+      "progress": "{{done}}/{{total}} tehtud",
+      "lastBand": "Viimane band",
+      "lastScore": "Viimane tulemus",
+      "mixed": "Segatud",
+      "mixedHint": "Sinu selle eksami testid ilma oskuseta",
+      "ownIntro": "Sinu oma testid eksamiks {{exam}} oskuste kaupa.",
+      "notInVariant": "Seda osa selles eksami versioonis ei ole.",
+      "statusUnavailable": "Sinu edenemist nendes ülesannetes ei saa praegu salvestada.",
+      "recent": {
+        "title": "Viimased tulemused",
+        "overall": "Kokku",
+        "seeAll": "Näita kõiki",
+        "showLess": "Näita vähem"
+      },
+      "status": {
+        "notStarted": "Alustamata",
+        "opened": "Avatud",
+        "done": "Tehtud"
+      },
+      "markDone": "Märgi tehtuks",
+      "markNotDone": "Märgi tegemata",
+      "enterResult": "Sisesta tulemus",
+      "closeResult": "Sulge",
+      "kind": {
+        "full": "Täistest",
+        "sample": "Näidisülesanne"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Eksam",
+        "examNone": "Mitte eksamiks",
+        "skill": "Oskus"
+      }
     }
   }
 }

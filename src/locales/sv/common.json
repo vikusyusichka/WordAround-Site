@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Vy",
+        "general": "Allmänt",
+        "own": "Egna"
+      },
+      "continue": "Fortsätt",
+      "newTab": "öppnas i en ny flik",
+      "noTestsYet": "Inga test än",
+      "createTest": "Skapa ett test",
+      "progress": "{{done}} av {{total}} klara",
+      "lastBand": "Senaste band",
+      "lastScore": "Senaste resultat",
+      "mixed": "Blandat",
+      "mixedHint": "Dina test för detta prov utan färdighet",
+      "ownIntro": "Dina egna test för {{exam}}, per färdighet.",
+      "notInVariant": "Den här delen finns inte i den här versionen av provet.",
+      "statusUnavailable": "Dina framsteg på de här uppgifterna kan inte sparas just nu.",
+      "recent": {
+        "title": "Senaste resultat",
+        "overall": "Totalt",
+        "seeAll": "Visa alla",
+        "showLess": "Visa färre"
+      },
+      "status": {
+        "notStarted": "Inte påbörjad",
+        "opened": "Öppnad",
+        "done": "Klar"
+      },
+      "markDone": "Markera som klar",
+      "markNotDone": "Markera som inte klar",
+      "enterResult": "Ange resultat",
+      "closeResult": "Stäng",
+      "kind": {
+        "full": "Fullständigt test",
+        "sample": "Exempeluppgift"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Prov",
+        "examNone": "Inte för ett prov",
+        "skill": "Färdighet"
+      }
     }
   }
 }

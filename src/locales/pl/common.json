@@ -2196,7 +2196,10 @@
         "plays": "Ile razy można odtworzyć?",
         "playsUnlimited": "Dowolnie wiele",
         "playsOnce": "Raz",
-        "playsTwice": "Dwa razy"
+        "playsTwice": "Dwa razy",
+        "exam": "Egzamin",
+        "examNone": "Nie do egzaminu",
+        "skill": "Umiejętność"
       },
       "problem": {
         "titleRequired": "Nadaj testowi tytuł.",
@@ -2242,6 +2245,44 @@
         "rightAnswer": "Poprawna odpowiedź:",
         "noAnswer": "brak odpowiedzi",
         "again": "Rozwiąż ponownie"
+      }
+    },
+    "page": {
+      "view": {
+        "label": "Widok",
+        "general": "Ogólne",
+        "own": "Własne"
+      },
+      "continue": "Kontynuuj",
+      "newTab": "otwiera się w nowej karcie",
+      "noTestsYet": "Brak testów",
+      "createTest": "Utwórz test",
+      "progress": "Ukończono {{done}} z {{total}}",
+      "lastBand": "Ostatni band",
+      "lastScore": "Ostatni wynik",
+      "mixed": "Mieszane",
+      "mixedHint": "Twoje testy do tego egzaminu bez umiejętności",
+      "ownIntro": "Twoje własne testy do {{exam}}, według umiejętności.",
+      "notInVariant": "Tej części nie ma w tej wersji egzaminu.",
+      "statusUnavailable": "Nie można teraz zapisać postępów w tych zadaniach.",
+      "recent": {
+        "title": "Ostatnie wyniki",
+        "overall": "Ogółem",
+        "seeAll": "Pokaż wszystkie",
+        "showLess": "Pokaż mniej"
+      },
+      "status": {
+        "notStarted": "Nie rozpoczęto",
+        "opened": "Otwarte",
+        "done": "Ukończone"
+      },
+      "markDone": "Oznacz jako ukończone",
+      "markNotDone": "Oznacz jako nieukończone",
+      "enterResult": "Wpisz wynik",
+      "closeResult": "Zamknij",
+      "kind": {
+        "full": "Pełny test",
+        "sample": "Przykładowe zadanie"
       }
     }
   }

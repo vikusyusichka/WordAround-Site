@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Näkymä",
+        "general": "Yleiset",
+        "own": "Omat"
+      },
+      "continue": "Jatka",
+      "newTab": "avautuu uuteen välilehteen",
+      "noTestsYet": "Ei vielä testejä",
+      "createTest": "Luo testi",
+      "progress": "{{done}}/{{total}} tehty",
+      "lastBand": "Viimeisin band",
+      "lastScore": "Viimeisin tulos",
+      "mixed": "Sekalaiset",
+      "mixedHint": "Tämän kokeen testisi ilman taitoa",
+      "ownIntro": "Omat testisi kokeeseen {{exam}} taidoittain.",
+      "notInVariant": "Tätä osaa ei ole tässä koeversiossa.",
+      "statusUnavailable": "Edistymistäsi näissä tehtävissä ei voi nyt tallentaa.",
+      "recent": {
+        "title": "Viimeisimmät tulokset",
+        "overall": "Kokonais",
+        "seeAll": "Näytä kaikki",
+        "showLess": "Näytä vähemmän"
+      },
+      "status": {
+        "notStarted": "Ei aloitettu",
+        "opened": "Avattu",
+        "done": "Tehty"
+      },
+      "markDone": "Merkitse tehdyksi",
+      "markNotDone": "Merkitse tekemättömäksi",
+      "enterResult": "Syötä tulos",
+      "closeResult": "Sulje",
+      "kind": {
+        "full": "Koko testi",
+        "sample": "Esimerkkitehtävä"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Koe",
+        "examNone": "Ei kokeeseen",
+        "skill": "Taito"
+      }
     }
   }
 }

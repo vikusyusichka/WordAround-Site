@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Προβολή",
+        "general": "Γενικά",
+        "own": "Δικά μου"
+      },
+      "continue": "Συνέχεια",
+      "newTab": "ανοίγει σε νέα καρτέλα",
+      "noTestsYet": "Δεν υπάρχουν τεστ ακόμη",
+      "createTest": "Δημιουργία τεστ",
+      "progress": "{{done}} από {{total}} ολοκληρώθηκαν",
+      "lastBand": "Τελευταίο band",
+      "lastScore": "Τελευταία βαθμολογία",
+      "mixed": "Μικτά",
+      "mixedHint": "Τα τεστ σας για αυτή την εξέταση χωρίς δεξιότητα",
+      "ownIntro": "Τα δικά σας τεστ για {{exam}}, ανά δεξιότητα.",
+      "notInVariant": "Αυτό το μέρος δεν υπάρχει σε αυτή την έκδοση της εξέτασης.",
+      "statusUnavailable": "Η πρόοδός σας σε αυτές τις εργασίες δεν μπορεί να αποθηκευτεί τώρα.",
+      "recent": {
+        "title": "Πρόσφατα αποτελέσματα",
+        "overall": "Συνολικά",
+        "seeAll": "Δείτε όλα",
+        "showLess": "Λιγότερα"
+      },
+      "status": {
+        "notStarted": "Δεν ξεκίνησε",
+        "opened": "Άνοιξε",
+        "done": "Ολοκληρώθηκε"
+      },
+      "markDone": "Σήμανση ως ολοκληρωμένο",
+      "markNotDone": "Σήμανση ως μη ολοκληρωμένο",
+      "enterResult": "Καταχώριση αποτελέσματος",
+      "closeResult": "Κλείσιμο",
+      "kind": {
+        "full": "Πλήρες τεστ",
+        "sample": "Δείγμα εργασίας"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Εξέταση",
+        "examNone": "Όχι για εξέταση",
+        "skill": "Δεξιότητα"
+      }
     }
   }
 }

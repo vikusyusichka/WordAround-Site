@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Vista",
+        "general": "General",
+        "own": "Propis"
+      },
+      "continue": "Continua",
+      "newTab": "s'obre en una pestanya nova",
+      "noTestsYet": "Encara no hi ha tests",
+      "createTest": "Crea un test",
+      "progress": "{{done}} de {{total}} fets",
+      "lastBand": "Última banda",
+      "lastScore": "Última puntuació",
+      "mixed": "Mixtos",
+      "mixedHint": "Els teus tests per a aquest examen sense destresa",
+      "ownIntro": "Els teus tests propis per a {{exam}}, per destresa.",
+      "notInVariant": "Aquesta part no és en aquesta versió de l'examen.",
+      "statusUnavailable": "Ara no es pot desar el teu progrés en aquestes tasques.",
+      "recent": {
+        "title": "Resultats recents",
+        "overall": "Global",
+        "seeAll": "Mostra-ho tot",
+        "showLess": "Mostra'n menys"
+      },
+      "status": {
+        "notStarted": "Sense començar",
+        "opened": "Obert",
+        "done": "Fet"
+      },
+      "markDone": "Marca com a fet",
+      "markNotDone": "Marca com a no fet",
+      "enterResult": "Introdueix el resultat",
+      "closeResult": "Tanca",
+      "kind": {
+        "full": "Test complet",
+        "sample": "Tasca d'exemple"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Examen",
+        "examNone": "No és per a un examen",
+        "skill": "Destresa"
+      }
     }
   }
 }

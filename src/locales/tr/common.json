@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Görünüm",
+        "general": "Genel",
+        "own": "Kendi"
+      },
+      "continue": "Devam et",
+      "newTab": "yeni sekmede açılır",
+      "noTestsYet": "Henüz test yok",
+      "createTest": "Test oluştur",
+      "progress": "{{total}} içinden {{done}} tamamlandı",
+      "lastBand": "Son band",
+      "lastScore": "Son puan",
+      "mixed": "Karışık",
+      "mixedHint": "Bu sınav için beceri seçilmemiş testlerin",
+      "ownIntro": "{{exam}} için kendi testlerin, beceriye göre.",
+      "notInVariant": "Bu bölüm sınavın bu sürümünde yok.",
+      "statusUnavailable": "Bu görevlerdeki ilerlemen şu anda kaydedilemiyor.",
+      "recent": {
+        "title": "Son sonuçlar",
+        "overall": "Genel",
+        "seeAll": "Tümünü gör",
+        "showLess": "Daha az göster"
+      },
+      "status": {
+        "notStarted": "Başlanmadı",
+        "opened": "Açıldı",
+        "done": "Tamamlandı"
+      },
+      "markDone": "Tamamlandı olarak işaretle",
+      "markNotDone": "Tamamlanmadı olarak işaretle",
+      "enterResult": "Sonuç gir",
+      "closeResult": "Kapat",
+      "kind": {
+        "full": "Tam test",
+        "sample": "Örnek görev"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Sınav",
+        "examNone": "Sınav için değil",
+        "skill": "Beceri"
+      }
     }
   }
 }

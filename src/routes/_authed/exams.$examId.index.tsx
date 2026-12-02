@@ -1,35 +1,55 @@
-/* One exam — /exams/$examId?variant=…. The official practice tests (found
-   on the exam owner's site, opened there), a form to enter what you scored
-   on one, your goal and history, and the exam's format. The variant (IELTS
-   Academic / General, a DELE level) lives in the URL so a reload or a shared
-   link lands on the same one. */
+/* One exam — /exams/$examId?variant=…&view=general|own.
+
+   General: a tile per skill (format, how many official practice items are
+   done, last band, Continue → /exams/$examId/$skill), the newest results,
+   then the score entry form, goal and progress.
+   Own: the same tiles over the learner's own tests for this exam (tests
+   with no skill under "Mixed"), their newest attempts, and the goal.
+
+   Variant and view live in the URL, so a reload or a shared link lands on
+   the same page. */
 import { createFileRoute, notFound, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
+import { ExamPageHeader } from '@/components/exams/ExamPageHeader';
 import { ExamGoalCard, ExamHistoryCard } from '@/components/exams/ExamProgress';
-import { OfficialTests } from '@/components/exams/OfficialTests';
+import { OwnTestList } from '@/components/exams/OwnTestList';
+import { RecentResults } from '@/components/exams/RecentResults';
 import { ScoreEntryCard } from '@/components/exams/ScoreEntryCard';
-import { OptionPillGroup } from '@/components/practice/OptionPill';
+import { SkillTile } from '@/components/exams/SkillTile';
+import { SECTION_TITLE } from '@/components/exams/ui';
 import { Icon } from '@/components/primitives/Icon';
-import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
-import { PageHeader } from '@/components/shell/PageHeader';
-import { tint } from '@/lib/colorMix';
+import { useMyAttempts, useMyTests } from '@/hooks/useCustomTests';
+import { useExamAttempts, useItemStatuses } from '@/hooks/useExams';
+import { examAccent } from '@/lib/exams/display';
 import {
-  examAccent,
-  SKILL_ICONS,
-  SKILL_LABEL_KEYS,
-  sectionPlays,
-  splitMinutes,
-  variantMinutes,
-} from '@/lib/exams/display';
+  latestAttemptByTest,
+  latestOwnScore,
+  latestSkillScore,
+  officialItemsForSkill,
+  officialProgress,
+  officialResults,
+  ownProgress,
+  ownResults,
+  ownTestsForExam,
+  ownTestsForSkill,
+  parseView,
+  type ExamView,
+} from '@/lib/exams/overview';
 import { findExam } from '@/lib/exams/registry';
-import { objectiveItemCount } from '@/lib/exams/scoring';
-import type { ExamVariant, SectionSpec, TaskSpec } from '@/lib/exams/types';
+import { accentThemeVars, variantSkills } from '@/lib/exams/skills';
+import type { ExamSkill, ExamSpec, ExamVariant } from '@/lib/exams/types';
+
+interface ExamSearch {
+  variant?: string;
+  view?: ExamView;
+}
 
 export const Route = createFileRoute('/_authed/exams/$examId/')({
-  validateSearch: (search: Record<string, unknown>): { variant?: string } => ({
+  validateSearch: (search: Record<string, unknown>): ExamSearch => ({
     variant: typeof search.variant === 'string' ? search.variant : undefined,
+    view: parseView(search.view),
   }),
   beforeLoad: ({ params }) => {
     if (!findExam(params.examId)) throw notFound();
@@ -44,74 +64,45 @@ function ExamPage() {
   const search = Route.useSearch();
   const exam = findExam(examId)!;
   const variant = exam.variants.find((v) => v.id === search.variant) ?? exam.variants[0];
-  const { accent } = examAccent(exam.id);
+  const view: ExamView = search.view ?? 'general';
 
-  const duration = (total: number) => {
-    const { hours, minutes } = splitMinutes(total);
-    if (hours === 0) return t('exams.duration.minutes', { m: minutes });
-    return minutes === 0
-      ? t('exams.duration.hoursOnly', { h: hours })
-      : t('exams.duration.hours', { h: hours, m: minutes });
-  };
+  /* Only non-default values go in the URL. */
+  const searchFor = (variantId: string, nextView: ExamView): ExamSearch => ({
+    ...(variantId !== exam.variants[0].id ? { variant: variantId } : {}),
+    ...(nextView === 'own' ? { view: 'own' as const } : {}),
+  });
 
   return (
     <ContentContainer fluid>
-      <BackLink
-        label={t('exams.back')}
-        onClick={() => void navigate({ to: '/exams' })}
-        className="mb-4"
-      />
-      <PageHeader title={exam.name} subtitle={exam.fullName} />
-
       <div className="flex flex-col gap-8">
-        {exam.variants.length > 1 && (
-          <OptionPillGroup
-            options={exam.variants.map((v) => ({ id: v.id, label: v.title }))}
-            value={variant.id}
-            accent={accent}
-            onChange={(id) =>
-              void navigate({ to: '/exams/$examId', params: { examId }, search: { variant: id }, replace: true })
-            }
-          />
+        <ExamPageHeader
+          exam={exam}
+          variant={variant}
+          view={view}
+          title={exam.name}
+          subtitle={exam.fullName}
+          backLabel={t('exams.back')}
+          onBack={() => void navigate({ to: '/exams' })}
+          onVariant={(id) =>
+            void navigate({ to: '/exams/$examId', params: { examId }, search: searchFor(id, view), replace: true })
+          }
+          onView={(next) =>
+            void navigate({ to: '/exams/$examId', params: { examId }, search: searchFor(variant.id, next), replace: true })
+          }
+        />
+
+        {view === 'own' ? (
+          <OwnView exam={exam} variant={variant} search={searchFor(variant.id, 'own')} />
+        ) : (
+          <GeneralView exam={exam} variant={variant} search={searchFor(variant.id, 'general')} />
         )}
-
-        <div className="grid gap-3 sm:grid-cols-3">
-          <SummaryTile icon="clock.fill" accent={accent} label={t('exams.totalTime')} value={duration(variantMinutes(variant))} />
-          <SummaryTile
-            icon="list.bullet"
-            accent={accent}
-            label={t('exams.sectionsCount')}
-            value={String(variant.sections.length)}
-          />
-          <SummaryTile icon="trophy.fill" accent={accent} label={t('exams.scoring')} value={scoringLabel(variant, t)} />
-        </div>
-
-        <OfficialTests exam={exam} variant={variant} accent={accent} />
-
-        <ScoreEntryCard key={variant.id} exam={exam} variant={variant} />
-
-        <div className="grid gap-4 lg:grid-cols-2">
-          <ExamGoalCard exam={exam} variant={variant} />
-          <ExamHistoryCard exam={exam} variant={variant} />
-        </div>
-
-        <section className="flex flex-col gap-4">
-          <h2 className="text-[21px] font-bold text-(--color-primary-blue-dark) lg:text-[26px]">
-            {t('exams.format')}
-          </h2>
-          <div className="grid gap-4 lg:grid-cols-2">
-            {variant.sections.map((section) => (
-              <SectionCard key={section.id} section={section} accent={accent} duration={duration} />
-            ))}
-          </div>
-        </section>
 
         <p className="text-[13px] font-medium leading-relaxed text-(--color-muted-text)">
           {t('exams.disclaimer', { owner: exam.owner })}{' '}
           <a
             href={exam.officialUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="font-bold text-(--color-primary-blue) underline-offset-2 hover:underline"
           >
             {t('exams.officialSite')}
@@ -122,103 +113,139 @@ function ExamPage() {
   );
 }
 
-type T = ReturnType<typeof useTranslation>['t'];
+interface ViewProps {
+  exam: ExamSpec;
+  variant: ExamVariant;
+  search: ExamSearch;
+}
 
-const scoringLabel = (variant: ExamVariant, t: T): string => {
-  const { overall } = variant;
-  if (overall.kind === 'bandMean') return t('exams.scoreBand', { max: overall.max });
-  return t('exams.scorePass', {
-    total: overall.passTotal,
-    max: overall.max,
-    group: overall.groups[0]?.passMin ?? 0,
-  });
-};
+const TILE_GRID = 'grid gap-4 sm:grid-cols-2 lg:gap-5';
 
-const SummaryTile = ({ icon, accent, label, value }: { icon: string; accent: string; label: string; value: string }) => (
-  <div className="flex items-center gap-3 rounded-(--radius-mode-card) border border-(--color-surface-border) bg-(--color-surface-card) p-4 shadow-[0_4px_10px_var(--shadow-color-fc)]">
-    <div className="grid size-10 shrink-0 place-items-center rounded-full" style={{ background: tint(accent, 12.2) }}>
-      <Icon name={icon} className="size-5" style={{ color: accent }} />
-    </div>
-    <div className="flex min-w-0 flex-col">
-      <span className="text-[13px] font-semibold text-(--color-muted-text)">{label}</span>
-      <span className="text-[15px] font-bold text-(--color-primary-blue-dark)">{value}</span>
-    </div>
-  </div>
-);
-
-const SectionCard = ({
-  section,
-  accent,
-  duration,
-}: {
-  section: SectionSpec;
-  accent: string;
-  duration: (minutes: number) => string;
-}) => {
+function GeneralView({ exam, variant, search }: ViewProps) {
   const { t } = useTranslation();
-  /* DELE names its sections in Spanish, so the skill underneath helps; for
-     IELTS it would just repeat the title. */
-  const skillLabel = t(SKILL_LABEL_KEYS[section.skill]);
-  const items = objectiveItemCount(section);
-  const plays = sectionPlays(section);
-  const facts = [
-    duration(section.minutes),
-    section.prepMinutes ? t('exams.prep', { m: section.prepMinutes }) : null,
-    t('exams.tasks', { count: section.tasks.length }),
-    items > 0 ? t('exams.items', { count: items }) : t('exams.rubricMarked'),
-    plays === 1 ? t('exams.playsOnce') : plays === 2 ? t('exams.playsTwice') : null,
-  ].filter((fact): fact is string => fact !== null);
+  const navigate = useNavigate();
+  const attempts = useExamAttempts(exam.id);
+  const statuses = useItemStatuses(exam.id);
+  const mine = attempts.data ?? [];
+  const { accent } = examAccent(exam.id);
 
   return (
-    <article className="flex flex-col gap-4 rounded-(--radius-mode-card) border border-(--color-surface-border) bg-(--color-surface-card) p-5 shadow-[0_4px_10px_var(--shadow-color-fc)]">
-      <header className="flex items-center gap-3">
-        <div className="grid size-11 shrink-0 place-items-center rounded-full" style={{ background: tint(accent, 12.2) }}>
-          <Icon name={SKILL_ICONS[section.skill]} className="size-5" style={{ color: accent }} />
-        </div>
-        <div className="flex min-w-0 flex-col gap-0.5">
-          <h3 className="text-[17px] font-bold text-(--color-primary-blue-dark)">{section.title}</h3>
-          {skillLabel !== section.title && (
-            <span className="text-[13px] font-semibold text-(--color-muted-text)">{skillLabel}</span>
-          )}
-        </div>
-      </header>
-
-      <div className="flex flex-wrap gap-2">
-        {facts.map((fact) => (
-          <span
-            key={fact}
-            className="rounded-full px-3 py-1 text-[12px] font-bold"
-            style={{ background: tint(accent, 10), color: accent }}
-          >
-            {fact}
-          </span>
+    <>
+      <div className={TILE_GRID}>
+        {variantSkills(variant).map((skill) => (
+          <SkillTile
+            key={skill}
+            skill={skill}
+            variant={variant}
+            progress={officialProgress(officialItemsForSkill(exam.id, variant.id, skill), statuses.data)}
+            last={latestSkillScore(mine, variant, skill)}
+            lastLabel={t('exams.page.lastBand')}
+            onContinue={() =>
+              void navigate({ to: '/exams/$examId/$skill', params: { examId: exam.id, skill }, search })
+            }
+          />
         ))}
       </div>
 
-      <ol className="flex flex-col gap-3">
-        {section.tasks.map((task) => (
-          <li key={task.id} className="flex flex-col gap-0.5 border-t border-(--color-surface-border) pt-3">
-            <span className="text-[14px] font-bold text-(--color-primary-blue-dark)">{task.title}</span>
-            <span className="text-[13px] font-medium leading-snug text-(--color-text-secondary)">
-              {task.description}
-            </span>
-            <TaskMeta task={task} />
-          </li>
-        ))}
-      </ol>
-    </article>
-  );
-};
+      <RecentResults
+        entries={officialResults(mine, variant)}
+        accent={accent}
+        noSkillLabel={t('exams.page.recent.overall')}
+        untitled={t('exams.history.officialTest')}
+        emptyText={t('exams.history.empty')}
+        isError={attempts.isError}
+      />
 
-const TaskMeta = ({ task }: { task: TaskSpec }) => {
+      <ScoreEntryCard key={variant.id} exam={exam} variant={variant} />
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <ExamGoalCard exam={exam} variant={variant} />
+        <ExamHistoryCard exam={exam} variant={variant} />
+      </div>
+    </>
+  );
+}
+
+function OwnView({ exam, variant, search }: ViewProps) {
   const { t } = useTranslation();
-  const text =
-    task.kind === 'objective'
-      ? t('exams.items', { count: task.items })
-      : task.kind === 'writing'
-        ? task.words.max
-          ? t('exams.wordsRange', { min: task.words.min, max: task.words.max })
-          : t('exams.wordsMin', { min: task.words.min })
-        : t('exams.speakFor', { m: Math.round(task.speakSeconds / 60) });
-  return <span className="text-[12px] font-semibold text-(--color-muted-text)">{text}</span>;
-};
+  const navigate = useNavigate();
+  const tests = useMyTests();
+  const attempts = useMyAttempts();
+  const { accent } = examAccent(exam.id);
+  const examTests = ownTestsForExam(tests.data ?? [], exam);
+  const latest = latestAttemptByTest(attempts.data ?? []);
+  const mixed = ownTestsForSkill(examTests, null);
+
+  const create = (skill?: ExamSkill) =>
+    void navigate({ to: '/exams/custom/new', search: { exam: exam.id, ...(skill ? { skill } : {}) } });
+
+  if (tests.isPending) {
+    return <p className="text-[15px] font-medium text-(--color-muted-text)">{t('exams.custom.loading')}</p>;
+  }
+  if (tests.isError) {
+    return (
+      <p role="alert" className="text-[15px] font-semibold text-(--color-cs-red)">
+        {t('exams.custom.unavailable')}
+      </p>
+    );
+  }
+
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-[14px] font-medium text-(--color-muted-text)">
+          {t('exams.page.ownIntro', { exam: exam.name })}
+        </p>
+        <button
+          type="button"
+          onClick={() => create()}
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-(--color-surface-border) bg-(--color-surface-card) px-5 text-[14px] font-bold text-(--color-primary-blue-dark) transition-colors hover:bg-(--color-hover-wash) focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
+        >
+          <Icon name="plus" className="size-4" />
+          {t('exams.page.createTest')}
+        </button>
+      </div>
+
+      <div className={TILE_GRID}>
+        {variantSkills(variant).map((skill) => {
+          const forSkill = ownTestsForSkill(examTests, skill);
+          return (
+            <SkillTile
+              key={skill}
+              skill={skill}
+              variant={variant}
+              progress={ownProgress(forSkill, latest)}
+              last={latestOwnScore(forSkill, latest)}
+              lastLabel={t('exams.page.lastScore')}
+              empty={forSkill.length === 0 ? { onCreate: () => create(skill) } : undefined}
+              onContinue={() =>
+                void navigate({ to: '/exams/$examId/$skill', params: { examId: exam.id, skill }, search })
+              }
+            />
+          );
+        })}
+      </div>
+
+      {mixed.length > 0 && (
+        <section className="flex flex-col gap-3" style={accentThemeVars(accent, accent)}>
+          <div className="flex flex-col gap-0.5">
+            <h2 className={SECTION_TITLE}>{t('exams.page.mixed')}</h2>
+            <p className="text-[13px] font-medium text-(--color-muted-text)">{t('exams.page.mixedHint')}</p>
+          </div>
+          <OwnTestList tests={mixed} latest={latest} />
+        </section>
+      )}
+
+      <RecentResults
+        entries={ownResults(attempts.data ?? [], examTests)}
+        accent={accent}
+        noSkillLabel={t('exams.page.mixed')}
+        untitled={t('exams.custom.anonymous')}
+        emptyText={t('exams.custom.historyEmpty')}
+        isError={attempts.isError}
+      />
+
+      <ExamGoalCard exam={exam} variant={variant} />
+    </>
+  );
+}

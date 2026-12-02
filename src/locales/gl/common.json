@@ -1953,6 +1953,51 @@
       "trend": "Overall results",
       "unavailable": "Your history isn't available right now.",
       "officialTest": "Official practice test"
+    },
+    "page": {
+      "view": {
+        "label": "Vista",
+        "general": "Xeral",
+        "own": "Propios"
+      },
+      "continue": "Continuar",
+      "newTab": "ábrese nunha lapela nova",
+      "noTestsYet": "Aínda non hai tests",
+      "createTest": "Crear un test",
+      "progress": "{{done}} de {{total}} feitos",
+      "lastBand": "Última banda",
+      "lastScore": "Última puntuación",
+      "mixed": "Mixtos",
+      "mixedHint": "Os teus tests para este exame sen destreza",
+      "ownIntro": "Os teus tests propios para {{exam}}, por destreza.",
+      "notInVariant": "Esta parte non está nesta versión do exame.",
+      "statusUnavailable": "Agora non se pode gardar o teu progreso nestas tarefas.",
+      "recent": {
+        "title": "Resultados recentes",
+        "overall": "Global",
+        "seeAll": "Ver todo",
+        "showLess": "Ver menos"
+      },
+      "status": {
+        "notStarted": "Sen comezar",
+        "opened": "Aberto",
+        "done": "Feito"
+      },
+      "markDone": "Marcar como feito",
+      "markNotDone": "Marcar como non feito",
+      "enterResult": "Introducir resultado",
+      "closeResult": "Pechar",
+      "kind": {
+        "full": "Test completo",
+        "sample": "Tarefa de exemplo"
+      }
+    },
+    "custom": {
+      "editor": {
+        "exam": "Exame",
+        "examNone": "Non é para un exame",
+        "skill": "Destreza"
+      }
     }
   }
 }
