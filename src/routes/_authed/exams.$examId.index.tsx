@@ -76,16 +76,11 @@ function ExamPage() {
     <ContentContainer fluid>
       <div className="flex flex-col gap-8">
         <ExamPageHeader
-          exam={exam}
-          variant={variant}
           view={view}
           title={exam.name}
           subtitle={exam.fullName}
           backLabel={t('exams.back')}
           onBack={() => void navigate({ to: '/exams' })}
-          onVariant={(id) =>
-            void navigate({ to: '/exams/$examId', params: { examId }, search: searchFor(id, view), replace: true })
-          }
           onView={(next) =>
             void navigate({ to: '/exams/$examId', params: { examId }, search: searchFor(variant.id, next), replace: true })
           }

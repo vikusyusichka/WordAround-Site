@@ -80,22 +80,12 @@ function SkillPage() {
     <ContentContainer fluid>
       <div className="flex flex-col gap-8" style={skillThemeVars(skill)}>
         <ExamPageHeader
-          exam={exam}
-          variant={variant}
           view={view}
           title={t(SKILLS[skill].labelKey)}
           subtitle={subtitle}
           backLabel={exam.name}
           onBack={() =>
             void navigate({ to: '/exams/$examId', params: { examId: exam.id }, search: searchFor(variant.id, view) })
-          }
-          onVariant={(id) =>
-            void navigate({
-              to: '/exams/$examId/$skill',
-              params: { examId: exam.id, skill },
-              search: searchFor(id, view),
-              replace: true,
-            })
           }
           onView={(next) =>
             void navigate({
