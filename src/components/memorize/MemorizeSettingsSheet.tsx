@@ -2,13 +2,14 @@
    to ask, whether mastered cards come along, and sound. Changing what is asked
    starts the session over (the dialog says so before saving); sound alone
    applies in place. */
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X } from '@phosphor-icons/react';
 
 import { changesSession } from '@/hooks/useMemorize';
 import type { MemorizeSettings } from '@/lib/memorizeSession';
 import type { SetTheme } from '@/lib/setColors';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface MemorizeSettingsSheetProps {
   settings: MemorizeSettings;
@@ -30,13 +31,7 @@ export const MemorizeSettingsSheet = ({
   const [draft, setDraft] = useState(settings);
   const restarts = hasProgress && changesSession(settings, draft);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  useEscapeKey(true, onClose, 'document');
 
   const pill = (active: boolean, label: string, onClick: () => void) => (
     <button

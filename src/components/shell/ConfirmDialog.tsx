@@ -5,6 +5,8 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useEscapeKey } from '@/hooks/useEscapeKey';
+
 interface ConfirmDialogProps {
   title: string;
   body?: string;
@@ -33,12 +35,8 @@ export const ConfirmDialog = ({
      not delete anything. */
   useEffect(() => {
     cancelRef.current?.focus();
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onCancel();
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [onCancel]);
+  }, []);
+  useEscapeKey(true, onCancel, 'document');
 
   return (
     <div

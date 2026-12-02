@@ -2,7 +2,6 @@
    fires the callback (which resets the round in the reducer) and closes.
    Built on the CardEditDialog / SetSelectionModal pattern. Web port of
    WriteWordsSettingsSheet. */
-import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
@@ -14,6 +13,7 @@ import {
   type WriteWordsDifficulty,
   type WriteWordsTrainingMode,
 } from '@/lib/writingTypes';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface WriteWordsSettingsSheetProps {
   open: boolean;
@@ -39,14 +39,7 @@ export const WriteWordsSettingsSheet = ({
 }: WriteWordsSettingsSheetProps) => {
   const { t } = useTranslation();
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  useEscapeKey(open, onClose);
 
   return (
     <AnimatePresence>

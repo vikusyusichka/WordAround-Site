@@ -3,7 +3,6 @@
    dialog: AnimatePresence + backdrop, click-outside/Esc closes. Filters out
    sets with 0 cards (mirrors WritingSetSelectionViewModel). Modelled on
    CardEditDialog.tsx (src/components/study/CardEditDialog.tsx). */
-import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,6 +11,7 @@ import { Icon } from '@/components/primitives/Icon';
 import { useSetsQuery } from '@/hooks/useSets';
 import type { FlashcardSet } from '@/lib/models';
 import { mapSetToPreview } from '@/lib/setPreview';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface SetSelectionModalProps {
   open: boolean;
@@ -23,15 +23,7 @@ export const SetSelectionModal = ({ open, onClose, onSelect }: SetSelectionModal
   const { t } = useTranslation();
   const { data: sets, isLoading } = useSetsQuery();
 
-  /* Esc to close, matches native dialog behavior. */
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  useEscapeKey(open, onClose);
 
   const eligibleSets = (sets ?? []).filter((s) => s.cards.length > 0);
 

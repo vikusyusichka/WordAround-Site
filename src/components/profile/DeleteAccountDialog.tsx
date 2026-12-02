@@ -17,6 +17,7 @@ import {
 } from '@/lib/accountDeletionService';
 import { usePreferences } from '@/stores/preferencesStore';
 import { useSessionStore } from '@/stores/sessionStore';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 export const DELETE_CONFIRMATION_WORD = 'DELETE';
 
@@ -37,14 +38,7 @@ export const DeleteAccountDialog = ({ open, onClose }: DeleteAccountDialogProps)
     setErrorKey(null);
   }, [open]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !isDeleting) onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [open, isDeleting, onClose]);
+  useEscapeKey(open && !isDeleting, onClose, 'document');
 
   const matches = typed.trim().toUpperCase() === DELETE_CONFIRMATION_WORD;
 

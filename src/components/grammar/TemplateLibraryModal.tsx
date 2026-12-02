@@ -17,6 +17,7 @@ import {
   type GrammarNoteTemplate,
   type GrammarTopicTemplate,
 } from '@/lib/grammarTemplates';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface TemplateLibraryModalProps {
   open: boolean;
@@ -56,14 +57,7 @@ export const TemplateLibraryModal = ({
     setExpandedId(null);
   }, [open, kind]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  useEscapeKey(open, onClose);
 
   const filter = {
     languageCode: language || undefined,

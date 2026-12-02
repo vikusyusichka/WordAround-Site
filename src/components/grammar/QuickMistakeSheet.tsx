@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
 import type { MistakeSaveState } from '@/hooks/useSaveMistake';
 import { useGrammarSettings } from '@/stores/grammarSettingsStore';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface QuickMistakeSheetProps {
   open: boolean;
@@ -42,14 +43,7 @@ export const QuickMistakeSheet = ({
     setValidation(null);
   }, [open]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  useEscapeKey(open, onClose);
 
   const handleSave = () => {
     if (original.trim().length === 0) {

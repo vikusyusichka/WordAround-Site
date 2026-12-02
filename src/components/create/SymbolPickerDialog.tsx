@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { MagnifyingGlass, X } from '@phosphor-icons/react';
 
 import { Icon } from '@/components/primitives/Icon';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 import {
   SF_SYMBOL_SECTIONS,
   searchSFSymbols,
@@ -36,12 +37,8 @@ export const SymbolPickerDialog = ({
 
   useEffect(() => {
     searchRef.current?.focus();
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, []);
+  useEscapeKey(true, onClose, 'document');
 
   const isSearching = query.trim().length > 0;
   const results = searchSFSymbols(query);

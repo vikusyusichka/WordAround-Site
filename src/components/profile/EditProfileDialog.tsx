@@ -21,6 +21,7 @@ import { PROFILE_AVATAR_COLORS, type ProfileAvatarColorId } from '@/lib/profileA
 import { saveProfile, uploadAvatar } from '@/lib/userProfileService';
 import { usePreferences } from '@/stores/preferencesStore';
 import { useSessionStore } from '@/stores/sessionStore';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface EditProfileDialogProps {
   open: boolean;
@@ -61,14 +62,7 @@ export const EditProfileDialog = ({
     setErrorKey(null);
   }, [open, displayName, avatarColor]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !isSaving) onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [open, isSaving, onClose]);
+  useEscapeKey(open && !isSaving, onClose, 'document');
 
   /* A blob URL that outlives its picker leaks; revoke it with the preview. */
   useEffect(() => {

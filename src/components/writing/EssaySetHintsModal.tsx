@@ -2,13 +2,13 @@
    after a set is picked in SetSelectionModal and lists its cards; each row
    toggles the word in or out of the essay's word list. A badge counts the
    picks and Done closes. */
-import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
 import type { EssaySetHint } from '@/lib/essaySession';
 import type { FlashcardSet } from '@/lib/models';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface EssaySetHintsModalProps {
   set: FlashcardSet | null;
@@ -35,14 +35,7 @@ export const EssaySetHintsModal = ({
   const { t } = useTranslation();
   const open = set !== null;
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onDone();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onDone]);
+  useEscapeKey(open, onDone);
 
   return (
     <AnimatePresence>

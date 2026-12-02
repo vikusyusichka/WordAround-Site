@@ -16,6 +16,7 @@ import {
   type EssayAssistanceItem,
   type GrammarLanguage,
 } from '@/lib/essayTypes';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 export type AssistanceModalType = 'translate' | 'synonym';
 
@@ -82,14 +83,7 @@ export const EssayAssistanceModal = ({
 
   useEffect(() => () => controllerRef.current?.abort(), []);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  useEscapeKey(open, onClose);
 
   const canSubmit = inputText.trim().length > 0 && remaining > 0 && !isLoading;
 

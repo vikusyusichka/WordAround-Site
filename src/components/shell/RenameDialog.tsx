@@ -7,6 +7,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useEscapeKey } from '@/hooks/useEscapeKey';
+
 interface RenameDialogProps {
   title: string;
   /** Pre-filled and selected, so typing replaces it as window.prompt did. */
@@ -29,14 +31,12 @@ export const RenameDialog = ({
   const [value, setValue] = useState(initialValue);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  /* Select once, on open. Sharing an effect with the Escape listener re-ran
+     it whenever the parent passed a new onCancel, re-selecting mid-typing. */
   useEffect(() => {
     inputRef.current?.select();
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onCancel();
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [onCancel]);
+  }, []);
+  useEscapeKey(true, onCancel, 'document');
 
   const trimmed = value.trim();
   const canSave = trimmed.length > 0 && !isBusy;

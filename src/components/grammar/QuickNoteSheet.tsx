@@ -12,6 +12,7 @@ import { tint } from '@/lib/colorMix';
 import type { QuickNoteDraft } from '@/lib/grammarQuickNoteService';
 import type { GrammarNoteTopic } from '@/lib/models';
 import { useGrammarSettings } from '@/stores/grammarSettingsStore';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 interface QuickNoteSheetProps {
   open: boolean;
@@ -57,14 +58,7 @@ export const QuickNoteSheet = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, lockedTopicId, defaultNoteType]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  useEscapeKey(open, onClose);
 
   const topic = topics.find((tp) => tp.id === topicId);
 
