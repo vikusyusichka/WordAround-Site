@@ -5,6 +5,7 @@
 
    Deliberately device-local, like the practice log it feeds. */
 import type { DailyPracticeSkill } from '@/lib/dailyPracticeStats';
+import { startOfLocalDay } from '@/lib/localDay';
 
 const STORAGE_KEY = 'wa.dailyGoal';
 
@@ -27,11 +28,7 @@ interface StoredGoal extends DailyGoal {
   date: number;
 }
 
-const startOfDay = (at: Date = new Date()): number => {
-  const d = new Date(at);
-  d.setHours(0, 0, 0, 0);
-  return d.getTime();
-};
+const startOfDay = (at: Date = new Date()): number => startOfLocalDay(at);
 
 const isSkill = (value: unknown): value is DailyPracticeSkill =>
   value === 'speaking' || value === 'listening' || value === 'reading' || value === 'writing';

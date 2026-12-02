@@ -4,6 +4,7 @@
 import type { TFunction } from 'i18next';
 
 import { DAY } from '@/lib/grammarReview';
+import { localDaysBetween } from '@/lib/localDay';
 import type { GrammarReviewItem } from '@/lib/models';
 
 const MINUTE = 60 * 1000;
@@ -37,12 +38,13 @@ export const reviewForecast = (
   items: Iterable<GrammarReviewItem>,
   now: number = Date.now(),
 ): number[] => {
-  const start = new Date(now);
-  start.setHours(0, 0, 0, 0);
+  /* Calendar days, not 24-hour blocks: across a DST change a fixed-length
+     day put cards due just after midnight on the previous day. */
   const counts = new Array<number>(FORECAST_DAYS).fill(0);
   for (const item of items) {
-    const offset = Math.floor((item.dueAt - start.getTime()) / 86_400_000);
-    if (item.dueAt > now && offset < FORECAST_DAYS) counts[offset] += 1;
+    if (item.dueAt <= now) continue;
+    const offset = localDaysBetween(now, item.dueAt);
+    if (offset < FORECAST_DAYS) counts[offset] += 1;
   }
   return counts;
 };

@@ -17,6 +17,7 @@ import {
   type Preferences,
   type ReminderTime,
 } from '@/stores/preferencesStore';
+import { shiftByLocalDays } from '@/lib/localDay';
 
 export type NotificationPermissionState = 'granted' | 'denied' | 'default' | 'unsupported';
 
@@ -47,8 +48,6 @@ export const enabledCount = (prefs: Preferences): number | null => {
   return count === 0 ? null : count;
 };
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 /** Milliseconds until the next occurrence of `time`. A time that has already
     passed today (or is exactly now) lands tomorrow. */
 export const msUntilNextDaily = (time: ReminderTime, now: Date = new Date()): number => {
@@ -64,10 +63,11 @@ export const msUntilNextWeekly = (
   time: ReminderTime,
   now: Date = new Date(),
 ): number => {
-  const daily = msUntilNextDaily(time, now);
-  const dayOfNextDaily = new Date(now.getTime() + daily).getDay();
-  const daysAhead = (weekday - dayOfNextDaily + 7) % 7;
-  return daily + daysAhead * DAY_MS;
+  const nextDaily = now.getTime() + msUntilNextDaily(time, now);
+  const daysAhead = (weekday - new Date(nextDaily).getDay() + 7) % 7;
+  /* Calendar days keep the wall-clock time across a DST change, where
+     `daysAhead × 24 h` landed an hour early or late. */
+  return shiftByLocalDays(nextDaily, daysAhead) - now.getTime();
 };
 
 export interface ReminderCopy {

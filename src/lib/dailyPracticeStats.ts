@@ -9,6 +9,7 @@
    Entries are stamped with the start of the local day, so today's total resets
    at midnight on its own and older entries stay on disk. Storage is
    localStorage (the web equivalent of the iOS JSON file). */
+import { addLocalDays, startOfLocalDay } from '@/lib/localDay';
 
 export type DailyPracticeSkill = 'speaking' | 'listening' | 'reading' | 'writing';
 
@@ -39,11 +40,7 @@ const RETENTION_DAYS = 90;
 export const defaultGoal = (skill: DailyPracticeSkill): number =>
   skill === 'writing' ? 200 : 15;
 
-export const startOfDay = (at: Date = new Date()): number => {
-  const d = new Date(at);
-  d.setHours(0, 0, 0, 0);
-  return d.getTime();
-};
+export const startOfDay = (at: Date = new Date()): number => startOfLocalDay(at);
 
 const readAll = (): DailyPracticeEntry[] => {
   try {
@@ -94,7 +91,7 @@ export const recordPractice = (params: {
     ...(params.sessionId ? { sessionId: params.sessionId } : {}),
   };
 
-  const cutoff = startOfDay() - RETENTION_DAYS * 24 * 60 * 60 * 1000;
+  const cutoff = addLocalDays(Date.now(), -RETENTION_DAYS);
   const kept = readAll().filter(
     (e) =>
       e.date >= cutoff &&
@@ -166,12 +163,7 @@ export const currentStreak = (now: Date = new Date()): number => {
 
   /* Calendar arithmetic, not minus-24h: on a DST change a fixed day in
      milliseconds lands at 23:00 or 01:00 and misses the day entirely. */
-  const previousDay = (timestamp: number): number => {
-    const d = new Date(timestamp);
-    d.setDate(d.getDate() - 1);
-    d.setHours(0, 0, 0, 0);
-    return d.getTime();
-  };
+  const previousDay = (timestamp: number): number => addLocalDays(timestamp, -1);
 
   const today = startOfDay(now);
   /* Nothing done today yet is not a broken streak — the day is not over. */
