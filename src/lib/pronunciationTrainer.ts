@@ -2,6 +2,7 @@
    CloudflarePronunciationContentClient + PronunciationItem models. */
 import { env } from '@/lib/env';
 import { findLanguage } from '@/lib/essayTypes';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 
 export const PRONUNCIATION_CONTENT_PATH = '/api/pronunciation/content';
 const TIMEOUT_MS = 25_000;
@@ -115,32 +116,27 @@ export const fetchPronunciationItems = async (params: {
   const code = language.shortTitle.toLowerCase();
   const focus = pronunciationFocus(params.focus);
 
-  const controller = new AbortController();
-  if (params.signal) {
-    params.signal.addEventListener('abort', () => controller.abort(), { once: true });
-  }
-  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
-
   let response: Response;
   try {
-    response = await fetch(`${env.aiWorkerUrl}${PRONUNCIATION_CONTENT_PATH}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        language: language.title,
-        languageCode: code,
-        level: params.level,
-        focus: focus.promptValue,
-        difficulty: params.difficulty,
-        count: params.count,
-        seed: `${Math.random().toString(36).slice(2, 10)}-${Date.now()}`,
-      }),
-      signal: controller.signal,
-    });
+    response = await fetchWithTimeout(
+      `${env.aiWorkerUrl}${PRONUNCIATION_CONTENT_PATH}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          language: language.title,
+          languageCode: code,
+          level: params.level,
+          focus: focus.promptValue,
+          difficulty: params.difficulty,
+          count: params.count,
+          seed: `${Math.random().toString(36).slice(2, 10)}-${Date.now()}`,
+        }),
+      },
+      { timeoutMs: TIMEOUT_MS, signal: params.signal },
+    );
   } catch (e) {
     throw makeError('network', e instanceof Error ? e.message : 'Network error');
-  } finally {
-    clearTimeout(timeout);
   }
 
   let dto: { items?: ItemDTO[]; error?: string };

@@ -11,6 +11,7 @@ import {
   type GrammarIssueCategory,
   type GrammarLanguage,
 } from '@/lib/essayTypes';
+import { fetchWithTimeout, FetchTimeoutError } from '@/lib/fetchWithTimeout';
 
 const ENDPOINT = 'https://api.languagetool.org/v2/check';
 const MAX_CHARS = 6000;
@@ -75,17 +76,6 @@ const safeSubstring = (source: string, offset: number, length: number): string |
   return source.slice(offset, offset + length);
 };
 
-const withTimeout = <T>(promise: Promise<T>, ms: number, onTimeout: () => void): Promise<T> =>
-  Promise.race([
-    promise,
-    new Promise<T>((_, reject) =>
-      setTimeout(() => {
-        onTimeout();
-        reject(makeError('grammar/timeout', `Grammar check timed out after ${ms}ms`));
-      }, ms),
-    ),
-  ]);
-
 /** Run grammar check on `text` in `language`. Throws GrammarCheckError on
     any failure — never returns partial results. */
 export const checkGrammar = async (
@@ -109,21 +99,21 @@ export const checkGrammar = async (
 
   const body = new URLSearchParams({ text: trimmed, language: ltCode }).toString();
 
-  const controller = new AbortController();
-  if (signal) signal.addEventListener('abort', () => controller.abort(), { once: true });
-
-  const fetchPromise = fetch(ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=utf-8' },
-    body,
-    signal: controller.signal,
-  });
-
   let response: Response;
   try {
-    response = await withTimeout(fetchPromise, TIMEOUT_MS, () => controller.abort());
+    response = await fetchWithTimeout(
+      ENDPOINT,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=utf-8' },
+        body,
+      },
+      { timeoutMs: TIMEOUT_MS, signal },
+    );
   } catch (e) {
-    if (e && typeof e === 'object' && 'code' in e) throw e as GrammarCheckError;
+    if (e instanceof FetchTimeoutError) {
+      throw makeError('grammar/timeout', `Grammar check timed out after ${TIMEOUT_MS}ms`);
+    }
     throw makeError('grammar/network', e instanceof Error ? e.message : 'Network error');
   }
 

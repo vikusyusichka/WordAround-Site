@@ -2,6 +2,7 @@
    ShadowingRecentPhraseStore. The Gemini key lives only in the Worker. */
 import { env } from '@/lib/env';
 import { findLanguage } from '@/lib/essayTypes';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 
 export const SHADOWING_PHRASES_PATH = '/api/shadowing/phrases';
 const TIMEOUT_MS = 25_000;
@@ -82,33 +83,28 @@ export const fetchShadowingPhrases = async (params: {
   const code = language.shortTitle.toLowerCase();
   const category = shadowingCategory(params.category);
 
-  const controller = new AbortController();
-  if (params.signal) {
-    params.signal.addEventListener('abort', () => controller.abort(), { once: true });
-  }
-  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
-
   let response: Response;
   try {
-    response = await fetch(`${env.aiWorkerUrl}${SHADOWING_PHRASES_PATH}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        language: language.title,
-        languageCode: code,
-        level: params.level,
-        category: category.title,
-        count: params.count,
-        /* iOS sends only the last 30 to keep the prompt small. */
-        avoidPhrases: (params.avoidPhrases ?? []).slice(-30),
-        seed: `${Math.random().toString(36).slice(2, 10)}-${Date.now()}`,
-      }),
-      signal: controller.signal,
-    });
+    response = await fetchWithTimeout(
+      `${env.aiWorkerUrl}${SHADOWING_PHRASES_PATH}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          language: language.title,
+          languageCode: code,
+          level: params.level,
+          category: category.title,
+          count: params.count,
+          /* iOS sends only the last 30 to keep the prompt small. */
+          avoidPhrases: (params.avoidPhrases ?? []).slice(-30),
+          seed: `${Math.random().toString(36).slice(2, 10)}-${Date.now()}`,
+        }),
+      },
+      { timeoutMs: TIMEOUT_MS, signal: params.signal },
+    );
   } catch (e) {
     throw makeError('network', e instanceof Error ? e.message : 'Network error');
-  } finally {
-    clearTimeout(timeout);
   }
 
   let dto: { phrases?: PhraseDTO[]; error?: string };

@@ -2,6 +2,7 @@
    The Unsplash key lives only in the Worker; the client just POSTs and gets back
    an image URL plus the attribution Unsplash's API terms require us to show. */
 import { env } from '@/lib/env';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 import type { SpeakingContext } from '@/lib/speakingTypes';
 
 export const RANDOM_IMAGE_PATH = '/api/describe-picture/random-image';
@@ -67,21 +68,15 @@ export const PICTURE_PROMPT_HINTS: { icon: string; key: string }[] = [
 export const fetchRandomImage = async (
   signal?: AbortSignal,
 ): Promise<DescribePictureImage> => {
-  const controller = new AbortController();
-  if (signal) signal.addEventListener('abort', () => controller.abort(), { once: true });
-  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
-
   let response: Response;
   try {
-    response = await fetch(`${env.aiWorkerUrl}${RANDOM_IMAGE_PATH}`, {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
+    response = await fetchWithTimeout(
+      `${env.aiWorkerUrl}${RANDOM_IMAGE_PATH}`,
+      { method: 'POST', headers: { Accept: 'application/json' } },
+      { timeoutMs: TIMEOUT_MS, signal },
+    );
   } catch (e) {
     throw makeError('network', e instanceof Error ? e.message : 'Network error');
-  } finally {
-    clearTimeout(timeout);
   }
 
   if (response.status === 429) {

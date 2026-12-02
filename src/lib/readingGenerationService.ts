@@ -3,6 +3,7 @@
    and MyTextsExploreReadingService (Wikipedia REST summary; the placeholder
    sources are dropped on web). */
 import { generateText } from '@/lib/aiClient';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 import { languageRule, requireGenerationLanguage } from '@/lib/textLanguages';
 import { normalizeReadingText } from '@/lib/readingTextAnalyzer';
 import type { ReadingDifficulty, ReadingFocus } from '@/lib/models';
@@ -141,21 +142,16 @@ export const exploreWikipedia = async (
   const path = encodeURIComponent(trimmed.replace(/\s+/g, '_'));
   const url = `https://${lang2}.wikipedia.org/api/rest_v1/page/summary/${path}`;
 
-  const controller = new AbortController();
-  if (signal) signal.addEventListener('abort', () => controller.abort(), { once: true });
-  const timeout = setTimeout(() => controller.abort(), WIKIPEDIA_TIMEOUT_MS);
-
   let response: Response;
   try {
-    response = await fetch(url, {
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
+    response = await fetchWithTimeout(
+      url,
+      { headers: { Accept: 'application/json' } },
+      { timeoutMs: WIKIPEDIA_TIMEOUT_MS, signal },
+    );
   } catch (e) {
     if (e instanceof DOMException && e.name === 'AbortError' && signal?.aborted) throw e;
     throw new ExploreError('network', e instanceof Error ? e.message : 'Network error');
-  } finally {
-    clearTimeout(timeout);
   }
 
   if (response.status === 404) throw new ExploreError('notFound', 'Article not found');

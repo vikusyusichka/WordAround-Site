@@ -4,6 +4,7 @@
    `requestJSON` (minus the essay-specific plumbing). */
 import { env } from '@/lib/env';
 import { cleanJSONText } from '@/lib/aiTextCleaner';
+import { fetchWithTimeout, FetchTimeoutError } from '@/lib/fetchWithTimeout';
 
 const DEFAULT_TIMEOUT_MS = 45_000;
 
@@ -38,42 +39,28 @@ interface WorkerResponse {
   fallbackUsed?: boolean;
 }
 
-/* withTimeout via Promise.race matches setImageService.ts:42-48. AbortSignal
-   would work too but the caller may pass their own signal (e.g. useEffect
-   cleanup) which we thread through to fetch — we timeout on top of that. */
-const withTimeout = <T>(promise: Promise<T>, ms: number, onTimeout: () => void): Promise<T> =>
-  Promise.race([
-    promise,
-    new Promise<T>((_, reject) =>
-      setTimeout(() => {
-        onTimeout();
-        reject(makeError('ai/timeout', `AI request timed out after ${ms}ms`));
-      }, ms),
-    ),
-  ]);
-
 /** Low-level: POST to the worker and return raw `text`. Throws AIClientError
-    on any failure. */
+    on any failure. The caller may pass their own signal (e.g. useEffect
+    cleanup); the timeout applies on top of it. */
 export const generateText = async (
   req: WorkerRequest,
   signal?: AbortSignal,
 ): Promise<string> => {
-  const controller = new AbortController();
-  if (signal) signal.addEventListener('abort', () => controller.abort(), { once: true });
-
-  const fetchPromise = fetch(env.aiWorkerUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(req),
-    signal: controller.signal,
-  });
-
   let response: Response;
   try {
-    response = await withTimeout(fetchPromise, DEFAULT_TIMEOUT_MS, () => controller.abort());
+    response = await fetchWithTimeout(
+      env.aiWorkerUrl,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(req),
+      },
+      { timeoutMs: DEFAULT_TIMEOUT_MS, signal },
+    );
   } catch (e) {
-    // Timeout has code 'ai/timeout' already; anything else is a network fault.
-    if (e && typeof e === 'object' && 'code' in e) throw e as AIClientError;
+    if (e instanceof FetchTimeoutError) {
+      throw makeError('ai/timeout', `AI request timed out after ${DEFAULT_TIMEOUT_MS}ms`);
+    }
     throw makeError('ai/network', e instanceof Error ? e.message : 'Network error');
   }
 

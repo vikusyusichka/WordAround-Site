@@ -4,6 +4,7 @@
    fallback list and a per-language/level recent-title store (localStorage). */
 import { env } from '@/lib/env';
 import { findLanguage } from '@/lib/essayTypes';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 import type { ConversationLength, GeneratedConversationTopic } from '@/lib/speakingTypes';
 import { CONVERSATION_LENGTH_MINUTES } from '@/lib/speakingTypes';
 
@@ -27,13 +28,9 @@ const requestRemoteTopic = async (
   params: { languageId: string; level: string; length: ConversationLength; avoidTitles: string[] },
   signal?: AbortSignal,
 ): Promise<GeneratedConversationTopic> => {
-  const controller = new AbortController();
-  if (signal) signal.addEventListener('abort', () => controller.abort(), { once: true });
-  const timeout = setTimeout(() => controller.abort(), TOPIC_TIMEOUT_MS);
-
-  let response: Response;
-  try {
-    response = await fetch(TOPIC_ENDPOINT, {
+  const response = await fetchWithTimeout(
+    TOPIC_ENDPOINT,
+    {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
@@ -42,11 +39,9 @@ const requestRemoteTopic = async (
         lengthMinutes: CONVERSATION_LENGTH_MINUTES[params.length],
         avoidTitles: params.avoidTitles.slice(-12),
       }),
-      signal: controller.signal,
-    });
-  } finally {
-    clearTimeout(timeout);
-  }
+    },
+    { timeoutMs: TOPIC_TIMEOUT_MS, signal },
+  );
 
   if (!response.ok) throw new Error(`topic ${response.status}`);
   const data = (await response.json()) as TopicWorkerResponse;

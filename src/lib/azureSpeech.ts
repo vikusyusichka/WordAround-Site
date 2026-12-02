@@ -10,6 +10,7 @@
    valid credentials, add `microsoft-cognitiveservices-speech-sdk` and implement
    `assessPronunciation()` on top of `fetchAzureToken()`. */
 import { env } from '@/lib/env';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 
 export const AZURE_TOKEN_PATH = '/api/speech/azure-token';
 const TIMEOUT_MS = 15_000;
@@ -44,21 +45,15 @@ export const __resetAzureTokenCache = (): void => {
 export const fetchAzureToken = async (signal?: AbortSignal): Promise<AzureToken> => {
   if (cached && cached.expiresAt > Date.now()) return cached.value;
 
-  const controller = new AbortController();
-  if (signal) signal.addEventListener('abort', () => controller.abort(), { once: true });
-  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
-
   let response: Response;
   try {
-    response = await fetch(`${env.aiWorkerUrl}${AZURE_TOKEN_PATH}`, {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
+    response = await fetchWithTimeout(
+      `${env.aiWorkerUrl}${AZURE_TOKEN_PATH}`,
+      { method: 'POST', headers: { Accept: 'application/json' } },
+      { timeoutMs: TIMEOUT_MS, signal },
+    );
   } catch (e) {
     throw makeError('network', e instanceof Error ? e.message : 'Network error');
-  } finally {
-    clearTimeout(timeout);
   }
 
   let dto: { token?: string; region?: string; error?: string };

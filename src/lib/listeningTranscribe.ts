@@ -4,6 +4,7 @@
    cues that get merged into sentence cues client-side. */
 import { env } from '@/lib/env';
 import { findLanguage } from '@/lib/essayTypes';
+import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
 
 export interface ListeningSubtitleCue {
   id: string;
@@ -58,22 +59,16 @@ export const transcribeMedia = async (
   form.append('mode', 'importVideo');
   form.append('file', file, params.fileName);
 
-  const controller = new AbortController();
-  if (signal) signal.addEventListener('abort', () => controller.abort(), { once: true });
-  const timeout = setTimeout(() => controller.abort(), TRANSCRIBE_TIMEOUT_MS);
-
   let response: Response;
   try {
-    response = await fetch(`${env.aiWorkerUrl}/api/listening/transcribe`, {
-      method: 'POST',
-      body: form,
-      signal: controller.signal,
-    });
+    response = await fetchWithTimeout(
+      `${env.aiWorkerUrl}/api/listening/transcribe`,
+      { method: 'POST', body: form },
+      { timeoutMs: TRANSCRIBE_TIMEOUT_MS, signal },
+    );
   } catch (e) {
     if (e instanceof DOMException && e.name === 'AbortError' && signal?.aborted) throw e;
     throw new TranscriptionError('network', 'Upload failed. Check your connection and try again.');
-  } finally {
-    clearTimeout(timeout);
   }
 
   if (!response.ok) {

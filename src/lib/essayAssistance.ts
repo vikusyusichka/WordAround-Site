@@ -3,6 +3,7 @@
    browser-callable (CORS enabled), no key. All functions throw
    AssistanceError on failure. */
 import { apiCodeFor, type EssayAssistanceItem, type GrammarLanguage } from '@/lib/essayTypes';
+import { fetchWithTimeout, FetchTimeoutError } from '@/lib/fetchWithTimeout';
 
 const MYMEMORY_ENDPOINT = 'https://api.mymemory.translated.net/get';
 const DATAMUSE_ENDPOINT = 'https://api.datamuse.com/words';
@@ -24,30 +25,14 @@ export interface AssistanceError extends Error {
 const makeError = (code: AssistanceErrorCode, message: string, status?: number): AssistanceError =>
   Object.assign(new Error(message), { code, status }) as AssistanceError;
 
-const withTimeout = <T>(promise: Promise<T>, ms: number, onTimeout: () => void): Promise<T> =>
-  Promise.race([
-    promise,
-    new Promise<T>((_, reject) =>
-      setTimeout(() => {
-        onTimeout();
-        reject(makeError('assist/timeout', `Request timed out after ${ms}ms`));
-      }, ms),
-    ),
-  ]);
-
 const getJSON = async (url: string, signal?: AbortSignal): Promise<unknown> => {
-  const controller = new AbortController();
-  if (signal) signal.addEventListener('abort', () => controller.abort(), { once: true });
-
   let response: Response;
   try {
-    response = await withTimeout(
-      fetch(url, { signal: controller.signal }),
-      TIMEOUT_MS,
-      () => controller.abort(),
-    );
+    response = await fetchWithTimeout(url, {}, { timeoutMs: TIMEOUT_MS, signal });
   } catch (e) {
-    if (e && typeof e === 'object' && 'code' in e) throw e as AssistanceError;
+    if (e instanceof FetchTimeoutError) {
+      throw makeError('assist/timeout', `Request timed out after ${TIMEOUT_MS}ms`);
+    }
     throw makeError('assist/network', e instanceof Error ? e.message : 'Network error');
   }
 
