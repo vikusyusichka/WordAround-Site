@@ -5,6 +5,7 @@
 import { env } from '@/lib/env';
 import { cleanJSONText } from '@/lib/aiTextCleaner';
 import { fetchWithTimeout, FetchTimeoutError } from '@/lib/fetchWithTimeout';
+import { workerHeaders } from '@/lib/workerAuth';
 
 const DEFAULT_TIMEOUT_MS = 45_000;
 
@@ -52,7 +53,7 @@ export const generateText = async (
       env.aiWorkerUrl,
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: await workerHeaders({ 'Content-Type': 'application/json', Accept: 'application/json' }),
         body: JSON.stringify(req),
       },
       { timeoutMs: DEFAULT_TIMEOUT_MS, signal },

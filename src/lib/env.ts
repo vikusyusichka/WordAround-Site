@@ -26,4 +26,8 @@ export const env = {
       | undefined,
   },
   aiWorkerUrl: requireEnv('VITE_AI_WORKER_URL'),
+  /* Send the Firebase ID token to the Worker. Leave OFF until the deployed
+     Worker allows the Authorization header (docs/worker-auth/README.md):
+     today its CORS preflight would reject every AI request. */
+  aiWorkerSendAuth: import.meta.env.VITE_AI_WORKER_SEND_AUTH === 'true',
 } as const;

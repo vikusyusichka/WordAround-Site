@@ -3,6 +3,7 @@
    an image URL plus the attribution Unsplash's API terms require us to show. */
 import { env } from '@/lib/env';
 import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { workerHeaders } from '@/lib/workerAuth';
 import type { SpeakingContext } from '@/lib/speakingTypes';
 
 export const RANDOM_IMAGE_PATH = '/api/describe-picture/random-image';
@@ -72,7 +73,7 @@ export const fetchRandomImage = async (
   try {
     response = await fetchWithTimeout(
       `${env.aiWorkerUrl}${RANDOM_IMAGE_PATH}`,
-      { method: 'POST', headers: { Accept: 'application/json' } },
+      { method: 'POST', headers: await workerHeaders({ Accept: 'application/json' }) },
       { timeoutMs: TIMEOUT_MS, signal },
     );
   } catch (e) {

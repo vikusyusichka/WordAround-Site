@@ -11,6 +11,7 @@
    `assessPronunciation()` on top of `fetchAzureToken()`. */
 import { env } from '@/lib/env';
 import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { workerHeaders } from '@/lib/workerAuth';
 
 export const AZURE_TOKEN_PATH = '/api/speech/azure-token';
 const TIMEOUT_MS = 15_000;
@@ -49,7 +50,7 @@ export const fetchAzureToken = async (signal?: AbortSignal): Promise<AzureToken>
   try {
     response = await fetchWithTimeout(
       `${env.aiWorkerUrl}${AZURE_TOKEN_PATH}`,
-      { method: 'POST', headers: { Accept: 'application/json' } },
+      { method: 'POST', headers: await workerHeaders({ Accept: 'application/json' }) },
       { timeoutMs: TIMEOUT_MS, signal },
     );
   } catch (e) {

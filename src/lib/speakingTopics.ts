@@ -5,6 +5,7 @@
 import { env } from '@/lib/env';
 import { findLanguage } from '@/lib/essayTypes';
 import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { workerHeaders } from '@/lib/workerAuth';
 import type { ConversationLength, GeneratedConversationTopic } from '@/lib/speakingTypes';
 import { CONVERSATION_LENGTH_MINUTES } from '@/lib/speakingTypes';
 
@@ -32,7 +33,7 @@ const requestRemoteTopic = async (
     TOPIC_ENDPOINT,
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: await workerHeaders({ 'Content-Type': 'application/json', Accept: 'application/json' }),
       body: JSON.stringify({
         language: findLanguage(params.languageId).title,
         level: params.level,

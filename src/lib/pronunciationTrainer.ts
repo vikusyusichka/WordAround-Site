@@ -3,6 +3,7 @@
 import { env } from '@/lib/env';
 import { findLanguage } from '@/lib/essayTypes';
 import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { workerHeaders } from '@/lib/workerAuth';
 
 export const PRONUNCIATION_CONTENT_PATH = '/api/pronunciation/content';
 const TIMEOUT_MS = 25_000;
@@ -122,7 +123,7 @@ export const fetchPronunciationItems = async (params: {
       `${env.aiWorkerUrl}${PRONUNCIATION_CONTENT_PATH}`,
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: await workerHeaders({ 'Content-Type': 'application/json', Accept: 'application/json' }),
         body: JSON.stringify({
           language: language.title,
           languageCode: code,

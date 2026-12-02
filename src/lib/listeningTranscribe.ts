@@ -5,6 +5,7 @@
 import { env } from '@/lib/env';
 import { findLanguage } from '@/lib/essayTypes';
 import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { workerHeaders } from '@/lib/workerAuth';
 
 export interface ListeningSubtitleCue {
   id: string;
@@ -63,7 +64,7 @@ export const transcribeMedia = async (
   try {
     response = await fetchWithTimeout(
       `${env.aiWorkerUrl}/api/listening/transcribe`,
-      { method: 'POST', body: form },
+      { method: 'POST', body: form, headers: await workerHeaders() },
       { timeoutMs: TRANSCRIBE_TIMEOUT_MS, signal },
     );
   } catch (e) {

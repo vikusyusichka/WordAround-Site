@@ -3,6 +3,7 @@
 import { env } from '@/lib/env';
 import { findLanguage } from '@/lib/essayTypes';
 import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { workerHeaders } from '@/lib/workerAuth';
 
 export const SHADOWING_PHRASES_PATH = '/api/shadowing/phrases';
 const TIMEOUT_MS = 25_000;
@@ -89,7 +90,7 @@ export const fetchShadowingPhrases = async (params: {
       `${env.aiWorkerUrl}${SHADOWING_PHRASES_PATH}`,
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: await workerHeaders({ 'Content-Type': 'application/json', Accept: 'application/json' }),
         body: JSON.stringify({
           language: language.title,
           languageCode: code,
