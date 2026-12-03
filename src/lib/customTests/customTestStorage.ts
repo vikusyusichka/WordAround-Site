@@ -1,10 +1,13 @@
 /* Own tests — what is kept in Firebase.
 
    customTests/{testId}                     the test. Its id is random, so the
-                                            link is the key: any signed-in
-                                            person who has the link can open
-                                            it; only the author can list,
-                                            edit or delete it.
+                                            link is the key. `visibility` says
+                                            who may open it: only the author
+                                            (private), anyone with the link,
+                                            signed in or not (link — also a
+                                            test without the field), or also
+                                            listed on Discover (public). Only
+                                            the author edits or deletes it.
    customTests/{testId}/attempts/{id}       every finished attempt, so the
                                             author (e.g. a teacher) sees who
                                             took the test and how it went.
@@ -24,6 +27,7 @@ import {
   getDocs,
   query,
   setDoc,
+  updateDoc,
   where,
   writeBatch,
 } from 'firebase/firestore';
@@ -32,6 +36,7 @@ import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage
 import { isExamSkill } from '@/lib/exams/skills';
 import { db, storage } from '@/lib/firebase';
 import { millisToTs, tsToMillis } from '@/lib/firestore';
+import { buildSearchTokens, SHARE_VISIBILITIES, type ShareVisibility } from '@/lib/sharing';
 
 import type {
   CustomQuestion,
@@ -117,6 +122,9 @@ export const testFromFirestore = (data: Record<string, unknown>, id: string): Cu
      exam page can tell "older test" from "not for an exam" (null). */
   ...(typeof data.exam === 'string' && data.exam ? { exam: data.exam } : data.exam === null ? { exam: null } : {}),
   ...(isExamSkill(data.skill) ? { skill: data.skill } : {}),
+  ...(SHARE_VISIBILITIES.includes(data.visibility as ShareVisibility)
+    ? { visibility: data.visibility as ShareVisibility }
+    : {}),
   createdAt: tsToMillis(data.createdAt),
   updatedAt: tsToMillis(data.updatedAt),
 });
@@ -141,8 +149,23 @@ export const saveTest = async (test: CustomTest): Promise<void> => {
   const { id, createdAt, updatedAt, ...rest } = test;
   await setDoc(testDoc(id), {
     ...stripUndefined(rest),
+    /* Kept on every test, so a test made public later is found by its title
+       on Discover without another write. */
+    searchTokens: buildSearchTokens(test.title),
     createdAt: millisToTs(createdAt),
     updatedAt: millisToTs(updatedAt),
+  });
+};
+
+/** Changes who can open the test. Private: only the author; by link: anyone
+    with the link; public: also listed on Discover. */
+export const setTestVisibility = async (
+  test: Pick<CustomTest, 'id' | 'title'>,
+  visibility: ShareVisibility,
+): Promise<void> => {
+  await updateDoc(testDoc(test.id), {
+    visibility,
+    searchTokens: buildSearchTokens(test.title),
   });
 };
 

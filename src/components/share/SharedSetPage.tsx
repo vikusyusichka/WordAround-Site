@@ -9,6 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { Brain, Cards, CopySimple, SpeakerHigh } from '@phosphor-icons/react';
 
 import { ThemedScreen } from '@/components/create/ThemedScreen';
+import { AuthorLink } from '@/components/share/AuthorLink';
+import { SharedPageStatus } from '@/components/share/SharedPageStatus';
 import { Icon } from '@/components/primitives/Icon';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { useGoToSignIn } from '@/hooks/useGoToSignIn';
@@ -27,43 +29,18 @@ export const SharedSetPage = ({ setId }: { setId: string }) => {
   const uid = useSessionStore((s) => (s.state.kind === 'authenticated' ? s.state.user.uid : null));
 
   if (shared.isLoading) {
-    return (
-      <ContentContainer>
-        <p className="text-[15px] font-medium text-(--color-text-secondary)">
-          {t('sharedSet.loading')}
-        </p>
-      </ContentContainer>
-    );
+    return <SharedPageStatus kind="loading" loadingText={t('sharedSet.loading')} />;
   }
-
-  if (shared.isError || !shared.data) {
-    return (
-      <ContentContainer>
-        <div className="mx-auto flex max-w-[560px] flex-col items-center gap-3 py-16 text-center">
-          <h1 className="text-[26px] font-bold text-(--color-primary-blue-dark)">
-            {shared.isError ? t('sharedSet.loadError') : t('sharedSet.notFoundTitle')}
-          </h1>
-          <p className="text-[15px] font-medium text-(--color-text-secondary)">
-            {shared.isError ? t('sharedSet.loadErrorBody') : t('sharedSet.notFoundBody')}
-          </p>
-          {shared.isError && (
-            <button
-              type="button"
-              onClick={() => void shared.refetch()}
-              className="mt-2 h-11 rounded-2xl border border-(--color-auth-field-border) bg-(--color-surface) px-5 text-[15px] font-semibold text-(--color-primary-blue) focus-visible:outline-none"
-            >
-              {t('sharedSet.retry')}
-            </button>
-          )}
-        </div>
-      </ContentContainer>
-    );
+  if (shared.isError) {
+    return <SharedPageStatus kind="error" onRetry={() => void shared.refetch()} />;
+  }
+  if (!shared.data) {
+    return <SharedPageStatus kind="notFound" title={t('sharedSet.notFoundTitle')} />;
   }
 
   const set = shared.data;
   const theme = themeForHex(set.colorHex);
   const isMine = uid !== null && uid === set.ownerId;
-  const author = set.ownerName || t('sharedSet.unknownAuthor');
 
   const handleSaveCopy = () => {
     if (!uid) {
@@ -101,7 +78,7 @@ export const SharedSetPage = ({ setId }: { setId: string }) => {
               {set.title}
             </h1>
             <p className="text-[14px] font-semibold" style={{ color: theme.mutedTextColor }}>
-              {t('sharedSet.byAuthor', { name: author })} ·{' '}
+              <AuthorLink ownerId={set.ownerId} ownerName={set.ownerName} /> ·{' '}
               {t('sets.cardCount', { count: set.cardCount })}
             </p>
           </div>

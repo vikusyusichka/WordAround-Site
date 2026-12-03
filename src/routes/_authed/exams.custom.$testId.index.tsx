@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { percentColor, SECTION_ICONS } from '@/components/customTests/display';
 import { TestStatus } from '@/components/customTests/TestStatus';
+import { TestShareDialog } from '@/components/share/TestShareDialog';
 import { CARD, PRIMARY_BUTTON, SECONDARY_BUTTON, SECTION_TITLE } from '@/components/exams/ui';
 import { Icon } from '@/components/primitives/Icon';
 import { BackLink } from '@/components/shell/BackLink';
@@ -34,21 +35,11 @@ function TestPage() {
   const mine = useMyAttempts();
   const deleteTest = useDeleteTest();
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [copied, setCopied] = useState<'ok' | 'failed' | null>(null);
+  const [isSharing, setIsSharing] = useState(false);
 
   if (!test.data) return <TestStatus query={test} />;
   const data = test.data;
   const myAttempts = (mine.data ?? []).filter((a) => a.testId === testId);
-
-  const share = async () => {
-    const url = `${window.location.origin}/exams/custom/${testId}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied('ok');
-    } catch {
-      setCopied('failed');
-    }
-  };
 
   const facts = [
     findLanguage(data.languageId).title,
@@ -119,9 +110,9 @@ function TestPage() {
                   <Icon name="square.and.pencil" className="size-5 text-(--color-primary-blue)" />
                   {t('exams.custom.edit')}
                 </button>
-                <button type="button" className={SECONDARY_BUTTON} onClick={() => void share()}>
+                <button type="button" className={SECONDARY_BUTTON} onClick={() => setIsSharing(true)}>
                   <Icon name="link" className="size-5 text-(--color-primary-blue)" />
-                  {t('exams.custom.share')}
+                  {t('share.button')}
                 </button>
                 <button type="button" className={SECONDARY_BUTTON} onClick={() => setConfirmDelete(true)}>
                   <Icon name="trash.fill" className="size-5 text-(--color-cs-red)" />
@@ -130,13 +121,6 @@ function TestPage() {
               </>
             )}
           </div>
-          {copied && (
-            <p role="status" className="text-[14px] font-semibold text-(--color-primary-blue-dark)">
-              {copied === 'ok'
-                ? t('exams.custom.copied')
-                : t('exams.custom.copyFailed', { url: `${window.location.origin}/exams/custom/${testId}` })}
-            </p>
-          )}
           {isOwner ? (
             <p className="text-[13px] font-medium text-(--color-muted-text)">{t('exams.custom.shareHint')}</p>
           ) : (
@@ -162,6 +146,8 @@ function TestPage() {
           testId={testId}
         />
       </div>
+
+      {isSharing && <TestShareDialog test={data} onClose={() => setIsSharing(false)} />}
 
       {confirmDelete && (
         <ConfirmDialog

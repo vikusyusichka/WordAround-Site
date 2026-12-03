@@ -43,6 +43,11 @@ export const sharedSetsCollection = (): CollectionReference<DocumentData> =>
 
 export const sharedSetDoc = (setId: string) => doc(sharedSetsCollection(), setId);
 
+export const sharedFoldersCollection = (): CollectionReference<DocumentData> =>
+  collection(db, 'sharedFolders');
+
+export const sharedFolderDoc = (folderId: string) => doc(sharedFoldersCollection(), folderId);
+
 /* The learner's card progress on someone else's shared set. Their own sets keep
    it under flashcardSets/{id}/progress; a set they don't own has nowhere there. */
 export const sharedSetProgressDoc = (uid: string, setId: string) =>

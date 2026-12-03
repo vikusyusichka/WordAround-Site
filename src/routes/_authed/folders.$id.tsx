@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { PencilSimple, Trash } from '@phosphor-icons/react';
+import { PencilSimple, ShareNetwork, Trash } from '@phosphor-icons/react';
 
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
@@ -9,9 +9,12 @@ import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
 import { ThemedScreen } from '@/components/create/ThemedScreen';
 import { FolderForm } from '@/components/folders/FolderForm';
 import { SetItem } from '@/components/home/SetItem';
+import { FolderShareDialog } from '@/components/share/FolderShareDialog';
 import { Icon } from '@/components/primitives/Icon';
 import { useDeleteFolder, useFoldersQuery, useUpdateFolder } from '@/hooks/useFolders';
+import { useKeepSharedFolderFresh } from '@/hooks/useSharedFolders';
 import { useFolderSetsQuery } from '@/hooks/useSets';
+import type { Folder } from '@/lib/models';
 import { mapSetToPreview } from '@/lib/setPreview';
 import { colorIdForHex, themeForHex } from '@/lib/setColors';
 
@@ -34,6 +37,8 @@ function FolderDetailPage() {
   const { edit } = Route.useSearch();
   const [isEditing, setIsEditing] = useState(edit === true);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+  const [isSharing, setIsSharing] = useState(false);
+  const folderSets = useFolderSetsQuery(id);
 
   /* Drop the flag once the form is open, so a later reload lands on the
      folder itself rather than reopening the editor. */
@@ -140,6 +145,15 @@ function FolderDetailPage() {
         <div className="flex shrink-0 gap-2">
           <button
             type="button"
+            onClick={() => setIsSharing(true)}
+            disabled={!folderSets.data}
+            aria-label={t('share.button')}
+            className="grid size-11 place-items-center rounded-full bg-(--color-surface)/90 text-(--color-primary-blue-dark) shadow-[0_2px_6px_rgba(0,0,0,0.08)] transition-transform hover:-translate-y-0.5 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
+          >
+            <ShareNetwork size={18} weight="bold" />
+          </button>
+          <button
+            type="button"
             onClick={() => setIsEditing(true)}
             aria-label={t('folders.edit')}
             className="grid size-11 place-items-center rounded-full bg-(--color-surface)/90 text-(--color-primary-blue-dark) shadow-[0_2px_6px_rgba(0,0,0,0.08)] transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
@@ -158,7 +172,15 @@ function FolderDetailPage() {
       </div>
 
       {/* Sets in this folder */}
-      <FolderSets folderId={folder.id} />
+      <FolderSets folder={folder} />
+
+      {isSharing && folderSets.data && (
+        <FolderShareDialog
+          folder={folder}
+          sets={folderSets.data}
+          onClose={() => setIsSharing(false)}
+        />
+      )}
 
       {isConfirmingDelete && (
         <ConfirmDialog
@@ -173,10 +195,13 @@ function FolderDetailPage() {
   );
 }
 
-function FolderSets({ folderId }: { folderId: string }) {
+function FolderSets({ folder }: { folder: Folder }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { data: sets, isLoading, isError, refetch } = useFolderSetsQuery(folderId);
+  const { data: sets, isLoading, isError, refetch } = useFolderSetsQuery(folder.id);
+  /* A shared folder renamed, or with sets added or taken out since: catch
+     its copy up. Here rather than on the page so it runs again after editing. */
+  useKeepSharedFolderFresh(folder, sets);
 
   if (isLoading) {
     return (

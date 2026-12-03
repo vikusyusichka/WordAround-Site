@@ -235,7 +235,9 @@ service cloud.firestore {
       allow get: if resource == null
                    || resource.data.get('visibility', 'link') != 'private'
                    || (request.auth != null && resource.data.ownerId == request.auth.uid);
-      allow list: if resource.data.get('visibility', 'link') == 'public'
+      // Plain field compare (not .get with a default) so a Discover query that
+      // asks for visibility == 'public' can be proven against it.
+      allow list: if resource.data.visibility == 'public'
                     || (request.auth != null && resource.data.ownerId == request.auth.uid);
       allow create: if request.auth != null
                       && request.resource.data.ownerId == request.auth.uid;

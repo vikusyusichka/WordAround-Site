@@ -13,6 +13,11 @@ What they add, in plain words:
   owner makes when they choose "by link" or "public". Anyone with the link can
   open one, even without an account. Only "public" ones show up in search. The
   copy never contains the owner's email. Making a set private deletes the copy.
+  Sharing a folder also shares its private sets by link, so the folder's link
+  opens them; making the folder private again leaves the sets as they are.
+- **Discover** (`/discover`) and author pages (`/u/<uid>`) only ever list
+  "public" sets, folders and tests. No query sorts on the server, so no index
+  has to be created for them.
 - **Own tests** get a visibility too. Tests made before this keep working
   exactly as now (anyone with the link), and can now be opened signed out.
   Taking a test still needs an account. Correct answers are stored in the test,

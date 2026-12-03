@@ -97,7 +97,8 @@
       "practice": "Ćwiczenia",
       "library": "Biblioteka"
     },
-    "exams": "Egzaminy"
+    "exams": "Egzaminy",
+    "discover": "Odkrywaj"
   },
   "folders": {
     "create": "Utwórz folder",
@@ -2144,9 +2145,6 @@
       "byAuthor": "Autor: {{name}}",
       "start": "Rozpocznij test",
       "edit": "Edytuj",
-      "share": "Kopiuj link",
-      "copied": "Link skopiowany. Każdy zalogowany, kto go otworzy, może rozwiązać test.",
-      "copyFailed": "Skopiuj ten link: {{url}}",
       "shareHint": "Udostępnij link — wyniki wszystkich zobaczysz tutaj.",
       "authorSees": "Autor testu zobaczy Twoje imię i wynik.",
       "everyone": "Wyniki wszystkich",
@@ -2392,7 +2390,11 @@
     "saving": "Zapisywanie…",
     "loading": "Sprawdzanie, kto widzi…",
     "saveError": "Nie udało się zmienić dostępu. Sprawdź połączenie i spróbuj ponownie.",
-    "loadError": "Nie można teraz sprawdzić, komu udostępniono."
+    "loadError": "Nie można teraz sprawdzić, komu udostępniono.",
+    "folderTitle": "Udostępnij folder",
+    "folderNote": "Udostępnienie folderu udostępnia przez link także jego prywatne zestawy, więc link do folderu otwiera je wszystkie.",
+    "testTitle": "Udostępnij test",
+    "testNote": "Do rozwiązania testu potrzebne jest konto: zobaczysz imię i wynik każdej osoby."
   },
   "sharedSet": {
     "pageTitle": "Udostępniony zestaw",
@@ -2415,5 +2417,53 @@
     "cardsHeading": "Fiszki",
     "noCards": "W tym zestawie nie ma jeszcze fiszek.",
     "back": "Wróć do udostępnionego zestawu"
+  },
+  "sharedFolder": {
+    "pageTitle": "Udostępniony folder",
+    "pageSubtitle": "Zestawy, które ktoś ci udostępnił",
+    "loading": "Wczytywanie folderu…",
+    "notFoundTitle": "Ten folder jest niedostępny",
+    "setCount": "{{count}} zestawów",
+    "setCount_one": "{{count}} zestaw",
+    "setCount_few": "{{count}} zestawy",
+    "setCount_many": "{{count}} zestawów",
+    "setCount_other": "{{count}} zestawów",
+    "yours": "To twój folder — tak widzą go inni.",
+    "openYours": "Otwórz w moich folderach",
+    "noSets": "W tym folderze nie ma jeszcze udostępnionych zestawów."
+  },
+  "sharedTest": {
+    "pageTitle": "Udostępniony test",
+    "pageSubtitle": "Test, który ktoś ci udostępnił",
+    "loading": "Wczytywanie testu…",
+    "notFoundTitle": "Ten test jest niedostępny",
+    "yours": "To twój test — tak widzą go inni.",
+    "openYours": "Otwórz mój test",
+    "signInHint": "Aby go rozwiązać, trzeba się zalogować. Autor zobaczy twoje imię i wynik."
+  },
+  "discover": {
+    "title": "Odkrywaj",
+    "subtitle": "Zestawy, foldery i testy udostępniane publicznie",
+    "searchPlaceholder": "Szukaj po tytule",
+    "tabs": {
+      "sets": "Zestawy",
+      "folders": "Foldery",
+      "tests": "Testy"
+    },
+    "loading": "Wyszukiwanie…",
+    "loadError": "Nie udało się wczytać wyników. Sprawdź połączenie i spróbuj ponownie.",
+    "noResults": "Nic nie znaleziono dla „{{query}}”.",
+    "empty": "Nikt jeszcze niczego tu publicznie nie udostępnił.",
+    "questionCount": "{{count}} pytań",
+    "questionCount_one": "{{count}} pytanie",
+    "questionCount_few": "{{count}} pytania",
+    "questionCount_many": "{{count}} pytań",
+    "questionCount_other": "{{count}} pytań"
+  },
+  "author": {
+    "title": "Autor",
+    "subtitle": "Wszystko, co udostępnia publicznie",
+    "mine": "Co udostępniasz publicznie — tak widzą to inni",
+    "empty": "Nic jeszcze nie udostępniono publicznie."
   }
 }

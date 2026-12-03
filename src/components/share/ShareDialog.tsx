@@ -26,6 +26,8 @@ interface ShareDialogProps {
   /** i18n key of the last failure, if any. */
   errorKey: string | null;
   url: string;
+  /** A line under the choices about what sharing this item also shares. */
+  note?: string;
   onChangeVisibility: (visibility: ShareVisibility) => void;
   onClose: () => void;
 }
@@ -39,6 +41,7 @@ export const ShareDialog = ({
   busyKey,
   errorKey,
   url,
+  note,
   onChangeVisibility,
   onClose,
 }: ShareDialogProps) => {
@@ -154,6 +157,10 @@ export const ShareDialog = ({
             );
           })}
         </div>
+
+        {note && (
+          <p className="text-[13px] leading-[1.45] font-medium text-(--color-text-secondary)">{note}</p>
+        )}
 
         {isShared ? (
           <div className="flex flex-col gap-2.5">

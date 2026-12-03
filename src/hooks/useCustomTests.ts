@@ -11,12 +11,14 @@ import {
   fetchTestAttempts,
   saveAttempt,
   saveTest,
+  setTestVisibility,
   type CustomTestAttempt,
 } from '@/lib/customTests/customTestStorage';
 import type { CustomTest } from '@/lib/customTests/model';
+import type { ShareVisibility } from '@/lib/sharing';
 
 const myTestsKey = (uid: string | null) => ['customTests', 'mine', uid] as const;
-const testKey = (testId: string) => ['customTests', 'test', testId] as const;
+export const testKey = (testId: string) => ['customTests', 'test', testId] as const;
 const myAttemptsKey = (uid: string | null) => ['customTests', 'myAttempts', uid] as const;
 const testAttemptsKey = (testId: string) => ['customTests', 'attempts', testId] as const;
 
@@ -37,6 +39,30 @@ export const useCustomTest = (testId: string) => {
     queryFn: () => fetchTest(testId),
     enabled: !!uid,
     retry: 1,
+  });
+};
+
+/** A test opened from its share link — works signed out too. */
+export const usePublicTest = (testId: string) =>
+  useQuery({
+    queryKey: testKey(testId),
+    queryFn: () => fetchTest(testId),
+    retry: 1,
+  });
+
+/** Changes who can open one of my tests. */
+export const useTestVisibility = () => {
+  const uid = useUid();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ test, visibility }: { test: CustomTest; visibility: ShareVisibility }) =>
+      setTestVisibility(test, visibility),
+    onSuccess: (_data, { test, visibility }) => {
+      queryClient.setQueryData<CustomTest | null>(testKey(test.id), (old) =>
+        old ? { ...old, visibility } : old,
+      );
+      void queryClient.invalidateQueries({ queryKey: myTestsKey(uid) });
+    },
   });
 };
 

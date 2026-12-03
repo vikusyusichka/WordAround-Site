@@ -97,7 +97,8 @@
       "practice": "Üben",
       "library": "Bibliothek"
     },
-    "exams": "Prüfungen"
+    "exams": "Prüfungen",
+    "discover": "Entdecken"
   },
   "folders": {
     "create": "Ordner erstellen",
@@ -2068,9 +2069,6 @@
       "byAuthor": "Von {{name}}",
       "start": "Test starten",
       "edit": "Bearbeiten",
-      "share": "Link kopieren",
-      "copied": "Link kopiert. Wer angemeldet ist und ihn öffnet, kann den Test machen.",
-      "copyFailed": "Kopiere diesen Link: {{url}}",
       "shareHint": "Teile den Link — die Ergebnisse aller siehst du hier.",
       "authorSees": "Wer den Test erstellt hat, sieht deinen Namen und dein Ergebnis.",
       "everyone": "Ergebnisse aller",
@@ -2308,7 +2306,11 @@
     "saving": "Wird gespeichert…",
     "loading": "Wird geprüft, wer es sehen kann…",
     "saveError": "Die Sichtbarkeit konnte nicht geändert werden. Prüfe deine Verbindung und versuche es erneut.",
-    "loadError": "Gerade lässt sich nicht prüfen, wie es geteilt ist."
+    "loadError": "Gerade lässt sich nicht prüfen, wie es geteilt ist.",
+    "folderTitle": "Ordner teilen",
+    "folderNote": "Wenn du einen Ordner teilst, werden auch seine privaten Sets per Link geteilt, damit der Link zum Ordner sie alle öffnet.",
+    "testTitle": "Test teilen",
+    "testNote": "Zum Bearbeiten des Tests braucht man ein Konto: Du siehst Namen und Ergebnis jeder Person."
   },
   "sharedSet": {
     "pageTitle": "Geteiltes Set",
@@ -2331,5 +2333,47 @@
     "cardsHeading": "Karten",
     "noCards": "Dieses Set hat noch keine Karten.",
     "back": "Zurück zum geteilten Set"
+  },
+  "sharedFolder": {
+    "pageTitle": "Geteilter Ordner",
+    "pageSubtitle": "Sets, die jemand mit dir geteilt hat",
+    "loading": "Ordner wird geladen…",
+    "notFoundTitle": "Dieser Ordner ist nicht verfügbar",
+    "setCount": "{{count}} Sets",
+    "setCount_one": "{{count}} Set",
+    "yours": "Das ist dein Ordner – so sehen ihn andere.",
+    "openYours": "In meinen Ordnern öffnen",
+    "noSets": "In diesem Ordner gibt es noch keine geteilten Sets."
+  },
+  "sharedTest": {
+    "pageTitle": "Geteilter Test",
+    "pageSubtitle": "Ein Test, den jemand mit dir geteilt hat",
+    "loading": "Test wird geladen…",
+    "notFoundTitle": "Dieser Test ist nicht verfügbar",
+    "yours": "Das ist dein Test – so sehen ihn andere.",
+    "openYours": "Meinen Test öffnen",
+    "signInHint": "Zum Bearbeiten musst du dich anmelden. Der Autor sieht deinen Namen und dein Ergebnis."
+  },
+  "discover": {
+    "title": "Entdecken",
+    "subtitle": "Sets, Ordner und Tests, die öffentlich geteilt werden",
+    "searchPlaceholder": "Nach Titel suchen",
+    "tabs": {
+      "sets": "Sets",
+      "folders": "Ordner",
+      "tests": "Tests"
+    },
+    "loading": "Wird gesucht…",
+    "loadError": "Die Ergebnisse konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "noResults": "Nichts gefunden für „{{query}}“.",
+    "empty": "Hier wurde noch nichts öffentlich geteilt.",
+    "questionCount": "{{count}} Fragen",
+    "questionCount_one": "{{count}} Frage"
+  },
+  "author": {
+    "title": "Autor",
+    "subtitle": "Alles, was öffentlich geteilt wird",
+    "mine": "Was du öffentlich teilst – so sehen es andere",
+    "empty": "Noch nichts öffentlich geteilt."
   }
 }

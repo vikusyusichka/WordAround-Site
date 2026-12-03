@@ -28,6 +28,9 @@ export const NAV_GROUPS: NavGroup[] = [
     labelKey: null,
     items: [
       { id: 'home', to: '/home', labelKey: 'nav.home', icon: 'house', iconActive: 'house.fill' },
+      /* What other people share publicly — open to visitors too (/discover is
+         outside the signed-in area), so it sits beside Home, not in a group. */
+      { id: 'discover', to: '/discover', labelKey: 'nav.discover', icon: 'magnifyingglass' },
     ],
   },
   {
@@ -174,8 +177,12 @@ export const pageCopyForPath = (pathname: string): PageCopy => {
   if (pathname.startsWith('/exams')) return { titleKey: 'exams.title', subtitleKey: 'exams.subtitle' };
   if (pathname.startsWith('/folders')) return { titleKey: 'home.title.folders', subtitleKey: 'home.subtitle.folders' };
   if (pathname.startsWith('/sets')) return { titleKey: 'home.title.sets', subtitleKey: 'home.subtitle.sets' };
-  /* A set someone shared by link (/s/<id>). */
+  /* What people share: a set, folder or test by link, an author's page. */
   if (pathname.startsWith('/s/')) return { titleKey: 'sharedSet.pageTitle', subtitleKey: 'sharedSet.pageSubtitle' };
+  if (pathname.startsWith('/f/')) return { titleKey: 'sharedFolder.pageTitle', subtitleKey: 'sharedFolder.pageSubtitle' };
+  if (pathname.startsWith('/t/')) return { titleKey: 'sharedTest.pageTitle', subtitleKey: 'sharedTest.pageSubtitle' };
+  if (pathname.startsWith('/u/')) return { titleKey: 'author.title', subtitleKey: 'author.subtitle' };
+  if (pathname.startsWith('/discover')) return { titleKey: 'discover.title', subtitleKey: 'discover.subtitle' };
   if (pathname.startsWith('/notes')) return { titleKey: 'nav.notes', subtitleKey: 'writing.grammar.subtitle' };
   /* The profile sub-screens keep the Profile header and put their own title
      beside the back button, the way iOS ProfileSubScreenHeader does. */

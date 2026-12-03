@@ -38,6 +38,16 @@ describe('pageCopyForPath', () => {
     expect(pageCopyForPath('/sets').titleKey).toBe('home.title.sets');
   });
 
+  it.each([
+    ['/s/abc', 'sharedSet.pageTitle'],
+    ['/f/abc', 'sharedFolder.pageTitle'],
+    ['/t/abc', 'sharedTest.pageTitle'],
+    ['/u/abc', 'author.title'],
+    ['/discover', 'discover.title'],
+  ])('maps the shared page %s', (path, titleKey) => {
+    expect(pageCopyForPath(path).titleKey).toBe(titleKey);
+  });
+
   it('maps the exams catalog and every exam page', () => {
     const expected = { titleKey: 'exams.title', subtitleKey: 'exams.subtitle' };
     expect(pageCopyForPath('/exams')).toEqual(expected);
@@ -114,6 +124,7 @@ describe('nav config', () => {
     const ids = NAV_GROUPS.flatMap((g) => g.items.map((i) => i.id));
     expect(ids).toEqual([
       'home',
+      'discover',
       'speaking',
       'listening',
       'reading',

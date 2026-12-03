@@ -97,7 +97,8 @@
       "practice": "Practice",
       "library": "Library"
     },
-    "exams": "Exams"
+    "exams": "Exams",
+    "discover": "Discover"
   },
   "folders": {
     "create": "Create folder",
@@ -2065,9 +2066,6 @@
       "byAuthor": "By {{name}}",
       "start": "Start the test",
       "edit": "Edit",
-      "share": "Copy link",
-      "copied": "Link copied. Anyone signed in who opens it can take the test.",
-      "copyFailed": "Copy this link: {{url}}",
       "shareHint": "Share the link — you will see everyone's results here.",
       "authorSees": "The author of this test will see your name and result.",
       "everyone": "Everyone's results",
@@ -2305,7 +2303,11 @@
     "saving": "Saving…",
     "loading": "Checking who can see it…",
     "saveError": "Couldn't change who can see it. Check your connection and try again.",
-    "loadError": "Couldn't check how it's shared right now."
+    "loadError": "Couldn't check how it's shared right now.",
+    "folderTitle": "Share folder",
+    "folderNote": "Sharing a folder also shares its private sets by link, so the folder’s link opens them all.",
+    "testTitle": "Share test",
+    "testNote": "Taking the test needs an account: you’ll see each person’s name and result."
   },
   "sharedSet": {
     "pageTitle": "Shared set",
@@ -2328,5 +2330,47 @@
     "cardsHeading": "Cards",
     "noCards": "There are no cards in this set yet.",
     "back": "Back to the shared set"
+  },
+  "sharedFolder": {
+    "pageTitle": "Shared folder",
+    "pageSubtitle": "Sets someone shared with you",
+    "loading": "Loading folder…",
+    "notFoundTitle": "This folder isn't available",
+    "setCount": "{{count}} sets",
+    "setCount_one": "{{count}} set",
+    "yours": "This is your folder — this is how others see it.",
+    "openYours": "Open in my folders",
+    "noSets": "There are no shared sets in this folder yet."
+  },
+  "sharedTest": {
+    "pageTitle": "Shared test",
+    "pageSubtitle": "A test someone shared with you",
+    "loading": "Loading test…",
+    "notFoundTitle": "This test isn't available",
+    "yours": "This is your test — this is how others see it.",
+    "openYours": "Open my test",
+    "signInHint": "You’ll be asked to sign in to take it. The author will see your name and result."
+  },
+  "discover": {
+    "title": "Discover",
+    "subtitle": "Sets, folders and tests people share publicly",
+    "searchPlaceholder": "Search by title",
+    "tabs": {
+      "sets": "Sets",
+      "folders": "Folders",
+      "tests": "Tests"
+    },
+    "loading": "Searching…",
+    "loadError": "Couldn't load the results. Check your connection and try again.",
+    "noResults": "Nothing found for “{{query}}”.",
+    "empty": "Nothing has been shared publicly here yet.",
+    "questionCount": "{{count}} questions",
+    "questionCount_one": "{{count}} question"
+  },
+  "author": {
+    "title": "Author",
+    "subtitle": "Everything they share publicly",
+    "mine": "What you share publicly — this is how others see it",
+    "empty": "Nothing shared publicly yet."
   }
 }

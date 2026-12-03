@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useUid } from '@/hooks/useUid';
 import * as folderService from '@/lib/folderService';
 import type { Folder } from '@/lib/models';
+import { unpublishFolderIfShared } from '@/lib/sharedFolderService';
 
 export const foldersKey = (uid: string | null) => ['folders', uid] as const;
 
@@ -62,8 +63,19 @@ export const useDeleteFolder = () => {
   const qc = useQueryClient();
   const uid = useUid();
   return useMutation({
-    mutationFn: (id: string) => folderService.deleteFolder(id, uid as string),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['folders'] }),
+    mutationFn: async (id: string) => {
+      /* The shared copy goes first, so a deleted folder never leaves a
+         working link. Best effort: it must not stop the delete. */
+      await unpublishFolderIfShared(id, uid as string).catch((error: unknown) =>
+        console.error('Removing the shared copy of a folder failed', error),
+      );
+      await folderService.deleteFolder(id, uid as string);
+    },
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: ['folders'] }),
+        qc.invalidateQueries({ queryKey: ['sharedFolders'] }),
+      ]),
   });
 };
 

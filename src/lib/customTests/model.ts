@@ -11,6 +11,7 @@
 import type { ExamSkill } from '@/lib/exams/types';
 import { isAnswerCorrect } from '@/lib/grammarQuizSession';
 import type { GrammarQuizQuestion } from '@/lib/models';
+import type { ShareVisibility } from '@/lib/sharing';
 
 /** Same question shape (and the same question form) as grammar quizzes. */
 export type CustomQuestion = GrammarQuizQuestion;
@@ -58,11 +59,18 @@ export interface CustomTest {
   exam?: string | null;
   /** The exam skill it practises; null / undefined = mixed. */
   skill?: ExamSkill | null;
+  /** Who can open it. Undefined on tests saved before tests could be made
+      private or public: they work by link, as they always have. */
+  visibility?: ShareVisibility;
   createdAt: number;
   updatedAt: number;
 }
 
 export const MAX_TIME_LIMIT_MINUTES = 300;
+
+/** Who can open the test; a test from before the setting existed is "by link". */
+export const testVisibility = (test: Pick<CustomTest, 'visibility'>): ShareVisibility =>
+  test.visibility ?? 'link';
 
 export const newSection = (kind: CustomSectionKind): CustomSection =>
   kind === 'reading'
