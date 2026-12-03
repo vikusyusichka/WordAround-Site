@@ -2368,6 +2368,64 @@
       "saveAndRestart": "Save and start over"
     }
   },
+  "setTest": {
+    "open": "Test",
+    "title": "Test",
+    "progressLabel": "Pytania z odpowiedzią",
+    "answered": "Odpowiedzi: {{answered}} / {{total}}",
+    "questionLabel": "Pytanie {{number}} z {{total}}",
+    "true": "Prawda",
+    "false": "Fałsz",
+    "submit": "Oddaj test",
+    "unanswered": "{{count}} pytań nie ma jeszcze odpowiedzi.",
+    "unanswered_one": "{{count}} pytanie nie ma jeszcze odpowiedzi.",
+    "unanswered_few": "{{count}} pytania nie mają jeszcze odpowiedzi.",
+    "unanswered_many": "{{count}} pytań nie ma jeszcze odpowiedzi.",
+    "unanswered_other": "{{count}} pytań nie ma jeszcze odpowiedzi.",
+    "submitAnyway": "Oddaj mimo to",
+    "goToUnanswered": "Przejdź do pierwszego",
+    "leaveTitle": "Wyjść z testu?",
+    "leaveBody": "Twoje odpowiedzi przepadną.",
+    "leave": "Wyjdź",
+    "side": {
+      "word": "Słowo",
+      "translation": "Tłumaczenie"
+    },
+    "types": {
+      "trueFalse": "Prawda czy fałsz",
+      "choice": "Wybór odpowiedzi",
+      "written": "Odpowiedź pisemna"
+    },
+    "setup": {
+      "title": "Ustaw test",
+      "body": "Odpowiedzi są sprawdzane po oddaniu testu. Postęp fiszek się nie zmienia.",
+      "questions": "Pytania",
+      "fewer": "Mniej pytań",
+      "more": "Więcej pytań",
+      "max": "maks. {{max}}",
+      "types": "Rodzaje pytań",
+      "needsTwo": "Zestaw musi mieć co najmniej dwie różne odpowiedzi",
+      "start": "Rozpocznij test",
+      "noCardsTitle": "Na razie nie ma czego sprawdzać",
+      "noCards": "Dodaj fiszki ze słowem i tłumaczeniem, aby utworzyć test."
+    },
+    "results": {
+      "excellent": "Świetnie!",
+      "good": "Dobra robota!",
+      "fair": "Nieźle — ćwicz dalej",
+      "low": "Poćwicz i spróbuj ponownie",
+      "correctOf": "Poprawnie: {{correct}} z {{total}}",
+      "time": "Czas: {{time}}",
+      "retake": "Rozwiąż ponownie",
+      "changeSettings": "Zmień ustawienia",
+      "review": "Twoje odpowiedzi",
+      "all": "Wszystkie · {{n}}",
+      "mistakes": "Błędy · {{n}}",
+      "yourAnswer": "Twoja odpowiedź",
+      "correctAnswer": "Poprawna odpowiedź",
+      "noAnswer": "brak odpowiedzi"
+    }
+  },
   "share": {
     "button": "Udostępnij",
     "setTitle": "Udostępnij zestaw",

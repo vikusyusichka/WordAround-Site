@@ -126,7 +126,7 @@ export const answerOf = (card: Flashcard, direction: MemorizeDirection): string 
 export const promptLang = (direction: MemorizeDirection): string =>
   direction === 'wordToTranslation' ? 'en-US' : 'uk-UA';
 
-const shuffled = <T>(items: T[], random: () => number): T[] => {
+export const shuffled = <T>(items: T[], random: () => number): T[] => {
   const out = [...items];
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));

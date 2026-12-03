@@ -7,6 +7,7 @@ import {
   Brain,
   CaretLeft,
   CopySimple,
+  Exam,
   PencilSimple,
   Plus,
   ShareNetwork,
@@ -484,16 +485,32 @@ function StudyScreen({ set, readOnly, onEdit }: StudyScreenProps) {
           </div>
 
           {/* Memorize: a guided session (choice, then typing) that writes to
-              the same progress as the cards above. */}
-          <button
-            type="button"
-            onClick={() => void navigate({ to: '/sets/$id/memorize', params: { id: set.id } })}
-            className="flex h-[52px] w-full items-center justify-center gap-2.5 rounded-[18px] text-[16px] font-bold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none"
-            style={{ background: theme.accent, boxShadow: `0 8px 16px ${theme.shadowColor}` }}
-          >
-            <Brain size={20} weight="fill" aria-hidden />
-            {t('memorize.open')}
-          </button>
+              the same progress as the cards above. Test: a marked test that
+              changes no progress. */}
+          <div className="grid gap-3 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => void navigate({ to: '/sets/$id/memorize', params: { id: set.id } })}
+              className="flex h-[52px] w-full items-center justify-center gap-2.5 rounded-[18px] text-[16px] font-bold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none"
+              style={{ background: theme.accent, boxShadow: `0 8px 16px ${theme.shadowColor}` }}
+            >
+              <Brain size={20} weight="fill" aria-hidden />
+              {t('memorize.open')}
+            </button>
+            <button
+              type="button"
+              onClick={() => void navigate({ to: '/sets/$id/test', params: { id: set.id } })}
+              className="flex h-[52px] w-full items-center justify-center gap-2.5 rounded-[18px] text-[16px] font-bold transition-transform hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none"
+              style={{
+                background: theme.sectionBackground,
+                color: theme.titleColor,
+                boxShadow: `0 8px 16px ${theme.shadowColor}`,
+              }}
+            >
+              <Exam size={20} weight="fill" aria-hidden style={{ color: theme.accent }} />
+              {t('setTest.open')}
+            </button>
+          </div>
         </div>
       ) : null}
 

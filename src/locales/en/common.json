@@ -2281,6 +2281,61 @@
       "saveAndRestart": "Save and start over"
     }
   },
+  "setTest": {
+    "open": "Test",
+    "title": "Test",
+    "progressLabel": "Questions answered",
+    "answered": "{{answered}} / {{total}} answered",
+    "questionLabel": "Question {{number}} of {{total}}",
+    "true": "True",
+    "false": "False",
+    "submit": "Submit test",
+    "unanswered": "{{count}} questions have no answer yet.",
+    "unanswered_one": "{{count}} question has no answer yet.",
+    "submitAnyway": "Submit anyway",
+    "goToUnanswered": "Go to the first one",
+    "leaveTitle": "Leave the test?",
+    "leaveBody": "Your answers so far will be lost.",
+    "leave": "Leave",
+    "side": {
+      "word": "Word",
+      "translation": "Translation"
+    },
+    "types": {
+      "trueFalse": "True or false",
+      "choice": "Multiple choice",
+      "written": "Written"
+    },
+    "setup": {
+      "title": "Set up your test",
+      "body": "Answers are marked when you submit. Your card progress doesn’t change.",
+      "questions": "Questions",
+      "fewer": "Fewer questions",
+      "more": "More questions",
+      "max": "up to {{max}}",
+      "types": "Question types",
+      "needsTwo": "Needs at least two different answers in the set",
+      "start": "Start test",
+      "noCardsTitle": "Nothing to test yet",
+      "noCards": "Add cards with both a word and a translation to make a test."
+    },
+    "results": {
+      "excellent": "Excellent!",
+      "good": "Good work!",
+      "fair": "Not bad — keep practising",
+      "low": "Keep practising and try again",
+      "correctOf": "{{correct}} of {{total}} correct",
+      "time": "Time: {{time}}",
+      "retake": "Retake test",
+      "changeSettings": "Change settings",
+      "review": "Your answers",
+      "all": "All · {{n}}",
+      "mistakes": "Mistakes · {{n}}",
+      "yourAnswer": "Your answer",
+      "correctAnswer": "Correct answer",
+      "noAnswer": "no answer"
+    }
+  },
   "share": {
     "button": "Share",
     "setTitle": "Share set",

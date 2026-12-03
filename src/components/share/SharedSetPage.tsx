@@ -6,7 +6,7 @@
    see it, with a way back to their own copy. */
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { Brain, Cards, CopySimple, SpeakerHigh } from '@phosphor-icons/react';
+import { Brain, Cards, CopySimple, Exam, SpeakerHigh } from '@phosphor-icons/react';
 
 import { ThemedScreen } from '@/components/create/ThemedScreen';
 import { AuthorLink } from '@/components/share/AuthorLink';
@@ -110,7 +110,7 @@ export const SharedSetPage = ({ setId }: { setId: string }) => {
         )}
 
         <div className="grid gap-3 sm:grid-cols-2">
-          {/* Study and Memorize are /sets/<id>: the signed-in area, so a
+          {/* Study, Memorize and Test are /sets/<id>: the signed-in area, so a
               visitor is sent to sign in on the way and lands back on them. */}
           <Link
             to="/sets/$id"
@@ -129,6 +129,15 @@ export const SharedSetPage = ({ setId }: { setId: string }) => {
           >
             <Brain size={20} weight="fill" aria-hidden />
             {t('memorize.open')}
+          </Link>
+          <Link
+            to="/sets/$id/test"
+            params={{ id: set.id }}
+            className={`${primaryButton} sm:col-span-2`}
+            style={{ background: theme.sectionBackground, color: theme.titleColor }}
+          >
+            <Exam size={20} weight="fill" aria-hidden style={{ color: theme.accent }} />
+            {t('setTest.open')}
           </Link>
         </div>
 

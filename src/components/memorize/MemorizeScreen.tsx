@@ -18,6 +18,11 @@ import {
 } from '@phosphor-icons/react';
 
 import { MemorizeSettingsSheet } from '@/components/memorize/MemorizeSettingsSheet';
+import {
+  SessionPanel,
+  SessionPrimaryButton,
+  SessionSecondaryButton,
+} from '@/components/memorize/SessionParts';
 import type { Memorize } from '@/hooks/useMemorize';
 import {
   accuracy,
@@ -166,7 +171,7 @@ export const MemorizeScreen = ({ set, theme, memorize: m, onExit }: MemorizeScre
           )}
 
           {m.mode === 'resume' && m.savedSession && (
-            <Panel theme={theme}>
+            <SessionPanel theme={theme}>
               <h2 className="text-[24px] font-bold lg:text-[28px]" style={{ color: theme.titleColor }}>
                 {t('memorize.resume.title')}
               </h2>
@@ -178,18 +183,18 @@ export const MemorizeScreen = ({ set, theme, memorize: m, onExit }: MemorizeScre
                 })}
               </p>
               <div className="flex w-full flex-col gap-3 sm:flex-row">
-                <PrimaryButton theme={theme} onClick={m.resume} autoFocus>
+                <SessionPrimaryButton theme={theme} onClick={m.resume} autoFocus>
                   {t('memorize.resume.continue')}
-                </PrimaryButton>
-                <SecondaryButton theme={theme} onClick={m.startOver}>
+                </SessionPrimaryButton>
+                <SessionSecondaryButton theme={theme} onClick={m.startOver}>
                   {t('memorize.resume.startOver')}
-                </SecondaryButton>
+                </SessionSecondaryButton>
               </div>
-            </Panel>
+            </SessionPanel>
           )}
 
           {m.mode === 'empty' && (
-            <Panel theme={theme}>
+            <SessionPanel theme={theme}>
               <h2 className="text-[24px] font-bold" style={{ color: theme.titleColor }}>
                 {set.cards.length === 0 ? t('memorize.empty.noCards') : t('memorize.empty.allMastered')}
               </h2>
@@ -200,18 +205,18 @@ export const MemorizeScreen = ({ set, theme, memorize: m, onExit }: MemorizeScre
               )}
               <div className="flex w-full flex-col gap-3 sm:flex-row">
                 {set.cards.length > 0 && (
-                  <PrimaryButton
+                  <SessionPrimaryButton
                     theme={theme}
                     onClick={() => m.applySettings({ ...m.settings, includeMastered: true })}
                   >
                     {t('memorize.empty.includeMastered')}
-                  </PrimaryButton>
+                  </SessionPrimaryButton>
                 )}
-                <SecondaryButton theme={theme} onClick={onExit}>
+                <SessionSecondaryButton theme={theme} onClick={onExit}>
                   {t('memorize.backToSet')}
-                </SecondaryButton>
+                </SessionSecondaryButton>
               </div>
-            </Panel>
+            </SessionPanel>
           )}
 
           {m.mode === 'active' && session && (session.phase === 'question' || session.phase === 'feedback') && (
@@ -512,12 +517,12 @@ const Verdict = ({
         </span>
       )}
       <div className="flex flex-col-reverse gap-2.5 sm:flex-row">
-        <SecondaryButton theme={theme} onClick={onOverrule}>
+        <SessionSecondaryButton theme={theme} onClick={onOverrule}>
           {t('memorize.iWasRight')}
-        </SecondaryButton>
-        <PrimaryButton theme={theme} onClick={onContinue} autoFocus>
+        </SessionSecondaryButton>
+        <SessionPrimaryButton theme={theme} onClick={onContinue} autoFocus>
           {t('memorize.continue')}
-        </PrimaryButton>
+        </SessionPrimaryButton>
       </div>
     </div>
   );
@@ -584,7 +589,7 @@ const RoundSummary = ({
   const { t } = useTranslation();
   const still = stillLearningThisRound(session);
   return (
-    <Panel theme={theme}>
+    <SessionPanel theme={theme}>
       <h2 className="text-[26px] font-bold lg:text-[32px]" style={{ color: theme.titleColor }}>
         {t('memorize.round.title', { round: session.round })}
       </h2>
@@ -593,10 +598,10 @@ const RoundSummary = ({
       </p>
       <WordList title={t('memorize.round.learned')} ids={session.learnedThisRound} cardsById={cardsById} theme={theme} />
       <WordList title={t('memorize.round.stillLearning')} ids={still} cardsById={cardsById} theme={theme} />
-      <PrimaryButton theme={theme} onClick={onNext} autoFocus>
+      <SessionPrimaryButton theme={theme} onClick={onNext} autoFocus>
         {t('memorize.round.next')}
-      </PrimaryButton>
-    </Panel>
+      </SessionPrimaryButton>
+    </SessionPanel>
   );
 };
 
@@ -618,7 +623,7 @@ const FinishView = ({
   const { t } = useTranslation();
   const hard = hardCardIds(session);
   return (
-    <Panel theme={theme}>
+    <SessionPanel theme={theme}>
       <span className="relative grid size-[96px] place-items-center">
         <span aria-hidden className="absolute inset-0 rounded-full" style={{ background: fade(theme.softAccent, 60) }} />
         <Confetti aria-hidden weight="fill" className="relative size-[40px] -rotate-12" style={{ color: theme.accent }} />
@@ -650,82 +655,26 @@ const FinishView = ({
       />
       <div className="flex w-full flex-col gap-3">
         {hard.length > 0 && (
-          <PrimaryButton theme={theme} onClick={onPracticeHard} autoFocus>
+          <SessionPrimaryButton theme={theme} onClick={onPracticeHard} autoFocus>
             {t('memorize.finish.practiceHard')}
-          </PrimaryButton>
+          </SessionPrimaryButton>
         )}
         <div className="flex w-full flex-col gap-3 sm:flex-row">
-          <SecondaryButton theme={theme} onClick={onStartOver}>
+          <SessionSecondaryButton theme={theme} onClick={onStartOver}>
             <ArrowClockwise size={18} weight="bold" aria-hidden />
             {t('memorize.resume.startOver')}
-          </SecondaryButton>
+          </SessionSecondaryButton>
           {hard.length > 0 ? (
-            <SecondaryButton theme={theme} onClick={onExit}>
+            <SessionSecondaryButton theme={theme} onClick={onExit}>
               {t('memorize.backToSet')}
-            </SecondaryButton>
+            </SessionSecondaryButton>
           ) : (
-            <PrimaryButton theme={theme} onClick={onExit} autoFocus>
+            <SessionPrimaryButton theme={theme} onClick={onExit} autoFocus>
               {t('memorize.backToSet')}
-            </PrimaryButton>
+            </SessionPrimaryButton>
           )}
         </div>
       </div>
-    </Panel>
+    </SessionPanel>
   );
 };
-
-// MARK: - Building blocks
-
-const Panel = ({ theme, children }: { theme: SetTheme; children: ReactNode }) => (
-  <div
-    className="mx-auto flex w-full max-w-[620px] flex-col items-center gap-5 rounded-[30px] px-5 py-8 text-center lg:px-8"
-    style={{
-      background: theme.sectionBackground,
-      border: `1px solid ${fade('var(--color-surface)', 90)}`,
-      boxShadow: `0 12px 24px ${theme.shadowColor}`,
-    }}
-  >
-    {children}
-  </div>
-);
-
-const PrimaryButton = ({
-  theme,
-  onClick,
-  autoFocus,
-  children,
-}: {
-  theme: SetTheme;
-  onClick: () => void;
-  autoFocus?: boolean;
-  children: ReactNode;
-}) => (
-  <button
-    type="button"
-    onClick={onClick}
-    autoFocus={autoFocus}
-    className="flex h-[52px] w-full flex-1 items-center justify-center gap-2 rounded-2xl px-5 text-[16px] font-bold text-white transition-transform hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none"
-    style={{ background: theme.accent }}
-  >
-    {children}
-  </button>
-);
-
-const SecondaryButton = ({
-  theme,
-  onClick,
-  children,
-}: {
-  theme: SetTheme;
-  onClick: () => void;
-  children: ReactNode;
-}) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className="flex h-[52px] w-full flex-1 items-center justify-center gap-2 rounded-2xl px-5 text-[16px] font-bold transition-transform hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none"
-    style={{ background: theme.fieldBackground, color: theme.titleColor }}
-  >
-    {children}
-  </button>
-);

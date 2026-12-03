@@ -2,10 +2,11 @@
    to ask, whether mastered cards come along, and sound. Changing what is asked
    starts the session over (the dialog says so before saving); sound alone
    applies in place. */
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X } from '@phosphor-icons/react';
 
+import { SettingsSection, SettingsToggle } from '@/components/memorize/SessionParts';
 import { changesSession } from '@/hooks/useMemorize';
 import type { MemorizeSettings } from '@/lib/memorizeSession';
 import type { SetTheme } from '@/lib/setColors';
@@ -77,7 +78,7 @@ export const MemorizeSettingsSheet = ({
           </button>
         </div>
 
-        <Section title={t('memorize.settings.answerWith')} theme={theme}>
+        <SettingsSection title={t('memorize.settings.answerWith')} theme={theme}>
           <div className="flex gap-2.5">
             {pill(draft.direction === 'wordToTranslation', t('memorize.settings.withTranslation'), () =>
               setDraft({ ...draft, direction: 'wordToTranslation' }),
@@ -86,10 +87,10 @@ export const MemorizeSettingsSheet = ({
               setDraft({ ...draft, direction: 'translationToWord' }),
             )}
           </div>
-        </Section>
+        </SettingsSection>
 
-        <Section title={t('memorize.settings.questionTypes')} theme={theme}>
-          <Toggle
+        <SettingsSection title={t('memorize.settings.questionTypes')} theme={theme}>
+          <SettingsToggle
             label={t('memorize.settings.choice')}
             checked={draft.choice}
             /* At least one step has to stay on. */
@@ -97,29 +98,29 @@ export const MemorizeSettingsSheet = ({
             theme={theme}
             onChange={(choice) => setDraft({ ...draft, choice })}
           />
-          <Toggle
+          <SettingsToggle
             label={t('memorize.settings.written')}
             checked={draft.written}
             disabled={draft.written && !draft.choice}
             theme={theme}
             onChange={(written) => setDraft({ ...draft, written })}
           />
-        </Section>
+        </SettingsSection>
 
-        <Section title={t('memorize.settings.options')} theme={theme}>
-          <Toggle
+        <SettingsSection title={t('memorize.settings.options')} theme={theme}>
+          <SettingsToggle
             label={t('memorize.settings.includeMastered')}
             checked={draft.includeMastered}
             theme={theme}
             onChange={(includeMastered) => setDraft({ ...draft, includeMastered })}
           />
-          <Toggle
+          <SettingsToggle
             label={t('memorize.settings.sound')}
             checked={draft.sound}
             theme={theme}
             onChange={(sound) => setDraft({ ...draft, sound })}
           />
-        </Section>
+        </SettingsSection>
 
         {restarts && (
           <p className="text-[14px] leading-snug font-semibold" style={{ color: theme.mutedTextColor }}>
@@ -142,50 +143,3 @@ export const MemorizeSettingsSheet = ({
     </div>
   );
 };
-
-const Section = ({ title, theme, children }: { title: string; theme: SetTheme; children: ReactNode }) => (
-  <section className="flex flex-col gap-2.5">
-    <h3 className="text-[13px] font-bold tracking-wide uppercase" style={{ color: theme.mutedTextColor }}>
-      {title}
-    </h3>
-    {children}
-  </section>
-);
-
-const Toggle = ({
-  label,
-  checked,
-  disabled = false,
-  theme,
-  onChange,
-}: {
-  label: string;
-  checked: boolean;
-  disabled?: boolean;
-  theme: SetTheme;
-  onChange: (value: boolean) => void;
-}) => (
-  <label
-    className={`flex min-h-12 items-center justify-between gap-4 rounded-2xl px-4 py-2 ${disabled ? 'opacity-60' : 'cursor-pointer'}`}
-    style={{ background: theme.fieldBackground }}
-  >
-    <span className="text-[15px] font-semibold" style={{ color: theme.titleColor }}>
-      {label}
-    </span>
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      disabled={disabled}
-      onClick={() => onChange(!checked)}
-      className="relative h-7 w-12 shrink-0 rounded-full transition-colors focus-visible:outline-none disabled:cursor-not-allowed"
-      style={{ background: checked ? theme.accent : 'rgba(0,0,0,0.15)' }}
-    >
-      <span
-        className="absolute top-0.5 left-0.5 size-6 rounded-full bg-(--color-surface) shadow transition-transform"
-        style={{ transform: checked ? 'translateX(20px)' : 'none' }}
-      />
-    </button>
-  </label>
-);

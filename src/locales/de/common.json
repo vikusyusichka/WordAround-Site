@@ -2284,6 +2284,61 @@
       "saveAndRestart": "Save and start over"
     }
   },
+  "setTest": {
+    "open": "Test",
+    "title": "Test",
+    "progressLabel": "Beantwortete Fragen",
+    "answered": "{{answered}} / {{total}} beantwortet",
+    "questionLabel": "Frage {{number}} von {{total}}",
+    "true": "Richtig",
+    "false": "Falsch",
+    "submit": "Test abgeben",
+    "unanswered": "{{count}} Fragen sind noch unbeantwortet.",
+    "unanswered_one": "{{count}} Frage ist noch unbeantwortet.",
+    "submitAnyway": "Trotzdem abgeben",
+    "goToUnanswered": "Zur ersten springen",
+    "leaveTitle": "Test verlassen?",
+    "leaveBody": "Deine bisherigen Antworten gehen verloren.",
+    "leave": "Verlassen",
+    "side": {
+      "word": "Wort",
+      "translation": "Übersetzung"
+    },
+    "types": {
+      "trueFalse": "Richtig oder falsch",
+      "choice": "Multiple Choice",
+      "written": "Schriftlich"
+    },
+    "setup": {
+      "title": "Test einrichten",
+      "body": "Die Antworten werden bei der Abgabe bewertet. Dein Kartenfortschritt ändert sich nicht.",
+      "questions": "Fragen",
+      "fewer": "Weniger Fragen",
+      "more": "Mehr Fragen",
+      "max": "bis {{max}}",
+      "types": "Fragetypen",
+      "needsTwo": "Das Set braucht mindestens zwei verschiedene Antworten",
+      "start": "Test starten",
+      "noCardsTitle": "Noch nichts zu testen",
+      "noCards": "Füge Karten mit Wort und Übersetzung hinzu, um einen Test zu erstellen."
+    },
+    "results": {
+      "excellent": "Ausgezeichnet!",
+      "good": "Gute Arbeit!",
+      "fair": "Nicht schlecht – übe weiter",
+      "low": "Übe weiter und versuch es noch einmal",
+      "correctOf": "{{correct}} von {{total}} richtig",
+      "time": "Zeit: {{time}}",
+      "retake": "Test wiederholen",
+      "changeSettings": "Einstellungen ändern",
+      "review": "Deine Antworten",
+      "all": "Alle · {{n}}",
+      "mistakes": "Fehler · {{n}}",
+      "yourAnswer": "Deine Antwort",
+      "correctAnswer": "Richtige Antwort",
+      "noAnswer": "keine Antwort"
+    }
+  },
   "share": {
     "button": "Teilen",
     "setTitle": "Set teilen",
