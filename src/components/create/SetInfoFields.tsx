@@ -1,4 +1,4 @@
-/* Everything about a set except its cards: title, description, privacy, and
+/* Everything about a set except its cards: title, description, visibility, and
    the customize block (colour, icon, folder).
 
    Shared by the create wizard and the edit screen so both stay one design —
@@ -10,7 +10,7 @@ import { ColorPicker } from './ColorPicker';
 import { CreateSection } from './CreateSection';
 import { FolderPicker } from './FolderPicker';
 import { IconPicker } from './IconPicker';
-import { PrivacyToggle } from './PrivacyToggle';
+import { VisibilityPicker } from './VisibilityPicker';
 import { DESC_MAX, TITLE_MAX, type SetInfoValues } from '@/lib/createSetValidation';
 import type { SetTheme } from '@/lib/setColors';
 
@@ -79,9 +79,10 @@ export const SetInfoFields = ({ values, onChange, theme, children }: SetInfoFiel
           <span className="text-[14px] font-bold" style={labelStyle}>
             {t('createSet.privacy')}
           </span>
-          <PrivacyToggle
-            value={values.privacy}
-            onChange={(privacy) => onChange({ privacy })}
+          <VisibilityPicker
+            value={values.visibility}
+            onChange={(visibility) => onChange({ visibility })}
+            label={t('createSet.privacy')}
             theme={theme}
           />
         </div>

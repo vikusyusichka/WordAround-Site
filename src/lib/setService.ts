@@ -23,7 +23,7 @@ import {
   tsToMillis,
 } from '@/lib/firestore';
 
-const cardToFirestore = (card: Flashcard): Record<string, unknown> => {
+export const cardToFirestore = (card: Flashcard): Record<string, unknown> => {
   const out: Record<string, unknown> = {
     id: card.id,
     word: card.word,
@@ -34,7 +34,7 @@ const cardToFirestore = (card: Flashcard): Record<string, unknown> => {
   return out;
 };
 
-const cardFromFirestore = (data: Record<string, unknown>): Flashcard => ({
+export const cardFromFirestore = (data: Record<string, unknown>): Flashcard => ({
   id: String(data.id ?? ''),
   word: String(data.word ?? ''),
   translation: String(data.translation ?? ''),
@@ -42,7 +42,7 @@ const cardFromFirestore = (data: Record<string, unknown>): Flashcard => ({
   imageURL: typeof data.imageURL === 'string' ? data.imageURL : undefined,
 });
 
-const iconFromFirestore = (data: unknown): SetIconType => {
+export const iconFromFirestore = (data: unknown): SetIconType => {
   if (data && typeof data === 'object' && 'type' in data && 'value' in data) {
     const { type, value } = data as { type: unknown; value: unknown };
     if (
@@ -131,16 +131,19 @@ export const deleteSet = async (id: string, ownerUID: string): Promise<void> => 
   await batch.commit();
 };
 
-/* Persist card edits only (mirrors iOS FlashcardSetDetailViewModel.persistCards). */
+/* Persist card edits only (mirrors iOS FlashcardSetDetailViewModel.persistCards).
+   Resolves to the updatedAt it wrote, so a shared copy can record the same one. */
 export const updateSetCards = async (
   uid: string,
   setId: string,
   cards: Flashcard[],
-): Promise<void> => {
+): Promise<number> => {
+  const now = Date.now();
   await updateDoc(flashcardSetDoc(uid, setId), {
     cards: cards.map(cardToFirestore),
-    updatedAt: millisToTs(Date.now()),
+    updatedAt: millisToTs(now),
   });
+  return now;
 };
 
 /* Everything except the cards (mirrors the web edit screen, which leaves the
@@ -159,7 +162,8 @@ export const updateSetInfo = async (
   uid: string,
   setId: string,
   info: SetInfoUpdate,
-): Promise<void> => {
+): Promise<number> => {
+  const now = Date.now();
   await updateDoc(flashcardSetDoc(uid, setId), {
     title: info.title,
     description: info.description,
@@ -168,8 +172,9 @@ export const updateSetInfo = async (
     folderName: info.folderName ?? null,
     colorHex: info.colorHex,
     icon: { type: info.icon.type, value: info.icon.value },
-    updatedAt: millisToTs(Date.now()),
+    updatedAt: millisToTs(now),
   });
+  return now;
 };
 
 /* Folder queries sort client-side (matches iOS — avoids a composite index). */

@@ -15,10 +15,23 @@ import {
   type CardStatuses,
   type StatusPatch,
 } from '@/lib/cardProgress';
-import { fetchCardProgress, queueProgressSave } from '@/lib/cardProgressService';
+import {
+  fetchCardProgress,
+  queueProgressSave,
+  type ProgressScope,
+} from '@/lib/cardProgressService';
+import type { FlashcardSet } from '@/lib/models';
 
-export const cardProgressKey = (uid: string | null, setId: string) =>
-  ['cardProgress', uid, setId] as const;
+/* Own sets keep the key they always had; a shared set's progress is a
+   different document, so it gets a key of its own. */
+export const cardProgressKey = (uid: string | null, setId: string, scope: ProgressScope = 'own') =>
+  scope === 'own'
+    ? (['cardProgress', uid, setId] as const)
+    : (['cardProgress', uid, setId, scope] as const);
+
+/** Where a set's progress is kept: someone else's set is studied from a share. */
+export const progressScopeFor = (set: Pick<FlashcardSet, 'sharedFrom'>): ProgressScope =>
+  set.sharedFrom ? 'shared' : 'own';
 
 export interface CardProgress {
   statuses: CardStatuses;
@@ -31,14 +44,14 @@ export interface CardProgress {
   reset: () => void;
 }
 
-export const useCardProgress = (setId: string): CardProgress => {
+export const useCardProgress = (setId: string, scope: ProgressScope = 'own'): CardProgress => {
   const uid = useUid();
   const qc = useQueryClient();
-  const key = cardProgressKey(uid, setId);
+  const key = cardProgressKey(uid, setId, scope);
 
   const query = useQuery({
     queryKey: key,
-    queryFn: () => fetchCardProgress(uid as string, setId),
+    queryFn: () => fetchCardProgress(uid as string, setId, scope),
     enabled: !!uid,
     /* The cache is the source of truth while the app is open: it holds answers
        that are still waiting to be written, and a refetch would roll them back. */
@@ -49,18 +62,19 @@ export const useCardProgress = (setId: string): CardProgress => {
   const write = useCallback(
     (next: CardStatuses) => {
       if (!uid) return;
-      qc.setQueryData(cardProgressKey(uid, setId), next);
-      queueProgressSave(uid, setId, next);
+      qc.setQueryData(cardProgressKey(uid, setId, scope), next);
+      queueProgressSave(uid, setId, next, { scope });
     },
-    [qc, uid, setId],
+    [qc, uid, setId, scope],
   );
 
   const update = useCallback(
     (patch: StatusPatch) => {
-      const current = qc.getQueryData<CardStatuses>(cardProgressKey(uid, setId)) ?? EMPTY_STATUSES;
+      const current =
+        qc.getQueryData<CardStatuses>(cardProgressKey(uid, setId, scope)) ?? EMPTY_STATUSES;
       write(applyStatusPatch(current, patch));
     },
-    [qc, uid, setId, write],
+    [qc, uid, setId, scope, write],
   );
 
   const reset = useCallback(() => write({}), [write]);

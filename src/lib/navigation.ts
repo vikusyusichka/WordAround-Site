@@ -174,6 +174,8 @@ export const pageCopyForPath = (pathname: string): PageCopy => {
   if (pathname.startsWith('/exams')) return { titleKey: 'exams.title', subtitleKey: 'exams.subtitle' };
   if (pathname.startsWith('/folders')) return { titleKey: 'home.title.folders', subtitleKey: 'home.subtitle.folders' };
   if (pathname.startsWith('/sets')) return { titleKey: 'home.title.sets', subtitleKey: 'home.subtitle.sets' };
+  /* A set someone shared by link (/s/<id>). */
+  if (pathname.startsWith('/s/')) return { titleKey: 'sharedSet.pageTitle', subtitleKey: 'sharedSet.pageSubtitle' };
   if (pathname.startsWith('/notes')) return { titleKey: 'nav.notes', subtitleKey: 'writing.grammar.subtitle' };
   /* The profile sub-screens keep the Profile header and put their own title
      beside the back button, the way iOS ProfileSubScreenHeader does. */

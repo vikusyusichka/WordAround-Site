@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import '@/lib/i18n';
-import { PrivacyToggle } from './PrivacyToggle';
+import { VisibilityPicker } from './VisibilityPicker';
 import { IconPicker } from './IconPicker';
 import { CardEditor } from './CardEditor';
 import { EditSetScreen } from './EditSetScreen';
@@ -24,6 +24,10 @@ vi.mock('@/hooks/useSets', () => ({
   }),
 }));
 vi.mock('@/hooks/useFolders', () => ({ useFoldersQuery: () => ({ data: [] }) }));
+vi.mock('@/hooks/useSharedSets', () => ({
+  useMySharedSets: () => ({ data: new Map(), isLoading: false }),
+  visibilityOf: () => 'private',
+}));
 
 /* Stateful harness so the controlled inputs update on change (like the app). */
 function CardEditorHarness() {
@@ -31,14 +35,25 @@ function CardEditorHarness() {
   return <CardEditor cards={cards} onChange={setCards} theme={themeForColor('red')} />;
 }
 
-describe('PrivacyToggle', () => {
-  it('marks the active option and fires onChange', async () => {
+describe('VisibilityPicker', () => {
+  it('marks the active option, explains it, and fires onChange', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<PrivacyToggle value="Private" onChange={onChange} theme={themeForColor('red')} />);
+    render(
+      <VisibilityPicker
+        value="private"
+        onChange={onChange}
+        theme={themeForColor('red')}
+        label="Visibility"
+      />,
+    );
+    expect(screen.getByRole('radiogroup', { name: 'Visibility' })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /Private/ })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByText(/Only you can see it/)).toBeInTheDocument();
+    await user.click(screen.getByRole('radio', { name: /By link/ }));
+    expect(onChange).toHaveBeenCalledWith('link');
     await user.click(screen.getByRole('radio', { name: /Public/ }));
-    expect(onChange).toHaveBeenCalledWith('Public');
+    expect(onChange).toHaveBeenCalledWith('public');
   });
 });
 
@@ -114,9 +129,15 @@ describe('EditSetScreen', () => {
     await user.click(screen.getByRole('button', { name: /Save changes/ }));
 
     expect(hooks.mutate).toHaveBeenCalledOnce();
-    const [{ setId, values }] = hooks.mutate.mock.calls[0];
-    expect(setId).toBe('set1');
-    expect(values).toMatchObject({ title: 'Travel v2', description: 'Trips', colorId: 'blue' });
+    const [{ set, values, previousVisibility }] = hooks.mutate.mock.calls[0];
+    expect(set.id).toBe('set1');
+    expect(previousVisibility).toBe('private');
+    expect(values).toMatchObject({
+      title: 'Travel v2',
+      description: 'Trips',
+      colorId: 'blue',
+      visibility: 'private',
+    });
   });
 
   it('refuses to save an empty title and closes on cancel', async () => {

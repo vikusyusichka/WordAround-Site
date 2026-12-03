@@ -273,7 +273,7 @@ function NoteEditor({ topicId, topic, existing, isNew }: NoteEditorProps) {
       {
         title,
         description: '',
-        privacy: 'Private',
+        visibility: 'private',
         folderID: null,
         folderName: null,
         colorId: 'blue',

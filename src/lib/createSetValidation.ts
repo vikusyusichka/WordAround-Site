@@ -2,6 +2,7 @@
    CreateSetValidator.swift. Returns an i18next error key (or null) plus the
    filtered valid cards used to build the set. */
 import type { SetColorId } from '@/lib/setColors';
+import type { ShareVisibility } from '@/lib/sharing';
 
 export interface DraftCard {
   id: string;
@@ -18,7 +19,8 @@ export interface DraftCard {
 export interface SetInfoValues {
   title: string;
   description: string;
-  privacy: 'Private' | 'Public';
+  /** Who can see the set: only me, anyone with the link, or everyone. */
+  visibility: ShareVisibility;
   folderID: string | null;
   folderName: string | null;
   colorId: SetColorId;
@@ -45,7 +47,7 @@ export const emptyCard = (): DraftCard => ({
 export const emptyDraft = (): CreateSetDraft => ({
   title: '',
   description: '',
-  privacy: 'Private',
+  visibility: 'private',
   cards: [emptyCard()],
   folderID: null,
   folderName: null,

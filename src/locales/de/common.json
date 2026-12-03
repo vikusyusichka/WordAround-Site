@@ -173,8 +173,6 @@
     "setDescription": "Beschreibung",
     "setDescriptionPlaceholder": "Optional",
     "privacy": "Sichtbarkeit",
-    "private": "Privat",
-    "public": "Öffentlich",
     "cardsSection": "Karten",
     "addCard": "Karte hinzufügen",
     "cardN": "Karte {{n}}",
@@ -2287,5 +2285,51 @@
       "save": "Save",
       "saveAndRestart": "Save and start over"
     }
+  },
+  "share": {
+    "button": "Teilen",
+    "setTitle": "Set teilen",
+    "close": "Schließen",
+    "whoCanSee": "Wer es sehen kann",
+    "visibility": {
+      "private": "Privat",
+      "link": "Per Link",
+      "public": "Öffentlich",
+      "privateHint": "Nur du kannst es sehen.",
+      "linkHint": "Jeder mit dem Link kann es öffnen. In der Suche erscheint es nicht.",
+      "publicHint": "Jeder kann es in der Suche finden und per Link öffnen."
+    },
+    "linkLabel": "Link",
+    "copy": "Link kopieren",
+    "send": "Senden…",
+    "copied": "Link kopiert.",
+    "copyFailed": "Kopieren fehlgeschlagen. Markiere den Link oben und kopiere ihn selbst.",
+    "privateNote": "Wähle „Per Link“ oder „Öffentlich“, um einen Link zum Versenden zu bekommen.",
+    "saving": "Wird gespeichert…",
+    "loading": "Wird geprüft, wer es sehen kann…",
+    "saveError": "Die Sichtbarkeit konnte nicht geändert werden. Prüfe deine Verbindung und versuche es erneut.",
+    "loadError": "Gerade lässt sich nicht prüfen, wie es geteilt ist."
+  },
+  "sharedSet": {
+    "pageTitle": "Geteiltes Set",
+    "pageSubtitle": "Karteikarten, die jemand mit dir geteilt hat",
+    "loading": "Set wird geladen…",
+    "loadError": "Das Set konnte nicht geladen werden",
+    "loadErrorBody": "Prüfe deine Verbindung und versuche es erneut.",
+    "retry": "Erneut versuchen",
+    "notFoundTitle": "Dieses Set ist nicht verfügbar",
+    "notFoundBody": "Der Link ist vielleicht falsch, oder der Autor teilt es nicht mehr.",
+    "byAuthor": "von {{name}}",
+    "unknownAuthor": "einer Person auf WordAround",
+    "yours": "Das ist dein Set – so sehen es andere.",
+    "openYours": "In meinen Sets öffnen",
+    "study": "Karteikarten lernen",
+    "saveCopy": "Kopie speichern",
+    "saving": "Wird gespeichert…",
+    "saveError": "Die Kopie konnte nicht gespeichert werden. Versuche es erneut.",
+    "signInHint": "Melde dich an, um mit gespeichertem Fortschritt zu lernen oder eine Kopie in deiner Bibliothek zu behalten.",
+    "cardsHeading": "Karten",
+    "noCards": "Dieses Set hat noch keine Karten.",
+    "back": "Zurück zum geteilten Set"
   }
 }

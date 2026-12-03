@@ -91,7 +91,7 @@ describe('Memorize', () => {
     expect(within(alert).getByText('кіт')).toBeInTheDocument();
     expect(within(alert).getByRole('button', { name: 'I was right' })).toBeInTheDocument();
     await user.click(within(alert).getByRole('button', { name: 'Continue' }));
-    expect(service.queueProgressSave).toHaveBeenLastCalledWith('u1', 's1', { a: 'learning' });
+    expect(service.queueProgressSave).toHaveBeenLastCalledWith('u1', 's1', { a: 'learning' }, { scope: 'own' });
     expect(screen.getByText('dog')).toBeInTheDocument();
   });
 
@@ -105,7 +105,7 @@ describe('Memorize', () => {
     expect(await screen.findByText('Correct!')).toBeInTheDocument();
     /* Written was the only step and there was no slip: Mastered. */
     fireEvent.keyDown(document.body, { key: 'Enter' });
-    expect(service.queueProgressSave).toHaveBeenLastCalledWith('u1', 's1', { a: 'mastered' });
+    expect(service.queueProgressSave).toHaveBeenLastCalledWith('u1', 's1', { a: 'mastered' }, { scope: 'own' });
   });
 
   it('puts Studied cards first and leaves Mastered ones out', async () => {

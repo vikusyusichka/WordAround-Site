@@ -171,8 +171,6 @@
     "setDescription": "Description",
     "setDescriptionPlaceholder": "Optional",
     "privacy": "Privacy",
-    "private": "Private",
-    "public": "Public",
     "cardsSection": "Cards",
     "addCard": "Add card",
     "cardN": "Card {{n}}",
@@ -2284,5 +2282,51 @@
       "save": "Save",
       "saveAndRestart": "Save and start over"
     }
+  },
+  "share": {
+    "button": "Share",
+    "setTitle": "Share set",
+    "close": "Close",
+    "whoCanSee": "Who can see it",
+    "visibility": {
+      "private": "Private",
+      "link": "By link",
+      "public": "Public",
+      "privateHint": "Only you can see it.",
+      "linkHint": "Anyone with the link can open it. It won't show up in search.",
+      "publicHint": "Anyone can find it in search and open it by link."
+    },
+    "linkLabel": "Link",
+    "copy": "Copy link",
+    "send": "Send…",
+    "copied": "Link copied.",
+    "copyFailed": "Couldn't copy. Select the link above and copy it yourself.",
+    "privateNote": "Choose “By link” or “Public” to get a link you can send.",
+    "saving": "Saving…",
+    "loading": "Checking who can see it…",
+    "saveError": "Couldn't change who can see it. Check your connection and try again.",
+    "loadError": "Couldn't check how it's shared right now."
+  },
+  "sharedSet": {
+    "pageTitle": "Shared set",
+    "pageSubtitle": "Flashcards someone shared with you",
+    "loading": "Loading set…",
+    "loadError": "Couldn't load this set",
+    "loadErrorBody": "Check your connection and try again.",
+    "retry": "Try again",
+    "notFoundTitle": "This set isn't available",
+    "notFoundBody": "The link may be mistyped, or the author has stopped sharing it.",
+    "byAuthor": "by {{name}}",
+    "unknownAuthor": "a WordAround learner",
+    "yours": "This is your set — this is how others see it.",
+    "openYours": "Open in my sets",
+    "study": "Study flashcards",
+    "saveCopy": "Save a copy",
+    "saving": "Saving…",
+    "saveError": "Couldn't save a copy. Try again.",
+    "signInHint": "Sign in to study with your progress saved, or to keep a copy in your library.",
+    "cardsHeading": "Cards",
+    "noCards": "There are no cards in this set yet.",
+    "back": "Back to the shared set"
   }
 }

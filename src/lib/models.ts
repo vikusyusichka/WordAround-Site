@@ -47,6 +47,17 @@ export interface FlashcardSet {
   updatedAt: number;
   /** Position in the manually arranged list — same as Folder.order. */
   order?: number;
+  /** Set when this is someone else's set, opened from a share link. In memory
+      only — never written to Firestore (setService.toFirestore lists its
+      fields one by one). The learner can study it but not edit it, and their
+      progress lives in users/{uid}/sharedSetProgress. */
+  sharedFrom?: SharedSetOrigin;
+}
+
+export interface SharedSetOrigin {
+  ownerId: string;
+  /** Display name at the time of sharing; may be empty. */
+  ownerName: string;
 }
 
 /* --- Grammar notes (Phase 4D) — subset of the iOS GrammarNotes models.

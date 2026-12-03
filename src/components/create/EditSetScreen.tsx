@@ -15,20 +15,24 @@ import { SetInfoFields } from './SetInfoFields';
 import { SetPreviewCard } from './SetPreviewCard';
 import { ThemedScreen } from './ThemedScreen';
 import { useUpdateSet } from '@/hooks/useSets';
+import { useMySharedSets, visibilityOf } from '@/hooks/useSharedSets';
 import { DEFAULT_SET_ICON } from '@/lib/iconSuggester';
 import { colorIdForHex, themeForColor } from '@/lib/setColors';
 import { validateSetInfo, type SetInfoValues } from '@/lib/createSetValidation';
 import type { FlashcardSet } from '@/lib/models';
+import type { ShareVisibility } from '@/lib/sharing';
 
 interface EditSetScreenProps {
   set: FlashcardSet;
   onClose: () => void;
 }
 
-const valuesFrom = (set: FlashcardSet): SetInfoValues => ({
+const valuesFrom = (set: FlashcardSet, visibility: ShareVisibility): SetInfoValues => ({
   title: set.title,
   description: set.description,
-  privacy: set.privacy === 'Public' ? 'Public' : 'Private',
+  /* From the shared copy, not the old `privacy` field: a set iOS marked
+     "Public" was never actually visible to anyone, and is shown as it is. */
+  visibility,
   folderID: set.folderID ?? null,
   folderName: set.folderName ?? null,
   colorId: colorIdForHex(set.colorHex),
@@ -39,8 +43,35 @@ const valuesFrom = (set: FlashcardSet): SetInfoValues => ({
 
 export const EditSetScreen = ({ set, onClose }: EditSetScreenProps) => {
   const { t } = useTranslation();
+  const shared = useMySharedSets();
+
+  /* The form starts from how the set is shared now, so it waits for that. If
+     it can't be read, the set counts as private — what it is for anyone else
+     until a copy can be written. */
+  if (shared.isLoading) {
+    return (
+      <ContentContainer>
+        <p className="text-[15px] font-medium text-(--color-text-secondary)">{t('sets.loading')}</p>
+      </ContentContainer>
+    );
+  }
+  return (
+    <EditSetForm
+      set={set}
+      onClose={onClose}
+      initialVisibility={visibilityOf(shared.data?.get(set.id))}
+    />
+  );
+};
+
+const EditSetForm = ({
+  set,
+  onClose,
+  initialVisibility,
+}: EditSetScreenProps & { initialVisibility: ShareVisibility }) => {
+  const { t } = useTranslation();
   const updateSet = useUpdateSet();
-  const [values, setValues] = useState<SetInfoValues>(() => valuesFrom(set));
+  const [values, setValues] = useState<SetInfoValues>(() => valuesFrom(set, initialVisibility));
   const [validationKey, setValidationKey] = useState<string | null>(null);
 
   const theme = themeForColor(values.colorId);
@@ -53,11 +84,15 @@ export const EditSetScreen = ({ set, onClose }: EditSetScreenProps) => {
       return;
     }
     setValidationKey(null);
-    updateSet.mutate({ setId: set.id, values }, { onSuccess: onClose });
+    updateSet.mutate(
+      { set, values, previousVisibility: initialVisibility },
+      { onSuccess: onClose },
+    );
   };
 
   const mutationErrorKey =
-    updateSet.error instanceof Error && updateSet.error.message.startsWith('createSet.')
+    updateSet.error instanceof Error &&
+    (updateSet.error.message.startsWith('createSet.') || updateSet.error.message.startsWith('share.'))
       ? updateSet.error.message
       : 'sets.saveError';
   const shownError = validationKey ?? (updateSet.isError ? mutationErrorKey : null);

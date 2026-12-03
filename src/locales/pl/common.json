@@ -177,8 +177,6 @@
     "setDescription": "Opis",
     "setDescriptionPlaceholder": "Opcjonalnie",
     "privacy": "Prywatność",
-    "private": "Prywatny",
-    "public": "Publiczny",
     "cardsSection": "Fiszki",
     "addCard": "Dodaj fiszkę",
     "cardN": "Fiszka {{n}}",
@@ -2371,5 +2369,51 @@
       "save": "Save",
       "saveAndRestart": "Save and start over"
     }
+  },
+  "share": {
+    "button": "Udostępnij",
+    "setTitle": "Udostępnij zestaw",
+    "close": "Zamknij",
+    "whoCanSee": "Kto widzi",
+    "visibility": {
+      "private": "Prywatny",
+      "link": "Przez link",
+      "public": "Publiczny",
+      "privateHint": "Widzisz go tylko ty.",
+      "linkHint": "Każdy, kto ma link, może go otworzyć. Nie pojawi się w wyszukiwaniu.",
+      "publicHint": "Każdy może go znaleźć w wyszukiwaniu i otworzyć przez link."
+    },
+    "linkLabel": "Link",
+    "copy": "Kopiuj link",
+    "send": "Wyślij…",
+    "copied": "Link skopiowany.",
+    "copyFailed": "Nie udało się skopiować. Zaznacz link powyżej i skopiuj go ręcznie.",
+    "privateNote": "Wybierz „Przez link” lub „Publiczny”, aby dostać link do wysłania.",
+    "saving": "Zapisywanie…",
+    "loading": "Sprawdzanie, kto widzi…",
+    "saveError": "Nie udało się zmienić dostępu. Sprawdź połączenie i spróbuj ponownie.",
+    "loadError": "Nie można teraz sprawdzić, komu udostępniono."
+  },
+  "sharedSet": {
+    "pageTitle": "Udostępniony zestaw",
+    "pageSubtitle": "Fiszki, które ktoś ci udostępnił",
+    "loading": "Wczytywanie zestawu…",
+    "loadError": "Nie udało się wczytać zestawu",
+    "loadErrorBody": "Sprawdź połączenie i spróbuj ponownie.",
+    "retry": "Spróbuj ponownie",
+    "notFoundTitle": "Ten zestaw jest niedostępny",
+    "notFoundBody": "Link może zawierać błąd albo autor przestał go udostępniać.",
+    "byAuthor": "autor: {{name}}",
+    "unknownAuthor": "użytkownik WordAround",
+    "yours": "To twój zestaw — tak widzą go inni.",
+    "openYours": "Otwórz w moich zestawach",
+    "study": "Ucz się fiszek",
+    "saveCopy": "Zapisz kopię",
+    "saving": "Zapisywanie…",
+    "saveError": "Nie udało się zapisać kopii. Spróbuj ponownie.",
+    "signInHint": "Zaloguj się, aby uczyć się z zapisem postępów albo zapisać kopię w swojej bibliotece.",
+    "cardsHeading": "Fiszki",
+    "noCards": "W tym zestawie nie ma jeszcze fiszek.",
+    "back": "Wróć do udostępnionego zestawu"
   }
 }

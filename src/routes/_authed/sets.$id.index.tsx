@@ -6,8 +6,10 @@ import {
   ArrowsClockwise,
   Brain,
   CaretLeft,
+  CopySimple,
   PencilSimple,
   Plus,
+  ShareNetwork,
   Trash,
 } from '@phosphor-icons/react';
 
@@ -24,9 +26,12 @@ import { RoundFinish } from '@/components/study/RoundFinish';
 import { FilterTabs } from '@/components/study/FilterTabs';
 import { CardListRow } from '@/components/study/CardListRow';
 import { CardEditDialog } from '@/components/study/CardEditDialog';
-import { useCardProgress } from '@/hooks/useCardProgress';
-import { useDeleteSet, useSetsQuery } from '@/hooks/useSets';
+import { SetShareDialog } from '@/components/share/SetShareDialog';
+import { progressScopeFor, useCardProgress } from '@/hooks/useCardProgress';
+import { useDeleteSet } from '@/hooks/useSets';
+import { useKeepSharedCopyFresh, useSaveSharedCopy } from '@/hooks/useSharedSets';
 import { useStudySession } from '@/hooks/useStudySession';
+import { useStudySet } from '@/hooks/useStudySet';
 import { dealFromOutcome, type DealFrom } from '@/lib/cardDeal';
 import type { AnswerOutcome } from '@/lib/cardProgress';
 import { recordOpenedSet } from '@/lib/recentSets';
@@ -50,14 +55,15 @@ function SetDetailPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = Route.useParams();
-  const { data: sets, isLoading, isError } = useSetsQuery();
+  /* One of mine, or someone else's opened from a share link. */
+  const { set, isOwner, isLoading, isError } = useStudySet(id);
   const { edit } = Route.useSearch();
   const [isEditing, setIsEditing] = useState(edit === true);
 
-  const set = sets?.find((s) => s.id === id);
-  const openedSetId = set?.id;
+  const openedSetId = isOwner ? set?.id : undefined;
 
-  /* Remembered for the home screen's "Continue learning" card. */
+  /* Remembered for the home screen's "Continue learning" card, which lists
+     my own sets only. */
   useEffect(() => {
     if (openedSetId) recordOpenedSet(openedSetId);
   }, [openedSetId]);
@@ -116,31 +122,55 @@ function SetDetailPage() {
     void navigate({ to: '/sets/$id', params: { id }, search: {}, replace: true });
   };
 
-  if (isEditing) return <EditSetScreen set={set} onClose={closeEditor} />;
+  if (isEditing && isOwner) return <EditSetScreen set={set} onClose={closeEditor} />;
 
   /* Keyed by set.id so the study session re-seeds only when the set changes. */
-  return <StudyScreenLoader key={set.id} set={set} onEdit={() => setIsEditing(true)} />;
+  return (
+    <StudyScreenLoader
+      key={set.id}
+      set={set}
+      readOnly={!isOwner}
+      onEdit={() => setIsEditing(true)}
+    />
+  );
+}
+
+interface StudyScreenProps {
+  set: FlashcardSet;
+  /** Someone else's shared set: study it, but no editing, sharing or deleting. */
+  readOnly: boolean;
+  onEdit: () => void;
 }
 
 /* The round opens where the learner left off, so it needs the saved progress
    before it starts. Usually already cached; a moment's wait otherwise. */
-function StudyScreenLoader({ set, onEdit }: { set: FlashcardSet; onEdit: () => void }) {
+function StudyScreenLoader(props: StudyScreenProps) {
   const { t } = useTranslation();
-  const progress = useCardProgress(set.id);
-  if (progress.isLoading) {
+  const progress = useCardProgress(props.set.id, progressScopeFor(props.set));
+  /* Only the first read is waited for. When it fails the round starts from
+     empty, and the screen's own hooks then ask again — that new attempt must
+     not put "Loading…" back, or it swaps the screen out, the read fails again
+     and the screen comes back to ask again, round and round. */
+  const [started, setStarted] = useState(false);
+  if (!started && !progress.isLoading) setStarted(true);
+  if (!started && progress.isLoading) {
     return (
       <ContentContainer>
         <p className="text-[15px] font-medium text-(--color-text-secondary)">{t('sets.loading')}</p>
       </ContentContainer>
     );
   }
-  return <StudyScreen set={set} onEdit={onEdit} />;
+  return <StudyScreen {...props} />;
 }
 
-function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void }) {
+function StudyScreen({ set, readOnly, onEdit }: StudyScreenProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const deleteSet = useDeleteSet();
+  const saveCopy = useSaveSharedCopy();
+  const [isSharing, setIsSharing] = useState(false);
+  /* A shared set changed on the iPhone has an out-of-date copy; catch it up. */
+  useKeepSharedCopyFresh(readOnly ? undefined : set);
   const study = useStudySession(set);
   const { state, card, stats, addCard, saveEdit, deleteCard } = study;
   const [dialogCard, setDialogCard] = useState<Flashcard | null>(null);
@@ -183,6 +213,7 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
      a dialog or behind the full-screen card. */
   const keysSuspended =
     isExpanded ||
+    isSharing ||
     dialogOpen ||
     isConfirmingRestart ||
     isConfirmingSetDelete ||
@@ -212,6 +243,16 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
   const confirmDeleteSet = () => {
     deleteSet.mutate(set.id, { onSuccess: () => void navigate({ to: '/sets' }) });
   };
+  const handleSaveCopy = () => {
+    saveCopy.mutate(set, {
+      onSuccess: (copy) => void navigate({ to: '/sets/$id', params: { id: copy.id } }),
+    });
+  };
+  /* Back from someone else's set goes to where it was opened from. */
+  const goBack = () =>
+    readOnly
+      ? void navigate({ to: '/s/$setId', params: { setId: set.id } })
+      : void navigate({ to: '/sets' });
 
   const iconBtn =
     'grid size-11 place-items-center rounded-full shadow-[0_2px_6px_rgba(0,0,0,0.06)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none';
@@ -232,8 +273,8 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
       <div className="mb-6 flex flex-wrap items-center gap-x-3.5 gap-y-3">
         <button
           type="button"
-          onClick={() => void navigate({ to: '/sets' })}
-          aria-label={t('sets.backToSets')}
+          onClick={goBack}
+          aria-label={readOnly ? t('sharedSet.back') : t('sets.backToSets')}
           className={`${iconBtn} order-1 shrink-0`}
           style={{ background: theme.fieldBackground, color: theme.titleColor }}
         >
@@ -241,24 +282,49 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
         </button>
 
         <div className="order-2 ml-auto flex shrink-0 gap-2 sm:order-4 sm:ml-0">
-          <button
-            type="button"
-            onClick={onEdit}
-            aria-label={t('sets.edit')}
-            className={iconBtn}
-            style={{ background: theme.fieldBackground, color: theme.titleColor }}
-          >
-            <PencilSimple size={18} weight="bold" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsConfirmingSetDelete(true)}
-            aria-label={t('sets.delete')}
-            className={iconBtn}
-            style={{ background: theme.fieldBackground, color: 'var(--color-cs-red)' }}
-          >
-            <Trash size={18} weight="bold" />
-          </button>
+          {readOnly ? (
+            <button
+              type="button"
+              onClick={handleSaveCopy}
+              disabled={saveCopy.isPending}
+              className="flex h-11 items-center gap-2 rounded-full px-4 text-[14px] font-bold shadow-[0_2px_6px_rgba(0,0,0,0.06)] transition-transform hover:-translate-y-0.5 disabled:opacity-60 focus-visible:outline-none"
+              style={{ background: theme.fieldBackground, color: theme.titleColor }}
+            >
+              <CopySimple size={18} weight="bold" aria-hidden />
+              {saveCopy.isPending ? t('sharedSet.saving') : t('sharedSet.saveCopy')}
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => setIsSharing(true)}
+                aria-label={t('share.button')}
+                title={t('share.button')}
+                className={iconBtn}
+                style={{ background: theme.fieldBackground, color: theme.titleColor }}
+              >
+                <ShareNetwork size={18} weight="bold" />
+              </button>
+              <button
+                type="button"
+                onClick={onEdit}
+                aria-label={t('sets.edit')}
+                className={iconBtn}
+                style={{ background: theme.fieldBackground, color: theme.titleColor }}
+              >
+                <PencilSimple size={18} weight="bold" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsConfirmingSetDelete(true)}
+                aria-label={t('sets.delete')}
+                className={iconBtn}
+                style={{ background: theme.fieldBackground, color: 'var(--color-cs-red)' }}
+              >
+                <Trash size={18} weight="bold" />
+              </button>
+            </>
+          )}
         </div>
 
         {/* A zero-height full-width item: the standard way to force a flex line
@@ -283,16 +349,29 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
               {set.description}
             </p>
           )}
+          {set.sharedFrom && (
+            <p className="truncate text-[14px] font-semibold" style={{ color: theme.mutedTextColor }}>
+              {t('sharedSet.byAuthor', {
+                name: set.sharedFrom.ownerName || t('sharedSet.unknownAuthor'),
+              })}
+            </p>
+          )}
         </div>
       </div>
+
+      {saveCopy.isError && (
+        <p role="alert" className="mx-auto mb-4 max-w-2xl text-[14px] font-semibold text-(--color-cs-red)">
+          {t('sharedSet.saveError')}
+        </p>
+      )}
 
       {/* Study area */}
       {state.cards.length === 0 ? (
         <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 rounded-3xl border border-(--color-surface)/80 bg-(--color-surface)/70 px-6 py-16 text-center shadow-[0_6px_16px_rgba(0,0,0,0.04)]">
           <span className="text-[16px] font-medium text-(--color-text-secondary)">
-            {t('study.emptyPrompt')}
+            {readOnly ? t('sharedSet.noCards') : t('study.emptyPrompt')}
           </span>
-          <AddCardButton theme={theme} onClick={openAdd} />
+          {!readOnly && <AddCardButton theme={theme} onClick={openAdd} />}
         </div>
       ) : card ? (
         <div className="mx-auto flex max-w-2xl flex-col gap-6">
@@ -385,15 +464,22 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
               >
                 <ArrowsClockwise size={18} weight="bold" />
               </button>
-              <span className="mx-1 h-6 w-px" style={{ background: theme.borderColor, opacity: 0.4 }} />
-              <button
-                type="button"
-                onClick={() => openEdit(card)}
-                aria-label={t('study.editCard')}
-                className="grid size-10 place-items-center rounded-full hover:bg-(--color-hover-wash) focus-visible:outline-none"
-              >
-                <PencilSimple size={18} weight="bold" />
-              </button>
+              {!readOnly && (
+                <>
+                  <span
+                    className="mx-1 h-6 w-px"
+                    style={{ background: theme.borderColor, opacity: 0.4 }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => openEdit(card)}
+                    aria-label={t('study.editCard')}
+                    className="grid size-10 place-items-center rounded-full hover:bg-(--color-hover-wash) focus-visible:outline-none"
+                  >
+                    <PencilSimple size={18} weight="bold" />
+                  </button>
+                </>
+              )}
             </div>
           </div>
 
@@ -435,24 +521,28 @@ function StudyScreen({ set, onEdit }: { set: FlashcardSet; onEdit: () => void })
                 theme={theme}
                 isMastered={study.statuses[fc.id] === 'mastered'}
                 onToggleMastered={() => study.toggleMastered(fc.id)}
-                onEdit={() => openEdit(fc)}
-                onDelete={() => setPendingCardDelete(fc)}
+                onEdit={readOnly ? undefined : () => openEdit(fc)}
+                onDelete={readOnly ? undefined : () => setPendingCardDelete(fc)}
               />
             </div>
           ))}
         </div>
 
-        <AddCardButton theme={theme} onClick={openAdd} />
+        {!readOnly && <AddCardButton theme={theme} onClick={openAdd} />}
       </div>
 
-      <CardEditDialog
-        key={dialogCard?.id ?? 'new'}
-        card={dialogCard}
-        setId={set.id}
-        open={dialogOpen}
-        onSave={handleSave}
-        onClose={() => setDialogOpen(false)}
-      />
+      {!readOnly && (
+        <CardEditDialog
+          key={dialogCard?.id ?? 'new'}
+          card={dialogCard}
+          setId={set.id}
+          open={dialogOpen}
+          onSave={handleSave}
+          onClose={() => setDialogOpen(false)}
+        />
+      )}
+
+      {isSharing && <SetShareDialog set={set} onClose={() => setIsSharing(false)} />}
 
       {/* The only place a card's image and example sentence are ever shown. */}
       <ExpandedCard

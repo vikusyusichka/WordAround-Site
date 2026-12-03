@@ -35,6 +35,19 @@ export const flashcardSetDoc = (uid: string, id: string) => doc(flashcardSetsCol
 export const cardProgressDoc = (uid: string, setId: string) =>
   doc(flashcardSetDoc(uid, setId), 'progress', 'cards');
 
+/* Sharing: a copy of every set shared by link or publicly, readable by anyone
+   (see sharedSetService.ts). Top-level, so a reader never needs to know whose
+   set it is to open it. */
+export const sharedSetsCollection = (): CollectionReference<DocumentData> =>
+  collection(db, 'sharedSets');
+
+export const sharedSetDoc = (setId: string) => doc(sharedSetsCollection(), setId);
+
+/* The learner's card progress on someone else's shared set. Their own sets keep
+   it under flashcardSets/{id}/progress; a set they don't own has nowhere there. */
+export const sharedSetProgressDoc = (uid: string, setId: string) =>
+  doc(collection(db, 'users', uid, 'sharedSetProgress'), setId);
+
 /* Grammar notes (Phase 4D): topics under the user, notes as a subcollection. */
 export const grammarTopicsCollection = (uid: string): CollectionReference<DocumentData> =>
   collection(db, 'users', uid, 'grammarNoteTopics');

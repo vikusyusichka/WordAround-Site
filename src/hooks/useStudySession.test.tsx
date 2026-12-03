@@ -62,7 +62,7 @@ describe('useStudySession — one progress store for every screen', () => {
     expect(service.queueProgressSave).toHaveBeenLastCalledWith('u1', 's1', {
       a: 'mastered',
       b: 'learning',
-    });
+    }, { scope: 'own' });
   });
 
   it('undo puts the card’s saved status back too', () => {
@@ -117,7 +117,7 @@ describe('useStudySession — one progress store for every screen', () => {
     act(() => result.current.study.restart());
     expect(result.current.elsewhere.statuses).toEqual({});
     expect(result.current.study.state.activeRoundCardIDs).toEqual(['a', 'b', 'c']);
-    expect(service.queueProgressSave).toHaveBeenLastCalledWith('u1', 's1', {});
+    expect(service.queueProgressSave).toHaveBeenLastCalledWith('u1', 's1', {}, { scope: 'own' });
   });
 
   it('deleting a card forgets its progress and saves the cards', () => {

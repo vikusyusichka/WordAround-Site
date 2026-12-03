@@ -11,7 +11,7 @@
    per mount — a refetch of the set must not restart the round. */
 import { useCallback, useMemo, useReducer } from 'react';
 
-import { useCardProgress } from '@/hooks/useCardProgress';
+import { progressScopeFor, useCardProgress } from '@/hooks/useCardProgress';
 import { useUpdateSetCards } from '@/hooks/useSets';
 import {
   cardsForFilter,
@@ -66,7 +66,7 @@ export interface CardStudy {
 }
 
 export const useStudySession = (set: FlashcardSet): CardStudy => {
-  const progress = useCardProgress(set.id);
+  const progress = useCardProgress(set.id, progressScopeFor(set));
   const { statuses, update } = progress;
   /* Seeded with the saved progress — the page waits for it before mounting. */
   const [state, dispatch] = useReducer(studyReducer, undefined, () =>
@@ -76,6 +76,9 @@ export const useStudySession = (set: FlashcardSet): CardStudy => {
 
   /* Dispatch + persist the resulting cards (compute the next state to get them). */
   const persistCards = (action: StudyAction) => {
+    /* Someone else's set can be studied, not edited: the screen offers no
+       editing, and there would be nowhere to save it. */
+    if (set.sharedFrom) return;
     const next = studyReducer(state, action);
     dispatch(action);
     updateCards.mutate({ setId: set.id, cards: next.cards });

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { MemorizeScreen } from '@/components/memorize/MemorizeScreen';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { useMemorize } from '@/hooks/useMemorize';
-import { useSetsQuery } from '@/hooks/useSets';
+import { useStudySet } from '@/hooks/useStudySet';
 import type { FlashcardSet } from '@/lib/models';
 import { themeForHex } from '@/lib/setColors';
 
@@ -17,8 +17,8 @@ function MemorizePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = Route.useParams();
-  const { data: sets, isLoading } = useSetsQuery();
-  const set = sets?.find((s) => s.id === id);
+  /* My own set or someone else's shared one — Memorize works for both. */
+  const { set, isLoading } = useStudySet(id);
 
   if (isLoading) {
     return (

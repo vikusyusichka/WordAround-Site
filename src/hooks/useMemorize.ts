@@ -5,7 +5,7 @@
    so the tabs on the set page reflect it straight away. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { useCardProgress } from '@/hooks/useCardProgress';
+import { progressScopeFor, useCardProgress } from '@/hooks/useCardProgress';
 import { useUid } from '@/hooks/useUid';
 import type { Flashcard, FlashcardSet } from '@/lib/models';
 import {
@@ -78,7 +78,7 @@ export const changesSession = (a: MemorizeSettings, b: MemorizeSettings): boolea
 
 export const useMemorize = (set: FlashcardSet): Memorize => {
   const uid = useUid();
-  const progress = useCardProgress(set.id);
+  const progress = useCardProgress(set.id, progressScopeFor(set));
   const { update } = progress;
   const cards = set.cards;
 

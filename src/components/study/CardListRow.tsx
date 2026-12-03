@@ -19,8 +19,9 @@ interface CardListRowProps {
   theme: SetTheme;
   isMastered: boolean;
   onToggleMastered: () => void;
-  onEdit: () => void;
-  onDelete: () => void;
+  /** Absent for someone else's set, which can be studied but not edited. */
+  onEdit?: () => void;
+  onDelete?: () => void;
 }
 
 export const CardListRow = ({
@@ -112,23 +113,27 @@ export const CardListRow = ({
           >
             <SpeakerHigh size={16} weight="bold" />
           </button>
-          <button
-            type="button"
-            onClick={onEdit}
-            aria-label={t('study.editCard')}
-            className={iconButton}
-            style={{ color: theme.mutedTextColor }}
-          >
-            <PencilSimple size={16} weight="bold" />
-          </button>
-          <button
-            type="button"
-            onClick={onDelete}
-            aria-label={t('study.deleteCard')}
-            className={`${iconButton} text-(--color-cs-red) hover:bg-(--color-cs-soft-red)`}
-          >
-            <Trash size={16} weight="bold" />
-          </button>
+          {onEdit && (
+            <button
+              type="button"
+              onClick={onEdit}
+              aria-label={t('study.editCard')}
+              className={iconButton}
+              style={{ color: theme.mutedTextColor }}
+            >
+              <PencilSimple size={16} weight="bold" />
+            </button>
+          )}
+          {onDelete && (
+            <button
+              type="button"
+              onClick={onDelete}
+              aria-label={t('study.deleteCard')}
+              className={`${iconButton} text-(--color-cs-red) hover:bg-(--color-cs-soft-red)`}
+            >
+              <Trash size={16} weight="bold" />
+            </button>
+          )}
         </div>
       </div>
 
