@@ -12,6 +12,7 @@ import {
 
 import { auth } from '@/lib/firebase';
 import { authErrorKey } from '@/lib/authErrors';
+import { forgetReturnTo } from '@/lib/returnTo';
 
 export type AuthFlowState =
   | { kind: 'loading' }
@@ -77,6 +78,8 @@ export const useSessionStore = create<SessionStoreState>((set, get) => ({
     });
   },
   signOut: async () => {
+    /* Signing out on purpose drops any page we were holding for after sign-in. */
+    forgetReturnTo();
     await fbSignOut(auth);
     await get().refreshAuthState();
   },

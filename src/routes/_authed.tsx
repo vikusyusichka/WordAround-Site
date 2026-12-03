@@ -3,16 +3,29 @@ import { createFileRoute, Outlet, redirect, useNavigate } from '@tanstack/react-
 
 import { AppShell } from '@/components/shell/AppShell';
 import { useReminderScheduler } from '@/hooks/useReminderScheduler';
+import { rememberReturnTo, takeReturnTo } from '@/lib/returnTo';
 import { useSessionStore, waitForAuthReady } from '@/stores/sessionStore';
 
 /* Pathless layout route for the whole signed-in area. Runs the auth-gate once,
    then renders the web app shell around every child page. */
 export const Route = createFileRoute('/_authed')({
-  beforeLoad: async () => {
+  beforeLoad: async ({ location }) => {
     await waitForAuthReady();
     const state = useSessionStore.getState().state;
-    if (state.kind === 'loggedOut') throw redirect({ to: '/auth/sign-in' });
-    if (state.kind === 'emailVerificationRequired') throw redirect({ to: '/verify-email' });
+    if (state.kind === 'loggedOut') {
+      rememberReturnTo(location.href);
+      throw redirect({ to: '/auth/sign-in' });
+    }
+    if (state.kind === 'emailVerificationRequired') {
+      rememberReturnTo(location.href);
+      throw redirect({ to: '/verify-email' });
+    }
+
+    /* Signed in. Every sign-in path (password, Google, magic link, email
+       verification) ends on /home; if the visitor was on their way somewhere
+       before signing in, that wins — once. */
+    const pending = takeReturnTo();
+    if (pending && pending !== location.href) throw redirect({ href: pending });
   },
   component: AuthedLayout,
 });

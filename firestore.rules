@@ -54,11 +54,71 @@ rules_version = '2';
  * opened or marked done. Owner-only, like the other exam collections. NOT live
  * until published.
  *
+ * ── 2026-12-03: sharing, classes, teacher stats (DRAFT) ─────────────────────
+ * Branch feature/teachers-and-sharing. NOT live until published — see
+ * docs/SECURITY-RULES.md, "Teachers & sharing". Everything is ADDED; the only
+ * existing rules touched are web-only ones (customTests get/list, and teacher
+ * read on customTestAttempts / examAttempts). Nothing iOS reads or writes
+ * changes.
+ *
+ *   sharedSets/{setId}, sharedFolders/{folderId}   public mirrors of sets and
+ *       folders shared by link or publicly (no owner email in them). Readable
+ *       without signing in; only `public` ones can be listed (Discover).
+ *   customTests/{id}.visibility                     private / link / public.
+ *       A test without the field keeps today's behaviour (anyone with the
+ *       link) and can now also be opened signed out.
+ *   classes/{classId} (+ members, assignments)      a class belongs to the
+ *       teacher who created it; students add and remove themselves.
+ *   classCodes/{code}                               short join code → class.
+ *   users/{uid}/classMemberships/{classId}          the student's classes.
+ *   users/{uid}/teacherLinks/{teacherUid}           the student's CONSENT:
+ *       while this doc exists, that teacher may read the student's activity.
+ *       Only the student can create it; either side can delete it.
+ *   users/{uid}/activityEvents, activityDays        what the student did.
+ *   users/{uid}/sharedSetProgress/{setId}           card progress on someone
+ *       else's shared set.
+ *
  * To change these: see docs/SECURITY-RULES.md.
  */
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isUser(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // A teacher may read a student's data only while the student's consent
+    // record for that teacher exists (created by the student on joining a
+    // class, deleted when they leave or are removed).
+    function isTeacherOf(userId) {
+      return request.auth != null
+             && exists(/databases/$(database)/documents/users/$(userId)/teacherLinks/$(request.auth.uid));
+    }
+
+    function ownsClass(classId) {
+      return request.auth != null
+             && get(/databases/$(database)/documents/classes/$(classId)).data.ownerId == request.auth.uid;
+    }
+
+    function inClass(classId) {
+      return request.auth != null
+             && exists(/databases/$(database)/documents/classes/$(classId)/members/$(request.auth.uid));
+    }
+
+    // A shared mirror is written by its owner, keeps its owner, and only ever
+    // holds a shared visibility (making it private deletes the mirror).
+    function validSharedWrite() {
+      return request.auth != null
+             && request.resource.data.ownerId == request.auth.uid
+             && request.resource.data.visibility in ['link', 'public']
+             && request.resource.data.title is string
+             && request.resource.data.title.size() <= 200;
+    }
 
     // User profile document
     match /users/{userId} {
@@ -143,10 +203,11 @@ service cloud.firestore {
                            && request.auth.uid == userId;
     }
 
-    // Exam prep (web, added 2026-11-18): finished practice tasks / mock exams
+    // Exam prep (web, added 2026-11-18): finished practice tasks / mock exams.
+    // The student's teacher may read them too (2026-12-03).
     match /users/{userId}/examAttempts/{attemptId} {
-      allow read, write: if request.auth != null
-                           && request.auth.uid == userId;
+      allow read: if isUser(userId) || isTeacherOf(userId);
+      allow write: if isUser(userId);
     }
 
     // Exam prep: the learner's target score and exam date, one doc per exam
@@ -165,10 +226,17 @@ service cloud.firestore {
     // Own tests (web, added 2026-11-19). The test id is random, so the link
     // is the key: any signed-in user may open (get) one test; only its author
     // may list, create, edit or delete. Authorship cannot be handed over.
+    //
+    // 2026-12-03: `visibility` (private / link / public). A test without the
+    // field counts as `link`, which is what every test was until now. Shared
+    // tests open without signing in (taking one still needs an account);
+    // public ones can be listed on Discover.
     match /customTests/{testId} {
-      allow get: if request.auth != null;
-      allow list: if request.auth != null
-                    && resource.data.ownerId == request.auth.uid;
+      allow get: if resource == null
+                   || resource.data.get('visibility', 'link') != 'private'
+                   || (request.auth != null && resource.data.ownerId == request.auth.uid);
+      allow list: if resource.data.get('visibility', 'link') == 'public'
+                    || (request.auth != null && resource.data.ownerId == request.auth.uid);
       allow create: if request.auth != null
                       && request.resource.data.ownerId == request.auth.uid;
       allow update: if request.auth != null
@@ -188,10 +256,133 @@ service cloud.firestore {
       }
     }
 
-    // Own tests: the taker's own history across all tests
+    // Own tests: the taker's own history across all tests. Their teacher may
+    // read it too (2026-12-03).
     match /users/{userId}/customTestAttempts/{attemptId} {
-      allow read, write: if request.auth != null
-                           && request.auth.uid == userId;
+      allow read: if isUser(userId) || isTeacherOf(userId);
+      allow write: if isUser(userId);
+    }
+
+    // ── Sharing (2026-12-03) ──────────────────────────────────────────────
+
+    // Mirror of a set shared by link or publicly. The id is the set's own
+    // random id, so the link is the key: anyone may open one, signed in or
+    // not. Only public ones can be listed (Discover, author page).
+    match /sharedSets/{setId} {
+      allow get: if true;
+      allow list: if resource.data.visibility == 'public'
+                    || (request.auth != null && resource.data.ownerId == request.auth.uid);
+      allow create: if validSharedWrite()
+                      && request.resource.data.cards is list
+                      && request.resource.data.cards.size() <= 2000;
+      allow update: if resource.data.ownerId == request.auth.uid
+                      && validSharedWrite()
+                      && request.resource.data.cards is list
+                      && request.resource.data.cards.size() <= 2000;
+      allow delete: if request.auth != null
+                      && resource.data.ownerId == request.auth.uid;
+    }
+
+    // Mirror of a shared folder: its title, colour and the ids of its sets.
+    match /sharedFolders/{folderId} {
+      allow get: if true;
+      allow list: if resource.data.visibility == 'public'
+                    || (request.auth != null && resource.data.ownerId == request.auth.uid);
+      allow create: if validSharedWrite();
+      allow update: if resource.data.ownerId == request.auth.uid
+                      && validSharedWrite();
+      allow delete: if request.auth != null
+                      && resource.data.ownerId == request.auth.uid;
+    }
+
+    // Card progress on someone else's shared set (your own sets keep theirs
+    // under flashcardSets/{id}/progress). The student's teacher may read it.
+    match /users/{userId}/sharedSetProgress/{setId} {
+      allow read: if isUser(userId) || isTeacherOf(userId);
+      allow write: if isUser(userId);
+    }
+
+    // ── Classes (2026-12-03) ──────────────────────────────────────────────
+
+    // A class belongs to the teacher who created it. The id is random; any
+    // signed-in user holding a link may open it to see what they would join.
+    match /classes/{classId} {
+      allow get: if signedIn();
+      allow list: if request.auth != null
+                    && resource.data.ownerId == request.auth.uid;
+      allow create: if request.auth != null
+                      && request.resource.data.ownerId == request.auth.uid
+                      && request.resource.data.name is string
+                      && request.resource.data.name.size() <= 120;
+      allow update: if request.auth != null
+                      && resource.data.ownerId == request.auth.uid
+                      && request.resource.data.ownerId == request.auth.uid
+                      && request.resource.data.name is string
+                      && request.resource.data.name.size() <= 120;
+      allow delete: if request.auth != null
+                      && resource.data.ownerId == request.auth.uid;
+
+      // One doc per student, written by the student themself. Students never
+      // see each other: only the teacher can list the roster.
+      match /members/{memberId} {
+        allow get: if isUser(memberId) || ownsClass(classId);
+        allow list: if ownsClass(classId);
+        allow create: if isUser(memberId)
+                        && exists(/databases/$(database)/documents/classes/$(classId))
+                        && request.resource.data.uid == memberId;
+        allow update: if isUser(memberId)
+                        && request.resource.data.uid == memberId;
+        allow delete: if isUser(memberId) || ownsClass(classId);
+      }
+
+      // Work the teacher sets for the class.
+      match /assignments/{assignmentId} {
+        allow read: if ownsClass(classId) || inClass(classId);
+        allow write: if ownsClass(classId);
+      }
+    }
+
+    // Short code a student can type to find a class. Created once and never
+    // changed, so two classes cannot end up sharing a code: writing over an
+    // existing code is an update, and updates are refused.
+    match /classCodes/{code} {
+      allow get: if signedIn();
+      allow create: if request.auth != null
+                      && request.resource.data.ownerId == request.auth.uid
+                      && get(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.ownerId == request.auth.uid;
+      allow delete: if request.auth != null
+                      && resource.data.ownerId == request.auth.uid;
+    }
+
+    // The classes a student is in. The teacher can remove a student from
+    // their class, so they may delete the matching record.
+    match /users/{userId}/classMemberships/{classId} {
+      allow read, create, update: if isUser(userId);
+      allow delete: if isUser(userId) || ownsClass(classId);
+    }
+
+    // The student's consent: while users/{student}/teacherLinks/{teacher}
+    // exists, that teacher may read the student's activity (isTeacherOf).
+    // Only the student can grant it; either side can withdraw it.
+    match /users/{userId}/teacherLinks/{teacherId} {
+      allow read: if isUser(userId) || isUser(teacherId);
+      allow create, update: if isUser(userId)
+                              && request.resource.data.teacherId == teacherId;
+      allow delete: if isUser(userId) || isUser(teacherId);
+    }
+
+    // ── Activity (2026-12-03) ─────────────────────────────────────────────
+
+    // One doc per finished exercise. Written once by the student; never edited.
+    match /users/{userId}/activityEvents/{eventId} {
+      allow read: if isUser(userId) || isTeacherOf(userId);
+      allow create: if isUser(userId);
+    }
+
+    // One doc per local day: time in the app, per section and per skill.
+    match /users/{userId}/activityDays/{dayId} {
+      allow read: if isUser(userId) || isTeacherOf(userId);
+      allow write: if isUser(userId);
     }
 
     // Premium status. Readable by its owner only; written ONLY by the billing

@@ -1,6 +1,39 @@
 # Firebase security rules
 
-## Current status: ⚠️ one publish pending (2026-11-18)
+## Teachers & sharing — ⚠️ DRAFT, not published (2026-12-03)
+
+Branch `feature/teachers-and-sharing` adds rules for sharing sets, folders and
+tests, for classes, and for letting a teacher see a student's activity. They are
+written into `firestore.rules` but are **not live** until published, and are
+meant to be published together once the feature is ready to try.
+
+What they add, in plain words:
+
+- **Shared sets and folders** (`sharedSets`, `sharedFolders`) are copies the
+  owner makes when they choose "by link" or "public". Anyone with the link can
+  open one, even without an account. Only "public" ones show up in search. The
+  copy never contains the owner's email. Making a set private deletes the copy.
+- **Own tests** get a visibility too. Tests made before this keep working
+  exactly as now (anyone with the link), and can now be opened signed out.
+  Taking a test still needs an account. Correct answers are stored in the test,
+  as before.
+- **Classes**: whoever creates a class is its teacher. A student joins by
+  themself; that also creates `users/{student}/teacherLinks/{teacher}` — the
+  student's consent. **A teacher can read a student's activity only while that
+  record exists.** The student can leave at any time, and the teacher can remove
+  a student; either deletes it. Students cannot see each other.
+- **Activity** (`activityEvents`, `activityDays`) is written by the student and
+  readable by the student and their teachers only.
+- Two existing web-only collections become readable by the student's teacher:
+  `customTestAttempts` and `examAttempts`. **Nothing the iOS app reads or writes
+  changes.**
+
+Removing a student or deleting a class: delete the student's
+`classMemberships/{classId}` and `teacherLinks/{teacher}` records and the
+`members/{student}` doc **before** the class itself — the rules that let the
+teacher delete them look the class up.
+
+## Before that: ⚠️ one publish pending (2026-11-18)
 
 `firestore.rules` gained three rules for the Exams section (`examAttempts`,
 `examGoals`, read-only `entitlements`). They are not live until published —
