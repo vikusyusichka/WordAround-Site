@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useReducer, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { checkGrammar } from '@/lib/grammarCheck';
 import * as essayService from '@/lib/essayService';
@@ -19,6 +20,8 @@ import { HINTS_LIMIT, type EssayTopicMode } from '@/lib/essayTypes';
 export const useEssaySession = () => {
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(essayReducer, undefined, initialEssayState);
+  /** The task whose essay is already in the activity log. */
+  const loggedTaskRef = useRef<unknown>(null);
   const topicControllerRef = useRef<AbortController | null>(null);
   const hintControllerRef = useRef<AbortController | null>(null);
   const checkControllerRef = useRef<AbortController | null>(null);
@@ -140,6 +143,17 @@ export const useEssaySession = () => {
         recordedWordCount: delta > 0 ? state.wordCount : undefined,
       });
       if (delta > 0) recordPractice({ skill: 'writing', value: delta, sourceModeID: 'essays' });
+      /* One essay is one exercise: checking it again after edits doesn't
+         count it twice. */
+      if (loggedTaskRef.current !== state.task) {
+        loggedTaskRef.current = state.task;
+        logActivity({
+          kind: 'essay',
+          title: state.task.title,
+          percent: score.total,
+          words: state.wordCount,
+        });
+      }
     } catch (e) {
       if (controller.signal.aborted) return;
       const message =

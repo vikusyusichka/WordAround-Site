@@ -22,6 +22,7 @@ import {
   type DebateSession,
   type DebateSide,
 } from '@/lib/speakingDebate';
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { generateSpeakingFeedback } from '@/lib/speakingFeedback';
 import { generateConversationTopic } from '@/lib/speakingTopics';
@@ -133,11 +134,9 @@ export const useDebate = (setup: DebateSetup) => {
   const endDebate = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
-    recordPractice({
-      skill: 'speaking',
-      value: CONVERSATION_LENGTH_MINUTES[setup.length] * 60 - remainingSeconds,
-      sourceModeID: 'debate-mode',
-    });
+    const spokenSeconds = CONVERSATION_LENGTH_MINUTES[setup.length] * 60 - remainingSeconds;
+    recordPractice({ skill: 'speaking', value: spokenSeconds, sourceModeID: 'debate-mode' });
+    if (spokenSeconds > 0) logActivity({ kind: 'speaking', mode: 'debate-mode', durationSec: spokenSeconds });
     recognizerRef.current?.cancel();
     stopListeningSpeech();
     setState('idle');

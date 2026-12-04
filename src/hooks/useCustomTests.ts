@@ -15,6 +15,7 @@ import {
   type CustomTestAttempt,
 } from '@/lib/customTests/customTestStorage';
 import type { CustomTest } from '@/lib/customTests/model';
+import { logActivity } from '@/lib/activity/activityStore';
 import type { ShareVisibility } from '@/lib/sharing';
 
 const myTestsKey = (uid: string | null) => ['customTests', 'mine', uid] as const;
@@ -127,7 +128,18 @@ export const useSaveAttempt = () => {
   const uid = useUid();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (attempt: CustomTestAttempt) => saveAttempt(attempt),
+    mutationFn: (attempt: CustomTestAttempt) => {
+      logActivity({
+        kind: 'customTest',
+        refId: attempt.testId,
+        title: attempt.testTitle,
+        durationSec: attempt.durationSeconds,
+        correct: attempt.correct,
+        total: attempt.total,
+        percent: attempt.percent,
+      });
+      return saveAttempt(attempt);
+    },
     onSuccess: (_data, attempt) => {
       queryClient.setQueryData<CustomTestAttempt[]>(myAttemptsKey(uid), (old) => [attempt, ...(old ?? [])]);
       void queryClient.invalidateQueries({ queryKey: testAttemptsKey(attempt.testId) });

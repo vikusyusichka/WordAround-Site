@@ -44,6 +44,7 @@ describe('pageCopyForPath', () => {
     ['/t/abc', 'sharedTest.pageTitle'],
     ['/u/abc', 'author.title'],
     ['/discover', 'discover.title'],
+    ['/stats', 'stats.title'],
   ])('maps the shared page %s', (path, titleKey) => {
     expect(pageCopyForPath(path).titleKey).toBe(titleKey);
   });
@@ -125,6 +126,7 @@ describe('nav config', () => {
     expect(ids).toEqual([
       'home',
       'discover',
+      'stats',
       'speaking',
       'listening',
       'reading',

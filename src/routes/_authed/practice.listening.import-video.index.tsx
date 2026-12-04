@@ -21,6 +21,7 @@ import { ListeningResultView } from '@/components/listening/ListeningResultView'
 import { ListeningWordSheet } from '@/components/listening/ListeningWordSheet';
 import { useUid } from '@/hooks/useUid';
 import { useSessionStore } from '@/stores/sessionStore';
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { findLanguage } from '@/lib/essayTypes';
 import {
@@ -232,6 +233,15 @@ function ImportVideoScreen() {
       value: elapsedSeconds,
       sourceModeID: 'import-video',
       sessionId: sessionIdRef.current,
+    });
+    logActivity({
+      kind: 'listening',
+      mode: 'import-video',
+      title: media?.originalName,
+      durationSec: elapsedSeconds,
+      ...(finalResult.hasQuestions
+        ? { correct: finalResult.correctAnswers, total: finalResult.totalQuestions }
+        : {}),
     });
     setScreen('result');
   };

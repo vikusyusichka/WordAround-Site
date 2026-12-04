@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useVoiceRecorder } from '@/hooks/useVoiceRecorder';
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import {
   fetchShadowingPhrases,
@@ -121,6 +122,7 @@ export const useShadowing = (setup: ShadowingSetup) => {
     if (practised <= 0) return;
     recordedRef.current = true;
     recordPractice({ skill: 'speaking', value: practised, sourceModeID: 'shadowing' });
+    logActivity({ kind: 'speaking', mode: 'shadowing', durationSec: practised, items: phrases.length });
   }, [completedIds.length, phrases.length]);
 
   useEffect(() => {

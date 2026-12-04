@@ -15,6 +15,7 @@ import {
   type DescribePictureError,
   type DescribePictureImage,
 } from '@/lib/describePicture';
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { generateSpeakingFeedback } from '@/lib/speakingFeedback';
 import {
@@ -152,11 +153,9 @@ export const useDescribePicture = (setup: DescribePictureSetup) => {
   const endSession = useCallback(() => {
     if (endedRef.current) return;
     endedRef.current = true;
-    recordPractice({
-      skill: 'speaking',
-      value: CONVERSATION_LENGTH_MINUTES[setup.length] * 60 - remainingSeconds,
-      sourceModeID: 'describe-picture',
-    });
+    const spokenSeconds = CONVERSATION_LENGTH_MINUTES[setup.length] * 60 - remainingSeconds;
+    recordPractice({ skill: 'speaking', value: spokenSeconds, sourceModeID: 'describe-picture' });
+    if (spokenSeconds > 0) logActivity({ kind: 'speaking', mode: 'describe-picture', durationSec: spokenSeconds });
     recognizerRef.current?.cancel();
     stopListeningSpeech();
     setState('idle');

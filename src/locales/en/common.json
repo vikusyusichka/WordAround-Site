@@ -98,7 +98,8 @@
       "library": "Library"
     },
     "exams": "Exams",
-    "discover": "Discover"
+    "discover": "Discover",
+    "stats": "My stats"
   },
   "folders": {
     "create": "Create folder",
@@ -2334,6 +2335,110 @@
       "yourAnswer": "Your answer",
       "correctAnswer": "Correct answer",
       "noAnswer": "no answer"
+    }
+  },
+  "stats": {
+    "title": "My stats",
+    "subtitle": "What you practised on this website and how it went",
+    "teacherNote": "When you join a class, your teacher sees this same page. Only practice on this website is counted — not the iPhone app.",
+    "ranges": {
+      "today": "Today",
+      "week": "7 days",
+      "month": "30 days"
+    },
+    "loading": "Loading your stats…",
+    "loadError": "Couldn’t load the stats. Check your connection and try again.",
+    "retry": "Try again",
+    "empty": "Nothing here yet. Practise a set or do any exercise and it will show up here.",
+    "exercisesCount": "{{count}} exercises",
+    "exercisesCount_one": "{{count}} exercise",
+    "tiles": {
+      "time": "Time in the app",
+      "exercises": "Exercises",
+      "average": "Average result",
+      "words": "Words written",
+      "activeDays": "Active days",
+      "activeDaysValue": "{{n}} of {{total}}"
+    },
+    "perDay": {
+      "title": "Time per day",
+      "chartLabel": "Time in the app per day",
+      "columnLabel": "{{day}}: {{time}}, {{exercises}}"
+    },
+    "areas": {
+      "title": "Time by area",
+      "empty": "No time counted yet."
+    },
+    "sets": {
+      "title": "Sets practised",
+      "times": "{{count}} times",
+      "times_one": "{{count}} time",
+      "bestTest": "Best test {{percent}}%",
+      "untitled": "Untitled set"
+    },
+    "list": {
+      "title": "Exercises",
+      "dayLine": "{{time}} in the app · {{exercises}}"
+    },
+    "time": {
+      "s": "{{n}} s",
+      "m": "{{n}} min",
+      "hm": "{{h}} h {{m}} min"
+    },
+    "result": {
+      "band": "Band {{band}}",
+      "points": "{{n}} points",
+      "passed": "passed",
+      "notPassed": "not passed",
+      "words": "{{n}} words",
+      "items": "{{n}} done"
+    }
+  },
+  "activity": {
+    "areas": {
+      "cards": "Cards",
+      "speaking": "Speaking",
+      "listening": "Listening",
+      "reading": "Reading",
+      "writing": "Writing",
+      "grammar": "Grammar",
+      "exams": "Exams",
+      "other": "Elsewhere in the app"
+    },
+    "kinds": {
+      "flashcards": "Flashcards",
+      "memorize": "Memorize",
+      "setTest": "Test",
+      "writeWords": "Write words",
+      "essay": "Essay",
+      "grammarQuiz": "Grammar quiz",
+      "grammarReview": "Grammar review",
+      "reading": "Reading",
+      "speedReading": "Speed reading",
+      "story": "Story",
+      "listening": "Listening",
+      "speaking": "Speaking",
+      "customTest": "Own test",
+      "exam": "Exam result"
+    },
+    "modes": {
+      "ai-conversation": "Conversation",
+      "debate-mode": "Debate",
+      "describe-picture": "Describe a picture",
+      "free-speaking": "Free speaking",
+      "pronunciation": "Pronunciation",
+      "shadowing": "Shadowing",
+      "listen-from-text": "From a text",
+      "import-audio": "Your audio",
+      "import-video": "Your video",
+      "reading-from-sets": "From your sets",
+      "my-texts": "Your texts",
+      "official": "Official test",
+      "task": "One task",
+      "mock": "Mock exam",
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
     }
   },
   "share": {

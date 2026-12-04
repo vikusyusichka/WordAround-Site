@@ -98,7 +98,8 @@
       "library": "Biblioteka"
     },
     "exams": "Egzaminy",
-    "discover": "Odkrywaj"
+    "discover": "Odkrywaj",
+    "stats": "Moje statystyki"
   },
   "folders": {
     "create": "Utwórz folder",
@@ -2424,6 +2425,116 @@
       "yourAnswer": "Twoja odpowiedź",
       "correctAnswer": "Poprawna odpowiedź",
       "noAnswer": "brak odpowiedzi"
+    }
+  },
+  "stats": {
+    "title": "Moje statystyki",
+    "subtitle": "Co ćwiczysz na stronie i z jakim wynikiem",
+    "teacherNote": "Gdy dołączysz do klasy, nauczyciel zobaczy tę samą stronę. Liczy się tylko nauka na stronie, nie w aplikacji na iPhone’a.",
+    "ranges": {
+      "today": "Dziś",
+      "week": "7 dni",
+      "month": "30 dni"
+    },
+    "loading": "Wczytywanie statystyk…",
+    "loadError": "Nie udało się wczytać statystyk. Sprawdź połączenie i spróbuj ponownie.",
+    "retry": "Spróbuj ponownie",
+    "empty": "Na razie pusto. Poćwicz zestaw albo dowolne ćwiczenie, a pojawi się tutaj.",
+    "exercisesCount": "{{count}} ćwiczeń",
+    "exercisesCount_one": "{{count}} ćwiczenie",
+    "exercisesCount_few": "{{count}} ćwiczenia",
+    "exercisesCount_many": "{{count}} ćwiczeń",
+    "exercisesCount_other": "{{count}} ćwiczeń",
+    "tiles": {
+      "time": "Czas w aplikacji",
+      "exercises": "Ćwiczenia",
+      "average": "Średni wynik",
+      "words": "Napisane słowa",
+      "activeDays": "Aktywne dni",
+      "activeDaysValue": "{{n}} z {{total}}"
+    },
+    "perDay": {
+      "title": "Czas na dzień",
+      "chartLabel": "Czas w aplikacji na dzień",
+      "columnLabel": "{{day}}: {{time}}, {{exercises}}"
+    },
+    "areas": {
+      "title": "Czas według działów",
+      "empty": "Nie policzono jeszcze czasu."
+    },
+    "sets": {
+      "title": "Ćwiczone zestawy",
+      "times": "{{count}} razy",
+      "times_one": "{{count}} raz",
+      "times_few": "{{count}} razy",
+      "times_many": "{{count}} razy",
+      "times_other": "{{count}} razy",
+      "bestTest": "Najlepszy test {{percent}}%",
+      "untitled": "Zestaw bez nazwy"
+    },
+    "list": {
+      "title": "Ćwiczenia",
+      "dayLine": "{{time}} w aplikacji · {{exercises}}"
+    },
+    "time": {
+      "s": "{{n}} s",
+      "m": "{{n}} min",
+      "hm": "{{h}} godz. {{m}} min"
+    },
+    "result": {
+      "band": "Wynik {{band}}",
+      "points": "{{n}} pkt",
+      "passed": "zdany",
+      "notPassed": "niezdany",
+      "words": "{{n}} słów",
+      "items": "zrobiono {{n}}"
+    }
+  },
+  "activity": {
+    "areas": {
+      "cards": "Fiszki",
+      "speaking": "Mówienie",
+      "listening": "Słuchanie",
+      "reading": "Czytanie",
+      "writing": "Pisanie",
+      "grammar": "Gramatyka",
+      "exams": "Egzaminy",
+      "other": "Gdzie indziej w aplikacji"
+    },
+    "kinds": {
+      "flashcards": "Fiszki",
+      "memorize": "Zapamiętywanie",
+      "setTest": "Test",
+      "writeWords": "Pisanie słów",
+      "essay": "Wypracowanie",
+      "grammarQuiz": "Quiz z gramatyki",
+      "grammarReview": "Powtórka gramatyki",
+      "reading": "Czytanie",
+      "speedReading": "Szybkie czytanie",
+      "story": "Opowiadanie",
+      "listening": "Słuchanie",
+      "speaking": "Mówienie",
+      "customTest": "Własny test",
+      "exam": "Wynik egzaminu"
+    },
+    "modes": {
+      "ai-conversation": "Rozmowa",
+      "debate-mode": "Debata",
+      "describe-picture": "Opis obrazka",
+      "free-speaking": "Swobodna wypowiedź",
+      "pronunciation": "Wymowa",
+      "shadowing": "Shadowing",
+      "listen-from-text": "Z tekstu",
+      "import-audio": "Twoje nagranie",
+      "import-video": "Twoje wideo",
+      "reading-from-sets": "Z twoich zestawów",
+      "my-texts": "Twoje teksty",
+      "official": "Oficjalny test",
+      "task": "Jedno zadanie",
+      "mock": "Próbny egzamin",
+      "easy": "Łatwy",
+      "medium": "Średni",
+      "hard": "Trudny"
     }
   },
   "share": {

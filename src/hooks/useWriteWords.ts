@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 
 import { useSetsQuery } from '@/hooks/useSets';
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import type { FlashcardSet } from '@/lib/models';
 import {
@@ -112,6 +113,11 @@ export const useWriteWords = (setId: string) => {
      finished the set or lost on a wrong answer (WriteWordsViewModel
      recordPracticeStatsIfNeeded). */
   const recordedRef = useRef(false);
+  /* For the activity log: the round's clock starts when its words arrive. */
+  const roundStartedAtRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (state.exercises.length > 0) roundStartedAtRef.current ??= Date.now();
+  }, [state.exercises.length]);
   useEffect(() => {
     if (recordedRef.current) return;
     if (!state.isRoundCompleted && !state.gameOver) return;
@@ -122,7 +128,25 @@ export const useWriteWords = (setId: string) => {
       value: state.completedWords,
       sourceModeID: 'write-from-sets',
     });
-  }, [state.isRoundCompleted, state.gameOver, state.completedWords]);
+    logActivity({
+      kind: 'writeWords',
+      mode: state.difficulty,
+      refId: set?.id,
+      title: set?.title,
+      startedAt: roundStartedAtRef.current ?? undefined,
+      correct: state.completedWords,
+      total: state.exercises.length,
+      words: state.completedWords,
+    });
+  }, [
+    state.isRoundCompleted,
+    state.gameOver,
+    state.completedWords,
+    state.difficulty,
+    state.exercises.length,
+    set?.id,
+    set?.title,
+  ]);
 
   return {
     state,

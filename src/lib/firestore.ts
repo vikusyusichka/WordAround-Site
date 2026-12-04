@@ -53,6 +53,15 @@ export const sharedFolderDoc = (folderId: string) => doc(sharedFoldersCollection
 export const sharedSetProgressDoc = (uid: string, setId: string) =>
   doc(collection(db, 'users', uid, 'sharedSetProgress'), setId);
 
+/* What the learner did: one doc per finished exercise, one per local day. */
+export const activityEventsCollection = (uid: string): CollectionReference<DocumentData> =>
+  collection(db, 'users', uid, 'activityEvents');
+
+export const activityDaysCollection = (uid: string): CollectionReference<DocumentData> =>
+  collection(db, 'users', uid, 'activityDays');
+
+export const activityDayDoc = (uid: string, day: string) => doc(activityDaysCollection(uid), day);
+
 /* Grammar notes (Phase 4D): topics under the user, notes as a subcollection. */
 export const grammarTopicsCollection = (uid: string): CollectionReference<DocumentData> =>
   collection(db, 'users', uid, 'grammarNoteTopics');

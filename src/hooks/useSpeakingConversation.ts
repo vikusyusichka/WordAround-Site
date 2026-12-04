@@ -16,6 +16,7 @@ import {
   requestConversationHint,
   requestConversationReply,
 } from '@/lib/speakingConversation';
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { generateSpeakingFeedback } from '@/lib/speakingFeedback';
 import {
@@ -213,11 +214,9 @@ export const useSpeakingConversation = (setup: ConversationSetup) => {
   const endConversation = useCallback(() => {
     if (endedRef.current) return;
     endedRef.current = true;
-    recordPractice({
-      skill: 'speaking',
-      value: CONVERSATION_LENGTH_MINUTES[setup.length] * 60 - remainingSeconds,
-      sourceModeID: 'ai-conversation',
-    });
+    const spokenSeconds = CONVERSATION_LENGTH_MINUTES[setup.length] * 60 - remainingSeconds;
+    recordPractice({ skill: 'speaking', value: spokenSeconds, sourceModeID: 'ai-conversation' });
+    if (spokenSeconds > 0) logActivity({ kind: 'speaking', mode: 'ai-conversation', durationSec: spokenSeconds });
     recognizerRef.current?.cancel();
     stopListeningSpeech();
     setState('idle');

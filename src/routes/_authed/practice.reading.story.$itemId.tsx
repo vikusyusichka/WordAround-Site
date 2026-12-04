@@ -14,6 +14,7 @@ import { GrammarNotesEmptyState } from '@/components/grammar/GrammarNotesEmptySt
 import { useReadingItemsQuery, useSaveReadingItem } from '@/hooks/useReadingItems';
 import { useUid } from '@/hooks/useUid';
 import { generateReadingQuestions, type ReadingQuestion } from '@/lib/readingQuestionService';
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { readingParagraphs } from '@/lib/readingTextAnalyzer';
 import { scoreReadingSession } from '@/lib/readingScoring';
@@ -144,6 +145,13 @@ function StorySession({
         skill: 'reading',
         value: readingSecondsRef.current,
         sourceModeID: 'story-mode',
+      });
+      logActivity({
+        kind: 'story',
+        refId: itemSnapshot.id,
+        title: `${itemSnapshot.title} · ${t('reading.story.chapterN', { n: chapters.length })}`,
+        durationSec: readingSecondsRef.current,
+        percent: scorePercent,
       });
       readingSecondsRef.current = 0;
     }

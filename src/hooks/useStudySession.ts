@@ -9,7 +9,7 @@
 
    Card edits (add / edit / delete) are saved to the set document. Seeded once
    per mount — a refetch of the set must not restart the round. */
-import { useCallback, useMemo, useReducer } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 
 import { progressScopeFor, useCardProgress } from '@/hooks/useCardProgress';
 import { useUpdateSetCards } from '@/hooks/useSets';
@@ -23,6 +23,7 @@ import {
   type CardStatuses,
   type ProgressCounts,
 } from '@/lib/cardProgress';
+import { logActivity } from '@/lib/activity/activityStore';
 import type { Flashcard, FlashcardSet } from '@/lib/models';
 import {
   activeCard,
@@ -86,9 +87,32 @@ export const useStudySession = (set: FlashcardSet): CardStudy => {
 
   const card = activeCard(state);
 
+  /* A round answered to the end is one practice of the set, for the activity
+     log. Its clock starts at the first answer given here — a round that opens
+     already finished (every card answered on an earlier visit) is not one. */
+  const roundStartedAtRef = useRef<number | null>(null);
+  const loggedRoundRef = useRef<string[] | null>(null);
+  useEffect(() => {
+    if (!state.isShowingRoundFinish || !state.trackProgress) return;
+    const startedAt = roundStartedAtRef.current;
+    if (startedAt === null || loggedRoundRef.current === state.activeRoundCardIDs) return;
+    loggedRoundRef.current = state.activeRoundCardIDs;
+    roundStartedAtRef.current = null;
+    const stats = roundStats(state);
+    logActivity({
+      kind: 'flashcards',
+      refId: set.id,
+      title: set.title,
+      startedAt,
+      correct: stats.known,
+      total: stats.answered,
+    });
+  }, [state, set.id, set.title]);
+
   const answer = useCallback(
     (outcome: AnswerOutcome) => {
       if (!card || state.isShowingRoundFinish) return;
+      roundStartedAtRef.current ??= Date.now();
       if (!state.trackProgress) {
         dispatch({ type: 'ANSWER', outcome, previousStatus: null });
         return;

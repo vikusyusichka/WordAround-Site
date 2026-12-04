@@ -19,6 +19,7 @@ import { useUid } from '@/hooks/useUid';
 import { useReadingLanguage } from '@/hooks/useReadingLanguage';
 import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
 import { Icon } from '@/components/primitives/Icon';
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { findLanguage } from '@/lib/essayTypes';
 import { generateReadingQuestions } from '@/lib/readingQuestionService';
@@ -105,6 +106,11 @@ function SpeedReadingScreen() {
       skill: 'reading',
       value: Math.max(1, session.elapsedSeconds),
       sourceModeID: 'speed-reading',
+    });
+    logActivity({
+      kind: 'speedReading',
+      durationSec: Math.max(1, session.elapsedSeconds),
+      percent: session.result.comprehensionPercent,
     });
     const generated = generatedRef.current;
     if (!generated || !uid) return;

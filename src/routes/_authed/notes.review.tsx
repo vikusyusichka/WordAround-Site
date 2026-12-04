@@ -5,7 +5,7 @@
    the session can carry the new state into a card that comes back, then
    persisted. Recommendation cards become real review items on first rating,
    like iOS. Keyboard: S skips; the card handles 1–4 and Enter. */
-import { useCallback, useEffect, useMemo, useReducer } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
@@ -16,6 +16,7 @@ import { ReviewSessionScreen } from '@/components/grammar/ReviewSessionScreen';
 import { ReviewSummaryView } from '@/components/grammar/ReviewSummaryView';
 import { GrammarNotesEmptyState } from '@/components/grammar/GrammarNotesEmptyState';
 import { useMarkReviewed, useReviewQueueQuery } from '@/hooks/useGrammarReview';
+import { logActivity } from '@/lib/activity/activityStore';
 import { applyReviewResult, previewIntervals } from '@/lib/grammarReview';
 import { isTypingTarget } from '@/lib/grammarReviewFormat';
 import {
@@ -66,9 +67,28 @@ function ReviewRoute() {
     [card, retention],
   );
 
+  /* A finished review is one exercise in the activity log; its clock starts
+     at the first rating. */
+  const reviewStartedAtRef = useRef<number | null>(null);
+  const loggedCardsRef = useRef<unknown>(null);
+  useEffect(() => {
+    if (!session.finished || session.totalReviewed === 0 || loggedCardsRef.current === session.cards) return;
+    loggedCardsRef.current = session.cards;
+    const marked = session.correctAnswerCount + session.incorrectAnswerCount;
+    logActivity({
+      kind: 'grammarReview',
+      refId: topic,
+      startedAt: reviewStartedAtRef.current ?? undefined,
+      items: session.totalReviewed,
+      ...(marked > 0 ? { correct: session.correctAnswerCount, total: marked } : {}),
+    });
+    reviewStartedAtRef.current = null;
+  }, [session, topic]);
+
   const handleRate = useCallback(
     (result: GrammarReviewResult) => {
       if (!card) return;
+      reviewStartedAtRef.current ??= Date.now();
       const updated = applyReviewResult(card.reviewItem, result, Date.now(), retention);
       markReviewed.mutate({ previous: card.reviewItem, updated, result });
       dispatch({ type: 'RATE', result, updated });

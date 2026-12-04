@@ -2,6 +2,7 @@ import { createRootRoute, Outlet } from '@tanstack/react-router';
 import { Suspense, lazy } from 'react';
 
 import { NotFoundScreen } from '@/components/shell/NotFoundScreen';
+import { useActivityTracker } from '@/hooks/useActivityTracker';
 import { useAppliedTheme } from '@/hooks/useAppliedTheme';
 
 /* Router devtools are dev-only — code-split so nothing ships to prod. */
@@ -23,6 +24,8 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   useAppliedTheme();
+  /* Time in the app, for the signed-in learner's stats (and their teachers). */
+  useActivityTracker();
 
   return (
     <>

@@ -98,7 +98,8 @@
       "library": "Бібліотека"
     },
     "exams": "Іспити",
-    "discover": "Огляд"
+    "discover": "Огляд",
+    "stats": "Моя статистика"
   },
   "folders": {
     "create": "Створити теку",
@@ -2424,6 +2425,116 @@
       "yourAnswer": "Ваша відповідь",
       "correctAnswer": "Правильна відповідь",
       "noAnswer": "немає відповіді"
+    }
+  },
+  "stats": {
+    "title": "Моя статистика",
+    "subtitle": "Що ви тренували на сайті і з яким результатом",
+    "teacherNote": "Коли ви приєднаєтеся до класу, вчитель бачитиме цю саму сторінку. Рахуються лише заняття на сайті, не в застосунку для iPhone.",
+    "ranges": {
+      "today": "Сьогодні",
+      "week": "7 днів",
+      "month": "30 днів"
+    },
+    "loading": "Завантажуємо статистику…",
+    "loadError": "Не вдалося завантажити статистику. Перевірте з’єднання і спробуйте ще раз.",
+    "retry": "Спробувати ще",
+    "empty": "Поки тут порожньо. Позаймайтеся з набором чи будь-якою вправою — і вона з’явиться тут.",
+    "exercisesCount": "{{count}} вправ",
+    "exercisesCount_one": "{{count}} вправа",
+    "exercisesCount_few": "{{count}} вправи",
+    "exercisesCount_many": "{{count}} вправ",
+    "exercisesCount_other": "{{count}} вправи",
+    "tiles": {
+      "time": "Час у застосунку",
+      "exercises": "Вправи",
+      "average": "Середній результат",
+      "words": "Написано слів",
+      "activeDays": "Активні дні",
+      "activeDaysValue": "{{n}} з {{total}}"
+    },
+    "perDay": {
+      "title": "Час по днях",
+      "chartLabel": "Час у застосунку по днях",
+      "columnLabel": "{{day}}: {{time}}, {{exercises}}"
+    },
+    "areas": {
+      "title": "Час за розділами",
+      "empty": "Поки час не пораховано."
+    },
+    "sets": {
+      "title": "Набори, які ви тренували",
+      "times": "{{count}} разів",
+      "times_one": "{{count}} раз",
+      "times_few": "{{count}} рази",
+      "times_many": "{{count}} разів",
+      "times_other": "{{count}} разу",
+      "bestTest": "Найкращий тест {{percent}}%",
+      "untitled": "Набір без назви"
+    },
+    "list": {
+      "title": "Вправи",
+      "dayLine": "{{time}} у застосунку · {{exercises}}"
+    },
+    "time": {
+      "s": "{{n}} с",
+      "m": "{{n}} хв",
+      "hm": "{{h}} год {{m}} хв"
+    },
+    "result": {
+      "band": "Бал {{band}}",
+      "points": "{{n}} балів",
+      "passed": "склав",
+      "notPassed": "не склав",
+      "words": "{{n}} слів",
+      "items": "виконано {{n}}"
+    }
+  },
+  "activity": {
+    "areas": {
+      "cards": "Картки",
+      "speaking": "Говоріння",
+      "listening": "Аудіювання",
+      "reading": "Читання",
+      "writing": "Письмо",
+      "grammar": "Граматика",
+      "exams": "Іспити",
+      "other": "Інше в застосунку"
+    },
+    "kinds": {
+      "flashcards": "Картки",
+      "memorize": "Заучування",
+      "setTest": "Тест",
+      "writeWords": "Написання слів",
+      "essay": "Есе",
+      "grammarQuiz": "Квіз з граматики",
+      "grammarReview": "Повторення граматики",
+      "reading": "Читання",
+      "speedReading": "Швидке читання",
+      "story": "Історія",
+      "listening": "Аудіювання",
+      "speaking": "Говоріння",
+      "customTest": "Власний тест",
+      "exam": "Результат іспиту"
+    },
+    "modes": {
+      "ai-conversation": "Розмова",
+      "debate-mode": "Дебати",
+      "describe-picture": "Опис картинки",
+      "free-speaking": "Вільне мовлення",
+      "pronunciation": "Вимова",
+      "shadowing": "Шедоуїнг",
+      "listen-from-text": "З тексту",
+      "import-audio": "Ваше аудіо",
+      "import-video": "Ваше відео",
+      "reading-from-sets": "З ваших наборів",
+      "my-texts": "Ваші тексти",
+      "official": "Офіційний тест",
+      "task": "Одне завдання",
+      "mock": "Пробний іспит",
+      "easy": "Легко",
+      "medium": "Середньо",
+      "hard": "Складно"
     }
   },
   "share": {

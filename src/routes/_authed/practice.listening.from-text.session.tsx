@@ -12,6 +12,7 @@ import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { ListeningResultView } from '@/components/listening/ListeningResultView';
 import { Icon } from '@/components/primitives/Icon';
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { findLanguage } from '@/lib/essayTypes';
 import { generateListeningQuestions } from '@/lib/listeningQuestionGenerator';
@@ -200,6 +201,13 @@ function ListenFromTextSession() {
       value: stateRef.current.elapsedSeconds,
       sourceModeID: 'listen-from-text',
       sessionId: sid,
+    });
+    logActivity({
+      kind: 'listening',
+      mode: 'listen-from-text',
+      title: session.title,
+      durationSec: stateRef.current.elapsedSeconds,
+      ...(result.hasQuestions ? { correct: result.correctAnswers, total: result.totalQuestions } : {}),
     });
     setShowResult(true);
   };

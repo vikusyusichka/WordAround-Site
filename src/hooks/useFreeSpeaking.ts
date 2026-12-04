@@ -9,6 +9,7 @@ import {
   isSpeechRecognitionSupported,
   type SpeechRecognizer,
 } from '@/lib/speechRecognition';
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { generateSpeakingFeedback } from '@/lib/speakingFeedback';
 import {
@@ -136,11 +137,9 @@ export const useFreeSpeaking = (setup: FreeSpeakingSetup) => {
   const endSession = useCallback(() => {
     if (endedRef.current) return;
     endedRef.current = true;
-    recordPractice({
-      skill: 'speaking',
-      value: CONVERSATION_LENGTH_MINUTES[setup.length] * 60 - remainingSeconds,
-      sourceModeID: 'free-speaking',
-    });
+    const spokenSeconds = CONVERSATION_LENGTH_MINUTES[setup.length] * 60 - remainingSeconds;
+    recordPractice({ skill: 'speaking', value: spokenSeconds, sourceModeID: 'free-speaking' });
+    if (spokenSeconds > 0) logActivity({ kind: 'speaking', mode: 'free-speaking', durationSec: spokenSeconds });
     recognizerRef.current?.cancel();
     stopListeningSpeech();
     setState('idle');

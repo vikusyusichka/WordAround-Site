@@ -1,0 +1,145 @@
+/* Saving and reading the activity log in Firestore.
+
+   Saving never gets in the way of practice: every write is fire-and-forget
+   and a failure is only logged. Firestore keeps writes made offline and sends
+   them later, so a session finished without a connection still counts.
+
+   Reading takes the learner's uid, not "me": a teacher reads a student's log
+   with the same calls (the rules allow it while the student's consent record
+   exists). No query here needs a composite index. */
+import {
+  doc,
+  getDocs,
+  increment,
+  limit,
+  orderBy,
+  query,
+  where,
+  writeBatch,
+} from 'firebase/firestore';
+
+import { auth, db } from '@/lib/firebase';
+import { activityDayDoc, activityDaysCollection, activityEventsCollection } from '@/lib/firestore';
+import { queryClient } from '@/lib/queryClient';
+
+import type { DrainedTime } from './activityClock';
+import {
+  activityDayFrom,
+  activityEventFrom,
+  buildActivityEvent,
+  type ActivityDay,
+  type ActivityEvent,
+  type NewActivityEvent,
+} from './model';
+
+/** Query keys start with this, so one invalidation refreshes every view. */
+export const ACTIVITY_QUERY_ROOT = 'activity';
+
+/** Most events one read returns: plenty for a month of normal practice. */
+export const MAX_EVENTS = 500;
+
+const newId = (): string =>
+  typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+/* Until the rules for these collections are published every write is
+   refused. Say so once, not every two minutes. */
+const warned = new Set<string>();
+const warnOnce = (what: string, error: unknown) => {
+  const code = (error as { code?: string } | null)?.code ?? 'unknown';
+  if (warned.has(`${what}:${code}`)) return;
+  warned.add(`${what}:${code}`);
+  console.warn(`[activity] could not save ${what} (${code})`, error);
+};
+
+const refreshViews = () =>
+  void queryClient.invalidateQueries({ queryKey: [ACTIVITY_QUERY_ROOT] });
+
+/** Add time spent to the day totals. Resolves false if it was not saved. */
+export const saveActivityTime = async (uid: string, time: DrainedTime): Promise<boolean> => {
+  const days = Object.entries(time);
+  if (days.length === 0) return true;
+  const batch = writeBatch(db);
+  for (const [day, areas] of days) {
+    const total = Object.values(areas).reduce((sum, s) => sum + (s ?? 0), 0);
+    if (total <= 0) continue;
+    const areaIncrements = Object.fromEntries(
+      Object.entries(areas).map(([area, s]) => [area, increment(s ?? 0)]),
+    );
+    batch.set(
+      activityDayDoc(uid, day),
+      { day, activeSec: increment(total), areas: areaIncrements, updatedAt: Date.now() },
+      { merge: true },
+    );
+  }
+  try {
+    await batch.commit();
+    refreshViews();
+    return true;
+  } catch (error) {
+    warnOnce('time', error);
+    return false;
+  }
+};
+
+/** Record one finished exercise for whoever is signed in. Fire-and-forget:
+    call it where the exercise ends and carry on. */
+export const logActivity = (input: NewActivityEvent): void => {
+  const uid = auth.currentUser?.uid;
+  if (!uid) return;
+  const event = buildActivityEvent(input, newId());
+  const { id, ...data } = event;
+  const batch = writeBatch(db);
+  batch.set(doc(activityEventsCollection(uid), id), data);
+  batch.set(
+    activityDayDoc(uid, event.day),
+    {
+      day: event.day,
+      exercises: increment(1),
+      ...(event.words ? { words: increment(event.words) } : {}),
+      updatedAt: Date.now(),
+    },
+    { merge: true },
+  );
+  /* The page showing it can refresh at once: a read now already includes
+     this write, even before the server has it. */
+  const committing = batch.commit();
+  refreshViews();
+  committing.catch((error: unknown) => warnOnce('an exercise', error));
+};
+
+/** Day totals from `fromDay` to `toDay` (YYYY-MM-DD, both included). */
+export const fetchActivityDays = async (
+  uid: string,
+  fromDay: string,
+  toDay: string,
+): Promise<ActivityDay[]> => {
+  const snap = await getDocs(
+    query(activityDaysCollection(uid), where('day', '>=', fromDay), where('day', '<=', toDay)),
+  );
+  return snap.docs
+    .map((d) => activityDayFrom(d.id, d.data()))
+    .sort((a, b) => a.day.localeCompare(b.day));
+};
+
+/** Exercises started from `fromMs` up to (not including) `toMs`, newest first. */
+export const fetchActivityEvents = async (
+  uid: string,
+  fromMs: number,
+  toMs: number,
+): Promise<ActivityEvent[]> => {
+  const snap = await getDocs(
+    query(
+      activityEventsCollection(uid),
+      where('startedAt', '>=', fromMs),
+      where('startedAt', '<', toMs),
+      orderBy('startedAt', 'desc'),
+      limit(MAX_EVENTS),
+    ),
+  );
+  return snap.docs.flatMap((d) => {
+    const event = activityEventFrom(d.id, d.data());
+    return event ? [event] : [];
+  });
+};

@@ -2,7 +2,7 @@
    iOS-style screen machine (GrammarNoteQuizListView.Screen): list → taking →
    result. Quiz creation happens in CreateQuizSheet; play state lives in the
    pure quizSessionReducer. */
-import { useReducer, useState } from 'react';
+import { useReducer, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -29,6 +29,7 @@ import {
   quizSessionReducer,
   scorePercentage,
 } from '@/lib/grammarQuizSession';
+import { logActivity } from '@/lib/activity/activityStore';
 import { makeReviewItem, reviewItemIdForQuiz } from '@/lib/grammarReview';
 import { fetchReviewItem, markReviewed, upsertReviewItem } from '@/lib/grammarReviewService';
 import { useGrammarSettings } from '@/stores/grammarSettingsStore';
@@ -58,6 +59,8 @@ function QuizRoute() {
   const [pendingDelete, setPendingDelete] = useState<GrammarNoteQuiz | null>(null);
   const allowQuickQuizzes = useGrammarSettings((st) => st.allowQuickQuizzes);
   const [session, dispatch] = useReducer(quizSessionReducer, initialQuizSessionState);
+  /** When the quiz on screen began, for the activity log. */
+  const quizStartedAtRef = useRef<number | null>(null);
 
   const note = notes?.find((n) => n.id === noteId);
 
@@ -104,6 +107,7 @@ function QuizRoute() {
   };
 
   const handleStart = (quiz: GrammarNoteQuiz) => {
+    quizStartedAtRef.current = Date.now();
     dispatch({ type: 'START', quiz });
     setScreen('taking');
   };
@@ -112,6 +116,17 @@ function QuizRoute() {
     if (isLastQuestion(session)) {
       dispatch({ type: 'FINISH' });
       setScreen('result');
+      if (session.quiz) {
+        logActivity({
+          kind: 'grammarQuiz',
+          refId: noteId,
+          title: session.quiz.title,
+          startedAt: quizStartedAtRef.current ?? undefined,
+          correct: correctCount(session),
+          total: session.quiz.questions.length,
+          percent: scorePercentage(session),
+        });
+      }
       /* iOS: a low score queues the note for spaced review (4D3), high
          priority, due in one hour. Fire-and-forget. */
       const quiz = session.quiz;

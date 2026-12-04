@@ -6,6 +6,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { translate } from '@/lib/essayAssistance';
 import { findLanguage } from '@/lib/essayTypes';
@@ -182,9 +183,18 @@ export const useReadingSession = (item: ReadingLibraryItem) => {
         value: state.result.readingTimeSeconds,
         sourceModeID: item.modeID,
       });
+      const marked = state.result.totalQuestions > 0;
+      logActivity({
+        kind: 'reading',
+        mode: item.modeID,
+        refId: item.id,
+        title: item.title,
+        durationSec: state.result.readingTimeSeconds,
+        ...(marked ? { correct: state.result.correctCount, total: state.result.totalQuestions } : {}),
+      });
       persistCompletion();
     }
-  }, [state.phase, state.result, item.modeID, persistCompletion]);
+  }, [state.phase, state.result, item.modeID, item.id, item.title, persistCompletion]);
 
   return {
     state,

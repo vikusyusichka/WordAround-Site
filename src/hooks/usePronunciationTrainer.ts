@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useVoiceRecorder } from '@/hooks/useVoiceRecorder';
 import { isPronunciationScoringAvailable } from '@/lib/azureSpeech';
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import {
   fetchPronunciationItems,
@@ -120,6 +121,7 @@ export const usePronunciationTrainer = (setup: PronunciationSetup) => {
     if (practised <= 0) return;
     recordedRef.current = true;
     recordPractice({ skill: 'speaking', value: practised, sourceModeID: 'pronunciation' });
+    logActivity({ kind: 'speaking', mode: 'pronunciation', durationSec: practised, items: items.length });
   }, [practisedIds.length, items.length]);
 
   useEffect(() => {

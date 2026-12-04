@@ -2,6 +2,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useUid } from '@/hooks/useUid';
+import { logActivity } from '@/lib/activity/activityStore';
+import { findExam } from '@/lib/exams/registry';
 import {
   fetchAttempts,
   fetchGoal,
@@ -33,7 +35,21 @@ export const useSaveAttempt = () => {
   const uid = useUid();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (attempt: ExamAttempt) => saveAttempt(uid as string, attempt),
+    mutationFn: (attempt: ExamAttempt) => {
+      const result = attempt.result;
+      const name = findExam(attempt.examId)?.name ?? attempt.examId;
+      const detail = attempt.label ?? attempt.taskTitle;
+      logActivity({
+        kind: 'exam',
+        mode: attempt.mode,
+        refId: attempt.examId,
+        title: detail ? `${name} · ${detail}` : name,
+        durationSec: attempt.durationSeconds,
+        ...(result?.kind === 'band' ? { band: result.overall } : {}),
+        ...(result?.kind === 'groups' ? { points: result.total, passed: result.passed } : {}),
+      });
+      return saveAttempt(uid as string, attempt);
+    },
     onSuccess: (_data, attempt) => {
       queryClient.setQueryData<ExamAttempt[]>(attemptsKey(uid, attempt.examId), (old) => [attempt, ...(old ?? [])]);
     },

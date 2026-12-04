@@ -191,6 +191,7 @@ const SF_TO_PHOSPHOR: Record<string, PhosphorIcon> = {
   book: BookOpen,
   'book.closed': BookOpen,
   'pencil.and.scribble': PencilLine,
+  'chart.bar': ChartBar,
   'chart.bar.fill': ChartBar,
   target: Target,
   'flame.fill': Flame,

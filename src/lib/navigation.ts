@@ -31,6 +31,8 @@ export const NAV_GROUPS: NavGroup[] = [
       /* What other people share publicly — open to visitors too (/discover is
          outside the signed-in area), so it sits beside Home, not in a group. */
       { id: 'discover', to: '/discover', labelKey: 'nav.discover', icon: 'magnifyingglass' },
+      /* What I practised and how it went — the same page a teacher sees. */
+      { id: 'stats', to: '/stats', labelKey: 'nav.stats', icon: 'chart.bar', iconActive: 'chart.bar.fill' },
     ],
   },
   {
@@ -183,6 +185,7 @@ export const pageCopyForPath = (pathname: string): PageCopy => {
   if (pathname.startsWith('/t/')) return { titleKey: 'sharedTest.pageTitle', subtitleKey: 'sharedTest.pageSubtitle' };
   if (pathname.startsWith('/u/')) return { titleKey: 'author.title', subtitleKey: 'author.subtitle' };
   if (pathname.startsWith('/discover')) return { titleKey: 'discover.title', subtitleKey: 'discover.subtitle' };
+  if (pathname.startsWith('/stats')) return { titleKey: 'stats.title', subtitleKey: 'stats.subtitle' };
   if (pathname.startsWith('/notes')) return { titleKey: 'nav.notes', subtitleKey: 'writing.grammar.subtitle' };
   /* The profile sub-screens keep the Profile header and put their own title
      beside the back button, the way iOS ProfileSubScreenHeader does. */

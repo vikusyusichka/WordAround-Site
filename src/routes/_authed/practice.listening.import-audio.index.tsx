@@ -18,6 +18,7 @@ import { OptionPill, OptionPillGroup } from '@/components/practice/OptionPill';
 import { StartButton } from '@/components/practice/StartButton';
 import { ListeningQuestionList } from '@/components/listening/ListeningQuestionList';
 import { ListeningResultView } from '@/components/listening/ListeningResultView';
+import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { findLanguage } from '@/lib/essayTypes';
 import {
@@ -307,6 +308,15 @@ function ImportAudioScreen() {
       value: elapsedSeconds,
       sourceModeID: 'import-audio',
       sessionId: sessionIdRef.current,
+    });
+    logActivity({
+      kind: 'listening',
+      mode: 'import-audio',
+      title: media?.originalName,
+      durationSec: elapsedSeconds,
+      ...(finalResult.hasQuestions
+        ? { correct: finalResult.correctAnswers, total: finalResult.totalQuestions }
+        : {}),
     });
     setScreen('result');
   };

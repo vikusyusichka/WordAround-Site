@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { progressScopeFor, useCardProgress } from '@/hooks/useCardProgress';
 import { useUid } from '@/hooks/useUid';
+import { logActivity } from '@/lib/activity/activityStore';
 import type { Flashcard, FlashcardSet } from '@/lib/models';
 import {
   answerOf,
@@ -134,6 +135,27 @@ export const useMemorize = (set: FlashcardSet): Memorize => {
     else saveMemorizeSession(uid, set.id, session);
   }, [uid, set.id, mode, session]);
 
+  /* A finished session is one practice of the set, for the activity log. Its
+     clock starts at the first answer given on this visit. */
+  const answeringSinceRef = useRef<number | null>(null);
+  const loggedSessionRef = useRef<MemorizeState | null>(null);
+  useEffect(() => {
+    if (mode !== 'active' || session?.phase !== 'finished' || loggedSessionRef.current === session) return;
+    loggedSessionRef.current = session;
+    const startedAt = answeringSinceRef.current ?? undefined;
+    answeringSinceRef.current = null;
+    if (session.answers === 0) return;
+    logActivity({
+      kind: 'memorize',
+      refId: set.id,
+      title: set.title,
+      startedAt,
+      correct: session.correctAnswers,
+      total: session.answers,
+      items: session.order.length,
+    });
+  }, [mode, session, set.id, set.title]);
+
   const apply = useCallback(
     (result: { state: MemorizeState; effect: ProgressEffect }) => {
       setSession(result.state);
@@ -206,6 +228,7 @@ export const useMemorize = (set: FlashcardSet): Memorize => {
       if (restart || mode === 'empty') startFresh(nextSettings);
     },
     submit: (given) => {
+      answeringSinceRef.current ??= Date.now();
       if (session) setSession(submitAnswer(session, given, cards));
     },
     next,

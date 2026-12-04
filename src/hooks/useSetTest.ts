@@ -6,6 +6,7 @@
    test left half-way is simply gone, and none of it touches card progress. */
 import { useCallback, useMemo, useState } from 'react';
 
+import { logActivity } from '@/lib/activity/activityStore';
 import { promptLang } from '@/lib/memorizeSession';
 import type { FlashcardSet } from '@/lib/models';
 import {
@@ -86,10 +87,20 @@ export const useSetTest = (set: FlashcardSet, now: () => number = Date.now): Set
   }, []);
 
   const submit = useCallback(() => {
-    setResult(gradeSetTest(questions, answers));
+    const graded = gradeSetTest(questions, answers);
+    setResult(graded);
     setDurationMs(Math.max(0, now() - startedAt));
     setPhase('results');
-  }, [questions, answers, now, startedAt]);
+    logActivity({
+      kind: 'setTest',
+      refId: set.id,
+      title: set.title,
+      startedAt,
+      correct: graded.correct,
+      total: graded.total,
+      percent: graded.percent,
+    });
+  }, [questions, answers, now, startedAt, set.id, set.title]);
 
   const retake = useCallback(() => begin(settings), [begin, settings]);
 
