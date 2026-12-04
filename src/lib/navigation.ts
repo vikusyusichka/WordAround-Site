@@ -26,16 +26,7 @@ export interface NavGroup {
 export const NAV_GROUPS: NavGroup[] = [
   {
     labelKey: null,
-    items: [
-      { id: 'home', to: '/home', labelKey: 'nav.home', icon: 'house', iconActive: 'house.fill' },
-      /* What other people share publicly — open to visitors too (/discover is
-         outside the signed-in area), so it sits beside Home, not in a group. */
-      { id: 'discover', to: '/discover', labelKey: 'nav.discover', icon: 'magnifyingglass' },
-      /* What I practised and how it went — the same page a teacher sees. */
-      { id: 'stats', to: '/stats', labelKey: 'nav.stats', icon: 'chart.bar', iconActive: 'chart.bar.fill' },
-      /* Classes I teach and classes I'm in. */
-      { id: 'classes', to: '/classes', labelKey: 'nav.classes', icon: 'person.2', iconActive: 'person.2.fill' },
-    ],
+    items: [{ id: 'home', to: '/home', labelKey: 'nav.home', icon: 'house', iconActive: 'house.fill' }],
   },
   {
     labelKey: 'nav.group.practice',
@@ -56,6 +47,31 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
 ];
+
+/* The tiles at the top of Home, not in the sidebar: what other people share,
+   what I practised, my classes. Each says in a line what it is for. */
+export interface HomeShortcut extends NavItem {
+  /** i18n key for the one-line description under the label. */
+  descriptionKey: string;
+}
+
+export const HOME_SHORTCUTS: HomeShortcut[] = [
+  /* What other people share publicly. */
+  { id: 'discover', to: '/discover', labelKey: 'nav.discover', descriptionKey: 'discover.subtitle', icon: 'magnifyingglass' },
+  /* What I practised and how it went — the same page a teacher sees. */
+  { id: 'stats', to: '/stats', labelKey: 'nav.stats', descriptionKey: 'stats.subtitle', icon: 'chart.bar.fill' },
+  /* Classes I teach and classes I'm in. */
+  { id: 'classes', to: '/classes', labelKey: 'nav.classes', descriptionKey: 'classes.subtitle', icon: 'person.2.fill' },
+];
+
+/* Pages reached from Home's tiles. With no sidebar item of their own, the
+   sidebar shows the reader is under Home there; joining a class belongs with
+   Classes. */
+export const isHomeSection = (pathname: string): boolean => {
+  const path = pathname.replace(/\/+$/, '') || '/';
+  const sections = ['/home', '/join', ...HOME_SHORTCUTS.map((s) => s.to)];
+  return sections.some((s) => path === s || path.startsWith(`${s}/`));
+};
 
 /* Profile — pinned bottom of the sidebar / top-right on mobile. */
 export const PROFILE_NAV: NavItem = {
@@ -120,7 +136,9 @@ const PRACTICE_COPY: Record<PracticeMode, PageCopy> = {
   writing: { titleKey: 'nav.writing', subtitleKey: 'home.subtitle.writing' },
 };
 
-export const HOME_COPY: PageCopy = { titleKey: 'home.title.flashcards', subtitleKey: 'home.subtitle.pickSet' };
+/* Home has no visible header — its tiles sit at the top — so the phone's top
+   bar just names it. */
+export const HOME_COPY: PageCopy = { titleKey: 'nav.home', subtitleKey: null };
 
 export const pageCopyForPath = (pathname: string): PageCopy => {
   if (pathname.startsWith('/practice/speaking/conversation')) {

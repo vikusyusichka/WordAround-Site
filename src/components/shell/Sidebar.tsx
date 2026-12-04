@@ -1,13 +1,13 @@
 /* App sidebar — the primary web navigation (persistent on desktop, slid into a
    drawer on mobile). Brand, a Create control, grouped nav links, and Profile
    pinned to the bottom. Active state comes from the router (<Link> isActive). */
-import { Link, useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate, useRouterState } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
 import { CreateMenu } from '@/components/shell/CreateMenu';
 import { CREATE_ROUTES } from '@/lib/createMenu';
-import { NAV_GROUPS, PROFILE_NAV, type NavItem } from '@/lib/navigation';
+import { isHomeSection, NAV_GROUPS, PROFILE_NAV, type NavItem } from '@/lib/navigation';
 
 interface SidebarProps {
   /** Called after a nav link is chosen — lets the mobile drawer close itself. */
@@ -16,6 +16,9 @@ interface SidebarProps {
 
 const NavLink = ({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) => {
   const { t } = useTranslation();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  /* Discover, My stats and Classes open from Home's tiles, so Home stays lit there. */
+  const underHome = item.to === '/home' && isHomeSection(pathname);
   return (
     <Link
       to={item.to}
@@ -23,25 +26,28 @@ const NavLink = ({ item, onNavigate }: { item: NavItem; onNavigate?: () => void 
       activeOptions={item.to === '/home' ? { exact: true } : undefined}
       className="group block rounded-xl focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
     >
-      {({ isActive }) => (
-        <span
-          className={[
-            'flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold transition-colors',
-            isActive
-              ? 'bg-(--color-home-nav-sel-bg) text-(--color-home-brand)'
-              : 'text-(--color-text-secondary) hover:bg-(--color-hover-wash) hover:text-(--color-primary-blue-dark)',
-          ].join(' ')}
-        >
-          <Icon
-            name={isActive ? (item.iconActive ?? item.icon) : item.icon}
+      {({ isActive: isExact }) => {
+        const isActive = isExact || underHome;
+        return (
+          <span
             className={[
-              'size-5 shrink-0',
-              isActive ? 'text-(--color-home-brand)' : 'text-(--color-muted-text)',
+              'flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold transition-colors',
+              isActive
+                ? 'bg-(--color-home-nav-sel-bg) text-(--color-home-brand)'
+                : 'text-(--color-text-secondary) hover:bg-(--color-hover-wash) hover:text-(--color-primary-blue-dark)',
             ].join(' ')}
-          />
-          {t(item.labelKey)}
-        </span>
-      )}
+          >
+            <Icon
+              name={isActive ? (item.iconActive ?? item.icon) : item.icon}
+              className={[
+                'size-5 shrink-0',
+                isActive ? 'text-(--color-home-brand)' : 'text-(--color-muted-text)',
+              ].join(' ')}
+            />
+            {t(item.labelKey)}
+          </span>
+        );
+      }}
     </Link>
   );
 };

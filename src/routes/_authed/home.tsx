@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 
 import { FromTeacherCard } from '@/components/assignments/FromTeacherCard';
 import { ContentContainer } from '@/components/shell/ContentContainer';
-import { PageHeader } from '@/components/shell/PageHeader';
 import { DailyGoalCard } from '@/components/home/DailyGoalCard';
+import { HomeShortcuts } from '@/components/home/HomeShortcuts';
 import { LastNoteCard } from '@/components/home/LastNoteCard';
 import { ProgressCard } from '@/components/home/ProgressCard';
 import { SkillProgressGrid } from '@/components/home/SkillProgressGrid';
@@ -50,9 +50,13 @@ function HomeDashboard() {
 
   return (
     <ContentContainer fluid>
-      <PageHeader title={t('home.title.flashcards')} subtitle={t('home.subtitle.pickSet')} />
+      {/* No visible title: the tiles are the top of the page. */}
+      <h1 className="sr-only">{t('nav.home')}</h1>
 
       <div className="flex flex-col gap-5 lg:gap-7">
+        {/* Discover, My stats, Classes — here rather than in the sidebar. */}
+        <HomeShortcuts />
+
         {/* Work a teacher set — only for someone in a class with work set. */}
         <FromTeacherCard />
 

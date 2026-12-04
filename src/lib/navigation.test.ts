@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import {
   allowsDarkTheme,
+  isHomeSection,
   isPracticeMode,
   pageCopyForPath,
   showsCreateFab,
+  HOME_SHORTCUTS,
   NAV_GROUPS,
   PROFILE_NAV,
 } from './navigation';
@@ -19,11 +21,8 @@ describe('isPracticeMode', () => {
 });
 
 describe('pageCopyForPath', () => {
-  it('maps /home to the flashcards copy', () => {
-    expect(pageCopyForPath('/home')).toEqual({
-      titleKey: 'home.title.flashcards',
-      subtitleKey: 'home.subtitle.pickSet',
-    });
+  it('names /home Home', () => {
+    expect(pageCopyForPath('/home')).toEqual({ titleKey: 'nav.home', subtitleKey: null });
   });
 
   it.each([
@@ -67,7 +66,7 @@ describe('pageCopyForPath', () => {
   });
 
   it('unknown path falls back to home copy', () => {
-    expect(pageCopyForPath('/whatever').titleKey).toBe('home.title.flashcards');
+    expect(pageCopyForPath('/whatever').titleKey).toBe('nav.home');
   });
 
   it('maps the WriteWords game route to writing-specific copy', () => {
@@ -128,9 +127,6 @@ describe('nav config', () => {
     const ids = NAV_GROUPS.flatMap((g) => g.items.map((i) => i.id));
     expect(ids).toEqual([
       'home',
-      'discover',
-      'stats',
-      'classes',
       'speaking',
       'listening',
       'reading',
@@ -141,6 +137,21 @@ describe('nav config', () => {
       'notes',
     ]);
     expect(PROFILE_NAV.to).toBe('/profile');
+  });
+
+  it('puts Discover, My stats and Classes on Home instead of the sidebar', () => {
+    expect(HOME_SHORTCUTS.map((s) => s.to)).toEqual(['/discover', '/stats', '/classes']);
+  });
+
+  it.each(['/home', '/discover', '/stats', '/classes', '/classes/abc/students/u1', '/join/K7M2QX', '/stats/'])(
+    'counts %s as under Home',
+    (path) => {
+      expect(isHomeSection(path)).toBe(true);
+    },
+  );
+
+  it.each(['/sets', '/homework', '/statsx', '/profile', '/practice/reading'])('does not count %s', (path) => {
+    expect(isHomeSection(path)).toBe(false);
   });
 });
 
