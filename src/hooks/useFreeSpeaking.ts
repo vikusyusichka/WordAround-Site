@@ -3,6 +3,7 @@
    run a countdown timer, and on end generate `speaking_feedback`. STT via the
    Web Speech recognizer with a text-input fallback. */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   createSpeechRecognizer,
@@ -12,6 +13,7 @@ import {
 import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { generateSpeakingFeedback } from '@/lib/speakingFeedback';
+import { countAI, hasAIAllowance } from '@/stores/premiumStore';
 import {
   appendTranscriptChunk,
   emptyTranscript,
@@ -39,6 +41,7 @@ export interface FreeSpeakingSetup {
 }
 
 export const useFreeSpeaking = (setup: FreeSpeakingSetup) => {
+  const { t } = useTranslation();
   const [transcript, setTranscript] = useState<FreeSpeakingTranscript>(emptyTranscript);
   const [state, setState] = useState<SpeakingState>('idle');
   const [partialTranscript, setPartialTranscript] = useState('');
@@ -149,17 +152,22 @@ export const useFreeSpeaking = (setup: FreeSpeakingSetup) => {
     const context: SpeakingContext | null = topicRef.current
       ? { kind: 'topic', topic: topicRef.current }
       : null;
+    /* Out of free AI actions: basic feedback instead of a blocking prompt —
+       the session is already over and should still end with something. */
+    const aiAllowed = hasAIAllowance('ai');
     void generateSpeakingFeedback({
       languageId: setup.languageId,
       level: setup.level,
       context,
       messages: transcriptRef.current.messages,
+      aiBlockedReason: aiAllowed ? null : t('premium.feedbackLimited'),
     }).then((result) => {
+      if (aiAllowed && result.fallbackReason === null) countAI('ai');
       setFeedback(result.feedback);
       setFeedbackReason(result.fallbackReason);
       setIsGeneratingFeedback(false);
     });
-  }, [setup.languageId, setup.level, setup.length, remainingSeconds]);
+  }, [setup.languageId, setup.level, setup.length, remainingSeconds, t]);
 
   /* Countdown timer → auto-end at 0. */
   useEffect(() => {

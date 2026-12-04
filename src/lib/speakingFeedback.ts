@@ -290,6 +290,9 @@ export const generateSpeakingFeedback = async (params: {
   context: SpeakingContext | null;
   messages: SpeakingMessage[];
   includeDebateMetrics?: boolean;
+  /** Set when the free plan's AI allowance is used up: skips the AI and gives
+      the basic local feedback with this as the banner. */
+  aiBlockedReason?: string | null;
 }): Promise<{ feedback: SpeakingFeedback; fallbackReason: string | null }> => {
   const includeDebateMetrics = params.includeDebateMetrics ?? false;
   const transcript = buildTranscript(params.messages);
@@ -299,6 +302,13 @@ export const generateSpeakingFeedback = async (params: {
     return {
       feedback: localFallbackFeedback({ messages: params.messages, transcript, includeDebateMetrics }),
       fallbackReason: 'No speaking answers were recorded.',
+    };
+  }
+
+  if (params.aiBlockedReason) {
+    return {
+      feedback: localFallbackFeedback({ messages: params.messages, transcript, includeDebateMetrics }),
+      fallbackReason: params.aiBlockedReason,
     };
   }
 

@@ -36,6 +36,7 @@ import {
   saveListeningSession,
 } from '@/lib/listeningStore';
 import { transcribeMedia } from '@/lib/listeningTranscribe';
+import { allowTranscription, countAI } from '@/stores/premiumStore';
 import {
   LISTENING_QUESTION_COUNTS,
   LISTENING_QUESTION_TYPES,
@@ -210,6 +211,8 @@ function ImportAudioScreen() {
 
   const startProcessing = async () => {
     if (!media) return;
+    /* Only the questions need a transcript; listening alone asks the AI for nothing. */
+    if (addQuestions && !allowTranscription(media.durationSeconds)) return;
     setScreen('processing');
     setProcessingError(null);
     setProcessingStep(0);
@@ -225,6 +228,7 @@ function ImportAudioScreen() {
           languageId,
           level,
         });
+        countAI('transcription');
         transcriptText = transcription.transcriptText;
         setProcessingStep(2);
         generated = generateListeningQuestions({

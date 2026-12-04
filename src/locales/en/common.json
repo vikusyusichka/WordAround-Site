@@ -2755,5 +2755,58 @@
     "subtitle": "Everything they share publicly",
     "mine": "What you share publicly — this is how others see it",
     "empty": "Nothing shared publicly yet."
+  },
+  "premium": {
+    "title": "WordAround Premium",
+    "status": {
+      "free": "Free plan",
+      "premium": "Premium"
+    },
+    "body": {
+      "free": "Everything you do yourself stays free. Premium removes the limits on what the AI does for you.",
+      "premium": "Premium is on: the AI works for you without limits."
+    },
+    "perk": {
+      "ai": "Generated texts, essay topics and hints, AI quizzes and speaking feedback with no daily limit",
+      "conversation": "AI conversations, debates and new stories as often as you like",
+      "transcription": "Transcripts of your own audio and video, longer than 3 minutes too"
+    },
+    "usage": {
+      "title": "Used",
+      "ai": "AI actions today",
+      "conversation": "AI conversations and debates today",
+      "story": "New stories today",
+      "transcription": "Transcriptions this week",
+      "count": "{{used}} of {{limit}}",
+      "unlimited": "{{used}} · no limit"
+    },
+    "button": {
+      "on": "Turn on Premium",
+      "off": "Turn off Premium"
+    },
+    "testNote": "Test mode, no payment: Premium is switched on for this account in this browser only.",
+    "reset": "Reset the counts",
+    "limit": {
+      "title": {
+        "ai": "Today's free AI actions are used up",
+        "conversation": "Today's free AI conversation is used",
+        "story": "Today's free story is used",
+        "transcription": "This week's free transcription is used",
+        "tooLong": "This file is too long for the free plan"
+      },
+      "body": {
+        "ai": "The free plan has 5 AI actions a day: essay topics and hints, generated texts, AI quizzes and speaking feedback.",
+        "conversation": "The free plan has one AI conversation or debate a day.",
+        "story": "The free plan has one new story a day. Stories you have already started go on as usual.",
+        "transcription": "The free plan transcribes one audio or video file a week.",
+        "tooLong": "The free plan transcribes files up to 3 minutes long."
+      },
+      "renewsTomorrow": "The free allowance renews tomorrow.",
+      "renewsOn": "The free allowance renews on {{date}}.",
+      "premiumLine": "With Premium there is no limit.",
+      "later": "Not now",
+      "seePremium": "See Premium"
+    },
+    "feedbackLimited": "Today's free AI actions are used up, so this is basic feedback. Premium gives full AI feedback."
   }
 }

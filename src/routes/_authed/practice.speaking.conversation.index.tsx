@@ -14,6 +14,7 @@ import { OptionPillGroup } from '@/components/practice/OptionPill';
 import { SetupScenarioCard } from '@/components/practice/SetupScenarioCard';
 import { StartButton } from '@/components/practice/StartButton';
 import { generateConversationTopic, recentTopicTitles } from '@/lib/speakingTopics';
+import { allowAI, countAI } from '@/stores/premiumStore';
 import {
   CONVERSATION_LENGTHS,
   CONVERSATION_LENGTH_MINUTES,
@@ -40,6 +41,8 @@ function ConversationSetup() {
   const [error, setError] = useState<string | null>(null);
 
   const start = async () => {
+    /* One conversation is one use, however many replies it takes. */
+    if (!allowAI('conversation')) return;
     setIsStarting(true);
     setError(null);
     try {
@@ -57,6 +60,7 @@ function ConversationSetup() {
         const scenario = SPEAKING_SCENARIOS.find((s) => s.id === scenarioId) ?? SPEAKING_SCENARIOS[0];
         contextParam = JSON.stringify({ kind: 'scenario', scenario });
       }
+      countAI('conversation');
       void navigate({
         to: '/practice/speaking/conversation/session',
         search: { lang: languageId, level, length, ctx: contextParam },

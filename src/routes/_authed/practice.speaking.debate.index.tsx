@@ -12,6 +12,7 @@ import { OptionPillGroup } from '@/components/practice/OptionPill';
 import { SetupScenarioCard } from '@/components/practice/SetupScenarioCard';
 import { StartButton } from '@/components/practice/StartButton';
 import { DEBATE_SIDES, type DebateSide } from '@/lib/speakingDebate';
+import { allowAI, countAI } from '@/stores/premiumStore';
 import {
   CONVERSATION_LENGTHS,
   CONVERSATION_LENGTH_MINUTES,
@@ -96,7 +97,12 @@ function DebateSetup() {
           icon="bubble.left.and.bubble.right.fill"
           accent={ACCENT}
           accentDark={ACCENT_DARK}
-          onClick={() => void navigate({ to: '/practice/speaking/debate/session', search: { lang: languageId, level, length, side } })}
+          onClick={() => {
+            /* Debates share the daily conversation allowance. */
+            if (!allowAI('conversation')) return;
+            countAI('conversation');
+            void navigate({ to: '/practice/speaking/debate/session', search: { lang: languageId, level, length, side } });
+          }}
         />
       </div>
     </ContentContainer>

@@ -28,6 +28,7 @@ import { Icon } from '@/components/primitives/Icon';
 import { useSaveMistake } from '@/hooks/useSaveMistake';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
 import { useGrammarSettings } from '@/stores/grammarSettingsStore';
+import { isPremiumAccount } from '@/stores/premiumStore';
 import {
   HINTS_LIMIT,
   supportsGrammarCheck,
@@ -115,8 +116,11 @@ export const EssaysScreen = () => {
      (EssayPracticeView .task), so the page starts with a topic card rather
      than an empty generate button. Mount-only on purpose; StrictMode's
      remount aborts the first request and this effect starts a fresh one. */
+  /* Free plan: no topic on arrival. It would spend one of the day's AI actions
+     on every visit without being asked for; the "Generate topic" button below
+     lets the learner decide. */
   useEffect(() => {
-    if (state.topicMode === 'suggested' && !state.task) void generateTopic();
+    if (state.topicMode === 'suggested' && !state.task && isPremiumAccount()) void generateTopic();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

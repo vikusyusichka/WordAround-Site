@@ -25,6 +25,7 @@ import { Icon } from '@/components/primitives/Icon';
 import { DeleteAccountDialog } from '@/components/profile/DeleteAccountDialog';
 import { EditProfileDialog } from '@/components/profile/EditProfileDialog';
 import { ProfileAvatar } from '@/components/profile/ProfileAvatar';
+import { PremiumCard } from '@/components/premium/PremiumCard';
 import { SurfaceCard } from '@/components/primitives/SurfaceCard';
 import { ProfileStatCard } from '@/components/profile/ProfileStatCard';
 import { SectionTitle } from '@/components/profile/SectionTitle';
@@ -109,6 +110,9 @@ function ProfilePage() {
             </div>
           </div>
         </SurfaceCard>
+
+        {/* Premium — test mode: one switch, no payment (web only, no iOS counterpart). */}
+        <PremiumCard />
 
         {/* Summary */}
         <div className="grid grid-cols-2 gap-3">

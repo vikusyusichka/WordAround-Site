@@ -16,6 +16,7 @@ import {
   type EssayAction,
 } from '@/lib/essaySession';
 import { HINTS_LIMIT, type EssayTopicMode } from '@/lib/essayTypes';
+import { allowAI, countAI } from '@/stores/premiumStore';
 
 export const useEssaySession = () => {
   const { t } = useTranslation();
@@ -48,6 +49,7 @@ export const useEssaySession = () => {
       dispatch({ type: 'GENERATION_FAIL', error: t('writing.essays.error.emptyCustomTopic') });
       return;
     }
+    if (!allowAI('ai')) return;
 
     dispatch({ type: 'GENERATION_START' });
     try {
@@ -64,6 +66,7 @@ export const useEssaySession = () => {
               controller.signal,
             );
       if (topicControllerRef.current !== controller) return;
+      countAI('ai');
       dispatch({ type: 'GENERATION_SUCCESS', task });
     } catch (e) {
       if (controller.signal.aborted) return;
@@ -78,6 +81,7 @@ export const useEssaySession = () => {
     if (state.isRequestingHint) return;
     const limit = HINTS_LIMIT[state.selectedDifficulty];
     if (state.hintsUsedCount >= limit) return;
+    if (!allowAI('ai')) return;
 
     hintControllerRef.current?.abort();
     const controller = new AbortController();
@@ -97,6 +101,7 @@ export const useEssaySession = () => {
         controller.signal,
       );
       if (hintControllerRef.current !== controller) return;
+      countAI('ai');
       dispatch({ type: 'HINT_SUCCESS', hint });
     } catch (e) {
       if (controller.signal.aborted) return;

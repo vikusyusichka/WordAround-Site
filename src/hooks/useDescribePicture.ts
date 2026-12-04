@@ -3,6 +3,7 @@
    description chunks, countdown timer, End → `speaking_feedback`. Reuses the
    Free Speaking transcript accumulator. */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
   createSpeechRecognizer,
@@ -18,6 +19,7 @@ import {
 import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { generateSpeakingFeedback } from '@/lib/speakingFeedback';
+import { countAI, hasAIAllowance } from '@/stores/premiumStore';
 import {
   appendTranscriptChunk,
   emptyTranscript,
@@ -39,6 +41,7 @@ export interface DescribePictureSetup {
 }
 
 export const useDescribePicture = (setup: DescribePictureSetup) => {
+  const { t } = useTranslation();
   const [image, setImage] = useState<DescribePictureImage | null>(null);
   const [isLoadingImage, setIsLoadingImage] = useState(true);
   const [imageError, setImageError] = useState<string | null>(null);
@@ -162,17 +165,22 @@ export const useDescribePicture = (setup: DescribePictureSetup) => {
     setPartialTranscript('');
     setFinished(true);
     setIsGeneratingFeedback(true);
+    /* Out of free AI actions: basic feedback instead of a blocking prompt —
+       the session is already over and should still end with something. */
+    const aiAllowed = hasAIAllowance('ai');
     void generateSpeakingFeedback({
       languageId: setup.languageId,
       level: setup.level,
       context: PICTURE_CONTEXT,
       messages: transcriptRef.current.messages,
+      aiBlockedReason: aiAllowed ? null : t('premium.feedbackLimited'),
     }).then((result) => {
+      if (aiAllowed && result.fallbackReason === null) countAI('ai');
       setFeedback(result.feedback);
       setFeedbackReason(result.fallbackReason);
       setIsGeneratingFeedback(false);
     });
-  }, [setup.languageId, setup.level, setup.length, remainingSeconds]);
+  }, [setup.languageId, setup.level, setup.length, remainingSeconds, t]);
 
   useEffect(() => {
     if (finished) return;

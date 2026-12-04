@@ -12,6 +12,7 @@ import { Icon } from '@/components/primitives/Icon';
 import { CreateMenuOverlay } from '@/components/shell/CreateMenuOverlay';
 import { MobileNav } from '@/components/shell/MobileNav';
 import { OfflineBanner } from '@/components/shell/OfflineBanner';
+import { PremiumLimitDialog } from '@/components/premium/PremiumLimitDialog';
 import { Sidebar } from '@/components/shell/Sidebar';
 import { showsCreateFab } from '@/lib/navigation';
 import { useUiStore } from '@/stores/uiStore';
@@ -76,6 +77,9 @@ export const AppShell = ({ children }: AppShellProps) => {
       )}
 
       <CreateMenuOverlay isOpen={isCreateMenuOpen} onClose={closeCreateMenu} />
+
+      {/* "Free allowance used up" — opened by allowAI() from any AI feature. */}
+      <PremiumLimitDialog />
     </div>
   );
 };

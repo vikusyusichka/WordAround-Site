@@ -13,6 +13,7 @@ import { QUIZ_TYPE_ICON } from '@/lib/grammarMeta';
 import { generateLocalQuestions, GrammarQuizGeneratorError } from '@/lib/grammarQuizGenerator';
 import { QUIZ_QUESTION_TYPES } from '@/lib/grammarQuizPrompts';
 import { generateQuizQuestions } from '@/lib/grammarQuizService';
+import { allowAI, countAI } from '@/stores/premiumStore';
 import { validateQuizQuestions } from '@/lib/grammarQuizValidator';
 import type { GrammarNote, GrammarQuizQuestion, GrammarQuizQuestionType } from '@/lib/models';
 
@@ -126,6 +127,7 @@ export const CreateQuizSheet = ({ open, note, isSaving, onSave, onClose }: Creat
       return;
     }
 
+    if (!allowAI('ai')) return;
     setError(null);
     setIsGenerating(true);
     abortRef.current?.abort();
@@ -141,6 +143,7 @@ export const CreateQuizSheet = ({ open, note, isSaving, onSave, onClose }: Creat
         },
         controller.signal,
       );
+      countAI('ai');
       onSave(trimmedTitle, questions);
     } catch (e) {
       if (!(e instanceof DOMException && e.name === 'AbortError')) {

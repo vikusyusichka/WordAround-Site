@@ -18,6 +18,7 @@ import { useReadingItemsQuery, useSaveReadingItem } from '@/hooks/useReadingItem
 import { useUid } from '@/hooks/useUid';
 import { useReadingLanguage } from '@/hooks/useReadingLanguage';
 import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
+import { allowAI, countAI } from '@/stores/premiumStore';
 import { Icon } from '@/components/primitives/Icon';
 import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
@@ -153,6 +154,9 @@ function SpeedReadingScreen() {
   }, [session.phase, session.result, session.elapsedSeconds, uid, config, saveItem, t]);
 
   const startSession = async (reuseText = false) => {
+    /* Reading the same text again asks the AI for nothing. */
+    const needsAI = !(reuseText && generatedRef.current);
+    if (needsAI && !allowAI('ai')) return;
     setError(null);
     setIsGenerating(true);
     try {
@@ -163,6 +167,7 @@ function SpeedReadingScreen() {
               ...(await generateSpeedReadingText(config, language.languageId)),
               languageId: language.languageId,
             };
+      if (needsAI) countAI('ai');
       generatedRef.current = generated;
       if (!reuseText) void saveModeLanguage(uid, 'speed', language.languageId).catch(() => {});
       const questions = generateReadingQuestions({

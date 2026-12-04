@@ -23,6 +23,7 @@ import {
 import { useUid } from '@/hooks/useUid';
 import { useReadingLanguage } from '@/hooks/useReadingLanguage';
 import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
+import { allowAI, countAI } from '@/stores/premiumStore';
 import {
   generateChapter,
   STORY_DIFFICULTIES,
@@ -63,6 +64,8 @@ function StorySetupScreen() {
 
   const startStory = async () => {
     if (isGenerating || !uid) return;
+    /* Only a NEW story counts; chapters of one already started stay free. */
+    if (!allowAI('story')) return;
     setIsGenerating(true);
     setError(null);
     try {
@@ -73,6 +76,7 @@ function StorySetupScreen() {
         difficulty,
       };
       const chapter = await generateChapter(config, [], null);
+      countAI('story');
       const item = storyItemFromSession({ ownerUID: uid, config, chapters: [chapter] });
       void saveModeLanguage(uid, 'story', config.languageId).catch(() => {});
       saveItem.mutate(item, {

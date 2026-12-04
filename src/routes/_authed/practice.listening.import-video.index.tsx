@@ -21,6 +21,7 @@ import { ListeningResultView } from '@/components/listening/ListeningResultView'
 import { ListeningWordSheet } from '@/components/listening/ListeningWordSheet';
 import { useUid } from '@/hooks/useUid';
 import { useSessionStore } from '@/stores/sessionStore';
+import { allowTranscription, countAI } from '@/stores/premiumStore';
 import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { findLanguage } from '@/lib/essayTypes';
@@ -166,6 +167,7 @@ function ImportVideoScreen() {
 
   const startProcessing = async () => {
     if (!media) return;
+    if (!allowTranscription(media.durationSeconds)) return;
     setScreen('processing');
     setProcessingError(null);
     setProcessingStep(0);
@@ -178,6 +180,7 @@ function ImportVideoScreen() {
         languageId,
         level,
       });
+      countAI('transcription');
       setProcessingStep(2);
       const merged = sentenceCues(transcription.subtitles);
       const finalCues =

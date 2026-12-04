@@ -2869,5 +2869,58 @@
     "subtitle": "Wszystko, co udostępnia publicznie",
     "mine": "Co udostępniasz publicznie — tak widzą to inni",
     "empty": "Nic jeszcze nie udostępniono publicznie."
+  },
+  "premium": {
+    "title": "WordAround Premium",
+    "status": {
+      "free": "Plan darmowy",
+      "premium": "Premium"
+    },
+    "body": {
+      "free": "Wszystko, co robisz sam, pozostaje darmowe. Premium znosi limity na to, co robi za Ciebie AI.",
+      "premium": "Premium jest włączone: AI pracuje dla Ciebie bez limitów."
+    },
+    "perk": {
+      "ai": "Teksty od AI, tematy i podpowiedzi do wypracowań, quizy AI i ocena mówienia bez dziennego limitu",
+      "conversation": "Rozmowy z AI, debaty i nowe opowieści, ile tylko chcesz",
+      "transcription": "Transkrypcje własnych nagrań audio i wideo, także dłuższych niż 3 minuty"
+    },
+    "usage": {
+      "title": "Wykorzystano",
+      "ai": "Działania AI dzisiaj",
+      "conversation": "Rozmowy i debaty z AI dzisiaj",
+      "story": "Nowe opowieści dzisiaj",
+      "transcription": "Transkrypcje w tym tygodniu",
+      "count": "{{used}} z {{limit}}",
+      "unlimited": "{{used}} · bez limitu"
+    },
+    "button": {
+      "on": "Włącz Premium",
+      "off": "Wyłącz Premium"
+    },
+    "testNote": "Tryb testowy, bez płatności: Premium jest włączone dla tego konta tylko w tej przeglądarce.",
+    "reset": "Wyzeruj liczniki",
+    "limit": {
+      "title": {
+        "ai": "Darmowe działania AI na dziś się skończyły",
+        "conversation": "Darmowa rozmowa z AI na dziś została wykorzystana",
+        "story": "Darmowa opowieść na dziś została wykorzystana",
+        "transcription": "Darmowa transkrypcja na ten tydzień została wykorzystana",
+        "tooLong": "Ten plik jest za długi dla planu darmowego"
+      },
+      "body": {
+        "ai": "Plan darmowy daje 5 działań AI dziennie: tematy i podpowiedzi do wypracowań, teksty od AI, quizy AI i ocenę mówienia.",
+        "conversation": "Plan darmowy daje jedną rozmowę lub debatę z AI dziennie.",
+        "story": "Plan darmowy daje jedną nową opowieść dziennie. Rozpoczęte opowieści toczą się dalej jak zwykle.",
+        "transcription": "Plan darmowy pozwala przepisać jeden plik audio lub wideo w tygodniu.",
+        "tooLong": "Plan darmowy przepisuje pliki do 3 minut."
+      },
+      "renewsTomorrow": "Darmowy limit odnowi się jutro.",
+      "renewsOn": "Darmowy limit odnowi się {{date}}.",
+      "premiumLine": "Z Premium nie ma limitu.",
+      "later": "Nie teraz",
+      "seePremium": "Zobacz Premium"
+    },
+    "feedbackLimited": "Darmowe działania AI na dziś się skończyły, więc to podstawowa ocena. Pełną ocenę od AI daje Premium."
   }
 }

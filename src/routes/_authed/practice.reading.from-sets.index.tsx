@@ -27,6 +27,7 @@ import {
 import { useUid } from '@/hooks/useUid';
 import { useReadingLanguage } from '@/hooks/useReadingLanguage';
 import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
+import { allowAI, countAI } from '@/stores/premiumStore';
 import { READING_ACCENT, READING_ACCENT_TEXT } from '@/lib/readingTheme';
 import { detectTextLanguage } from '@/lib/textLanguageDetect';
 import {
@@ -103,6 +104,7 @@ function FromSetsScreen() {
 
   const handleGenerate = async () => {
     if (!vocabulary || isGenerating) return;
+    if (!allowAI('ai')) return;
     setIsGenerating(true);
     setError(null);
     try {
@@ -117,6 +119,7 @@ function FromSetsScreen() {
         },
         uid as string,
       );
+      countAI('ai');
       void saveModeLanguage(uid, 'fromSets', language.languageId).catch(() => {});
       saveItem.mutate(item, {
         onSuccess: () =>

@@ -20,7 +20,17 @@ const fakes = vi.hoisted(() => ({
   findSynonyms: vi.fn(),
   recordPractice: vi.fn(),
   saveMistake: vi.fn(),
+  countAI: vi.fn(),
+  premium: true,
   sets: [] as unknown[],
+}));
+
+/* The flows below are Premium's: a topic arrives on open and nothing is
+   limited. The free plan has its own block at the end. */
+vi.mock('@/stores/premiumStore', () => ({
+  isPremiumAccount: () => fakes.premium,
+  allowAI: () => true,
+  countAI: fakes.countAI,
 }));
 
 vi.mock('@/lib/essayService', () => ({
@@ -83,6 +93,7 @@ const tile = (name: RegExp) => screen.getByRole('button', { name });
 
 beforeEach(() => {
   vi.clearAllMocks();
+  fakes.premium = true;
   fakes.sets = [set];
   fakes.generateSuggestedTask.mockResolvedValue(makeTask('Rainy days'));
   fakes.generateCustomTopicTask.mockResolvedValue(makeTask('My garden', 'A2'));
@@ -288,5 +299,20 @@ describe('EssaysScreen — every button', () => {
     expect(await screen.findByText('Network down')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Generate topic/ }));
     expect(await screen.findByText('Rainy days')).toBeInTheDocument();
+  });
+});
+
+describe('EssaysScreen — free plan', () => {
+  it('spends no AI action on arrival; "Generate topic" makes one and counts it', async () => {
+    fakes.premium = false;
+    const user = userEvent.setup();
+    renderScreen();
+    const generate = await screen.findByRole('button', { name: /Generate topic/ });
+    expect(fakes.generateSuggestedTask).not.toHaveBeenCalled();
+    expect(fakes.countAI).not.toHaveBeenCalled();
+
+    await user.click(generate);
+    expect(await screen.findByText('Rainy days')).toBeInTheDocument();
+    expect(fakes.countAI).toHaveBeenCalledExactlyOnceWith('ai');
   });
 });
