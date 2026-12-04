@@ -27,6 +27,10 @@ What they add, in plain words:
   student's consent. **A teacher can read a student's activity only while that
   record exists.** The student can leave at any time, and the teacher can remove
   a student; either deletes it. Students cannot see each other.
+- A class can be read only by its teacher and its students. The join screen
+  reads the code's document (`classCodes/{code}`), which carries the class and
+  teacher names. Joining needs the class's **current** code, so after the
+  teacher makes a new one, a removed student cannot come back with the old link.
 - **Activity** (`activityEvents`, `activityDays`) is written by the student and
   readable by the student and their teachers only.
 - Two existing web-only collections become readable by the student's teacher:
@@ -35,8 +39,10 @@ What they add, in plain words:
 
 Removing a student or deleting a class: delete the student's
 `classMemberships/{classId}` and `teacherLinks/{teacher}` records and the
-`members/{student}` doc **before** the class itself — the rules that let the
-teacher delete them look the class up.
+`members/{student}` doc **before** the class itself, or in the same batch — the
+rules that let the teacher delete them look the class up. The web app keeps the
+`teacherLinks` record while the student is still in another class of the same
+teacher.
 
 ## Before that: ⚠️ one publish pending (2026-11-18)
 

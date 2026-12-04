@@ -33,6 +33,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { id: 'discover', to: '/discover', labelKey: 'nav.discover', icon: 'magnifyingglass' },
       /* What I practised and how it went — the same page a teacher sees. */
       { id: 'stats', to: '/stats', labelKey: 'nav.stats', icon: 'chart.bar', iconActive: 'chart.bar.fill' },
+      /* Classes I teach and classes I'm in. */
+      { id: 'classes', to: '/classes', labelKey: 'nav.classes', icon: 'person.2', iconActive: 'person.2.fill' },
     ],
   },
   {
@@ -186,6 +188,8 @@ export const pageCopyForPath = (pathname: string): PageCopy => {
   if (pathname.startsWith('/u/')) return { titleKey: 'author.title', subtitleKey: 'author.subtitle' };
   if (pathname.startsWith('/discover')) return { titleKey: 'discover.title', subtitleKey: 'discover.subtitle' };
   if (pathname.startsWith('/stats')) return { titleKey: 'stats.title', subtitleKey: 'stats.subtitle' };
+  if (pathname.startsWith('/classes')) return { titleKey: 'classes.title', subtitleKey: 'classes.subtitle' };
+  if (pathname.startsWith('/join/')) return { titleKey: 'classes.join.pageTitle', subtitleKey: 'classes.subtitle' };
   if (pathname.startsWith('/notes')) return { titleKey: 'nav.notes', subtitleKey: 'writing.grammar.subtitle' };
   /* The profile sub-screens keep the Profile header and put their own title
      beside the back button, the way iOS ProfileSubScreenHeader does. */

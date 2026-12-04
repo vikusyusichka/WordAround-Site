@@ -306,10 +306,14 @@ service cloud.firestore {
 
     // ── Classes (2026-12-03) ──────────────────────────────────────────────
 
-    // A class belongs to the teacher who created it. The id is random; any
-    // signed-in user holding a link may open it to see what they would join.
+    // A class belongs to the teacher who created it. Only the teacher and the
+    // students in it can read it: someone who left or was removed still knows
+    // the id, but must not learn a new join code from it. What a student sees
+    // before joining is on the code's own document (classCodes below).
     match /classes/{classId} {
-      allow get: if signedIn();
+      allow get: if request.auth != null
+                   && (resource.data.ownerId == request.auth.uid
+                       || exists(/databases/$(database)/documents/classes/$(classId)/members/$(request.auth.uid)));
       allow list: if request.auth != null
                     && resource.data.ownerId == request.auth.uid;
       allow create: if request.auth != null
@@ -324,16 +328,18 @@ service cloud.firestore {
       allow delete: if request.auth != null
                       && resource.data.ownerId == request.auth.uid;
 
-      // One doc per student, written by the student themself. Students never
+      // One doc per student, written by the student themself, who must hold
+      // the class's current code: after the teacher makes a new code, a
+      // removed student cannot come back with the old one. Students never
       // see each other: only the teacher can list the roster.
       match /members/{memberId} {
         allow get: if isUser(memberId) || ownsClass(classId);
         allow list: if ownsClass(classId);
-        allow create: if isUser(memberId)
-                        && exists(/databases/$(database)/documents/classes/$(classId))
-                        && request.resource.data.uid == memberId;
-        allow update: if isUser(memberId)
-                        && request.resource.data.uid == memberId;
+        allow create, update: if isUser(memberId)
+                                && request.resource.data.uid == memberId
+                                && request.resource.data.name is string
+                                && request.resource.data.name.size() <= 60
+                                && request.resource.data.code == get(/databases/$(database)/documents/classes/$(classId)).data.code;
         allow delete: if isUser(memberId) || ownsClass(classId);
       }
 
@@ -344,14 +350,21 @@ service cloud.firestore {
       }
     }
 
-    // Short code a student can type to find a class. Created once and never
-    // changed, so two classes cannot end up sharing a code: writing over an
-    // existing code is an update, and updates are refused.
+    // Short code a student types (or follows as /join/<code>) to find a
+    // class. It carries what the join screen shows — class and teacher name —
+    // so the class itself can stay private. getAfter: the class and its first
+    // code are written in one batch. Writing over someone else's code is an
+    // update, and only the code's owner may update it (names only), so two
+    // classes can never share a code.
     match /classCodes/{code} {
       allow get: if signedIn();
       allow create: if request.auth != null
                       && request.resource.data.ownerId == request.auth.uid
-                      && get(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.ownerId == request.auth.uid;
+                      && getAfter(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.ownerId == request.auth.uid;
+      allow update: if request.auth != null
+                      && resource.data.ownerId == request.auth.uid
+                      && request.resource.data.ownerId == request.auth.uid
+                      && request.resource.data.classId == resource.data.classId;
       allow delete: if request.auth != null
                       && resource.data.ownerId == request.auth.uid;
     }

@@ -62,6 +62,28 @@ export const activityDaysCollection = (uid: string): CollectionReference<Documen
 
 export const activityDayDoc = (uid: string, day: string) => doc(activityDaysCollection(uid), day);
 
+/* Classes (see lib/classes/model.ts): the class with its roster, the codes
+   students join with, and the student's own records of joining. */
+export const classesCollection = (): CollectionReference<DocumentData> => collection(db, 'classes');
+
+export const classDoc = (classId: string) => doc(classesCollection(), classId);
+
+export const classCodeDoc = (code: string) => doc(collection(db, 'classCodes'), code);
+
+export const classMembersCollection = (classId: string): CollectionReference<DocumentData> =>
+  collection(db, 'classes', classId, 'members');
+
+export const classMemberDoc = (classId: string, uid: string) => doc(classMembersCollection(classId), uid);
+
+export const classMembershipsCollection = (uid: string): CollectionReference<DocumentData> =>
+  collection(db, 'users', uid, 'classMemberships');
+
+export const classMembershipDoc = (uid: string, classId: string) =>
+  doc(classMembershipsCollection(uid), classId);
+
+export const teacherLinkDoc = (uid: string, teacherId: string) =>
+  doc(collection(db, 'users', uid, 'teacherLinks'), teacherId);
+
 /* Grammar notes (Phase 4D): topics under the user, notes as a subcollection. */
 export const grammarTopicsCollection = (uid: string): CollectionReference<DocumentData> =>
   collection(db, 'users', uid, 'grammarNoteTopics');

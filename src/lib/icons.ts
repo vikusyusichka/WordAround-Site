@@ -300,6 +300,7 @@ const SF_TO_PHOSPHOR: Record<string, PhosphorIcon> = {
   'bookmark.fill': BookmarkSimple,
   /* Phase 7 Speaking */
   'bubble.left.and.bubble.right.fill': ChatsCircle,
+  'person.2': UsersThree,
   'person.2.fill': UsersThree,
   'cube.box.fill': Cube,
   'hand.thumbsup.fill': ThumbsUp,

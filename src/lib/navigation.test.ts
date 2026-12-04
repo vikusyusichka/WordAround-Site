@@ -45,6 +45,9 @@ describe('pageCopyForPath', () => {
     ['/u/abc', 'author.title'],
     ['/discover', 'discover.title'],
     ['/stats', 'stats.title'],
+    ['/classes', 'classes.title'],
+    ['/classes/abc', 'classes.title'],
+    ['/join/K7M2QX', 'classes.join.pageTitle'],
   ])('maps the shared page %s', (path, titleKey) => {
     expect(pageCopyForPath(path).titleKey).toBe(titleKey);
   });
@@ -127,6 +130,7 @@ describe('nav config', () => {
       'home',
       'discover',
       'stats',
+      'classes',
       'speaking',
       'listening',
       'reading',
