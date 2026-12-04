@@ -1,5 +1,7 @@
-/* /classes/<id> — one class: the teacher's view of it, or a student's. */
-import { createFileRoute } from '@tanstack/react-router';
+/* /classes/<id> — one class: the teacher's view of it, or a student's. The
+   period the teacher's student table covers lives in the URL, as on My stats
+   (?range=today|month; the week needs none). */
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { StudentClassView, UnavailableClassView } from '@/components/classes/StudentClassView';
@@ -7,14 +9,24 @@ import { TeacherClassView } from '@/components/classes/TeacherClassView';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { useClassDetail, useMyMemberships } from '@/hooks/useClasses';
 import { useUid } from '@/hooks/useUid';
+import { isActivityRange, type ActivityRange } from '@/lib/activity/summary';
+
+interface ClassSearch {
+  range?: ActivityRange;
+}
 
 export const Route = createFileRoute('/_authed/classes/$id/')({
+  validateSearch: (search: Record<string, unknown>): ClassSearch => ({
+    range: isActivityRange(search.range) && search.range !== 'week' ? search.range : undefined,
+  }),
   component: ClassPage,
 });
 
 function ClassPage() {
   const { t } = useTranslation();
   const { id } = Route.useParams();
+  const { range } = Route.useSearch();
+  const navigate = useNavigate();
   const uid = useUid();
   const detail = useClassDetail(id);
   const memberships = useMyMemberships();
@@ -49,7 +61,20 @@ function ClassPage() {
       </div>
     );
   } else if (cls && cls.ownerId === uid) {
-    content = <TeacherClassView cls={cls} />;
+    content = (
+      <TeacherClassView
+        cls={cls}
+        range={range ?? 'week'}
+        onRangeChange={(next) =>
+          void navigate({
+            to: '/classes/$id',
+            params: { id },
+            search: { range: next === 'week' ? undefined : next },
+            replace: true,
+          })
+        }
+      />
+    );
   } else if (cls) {
     /* Readable means the student is on the roster; their own record of it is
        normally there too, and stands in from the class if it isn't. */

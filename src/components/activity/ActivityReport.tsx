@@ -56,9 +56,11 @@ interface ActivityReportProps {
   /** Sets open from the list — only where they can be opened (the learner's
       own view). */
   linkSets?: boolean;
+  /** Wording for someone else's stats — a teacher's view of a student. */
+  copy?: { loading?: string; loadError?: string; empty?: string };
 }
 
-export const ActivityReport = ({ uid, range, onRangeChange, linkSets = false }: ActivityReportProps) => {
+export const ActivityReport = ({ uid, range, onRangeChange, linkSets = false, copy }: ActivityReportProps) => {
   const { t } = useTranslation();
   /* Recomputed per render: the period follows the clock past midnight. */
   const bounds = rangeBounds(range);
@@ -79,7 +81,7 @@ export const ActivityReport = ({ uid, range, onRangeChange, linkSets = false }: 
         {period.isError && !summary ? (
           <div className="flex flex-col items-start gap-3">
             <p role="alert" className="text-[15px] font-medium text-(--color-cs-red)">
-              {t('stats.loadError')}
+              {copy?.loadError ?? t('stats.loadError')}
             </p>
             <button
               type="button"
@@ -91,7 +93,7 @@ export const ActivityReport = ({ uid, range, onRangeChange, linkSets = false }: 
           </div>
         ) : !summary ? (
           <p role="status" className="text-[15px] font-medium text-(--color-text-secondary)">
-            {t('stats.loading')}
+            {copy?.loading ?? t('stats.loading')}
           </p>
         ) : (
           /* A refetch keeps the last numbers on screen, dimmed. */
@@ -139,7 +141,7 @@ export const ActivityReport = ({ uid, range, onRangeChange, linkSets = false }: 
 
             <Card title={t('stats.list.title')}>
               {summary.exercises === 0 && summary.activeSec === 0 ? (
-                <p className="text-[15px] font-medium text-(--color-text-secondary)">{t('stats.empty')}</p>
+                <p className="text-[15px] font-medium text-(--color-text-secondary)">{copy?.empty ?? t('stats.empty')}</p>
               ) : (
                 <ExerciseList summaryDays={summary.perDay} events={period.events ?? []} />
               )}

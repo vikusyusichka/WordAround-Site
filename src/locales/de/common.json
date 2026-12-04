@@ -2508,13 +2508,38 @@
       "loadError": "Die Schüler:innen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
       "empty": "Noch keine Schüler:innen. Schicke ihnen den Link oder den Code.",
       "unnamed": "Ohne Namen",
-      "joined": "Dabei seit {{date}}",
       "remove": "Entfernen",
       "removeNamed": "{{name}} entfernen",
       "removing": "Wird entfernt…",
       "removeTitle": "{{name}} aus der Klasse entfernen?",
       "removeBody": "Du siehst die Statistiken dieser Person dann nicht mehr. Zurück in die Klasse geht es nur mit dem aktuellen Code.",
-      "removeError": "Entfernen fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut."
+      "removeError": "Entfernen fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.",
+      "caption": "Übung der Klasse: {{period}}",
+      "columns": {
+        "student": "Name",
+        "time": "Zeit",
+        "exercises": "Übungen",
+        "sets": "Sets geübt",
+        "average": "Schnitt",
+        "work": "Aufgaben",
+        "actions": "Aktionen"
+      },
+      "noAccess": "Übung nicht sichtbar",
+      "workValue": "{{done}} von {{total}}",
+      "averageShort": "{{percent}} % im Schnitt",
+      "workShort": "Aufgaben {{done}}/{{total}}"
+    },
+    "studentPage": {
+      "subtitle": "{{className}} · in der Klasse seit {{date}}",
+      "privacyNote": "Du siehst, was beim Beitritt freigegeben wurde: Zeit auf der Website, jede Übung und ihr Ergebnis. Nicht den Inhalt von Sets, Notizen oder Aufsätzen und nicht die iPhone-App.",
+      "workTitle": "Aufgaben",
+      "workCount": "{{done}} von {{total}} erledigt",
+      "noWork": "In dieser Klasse gibt es noch keine Aufgaben.",
+      "practiceTitle": "Übung",
+      "loading": "Statistik wird geladen…",
+      "loadError": "Die Übung von {{name}} konnte nicht geladen werden. Wer die Klasse gerade verlassen hat, ist für dich nicht mehr sichtbar.",
+      "empty": "{{name}} hat in diesem Zeitraum nicht auf der Website geübt.",
+      "notMember": "Diese Person ist nicht mehr in der Klasse."
     },
     "consent": {
       "willSee": "{{name}} wird sehen",

@@ -2505,13 +2505,38 @@
       "loadError": "Couldn't load the students. Check your connection and try again.",
       "empty": "No students yet. Send them the link or the code.",
       "unnamed": "Student without a name",
-      "joined": "In the class since {{date}}",
       "remove": "Remove",
       "removeNamed": "Remove {{name}}",
       "removing": "Removing…",
       "removeTitle": "Remove {{name}} from the class?",
       "removeBody": "You stop seeing this student's stats. To come back, they'll need the class's current code.",
-      "removeError": "Couldn't remove the student. Check your connection and try again."
+      "removeError": "Couldn't remove the student. Check your connection and try again.",
+      "caption": "Students' practice: {{period}}",
+      "columns": {
+        "student": "Student",
+        "time": "Time",
+        "exercises": "Exercises",
+        "sets": "Set practice",
+        "average": "Average",
+        "work": "Assignments",
+        "actions": "Actions"
+      },
+      "noAccess": "Can't see their practice",
+      "workValue": "{{done}} of {{total}}",
+      "averageShort": "{{percent}}% average",
+      "workShort": "work {{done}}/{{total}}"
+    },
+    "studentPage": {
+      "subtitle": "{{className}} · in the class since {{date}}",
+      "privacyNote": "You see what was agreed to when joining the class: time on this website, every exercise and its result. Not what's inside their sets, notes or essays, and not the iPhone app.",
+      "workTitle": "Assignments",
+      "workCount": "{{done}} of {{total}} done",
+      "noWork": "No work set in this class yet.",
+      "practiceTitle": "Practice",
+      "loading": "Loading their stats…",
+      "loadError": "Couldn't load {{name}}'s practice. If they've just left the class, it's no longer visible to you.",
+      "empty": "{{name}} hasn't practised on this website in this period.",
+      "notMember": "This student isn't in the class any more."
     },
     "consent": {
       "willSee": "{{name}} will see",

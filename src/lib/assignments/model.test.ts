@@ -6,6 +6,7 @@ import {
   assignmentData,
   assignmentFromFirestore,
   assignmentProgress,
+  assignmentTally,
   endOfDay,
   sortForStudent,
   sortForTeacher,
@@ -108,6 +109,25 @@ describe('progress', () => {
     const a: Assignment = { ...base, type: 'customTest', targetId: 't1', sets: [], count: 1, minPercent: 60 };
     expect(assignmentProgress(a, [ev('customTest', 't1', T0 + 1, 50)]).done).toBe(0);
     expect(assignmentProgress(a, [ev('customTest', 't1', T0 + 1, 60)]).status).toBe('done');
+  });
+});
+
+describe('a student’s tally', () => {
+  it('counts finished work, on time or late, and what is overdue', () => {
+    const onTime = { ...base, id: 'a1', count: 1 };
+    const late = { ...base, id: 'a2', targetId: 'set2', sets: [{ id: 'set2', title: '' }], count: 1 };
+    const missed = { ...base, id: 'a3', targetId: 'set3', sets: [{ id: 'set3', title: '' }] };
+    const open = { ...base, id: 'a4', targetId: 'set4', sets: [{ id: 'set4', title: '' }], dueAt: T0 + 20 * DAY };
+    const events = [ev('flashcards', 'set1', T0 + DAY), ev('flashcards', 'set2', T0 + 6 * DAY)];
+    expect(assignmentTally([onTime, late, missed, open], events, T0 + 7 * DAY)).toEqual({
+      done: 2,
+      total: 4,
+      overdue: 1,
+    });
+  });
+
+  it('is nothing out of nothing without any work set', () => {
+    expect(assignmentTally([], [], T0)).toEqual({ done: 0, total: 0, overdue: 0 });
   });
 });
 

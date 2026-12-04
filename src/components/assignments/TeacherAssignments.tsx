@@ -1,7 +1,7 @@
 /* The work set in a class, on the teacher's class page: each assignment with
    how many students have done it, and — opened — where every student is. */
 import { useState } from 'react';
-import { useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { CaretDown, Plus, Trash } from '@phosphor-icons/react';
 
@@ -65,6 +65,7 @@ export const TeacherAssignments = ({ classId, members }: TeacherAssignmentsProps
           {sortForTeacher(assignments.data).map((a) => (
             <AssignmentRow
               key={a.id}
+              classId={classId}
               assignment={a}
               members={members}
               eventsByStudent={eventsByStudent}
@@ -94,11 +95,13 @@ export const TeacherAssignments = ({ classId, members }: TeacherAssignmentsProps
 };
 
 const AssignmentRow = ({
+  classId,
   assignment: a,
   members,
   eventsByStudent,
   onDelete,
 }: {
+  classId: string;
   assignment: Assignment;
   members: ClassMember[] | undefined;
   eventsByStudent: Map<string, ActivityEvent[] | null | undefined>;
@@ -173,9 +176,13 @@ const AssignmentRow = ({
             <ul className="flex flex-col gap-2.5">
               {roster.map(({ member, progress }) => (
                 <li key={member.uid} className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                  <span className="w-full truncate text-[14px] font-semibold text-(--color-primary-blue-dark) sm:w-[180px]">
+                  <Link
+                    to="/classes/$id/students/$uid"
+                    params={{ id: classId, uid: member.uid }}
+                    className="w-full truncate text-[14px] font-semibold text-(--color-primary-blue-dark) hover:underline focus-visible:underline focus-visible:outline-none sm:w-[180px]"
+                  >
                     {member.name || t('classes.roster.unnamed')}
-                  </span>
+                  </Link>
                   {progress ? (
                     <>
                       <ProgressBar

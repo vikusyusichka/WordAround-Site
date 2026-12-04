@@ -1,5 +1,6 @@
 /* One piece of work as the student sees it: what to do, how far they've
-   got, when it's due, and a way straight into it. */
+   got, when it's due, and a way straight into it. The teacher sees the same
+   card for one student, without the way in. */
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from '@phosphor-icons/react';
@@ -12,6 +13,8 @@ interface StudentAssignmentCardProps {
   progress: AssignmentProgress;
   /** The class it's from, where several classes are listed together. */
   classLine?: string;
+  /** No Start button: the teacher looking at a student's work. */
+  readOnly?: boolean;
 }
 
 export const ProgressBar = ({ done, needed, label }: { done: number; needed: number; label: string }) => (
@@ -35,7 +38,7 @@ export const ProgressBar = ({ done, needed, label }: { done: number; needed: num
   </span>
 );
 
-export const StudentAssignmentCard = ({ assignment: a, progress, classLine }: StudentAssignmentCardProps) => {
+export const StudentAssignmentCard = ({ assignment: a, progress, classLine, readOnly = false }: StudentAssignmentCardProps) => {
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage ?? i18n.language;
   const Icon = TYPE_ICONS[a.type];
@@ -74,17 +77,19 @@ export const StudentAssignmentCard = ({ assignment: a, progress, classLine }: St
         >
           {dueLabel(a.dueAt, locale, t)}
         </span>
-        <Link
-          {...startLink(a)}
-          className={`flex h-10 items-center gap-1.5 rounded-xl px-4 text-[14px] font-bold transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:ring-offset-2 focus-visible:outline-none ${
-            finished
-              ? 'border border-(--color-auth-field-border) bg-(--color-surface) text-(--color-primary-blue)'
-              : 'bg-(--color-primary-blue-solid) text-white hover:brightness-105'
-          }`}
-        >
-          {finished ? t('assignments.again') : t('assignments.start')}
-          <ArrowRight size={16} weight="bold" aria-hidden />
-        </Link>
+        {!readOnly && (
+          <Link
+            {...startLink(a)}
+            className={`flex h-10 items-center gap-1.5 rounded-xl px-4 text-[14px] font-bold transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:ring-offset-2 focus-visible:outline-none ${
+              finished
+                ? 'border border-(--color-auth-field-border) bg-(--color-surface) text-(--color-primary-blue)'
+                : 'bg-(--color-primary-blue-solid) text-white hover:brightness-105'
+            }`}
+          >
+            {finished ? t('assignments.again') : t('assignments.start')}
+            <ArrowRight size={16} weight="bold" aria-hidden />
+          </Link>
+        )}
       </div>
     </li>
   );

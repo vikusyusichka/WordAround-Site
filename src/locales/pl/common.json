@@ -2607,13 +2607,38 @@
       "loadError": "Nie udało się wczytać uczniów. Sprawdź połączenie i spróbuj ponownie.",
       "empty": "Nie ma jeszcze uczniów. Wyślij im link albo kod.",
       "unnamed": "Uczeń bez imienia",
-      "joined": "W klasie od {{date}}",
       "remove": "Usuń",
       "removeNamed": "Usuń: {{name}}",
       "removing": "Usuwanie…",
       "removeTitle": "Usunąć {{name}} z klasy?",
       "removeBody": "Przestaniesz widzieć statystyki tego ucznia. Wrócić do klasy będzie można tylko z aktualnym kodem.",
-      "removeError": "Nie udało się usunąć ucznia. Sprawdź połączenie i spróbuj ponownie."
+      "removeError": "Nie udało się usunąć ucznia. Sprawdź połączenie i spróbuj ponownie.",
+      "caption": "Praktyka uczniów: {{period}}",
+      "columns": {
+        "student": "Uczeń",
+        "time": "Czas",
+        "exercises": "Ćwiczenia",
+        "sets": "Zestawy",
+        "average": "Średnia",
+        "work": "Zadania",
+        "actions": "Akcje"
+      },
+      "noAccess": "Brak dostępu do praktyki",
+      "workValue": "{{done}} z {{total}}",
+      "averageShort": "średnio {{percent}}%",
+      "workShort": "zadania {{done}}/{{total}}"
+    },
+    "studentPage": {
+      "subtitle": "{{className}} · w klasie od {{date}}",
+      "privacyNote": "Widzisz to, na co uczeń zgodził się przy dołączaniu do klasy: czas na stronie, każde ćwiczenie i jego wynik. Bez treści zestawów, notatek i wypracowań, i bez nauki w aplikacji na iPhone’a.",
+      "workTitle": "Zadania",
+      "workCount": "Wykonano {{done}} z {{total}}",
+      "noWork": "W tej klasie nie ma jeszcze zadań.",
+      "practiceTitle": "Praktyka",
+      "loading": "Wczytywanie statystyk…",
+      "loadError": "Nie udało się wczytać praktyki: {{name}}. Jeśli uczeń właśnie opuścił klasę, nie jest już dla ciebie widoczna.",
+      "empty": "{{name}}: brak nauki na stronie w tym okresie.",
+      "notMember": "Tego ucznia nie ma już w klasie."
     },
     "consent": {
       "willSee": "{{name}} zobaczy",

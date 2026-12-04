@@ -179,6 +179,31 @@ export const assignmentProgress = (
 
 export const isFinished = (status: AssignmentStatus): boolean => status === 'done' || status === 'late';
 
+export interface AssignmentTally {
+  /** Finished, on time or late. */
+  done: number;
+  /** All the class's work. */
+  total: number;
+  /** Past due and not finished. */
+  overdue: number;
+}
+
+/** How much of a class's work one student has finished. */
+export const assignmentTally = (
+  assignments: Assignment[],
+  events: ActivityEvent[],
+  now: number = Date.now(),
+): AssignmentTally => {
+  let done = 0;
+  let overdue = 0;
+  for (const a of assignments) {
+    const { status } = assignmentProgress(a, events, now);
+    if (isFinished(status)) done += 1;
+    else if (status === 'overdue') overdue += 1;
+  }
+  return { done, total: assignments.length, overdue };
+};
+
 /** Unfinished first, soonest due first; finished after, most recent due first. */
 export const sortForStudent = <T extends { assignment: Assignment; progress: AssignmentProgress }>(items: T[]): T[] =>
   [...items].sort((x, y) => {
