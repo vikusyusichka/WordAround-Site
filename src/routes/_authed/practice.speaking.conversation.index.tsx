@@ -14,7 +14,7 @@ import { OptionPillGroup } from '@/components/practice/OptionPill';
 import { SetupScenarioCard } from '@/components/practice/SetupScenarioCard';
 import { StartButton } from '@/components/practice/StartButton';
 import { generateConversationTopic, recentTopicTitles } from '@/lib/speakingTopics';
-import { allowAI, countAI } from '@/stores/premiumStore';
+import { allowAI } from '@/stores/premiumStore';
 import {
   CONVERSATION_LENGTHS,
   CONVERSATION_LENGTH_MINUTES,
@@ -41,7 +41,9 @@ function ConversationSetup() {
   const [error, setError] = useState<string | null>(null);
 
   const start = async () => {
-    /* One conversation is one use, however many replies it takes. */
+    /* One conversation is one use, however many replies it takes. Only
+       checked here, so the prompt comes before the setup is left behind; the
+       session counts it at the learner's first reply, when it really starts. */
     if (!allowAI('conversation')) return;
     setIsStarting(true);
     setError(null);
@@ -60,7 +62,6 @@ function ConversationSetup() {
         const scenario = SPEAKING_SCENARIOS.find((s) => s.id === scenarioId) ?? SPEAKING_SCENARIOS[0];
         contextParam = JSON.stringify({ kind: 'scenario', scenario });
       }
-      countAI('conversation');
       void navigate({
         to: '/practice/speaking/conversation/session',
         search: { lang: languageId, level, length, ctx: contextParam },
@@ -146,6 +147,7 @@ function ConversationSetup() {
           label={isStarting ? t('speaking.conversation.starting') : t('speaking.conversation.start')}
           icon="bubble.left.and.bubble.right.fill"
           disabled={isStarting}
+          allowance="conversation"
           onClick={() => void start()}
         />
       </div>

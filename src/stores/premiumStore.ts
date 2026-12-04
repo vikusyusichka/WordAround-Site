@@ -82,6 +82,8 @@ interface PremiumState {
   record: (uid: string, kind: AllowanceKind, at?: number) => void;
   /** Test aid: forget today's (and this week's) counts for the account. */
   resetUsage: (uid: string) => void;
+  /** After the account is deleted: nothing of it stays in this browser. */
+  forgetAccount: (uid: string) => void;
   showPrompt: (prompt: LimitPrompt) => void;
   dismissPrompt: () => void;
 }
@@ -112,6 +114,12 @@ export const usePremiumStore = create<PremiumState>((set, get) => ({
     delete usage[uid];
     writeJSON(PREMIUM_USAGE_KEY, usage);
     set({ usage });
+  },
+
+  forgetAccount: (uid) => {
+    get().setPremium(uid, false);
+    get().resetUsage(uid);
+    set({ prompt: null });
   },
 
   showPrompt: (prompt) => set({ prompt }),

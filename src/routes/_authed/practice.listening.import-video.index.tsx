@@ -400,6 +400,7 @@ function ImportVideoScreen() {
               accent={ACCENT}
               accentDark={ACCENT_DARK}
               disabled={!media}
+              allowance="transcription"
               onClick={() => void startProcessing()}
             />
           </>

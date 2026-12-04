@@ -16,6 +16,7 @@ import {
   deleteCurrentUserAccount,
 } from '@/lib/accountDeletionService';
 import { usePreferences } from '@/stores/preferencesStore';
+import { usePremiumStore } from '@/stores/premiumStore';
 import { useSessionStore } from '@/stores/sessionStore';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 
@@ -47,10 +48,16 @@ export const DeleteAccountDialog = ({ open, onClose }: DeleteAccountDialogProps)
     setIsDeleting(true);
     setErrorKey(null);
 
+    /* Read before deleting: afterwards there is no signed-in user to ask. */
+    const session = useSessionStore.getState().state;
+    const uid = session.kind === 'authenticated' ? session.user.uid : null;
+
     try {
       await deleteCurrentUserAccount();
       /* Same cleanup iOS does after a successful deletion. */
       usePreferences.getState().resetToDefaults();
+      /* Web only: the Premium test switch and the free plan's counts. */
+      if (uid) usePremiumStore.getState().forgetAccount(uid);
       await useSessionStore.getState().refreshAuthState();
     } catch (error) {
       setIsDeleting(false);

@@ -2810,6 +2810,18 @@
       "later": "Nicht jetzt",
       "seePremium": "Premium ansehen"
     },
-    "feedbackLimited": "Die kostenlosen KI-Aktionen für heute sind aufgebraucht, daher ist das ein einfaches Feedback. Vollständiges KI-Feedback gibt es mit Premium."
+    "feedbackLimited": "Die kostenlosen KI-Aktionen für heute sind aufgebraucht, daher ist das ein einfaches Feedback. Vollständiges KI-Feedback gibt es mit Premium.",
+    "hint": {
+      "ai": "Kostenlose KI-Aktionen für heute übrig: {{left}} von {{limit}}",
+      "conversation": "Kostenlose KI-Gespräche und Debatten für heute übrig: {{left}} von {{limit}}",
+      "story": "Kostenlose neue Geschichten für heute übrig: {{left}} von {{limit}}",
+      "transcription": "Kostenlose Transkriptionen für diese Woche übrig: {{left}} von {{limit}} (Dateien bis {{minutes}} Min.)",
+      "storyChapters": "Die ersten {{chapters}} Kapitel sind kostenlos, jedes weitere kostet eine KI-Aktion. Für heute übrig: {{left}} von {{limit}}",
+      "renewsTomorrow": "erneuert sich morgen",
+      "renewsOn": "erneuert sich am {{date}}"
+    },
+    "locked": {
+      "back": "Zurück zum Sprechen"
+    }
   }
 }

@@ -480,6 +480,7 @@ function ImportAudioScreen() {
               accent={ACCENT}
               accentDark={ACCENT_DARK}
               disabled={!media}
+              allowance={addQuestions ? 'transcription' : undefined}
               onClick={() => void startProcessing()}
             />
           </>

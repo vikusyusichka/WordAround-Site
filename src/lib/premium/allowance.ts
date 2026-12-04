@@ -32,6 +32,16 @@ export const FREE_ALLOWANCE: Record<AllowanceKind, AllowanceRule> = {
 /** The longest audio or video the free plan transcribes. */
 export const FREE_TRANSCRIPTION_MAX_SECONDS = 180;
 
+/** Chapters of one story that come with the story itself. A never-ending
+    story would otherwise be unlimited AI behind a single daily story, so each
+    chapter after these takes one action from the `ai` pool. As many as a
+    multi-chapter story has, so only never-ending stories reach the limit. */
+export const FREE_STORY_CHAPTERS = 5;
+
+/** Whether the chapter that follows `chaptersSoFar` comes out of the `ai` pool. */
+export const storyChapterNeedsAI = (chaptersSoFar: number): boolean =>
+  chaptersSoFar >= FREE_STORY_CHAPTERS;
+
 export interface UsageEntry {
   kind: AllowanceKind;
   /** Epoch millis. */

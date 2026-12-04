@@ -2921,6 +2921,18 @@
       "later": "Nie teraz",
       "seePremium": "Zobacz Premium"
     },
-    "feedbackLimited": "Darmowe działania AI na dziś się skończyły, więc to podstawowa ocena. Pełną ocenę od AI daje Premium."
+    "feedbackLimited": "Darmowe działania AI na dziś się skończyły, więc to podstawowa ocena. Pełną ocenę od AI daje Premium.",
+    "hint": {
+      "ai": "Pozostałe darmowe działania AI na dziś: {{left}} z {{limit}}",
+      "conversation": "Pozostałe darmowe rozmowy i debaty z AI na dziś: {{left}} z {{limit}}",
+      "story": "Pozostałe darmowe nowe opowieści na dziś: {{left}} z {{limit}}",
+      "transcription": "Pozostałe darmowe transkrypcje w tym tygodniu: {{left}} z {{limit}} (pliki do {{minutes}} min)",
+      "storyChapters": "Pierwszych {{chapters}} rozdziałów jest darmowych, każdy kolejny zużywa jedno działanie AI. Zostało na dziś: {{left}} z {{limit}}",
+      "renewsTomorrow": "odnowi się jutro",
+      "renewsOn": "odnowi się {{date}}"
+    },
+    "locked": {
+      "back": "Wróć do mówienia"
+    }
   }
 }

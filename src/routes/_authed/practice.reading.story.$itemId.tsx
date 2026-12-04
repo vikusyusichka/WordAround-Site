@@ -26,6 +26,9 @@ import {
   type StoryChapter,
 } from '@/lib/storyMode';
 import type { ReadingLibraryItem } from '@/lib/models';
+import { storyChapterNeedsAI } from '@/lib/premium/allowance';
+import { allowAI, countAI } from '@/stores/premiumStore';
+import { AllowanceHint } from '@/components/premium/AllowanceHint';
 
 export const Route = createFileRoute('/_authed/practice/reading/story/$itemId')({
   component: StorySessionScreen,
@@ -179,6 +182,10 @@ function StorySession({
 
   const chooseNext = async (choiceLabel: string) => {
     if (isGeneratingNext) return;
+    /* Chapters past the free ones each take an AI action, or a never-ending
+       story would be unlimited AI behind one free story a day. */
+    const needsAI = storyChapterNeedsAI(chapters.length);
+    if (needsAI && !allowAI('ai')) return;
     setIsGeneratingNext(true);
     setGenError(null);
     const withChoice = chapters.map((c, i) =>
@@ -186,6 +193,7 @@ function StorySession({
     );
     try {
       const next = await generateChapter(config, withChoice, choiceLabel);
+      if (needsAI) countAI('ai');
       const nextChapters = [...withChoice, next];
       setChapters(nextChapters);
       setPhase('reading');
@@ -332,6 +340,9 @@ function StorySession({
                     <span className="text-(--reading-accent)">→</span>
                   </button>
                 ))}
+                {storyChapterNeedsAI(chapters.length) && (
+                  <AllowanceHint kind="ai" textKey="premium.hint.storyChapters" />
+                )}
                 {isGeneratingNext && (
                   <p className="text-center text-[14px] font-medium text-(--color-text-secondary)">
                     {t('reading.story.generatingNext')}

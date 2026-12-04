@@ -2807,6 +2807,18 @@
       "later": "Not now",
       "seePremium": "See Premium"
     },
-    "feedbackLimited": "Today's free AI actions are used up, so this is basic feedback. Premium gives full AI feedback."
+    "feedbackLimited": "Today's free AI actions are used up, so this is basic feedback. Premium gives full AI feedback.",
+    "hint": {
+      "ai": "Free AI actions left today: {{left}} of {{limit}}",
+      "conversation": "Free AI conversations and debates left today: {{left}} of {{limit}}",
+      "story": "Free new stories left today: {{left}} of {{limit}}",
+      "transcription": "Free transcriptions left this week: {{left}} of {{limit}} (files up to {{minutes}} min)",
+      "storyChapters": "The first {{chapters}} chapters are free; each one after that uses an AI action. Left today: {{left}} of {{limit}}",
+      "renewsTomorrow": "renews tomorrow",
+      "renewsOn": "renews on {{date}}"
+    },
+    "locked": {
+      "back": "Back to Speaking"
+    }
   }
 }

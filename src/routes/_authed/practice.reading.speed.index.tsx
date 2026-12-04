@@ -260,6 +260,7 @@ function SpeedReadingScreen() {
               label={isGenerating ? t('reading.speed.preparing') : t('reading.speed.start')}
               icon="bolt.fill"
               disabled={isGenerating}
+              allowance="ai"
               onClick={() => void startSession()}
             />
 

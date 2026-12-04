@@ -30,6 +30,7 @@ import {
 } from '@/lib/speakingTypes';
 import { voiceLocaleFor } from '@/lib/voiceLocales';
 import { speakListening, stopListeningSpeech } from '@/lib/speech';
+import { allowAI, countAI } from '@/stores/premiumStore';
 
 export interface ConversationSetup {
   languageId: string;
@@ -68,6 +69,7 @@ export const useSpeakingConversation = (setup: ConversationSetup) => {
   const lastSendAtRef = useRef(0);
   const seededRef = useRef(false);
   const endedRef = useRef(false);
+  const countedRef = useRef(false);
   const hintTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const speak = useCallback(
@@ -114,6 +116,18 @@ export const useSpeakingConversation = (setup: ConversationSetup) => {
     return () => clearInterval(id);
   }, [finished]);
 
+  /* The free plan's one conversation a day is spent at the first thing that
+     asks the AI — the learner's first reply or a hint — not on arrival, so
+     opening the page and leaving costs nothing. After that the whole
+     conversation is one use, however many replies it takes. */
+  const spendAllowance = useCallback((): boolean => {
+    if (countedRef.current) return true;
+    if (!allowAI('conversation')) return false;
+    countedRef.current = true;
+    countAI('conversation');
+    return true;
+  }, []);
+
   const requestReply = useCallback(
     async (userText: string) => {
       const history = messagesRef.current.slice(-CONVERSATION_HISTORY_LIMIT);
@@ -141,6 +155,7 @@ export const useSpeakingConversation = (setup: ConversationSetup) => {
       if (trimmed.length === 0) return;
       if (trimmed === lastSubmittedRef.current) return;
       if (Date.now() - lastSendAtRef.current < COOLDOWN_MS) return;
+      if (!spendAllowance()) return;
       lastSubmittedRef.current = trimmed;
       lastSendAtRef.current = Date.now();
       setHint(null);
@@ -148,7 +163,7 @@ export const useSpeakingConversation = (setup: ConversationSetup) => {
       setState('processing');
       void requestReply(trimmed);
     },
-    [requestReply],
+    [requestReply, spendAllowance],
   );
 
   const startListening = useCallback(() => {
@@ -189,6 +204,7 @@ export const useSpeakingConversation = (setup: ConversationSetup) => {
 
   const requestHint = useCallback(async () => {
     if (state === 'processing' || state === 'listening' || isRequestingHint) return;
+    if (!spendAllowance()) return;
     setIsRequestingHint(true);
     const history = messagesRef.current;
     const lastUser = [...history].reverse().find((m) => m.role === 'user')?.text;
@@ -209,7 +225,7 @@ export const useSpeakingConversation = (setup: ConversationSetup) => {
     setHint(hintText);
     if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
     hintTimerRef.current = setTimeout(() => setHint(null), HINT_AUTO_HIDE_MS);
-  }, [state, isRequestingHint, setup]);
+  }, [state, isRequestingHint, setup, spendAllowance]);
 
   const endConversation = useCallback(() => {
     if (endedRef.current) return;

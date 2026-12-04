@@ -4,6 +4,8 @@
 import type { CSSProperties } from 'react';
 
 import { Icon } from '@/components/primitives/Icon';
+import { AllowanceHint } from '@/components/premium/AllowanceHint';
+import type { AllowanceKind } from '@/lib/premium/allowance';
 
 interface StartButtonProps {
   label: string;
@@ -12,6 +14,9 @@ interface StartButtonProps {
   /** Kept for callers; the button is a flat accent fill now. */
   accentDark?: string;
   disabled?: boolean;
+  /** The free allowance this start spends; shows what is left under the
+      button on the free plan. */
+  allowance?: AllowanceKind;
   onClick: () => void;
 }
 
@@ -23,6 +28,7 @@ export const StartButton = ({
   icon,
   accent,
   disabled,
+  allowance,
   onClick,
 }: StartButtonProps) => {
   const a = accent ?? 'var(--color-primary-blue)';
@@ -32,7 +38,7 @@ export const StartButton = ({
     boxShadow: `0 8px 16px ${withAlpha(a, 30)}`,
   };
 
-  return (
+  const button = (
     <button
       type="button"
       onClick={onClick}
@@ -43,5 +49,13 @@ export const StartButton = ({
       <Icon name={icon} className="size-[15px]" />
       <span>{label}</span>
     </button>
+  );
+
+  if (!allowance) return button;
+  return (
+    <div className="flex w-full max-w-(--size-setup-max) flex-col gap-2.5">
+      {button}
+      <AllowanceHint kind={allowance} />
+    </div>
   );
 };

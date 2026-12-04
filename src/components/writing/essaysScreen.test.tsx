@@ -32,6 +32,8 @@ vi.mock('@/stores/premiumStore', () => ({
   allowAI: () => true,
   countAI: fakes.countAI,
 }));
+/* The "N left" line reads the real store; its own tests cover it. */
+vi.mock('@/components/premium/AllowanceHint', () => ({ AllowanceHint: () => null }));
 
 vi.mock('@/lib/essayService', () => ({
   generateSuggestedTask: fakes.generateSuggestedTask,

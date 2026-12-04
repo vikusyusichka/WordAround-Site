@@ -1,9 +1,11 @@
 /* AI Conversation session — /practice/speaking/conversation/session. Chat
    bubbles + mic/text input + hint + countdown timer → End → result. */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
+import { AllowanceLocked } from '@/components/premium/AllowanceLocked';
+import { hasAIAllowance } from '@/stores/premiumStore';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
@@ -40,6 +42,10 @@ function ConversationSessionScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { lang, level, length, ctx } = Route.useSearch();
+  /* Decided once, on arrival: a conversation already under way is not cut
+     off when its own first reply spends the last free one. */
+  const [locked] = useState(() => !hasAIAllowance('conversation'));
+  const exit = () => void navigate({ to: '/practice/speaking' });
 
   let context: SpeakingContext | null = null;
   try {
@@ -58,13 +64,21 @@ function ConversationSessionScreen() {
     );
   }
 
+  if (locked) {
+    return (
+      <ContentContainer fluid>
+        <AllowanceLocked kind="conversation" backLabel={t('premium.locked.back')} onBack={exit} />
+      </ContentContainer>
+    );
+  }
+
   return (
     <ConversationSession
       languageId={lang}
       level={level}
       length={length}
       context={context}
-      onExit={() => void navigate({ to: '/practice/speaking' })}
+      onExit={exit}
     />
   );
 }

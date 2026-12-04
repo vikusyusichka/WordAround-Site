@@ -14,6 +14,7 @@ import { useReadingLanguage } from '@/hooks/useReadingLanguage';
 import { useUid } from '@/hooks/useUid';
 import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
 import { allowAI, countAI } from '@/stores/premiumStore';
+import { AllowanceHint } from '@/components/premium/AllowanceHint';
 import { detectTextLanguage } from '@/lib/textLanguageDetect';
 import { extractTextFromImage, extractTextFromPDF } from '@/lib/readingImport';
 import {
@@ -438,6 +439,7 @@ function AddTextScreen() {
                       : 'reading.addText.import.exploreButton',
                   )}
             </button>
+            {source === 'generate' && <AllowanceHint kind="ai" align="start" />}
             {contentSource === 'explore' && sourceMeta['source.originalSourceURL'] && (
               <p className="text-[12px] font-medium text-(--color-accent-green-text)">
                 {t('reading.addText.import.exploredFrom')}{' '}

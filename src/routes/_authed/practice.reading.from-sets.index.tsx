@@ -253,6 +253,7 @@ function FromSetsScreen() {
                     accent={ACCENT}
                     accentDark={ACCENT_DARK}
                     disabled={isGenerating || saveItem.isPending}
+                    allowance="ai"
                     onClick={() => void handleGenerate()}
                   />
                 </>

@@ -29,6 +29,7 @@ import { useSaveMistake } from '@/hooks/useSaveMistake';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
 import { useGrammarSettings } from '@/stores/grammarSettingsStore';
 import { isPremiumAccount } from '@/stores/premiumStore';
+import { AllowanceHint } from '@/components/premium/AllowanceHint';
 import {
   HINTS_LIMIT,
   supportsGrammarCheck,
@@ -193,6 +194,9 @@ export const EssaysScreen = () => {
             </p>
           )
         )}
+
+        {/* Topics and hints both come out of the daily AI actions. */}
+        <AllowanceHint kind="ai" />
       </div>
 
       {/* Writing setup — iOS configurationSection. */}

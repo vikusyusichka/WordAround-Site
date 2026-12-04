@@ -126,6 +126,26 @@ describe('Premium (test switch)', () => {
   });
 });
 
+describe('deleted account', () => {
+  it('leaves nothing of the account behind, and nothing of others is touched', () => {
+    usePremiumStore.getState().setPremium('learner', true);
+    countAI('ai');
+    usePremiumStore.getState().setPremium('someone-else', true);
+    usePremiumStore.getState().record('someone-else', 'story');
+
+    usePremiumStore.getState().forgetAccount('learner');
+
+    const { premiumAccounts, usage } = usePremiumStore.getState();
+    expect(premiumAccounts).toEqual(['someone-else']);
+    expect(usage.learner).toBeUndefined();
+    expect(usage['someone-else']).toHaveLength(1);
+    expect(JSON.parse(localStorage.getItem(PREMIUM_ACCOUNTS_KEY) ?? '[]')).toEqual([
+      'someone-else',
+    ]);
+    expect(JSON.parse(localStorage.getItem(PREMIUM_USAGE_KEY) ?? '{}').learner).toBeUndefined();
+  });
+});
+
 describe('signed out', () => {
   it('blocks nothing and records nothing', () => {
     session.state = { kind: 'unauthenticated' };

@@ -5,6 +5,7 @@ import {
   nextFreeAt,
   pruneUsage,
   remainingCount,
+  storyChapterNeedsAI,
   usedCount,
   windowStart,
   type UsageEntry,
@@ -24,6 +25,13 @@ describe('free plan', () => {
       story: { limit: 1, periodDays: 1 },
       transcription: { limit: 1, periodDays: 7 },
     });
+  });
+
+  it('gives a story its first five chapters, then counts each next one as an AI action', () => {
+    /* chaptersSoFar → is the chapter after it paid for? Chapter 6 is the first. */
+    expect([1, 2, 3, 4].map(storyChapterNeedsAI)).toEqual([false, false, false, false]);
+    expect(storyChapterNeedsAI(5)).toBe(true);
+    expect(storyChapterNeedsAI(12)).toBe(true);
   });
 });
 

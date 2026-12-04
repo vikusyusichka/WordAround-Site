@@ -11,9 +11,8 @@ import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { renewalDate } from '@/components/premium/renewal';
 import { usePremium } from '@/hooks/usePremium';
-import { addLocalDays } from '@/lib/localDay';
-import { nextFreeAt } from '@/lib/premium/allowance';
 import { usePremiumStore, type LimitPrompt } from '@/stores/premiumStore';
 
 export const PREMIUM_ACCENT = 'var(--color-accent-amber)';
@@ -41,14 +40,8 @@ const LimitDialog = ({ prompt }: { prompt: LimitPrompt }) => {
 
   const renewLine = (() => {
     if (tooLong) return null;
-    const now = Date.now();
-    const next = nextFreeAt(usage, prompt.kind, now);
-    if (next <= addLocalDays(now, 1)) return t('premium.limit.renewsTomorrow');
-    const date = new Intl.DateTimeFormat(i18n.resolvedLanguage, {
-      day: 'numeric',
-      month: 'long',
-    }).format(next);
-    return t('premium.limit.renewsOn', { date });
+    const date = renewalDate(usage, prompt.kind, Date.now(), i18n.resolvedLanguage);
+    return date ? t('premium.limit.renewsOn', { date }) : t('premium.limit.renewsTomorrow');
   })();
 
   return (

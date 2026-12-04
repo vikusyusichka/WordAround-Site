@@ -1,10 +1,12 @@
 /* Debate session — /practice/speaking/debate/session. Round progress + topic +
    chat bubbles with the AI opponent + hint + mic/text input + countdown → End →
    result (debate_feedback, 7 metric cards). */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
+import { AllowanceLocked } from '@/components/premium/AllowanceLocked';
+import { hasAIAllowance } from '@/stores/premiumStore';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
@@ -36,16 +38,24 @@ export const Route = createFileRoute('/_authed/practice/speaking/debate/session'
 });
 
 function DebateSessionScreen() {
+  const { t } = useTranslation();
   const { lang, level, length, side } = Route.useSearch();
   const navigate = useNavigate();
+  /* Decided once, on arrival: the debate spends the allowance as it starts,
+     and must not lock itself out on the next render. */
+  const [locked] = useState(() => !hasAIAllowance('conversation'));
+  const exit = () => void navigate({ to: '/practice/speaking' });
+
+  if (locked) {
+    return (
+      <ContentContainer fluid>
+        <AllowanceLocked kind="conversation" backLabel={t('premium.locked.back')} onBack={exit} />
+      </ContentContainer>
+    );
+  }
+
   return (
-    <DebateSession
-      languageId={lang}
-      level={level}
-      length={length}
-      side={side}
-      onExit={() => void navigate({ to: '/practice/speaking' })}
-    />
+    <DebateSession languageId={lang} level={level} length={length} side={side} onExit={exit} />
   );
 }
 

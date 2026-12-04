@@ -138,6 +138,7 @@ function StorySetupScreen() {
           label={isGenerating || saveItem.isPending ? t('reading.story.generating') : t('reading.story.start')}
           icon="book.fill"
           disabled={isGenerating || saveItem.isPending}
+          allowance="story"
           onClick={() => void startStory()}
         />
 

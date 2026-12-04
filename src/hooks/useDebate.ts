@@ -26,6 +26,7 @@ import { logActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { generateSpeakingFeedback } from '@/lib/speakingFeedback';
 import { generateConversationTopic } from '@/lib/speakingTopics';
+import { countAI } from '@/stores/premiumStore';
 import {
   CONVERSATION_LENGTH_MINUTES,
   type ConversationLength,
@@ -103,6 +104,10 @@ export const useDebate = (setup: DebateSetup) => {
   useEffect(() => {
     if (seededRef.current) return;
     seededRef.current = true;
+    /* A debate asks the AI as it opens, so this is where the free plan's one
+       conversation a day is spent. The session screen does not mount this
+       hook when none is left. */
+    countAI('conversation');
     setState('processing');
     void (async () => {
       const { topic } = await generateConversationTopic({

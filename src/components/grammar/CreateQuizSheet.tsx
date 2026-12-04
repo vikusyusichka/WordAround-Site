@@ -14,6 +14,7 @@ import { generateLocalQuestions, GrammarQuizGeneratorError } from '@/lib/grammar
 import { QUIZ_QUESTION_TYPES } from '@/lib/grammarQuizPrompts';
 import { generateQuizQuestions } from '@/lib/grammarQuizService';
 import { allowAI, countAI } from '@/stores/premiumStore';
+import { AllowanceHint } from '@/components/premium/AllowanceHint';
 import { validateQuizQuestions } from '@/lib/grammarQuizValidator';
 import type { GrammarNote, GrammarQuizQuestion, GrammarQuizQuestionType } from '@/lib/models';
 
@@ -452,6 +453,7 @@ export const CreateQuizSheet = ({ open, note, isSaving, onSave, onClose }: Creat
             >
               {ctaLabel}
             </button>
+            {mode === 'aiGenerated' && <AllowanceHint kind="ai" />}
           </motion.div>
         </motion.div>
       )}
