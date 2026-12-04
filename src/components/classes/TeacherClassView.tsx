@@ -1,11 +1,12 @@
-/* A class as its teacher sees it: how to invite students, who is in it, and
-   changing or deleting it. What each student practised comes with the
-   teacher's dashboard. */
+/* A class as its teacher sees it: how to invite students, the work set and
+   who has done it, who is in the class, and changing or deleting it. What
+   each student practised overall comes with the teacher's dashboard. */
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { PencilSimple, Trash } from '@phosphor-icons/react';
 
+import { TeacherAssignments } from '@/components/assignments/TeacherAssignments';
 import { ClassFormDialog } from '@/components/classes/ClassFormDialog';
 import { ClassRoster } from '@/components/classes/ClassRoster';
 import { InviteCard } from '@/components/classes/InviteCard';
@@ -81,7 +82,8 @@ export const TeacherClassView = ({ cls }: { cls: ClassInfo }) => {
             onReplaceCode={() => replaceCode.mutate(cls)}
           />
         </div>
-        <div className="lg:order-1">
+        <div className="flex flex-col gap-6 lg:order-1">
+          <TeacherAssignments classId={cls.id} members={members.data} />
           <ClassRoster
             members={members.data}
             isError={members.isError}

@@ -2560,6 +2560,85 @@
       "open": "Open the class"
     }
   },
+  "assignments": {
+    "title": "Assignments",
+    "add": "Add assignment",
+    "loadError": "Couldn't load the assignments. Check your connection and try again.",
+    "teacherEmpty": "No assignments yet. Give the class a set to practise, a folder or one of your tests, with a due date.",
+    "studentEmpty": "Nothing set in this class yet.",
+    "untitled": "Untitled",
+    "mode": {
+      "any": "Any way"
+    },
+    "type": {
+      "set": "Set",
+      "folder": "Folder",
+      "customTest": "Own test"
+    },
+    "times": "{{count}} times",
+    "times_one": "{{count}} time",
+    "timesEach": "each set {{count}} times",
+    "timesEach_one": "each set {{count}} time",
+    "atLeast": "at least {{percent}}%",
+    "due": "Due {{date}}",
+    "status": {
+      "open": "In progress",
+      "done": "Done",
+      "late": "Done late",
+      "overdue": "Overdue"
+    },
+    "progressLabel": "Progress",
+    "progressOf": "Progress of {{name}}",
+    "start": "Start",
+    "again": "Practise again",
+    "fromTeacher": "From your teacher",
+    "allClasses": "All classes",
+    "doneBy": "{{done}} of {{total}} done",
+    "noStudents": "No students in the class yet.",
+    "deleteTitle": "Delete “{{name}}”?",
+    "deleteBody": "Students stop seeing it. What they practised stays in their stats.",
+    "deleteNamed": "Delete {{name}}",
+    "deleteError": "Couldn't delete the assignment. Check your connection and try again.",
+    "form": {
+      "title": "New assignment",
+      "subtitle": "For {{name}}",
+      "what": "What to practise",
+      "search": "Search",
+      "listError": "Couldn't load your library. Check your connection and try again.",
+      "none": {
+        "set": "You have no sets yet.",
+        "folder": "You have no folders yet.",
+        "customTest": "You have no own tests yet. Make one in Exams."
+      },
+      "noMatch": "Nothing matches.",
+      "pick": {
+        "set": "Choose a set",
+        "folder": "Choose a folder",
+        "customTest": "Choose a test"
+      },
+      "private": "Private",
+      "willShare": {
+        "set": "This set is private. Assigning it shares it by link, so students in the class can open it. It won't appear on Discover.",
+        "folder": "This folder is private. Assigning it shares it and its sets by link, so students in the class can open them. They won't appear on Discover.",
+        "customTest": "This test is private. Assigning it shares it by link, so students in the class can take it. It won't appear on Discover."
+      },
+      "how": "How to practise",
+      "count": "How many times",
+      "countEach": "How many times for each set",
+      "fewer": "Fewer",
+      "more": "More",
+      "minScore": "Lowest score that counts",
+      "anyScore": "Any score",
+      "due": "Due date",
+      "note": "Note for students (optional)",
+      "notePlaceholder": "e.g. Focus on the irregular verbs.",
+      "emptyFolder": "This folder has no sets.",
+      "dueInPast": "Pick today or a later day.",
+      "saveError": "Couldn't save the assignment. Check your connection and try again.",
+      "assign": "Assign",
+      "assigning": "Assigning…"
+    }
+  },
   "share": {
     "button": "Share",
     "setTitle": "Share set",

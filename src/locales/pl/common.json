@@ -2662,6 +2662,91 @@
       "open": "Otwórz klasę"
     }
   },
+  "assignments": {
+    "title": "Zadania",
+    "add": "Dodaj zadanie",
+    "loadError": "Nie udało się wczytać zadań. Sprawdź połączenie i spróbuj ponownie.",
+    "teacherEmpty": "Nie ma jeszcze zadań. Zadaj klasie zestaw, folder albo jeden ze swoich testów z terminem.",
+    "studentEmpty": "W tej klasie nic jeszcze nie zadano.",
+    "untitled": "Bez nazwy",
+    "mode": {
+      "any": "Dowolnie"
+    },
+    "type": {
+      "set": "Zestaw",
+      "folder": "Folder",
+      "customTest": "Własny test"
+    },
+    "times": "{{count}} razy",
+    "times_one": "{{count}} raz",
+    "times_few": "{{count}} razy",
+    "times_many": "{{count}} razy",
+    "times_other": "{{count}} razy",
+    "timesEach": "każdy zestaw {{count}} razy",
+    "timesEach_one": "każdy zestaw {{count}} raz",
+    "timesEach_few": "każdy zestaw {{count}} razy",
+    "timesEach_many": "każdy zestaw {{count}} razy",
+    "timesEach_other": "każdy zestaw {{count}} razy",
+    "atLeast": "co najmniej {{percent}}%",
+    "due": "Termin: {{date}}",
+    "status": {
+      "open": "W toku",
+      "done": "Zrobione",
+      "late": "Zrobione po terminie",
+      "overdue": "Po terminie"
+    },
+    "progressLabel": "Postęp",
+    "progressOf": "Postęp: {{name}}",
+    "start": "Zacznij",
+    "again": "Jeszcze raz",
+    "fromTeacher": "Od nauczyciela",
+    "allClasses": "Wszystkie klasy",
+    "doneBy": "Zrobione: {{done}} z {{total}}",
+    "noStudents": "W klasie nie ma jeszcze uczniów.",
+    "deleteTitle": "Usunąć „{{name}}”?",
+    "deleteBody": "Uczniowie przestaną je widzieć. To, co już przećwiczyli, zostanie w ich statystykach.",
+    "deleteNamed": "Usuń: {{name}}",
+    "deleteError": "Nie udało się usunąć zadania. Sprawdź połączenie i spróbuj ponownie.",
+    "form": {
+      "title": "Nowe zadanie",
+      "subtitle": "Dla klasy „{{name}}”",
+      "what": "Co ćwiczyć",
+      "search": "Szukaj",
+      "listError": "Nie udało się wczytać twojej biblioteki. Sprawdź połączenie i spróbuj ponownie.",
+      "none": {
+        "set": "Nie masz jeszcze zestawów.",
+        "folder": "Nie masz jeszcze folderów.",
+        "customTest": "Nie masz jeszcze własnych testów. Utwórz test w „Egzaminach”."
+      },
+      "noMatch": "Nic nie pasuje.",
+      "pick": {
+        "set": "Wybierz zestaw",
+        "folder": "Wybierz folder",
+        "customTest": "Wybierz test"
+      },
+      "private": "Prywatny",
+      "willShare": {
+        "set": "Ten zestaw jest prywatny. Po zadaniu zostanie udostępniony przez link, żeby uczniowie klasy mogli go otworzyć. Nie pojawi się w „Odkrywaj”.",
+        "folder": "Ten folder jest prywatny. Po zadaniu on i jego zestawy zostaną udostępnione przez link, żeby uczniowie klasy mogli je otworzyć. Nie pojawią się w „Odkrywaj”.",
+        "customTest": "Ten test jest prywatny. Po zadaniu zostanie udostępniony przez link, żeby uczniowie klasy mogli go rozwiązać. Nie pojawi się w „Odkrywaj”."
+      },
+      "how": "Jak ćwiczyć",
+      "count": "Ile razy",
+      "countEach": "Ile razy każdy zestaw",
+      "fewer": "Mniej",
+      "more": "Więcej",
+      "minScore": "Najniższy zaliczany wynik",
+      "anyScore": "Dowolny wynik",
+      "due": "Termin",
+      "note": "Uwaga dla uczniów (opcjonalnie)",
+      "notePlaceholder": "np. Zwróćcie uwagę na czasowniki nieregularne.",
+      "emptyFolder": "W tym folderze nie ma zestawów.",
+      "dueInPast": "Wybierz dzisiejszy albo późniejszy dzień.",
+      "saveError": "Nie udało się zapisać zadania. Sprawdź połączenie i spróbuj ponownie.",
+      "assign": "Zadaj",
+      "assigning": "Zadawanie…"
+    }
+  },
   "share": {
     "button": "Udostępnij",
     "setTitle": "Udostępnij zestaw",

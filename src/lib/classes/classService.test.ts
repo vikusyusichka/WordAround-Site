@@ -174,20 +174,25 @@ describe('the teacher', () => {
     expect(paths(fs.batches[0]!)).not.toContain('delete users/s1/teacherLinks/t1');
   });
 
-  it('deleting a class takes every student out before the class goes', async () => {
+  it('deleting a class takes its work and every student out before the class goes', async () => {
     fs.getDocs.mockImplementation(async (col: { path: string }) =>
-      col.path === 'classes/c1/members' ? roster('s1', 's2') : roster('s2'),
+      col.path === 'classes/c1/members'
+        ? roster('s1', 's2')
+        : col.path === 'classes/c1/assignments'
+          ? roster('a1')
+          : roster('s2'),
     );
     await deleteClass(cls, ['c2']);
-    expect(fs.batches).toHaveLength(2);
-    expect(paths(fs.batches[0]!)).toEqual([
+    expect(fs.batches).toHaveLength(3);
+    expect(paths(fs.batches[0]!)).toEqual(['delete classes/c1/assignments/a1']);
+    expect(paths(fs.batches[1]!)).toEqual([
       'delete classes/c1/members/s1',
       'delete users/s1/classMemberships/c1',
       'delete users/s1/teacherLinks/t1',
       'delete classes/c1/members/s2',
       'delete users/s2/classMemberships/c1',
     ]);
-    expect(paths(fs.batches[1]!)).toEqual(['delete classCodes/OLD222', 'delete classes/c1']);
+    expect(paths(fs.batches[2]!)).toEqual(['delete classCodes/OLD222', 'delete classes/c1']);
   });
 });
 

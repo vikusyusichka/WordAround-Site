@@ -75,6 +75,11 @@ export const classMembersCollection = (classId: string): CollectionReference<Doc
 
 export const classMemberDoc = (classId: string, uid: string) => doc(classMembersCollection(classId), uid);
 
+export const assignmentsCollection = (classId: string): CollectionReference<DocumentData> =>
+  collection(db, 'classes', classId, 'assignments');
+
+export const assignmentDoc = (classId: string, id: string) => doc(assignmentsCollection(classId), id);
+
 export const classMembershipsCollection = (uid: string): CollectionReference<DocumentData> =>
   collection(db, 'users', uid, 'classMemberships');
 

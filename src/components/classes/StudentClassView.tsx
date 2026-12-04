@@ -1,5 +1,5 @@
-/* A class as a student in it sees it: whose class it is, what the teacher
-   sees of them, and leaving. Work set by the teacher comes with assignments.
+/* A class as a student in it sees it: whose class it is, the work set in it,
+   what the teacher sees of them, and leaving.
 
    Also the page for a class that isn't there for the student any more
    (deleted, or they were removed): it says so and lets them clear it from
@@ -10,6 +10,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { SignOut } from '@phosphor-icons/react';
 
+import { StudentClassAssignments } from '@/components/assignments/StudentClassAssignments';
 import { ConsentDetails } from '@/components/classes/ConsentDetails';
 import { SurfaceCard } from '@/components/primitives/SurfaceCard';
 import { BackLink } from '@/components/shell/BackLink';
@@ -55,6 +56,8 @@ export const StudentClassView = ({ cls, membership, memberships }: StudentClassV
       <PageHeader title={cls.name} subtitle={t('classes.teacherLine', { name: teacherName })} />
 
       <div className="flex max-w-2xl flex-col gap-6">
+        <StudentClassAssignments classId={cls.id} />
+
         <SurfaceCard as="section" className="px-5 py-5 lg:px-6">
           <h2 className="mb-4 text-[18px] font-bold text-(--color-primary-blue-dark)">
             {t('classes.student.privacyTitle')}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
+import { FromTeacherCard } from '@/components/assignments/FromTeacherCard';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { DailyGoalCard } from '@/components/home/DailyGoalCard';
@@ -52,6 +53,9 @@ function HomeDashboard() {
       <PageHeader title={t('home.title.flashcards')} subtitle={t('home.subtitle.pickSet')} />
 
       <div className="flex flex-col gap-5 lg:gap-7">
+        {/* Work a teacher set — only for someone in a class with work set. */}
+        <FromTeacherCard />
+
         {/* Today's intention, and how many days in a row it has been kept. */}
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-5">
           <DailyGoalCard onChange={() => setGoalVersion((v) => v + 1)} />

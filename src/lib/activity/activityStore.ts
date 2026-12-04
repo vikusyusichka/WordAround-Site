@@ -123,6 +123,33 @@ export const fetchActivityDays = async (
     .sort((a, b) => a.day.localeCompare(b.day));
 };
 
+/* Firestore takes at most 30 values in one `in` filter. */
+const REFS_PER_QUERY = 30;
+
+/**
+ * Every exercise done on any of these sets or tests, in no particular order
+ * — what a teacher's assignments are counted from. Filtering on refId alone
+ * (no time range, no sorting) is what keeps it free of composite indexes;
+ * the caller drops what is too old.
+ */
+export const fetchActivityEventsForRefs = async (
+  uid: string,
+  refIds: string[],
+): Promise<ActivityEvent[]> => {
+  const unique = [...new Set(refIds)].filter(Boolean);
+  const chunks: string[][] = [];
+  for (let i = 0; i < unique.length; i += REFS_PER_QUERY) chunks.push(unique.slice(i, i + REFS_PER_QUERY));
+  const snaps = await Promise.all(
+    chunks.map((ids) => getDocs(query(activityEventsCollection(uid), where('refId', 'in', ids)))),
+  );
+  return snaps.flatMap((snap) =>
+    snap.docs.flatMap((d) => {
+      const event = activityEventFrom(d.id, d.data());
+      return event ? [event] : [];
+    }),
+  );
+};
+
 /** Exercises started from `fromMs` up to (not including) `toMs`, newest first. */
 export const fetchActivityEvents = async (
   uid: string,

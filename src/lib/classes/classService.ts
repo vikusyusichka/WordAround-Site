@@ -16,6 +16,8 @@ import {
 } from '@/lib/classes/model';
 import { db } from '@/lib/firebase';
 import {
+  assignmentDoc,
+  assignmentsCollection,
   classCodeDoc,
   classDoc,
   classMemberDoc,
@@ -157,11 +159,21 @@ export const removeStudent = async (
 };
 
 /**
- * Deletes a class: every student leaves it first (the rules look the class up
- * to let the teacher do that), then its code and the class itself go.
+ * Deletes a class: every student leaves it and its assignments go first (the
+ * rules look the class up to let the teacher do that), then its code and the
+ * class itself.
  */
 export const deleteClass = async (cls: ClassInfo, otherClassIds: string[]): Promise<void> => {
-  const [members, elsewhere] = await Promise.all([fetchMembers(cls.id), membersOf(otherClassIds)]);
+  const [members, elsewhere, assignments] = await Promise.all([
+    fetchMembers(cls.id),
+    membersOf(otherClassIds),
+    getDocs(assignmentsCollection(cls.id)),
+  ]);
+  for (let start = 0; start < assignments.docs.length; start += BATCH_LIMIT) {
+    const batch = writeBatch(db);
+    for (const d of assignments.docs.slice(start, start + BATCH_LIMIT)) batch.delete(assignmentDoc(cls.id, d.id));
+    await batch.commit();
+  }
   const perStudent = 3;
   const perBatch = Math.floor(BATCH_LIMIT / perStudent);
   for (let start = 0; start < members.length; start += perBatch) {

@@ -2563,6 +2563,85 @@
       "open": "Klasse öffnen"
     }
   },
+  "assignments": {
+    "title": "Aufgaben",
+    "add": "Aufgabe hinzufügen",
+    "loadError": "Die Aufgaben konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "teacherEmpty": "Noch keine Aufgaben. Gib der Klasse ein Set zum Üben, einen Ordner oder einen deiner Tests, mit Fälligkeitsdatum.",
+    "studentEmpty": "In dieser Klasse ist noch nichts aufgegeben.",
+    "untitled": "Ohne Titel",
+    "mode": {
+      "any": "Beliebig"
+    },
+    "type": {
+      "set": "Set",
+      "folder": "Ordner",
+      "customTest": "Eigener Test"
+    },
+    "times": "{{count}}-mal",
+    "times_one": "{{count}}-mal",
+    "timesEach": "jedes Set {{count}}-mal",
+    "timesEach_one": "jedes Set {{count}}-mal",
+    "atLeast": "mindestens {{percent}} %",
+    "due": "Fällig {{date}}",
+    "status": {
+      "open": "In Arbeit",
+      "done": "Erledigt",
+      "late": "Verspätet erledigt",
+      "overdue": "Überfällig"
+    },
+    "progressLabel": "Fortschritt",
+    "progressOf": "Fortschritt von {{name}}",
+    "start": "Starten",
+    "again": "Nochmal üben",
+    "fromTeacher": "Von deiner Lehrkraft",
+    "allClasses": "Alle Klassen",
+    "doneBy": "{{done}} von {{total}} erledigt",
+    "noStudents": "Noch keine Schüler:innen in der Klasse.",
+    "deleteTitle": "„{{name}}“ löschen?",
+    "deleteBody": "Die Schüler:innen sehen die Aufgabe nicht mehr. Was sie schon geübt haben, bleibt in ihren Statistiken.",
+    "deleteNamed": "{{name}} löschen",
+    "deleteError": "Die Aufgabe konnte nicht gelöscht werden. Prüfe deine Verbindung und versuche es erneut.",
+    "form": {
+      "title": "Neue Aufgabe",
+      "subtitle": "Für {{name}}",
+      "what": "Was geübt wird",
+      "search": "Suchen",
+      "listError": "Deine Bibliothek konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+      "none": {
+        "set": "Du hast noch keine Sets.",
+        "folder": "Du hast noch keine Ordner.",
+        "customTest": "Du hast noch keine eigenen Tests. Erstelle einen unter „Prüfungen“."
+      },
+      "noMatch": "Nichts gefunden.",
+      "pick": {
+        "set": "Wähle ein Set",
+        "folder": "Wähle einen Ordner",
+        "customTest": "Wähle einen Test"
+      },
+      "private": "Privat",
+      "willShare": {
+        "set": "Dieses Set ist privat. Wenn du es aufgibst, wird es per Link geteilt, damit die Klasse es öffnen kann. Unter „Entdecken“ erscheint es nicht.",
+        "folder": "Dieser Ordner ist privat. Wenn du ihn aufgibst, werden er und seine Sets per Link geteilt, damit die Klasse sie öffnen kann. Unter „Entdecken“ erscheinen sie nicht.",
+        "customTest": "Dieser Test ist privat. Wenn du ihn aufgibst, wird er per Link geteilt, damit die Klasse ihn machen kann. Unter „Entdecken“ erscheint er nicht."
+      },
+      "how": "Wie geübt wird",
+      "count": "Wie oft",
+      "countEach": "Wie oft jedes Set",
+      "fewer": "Weniger",
+      "more": "Mehr",
+      "minScore": "Niedrigstes Ergebnis, das zählt",
+      "anyScore": "Jedes Ergebnis",
+      "due": "Fälligkeitsdatum",
+      "note": "Hinweis für die Klasse (optional)",
+      "notePlaceholder": "z. B. Achtet auf die unregelmäßigen Verben.",
+      "emptyFolder": "Dieser Ordner enthält keine Sets.",
+      "dueInPast": "Wähle heute oder einen späteren Tag.",
+      "saveError": "Die Aufgabe konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",
+      "assign": "Aufgeben",
+      "assigning": "Wird aufgegeben…"
+    }
+  },
   "share": {
     "button": "Teilen",
     "setTitle": "Set teilen",
