@@ -1,11 +1,13 @@
 # Firebase security rules
 
-## Teachers & sharing — ⚠️ DRAFT, not published (2026-12-03)
+## Teachers & sharing — ✅ published 2026-12-04
 
 Branch `feature/teachers-and-sharing` adds rules for sharing sets, folders and
-tests, for classes, and for letting a teacher see a student's activity. They are
-written into `firestore.rules` but are **not live** until published, and are
-meant to be published together once the feature is ready to try.
+tests, for classes, and for letting a teacher see a student's activity. They
+were published on 2026-12-04, together with the exam rules below that were
+still pending. Before publishing, the live text was compared with git: it was
+exactly the version of commit 08685f9, so nothing was lost. The live rules are
+now this file, word for word.
 
 What they add, in plain words:
 
@@ -31,11 +33,37 @@ What they add, in plain words:
   reads the code's document (`classCodes/{code}`), which carries the class and
   teacher names. Joining needs the class's **current** code, so after the
   teacher makes a new one, a removed student cannot come back with the old link.
+- **Assignments** (`classes/{classId}/assignments`) are written by the class's
+  teacher and readable by the teacher and the class's students. Progress is not
+  stored anywhere: it is counted from the student's activity.
 - **Activity** (`activityEvents`, `activityDays`) is written by the student and
   readable by the student and their teachers only.
 - Two existing web-only collections become readable by the student's teacher:
   `customTestAttempts` and `examAttempts`. **Nothing the iOS app reads or writes
   changes.**
+
+No composite index is needed: every query filters on equality or on one
+field's range, and none sorts on another field.
+
+### Publishing them — in this order
+
+The rules are shared with the live iOS app, and publishing **replaces** the
+whole live text. So the live text is checked first, not assumed.
+
+1. Firebase Console → **wordaround-97f86** → **Firestore Database** → **Rules**.
+   Click in the editor, select all (Ctrl+A), copy, and keep that copy: it is
+   the undo.
+2. Compare it with the versions of `firestore.rules` in git (`git log --
+   firestore.rules`). It should match one of them — normally `main`'s, or the
+   one before the exam rules if those were never published. **If the live text
+   has anything this file doesn't, stop**: it was added from somewhere else
+   (the iOS side, the Console) and must be merged in here first.
+3. Paste this branch's `firestore.rules` over it. No red marks in the editor →
+   **Publish**. It takes effect within a minute.
+4. Check right away: the web app (My stats loads, a set's Share dialog shows how
+   it's shared, Discover opens) **and the iOS app** (sets, folders and notes
+   still load).
+5. Anything wrong: paste the copy from step 1 and Publish again.
 
 Removing a student or deleting a class: delete the student's
 `classMemberships/{classId}` and `teacherLinks/{teacher}` records and the
@@ -44,11 +72,11 @@ rules that let the teacher delete them look the class up. The web app keeps the
 `teacherLinks` record while the student is still in another class of the same
 teacher.
 
-## Before that: ⚠️ one publish pending (2026-11-18)
+## Before that: exam rules (2026-11-18, 2026-12-02)
 
-`firestore.rules` gained three rules for the Exams section (`examAttempts`,
-`examGoals`, read-only `entitlements`). They are not live until published —
-see `docs/EXAMS-SETUP.md`, step 1. Everything below still holds.
+`firestore.rules` gained rules for the Exams section (`examAttempts`,
+`examGoals`, read-only `entitlements`, own tests and `examItemStatus`). All of
+them are live since 2026-12-04 at the latest. Everything below still holds.
 
 ## Status before that: ✅ nothing to do
 

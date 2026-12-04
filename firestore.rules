@@ -51,11 +51,11 @@ rules_version = '2';
  *
  * ── 2026-12-02: exam page per-item status ─────────────────────────────────────
  * Added users/{uid}/examItemStatus: which official practice items the learner
- * opened or marked done. Owner-only, like the other exam collections. NOT live
- * until published.
+ * opened or marked done. Owner-only, like the other exam collections.
+ * Published 2026-12-04, together with the next section.
  *
- * ── 2026-12-03: sharing, classes, teacher stats (DRAFT) ─────────────────────
- * Branch feature/teachers-and-sharing. NOT live until published — see
+ * ── 2026-12-03: sharing, classes, teacher stats ─────────────────────────────
+ * Branch feature/teachers-and-sharing; published 2026-12-04 — see
  * docs/SECURITY-RULES.md, "Teachers & sharing". Everything is ADDED; the only
  * existing rules touched are web-only ones (customTests get/list, and teacher
  * read on customTestAttempts / examAttempts). Nothing iOS reads or writes
