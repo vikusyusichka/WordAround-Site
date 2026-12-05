@@ -1,10 +1,14 @@
 # Locking down the AI Worker
 
-> **Status 2026-12-05: step 1 is live, step 2 ships with the same web change.**
-> The Worker (version `77b3093f`) runs `auth.js` with `AUTH_MODE = "off"` and the origin list
-> below; the web build sends the token (`.env.production`). Before deploying, the live code was
-> downloaded and compared with the iOS repo's `ebb72c2`: identical. Next: step 4
-> (`"optional"`) once a signed-in check on the live site shows the token arriving.
+> **Status 2026-12-05: steps 1, 2 and 4 are live.** The Worker (version `0d16b793`) runs
+> `auth.js` with `AUTH_MODE = "optional"` and the origin list below; the web build sends the token
+> (`.env.production`). Checked live: a forged token gets `401`, a request without one (iOS) works,
+> and a real signed-in session on the live site passed the check on every request (`wrangler
+> tail`, no `auth rejected`). Before the first deploy the live code was downloaded and compared
+> with the iOS repo's `ebb72c2`: identical. The Worker source with this change is `132962f` and
+> later on `feature/home-screen-update` in the iOS repo.
+> Next: per-user counting of AI actions (the Worker now knows the uid for web requests); step 3
+> (iOS sends the token) and step 5 (`"required"`) wait on the iOS decision.
 
 **Problem.** The Cloudflare Worker that holds the Gemini / Groq / Cerebras / Cohere / DeepSeek /
 Azure / Unsplash keys answers anyone. Its URL ships in the public web bundle, CORS is `*`,
@@ -83,7 +87,7 @@ Each step is safe on its own and can be undone by redeploying the previous Worke
 | 1 ✅ | Worker | Deploy with `AUTH_MODE = "off"` and `ALLOWED_ORIGINS` set | Nothing. Preflight now allows `Authorization`; other websites can no longer call it from a browser |
 | 2 ✅ | Web | `VITE_AI_WORKER_SEND_AUTH=true` in `.env.production` (committed; not secret) | Nothing |
 | 3 | iOS | Send the token on every Worker request (snippet below), ship an update | Nothing |
-| 4 | Worker | `AUTH_MODE = "optional"` — tokens that are present must be valid; missing ones still pass | Nothing for up-to-date apps |
+| 4 ✅ | Worker | `AUTH_MODE = "optional"` — tokens that are present must be valid; missing ones still pass | Nothing for up-to-date apps |
 | 5 | Worker | Once most iOS users have updated: `AUTH_MODE = "required"` | **Old iOS versions lose AI features** — consider a forced-update prompt first |
 
 Check after step 1 (should list `Authorization`):
