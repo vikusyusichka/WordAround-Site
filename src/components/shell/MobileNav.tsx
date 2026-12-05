@@ -1,5 +1,6 @@
 /* Mobile navigation (<lg): a top app bar (hamburger + current page title +
    profile avatar) plus a slide-in drawer that reuses the Sidebar. */
+import { useRef } from 'react';
 import { Link, useRouterState } from '@tanstack/react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +8,8 @@ import { List } from '@phosphor-icons/react';
 
 import { Icon } from '@/components/primitives/Icon';
 import { Sidebar } from '@/components/shell/Sidebar';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { pageCopyForPath } from '@/lib/navigation';
 import { useUiStore } from '@/stores/uiStore';
 
@@ -16,6 +19,12 @@ export const MobileNav = () => {
   const isDrawerOpen = useUiStore((s) => s.isDrawerOpen);
   const openDrawer = useUiStore((s) => s.openDrawer);
   const closeDrawer = useUiStore((s) => s.closeDrawer);
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  /* While open the drawer behaves as a modal: Tab stays inside it, Escape
+     closes it, and focus goes back to the Menu button afterwards. */
+  useFocusTrap(drawerRef, isDrawerOpen);
+  useEscapeKey(isDrawerOpen, closeDrawer);
 
   const copy = pageCopyForPath(pathname);
   const title = t(copy.titleKey);
@@ -56,6 +65,10 @@ export const MobileNav = () => {
               onClick={closeDrawer}
             />
             <motion.div
+              ref={drawerRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={t('nav.menu')}
               className="fixed inset-y-0 left-0 z-50 w-[272px] max-w-[82%] bg-(--color-app-bg) shadow-[8px_0_24px_rgba(0,0,0,0.12)] lg:hidden"
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}

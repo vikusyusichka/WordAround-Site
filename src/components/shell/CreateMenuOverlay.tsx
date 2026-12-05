@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { CREATE_ITEMS, CREATE_ROUTES } from '@/lib/createMenu';
 
 const usePad = () => {
@@ -22,6 +23,21 @@ const usePad = () => {
   return isPad;
 };
 
+/* Width the page really has (a desktop scrollbar takes some of the window). */
+const useViewportWidth = () => {
+  const [width, setWidth] = useState(() => document.documentElement.clientWidth);
+  useEffect(() => {
+    const update = () => setWidth(document.documentElement.clientWidth);
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+  return width;
+};
+
+/* Gap kept between the outermost buttons and the screen edge. */
+const EDGE_MARGIN = 8;
+
 interface CreateMenuOverlayProps {
   isOpen: boolean;
   onClose: () => void;
@@ -31,7 +47,16 @@ export const CreateMenuOverlay = ({ isOpen, onClose }: CreateMenuOverlayProps) =
   const { t } = useTranslation();
   const navigate = useNavigate();
   const isPad = usePad();
+  const viewportWidth = useViewportWidth();
   const spring = { type: 'spring' as const, stiffness: 90, damping: 18, mass: 1 };
+  useEscapeKey(isOpen, onClose);
+
+  /* The iOS offsets assume a phone at least ~390pt wide. On narrower
+     screens (360px is common) the outer Folder / Essay buttons would hang off
+     the edges, so the whole fan shrinks just enough to fit. */
+  const buttonWidth = isPad ? 100 : 78;
+  const widestOffset = Math.max(...CREATE_ITEMS.map((item) => Math.abs(isPad ? item.xPad : item.x)));
+  const fit = Math.min(1, (viewportWidth / 2 - buttonWidth / 2 - EDGE_MARGIN) / widestOffset);
 
   return (
     <AnimatePresence>
@@ -46,14 +71,14 @@ export const CreateMenuOverlay = ({ isOpen, onClose }: CreateMenuOverlayProps) =
         >
           <div className="absolute bottom-[132px] left-1/2">
             {CREATE_ITEMS.map((item) => {
-              const x = isPad ? item.xPad : item.x;
-              const y = isPad ? item.yPad : item.y;
+              const x = (isPad ? item.xPad : item.x) * fit;
+              const y = (isPad ? item.yPad : item.y) * fit;
               return (
                 <motion.button
                   key={item.id}
                   type="button"
                   className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[7px]"
-                  style={{ width: isPad ? 100 : 78, height: isPad ? 112 : 86 }}
+                  style={{ width: buttonWidth, height: isPad ? 112 : 86 }}
                   initial={{ x: 0, y: 0, scale: 0.2, opacity: 0 }}
                   animate={{ x, y, scale: 1, opacity: 1 }}
                   exit={{ x: 0, y: 0, scale: 0.2, opacity: 0 }}

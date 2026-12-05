@@ -3,7 +3,7 @@
    reads aloud, or an uploaded recording, and questions). Questions use the
    same form as grammar quizzes. Nothing is checked until Save, and then every
    problem is listed at once instead of one at a time. */
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CARD, FIELD, PRIMARY_BUTTON, SECONDARY_BUTTON, SECTION_TITLE } from '@/components/exams/ui';
@@ -35,19 +35,36 @@ interface TestEditorProps {
   saveFailed: boolean;
   onSave: (test: CustomTest) => void;
   onCancel: () => void;
+  /** Told whenever the test starts or stops differing from `initial`. */
+  onDirtyChange?: (dirty: boolean) => void;
 }
 
 const LABEL = 'text-[13px] font-semibold text-(--color-muted-text)';
 const ICON_BUTTON =
   'grid size-9 place-items-center rounded-full text-(--color-text-secondary) transition-colors hover:bg-(--color-hover-wash) disabled:opacity-30 focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none';
 
-export const TestEditor = ({ initial, isSaving, saveFailed, onSave, onCancel }: TestEditorProps) => {
+export const TestEditor = ({
+  initial,
+  isSaving,
+  saveFailed,
+  onSave,
+  onCancel,
+  onDirtyChange,
+}: TestEditorProps) => {
   const { t } = useTranslation();
   const [test, setTest] = useState<CustomTest>(initial);
   const [timerOn, setTimerOn] = useState(initial.timeLimitMinutes !== null);
   const [minutes, setMinutes] = useState(String(initial.timeLimitMinutes ?? 60));
   const [problems, setProblems] = useState<TestProblem[]>([]);
   const [uploading, setUploading] = useState(0);
+
+  const isDirty =
+    timerOn !== (initial.timeLimitMinutes !== null) ||
+    minutes !== String(initial.timeLimitMinutes ?? 60) ||
+    (test !== initial && JSON.stringify(test) !== JSON.stringify(initial));
+  useEffect(() => {
+    onDirtyChange?.(isDirty);
+  }, [isDirty, onDirtyChange]);
 
   const patch = (values: Partial<CustomTest>) => setTest((prev) => ({ ...prev, ...values }));
   const patchSection = (id: string, update: (s: CustomSection) => CustomSection) =>

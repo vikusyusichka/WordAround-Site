@@ -9,8 +9,10 @@ import { useTranslation } from 'react-i18next';
 import { TestEditor } from '@/components/customTests/TestEditor';
 import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
+import { LeaveGuardDialog } from '@/components/shell/LeaveGuardDialog';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { useSaveTest } from '@/hooks/useCustomTests';
+import { useLeaveGuard } from '@/hooks/useLeaveGuard';
 import { useUid } from '@/hooks/useUid';
 import { newSection, SECTION_KINDS, type CustomSectionKind, type CustomTest } from '@/lib/customTests/model';
 import { findExam } from '@/lib/exams/registry';
@@ -60,13 +62,18 @@ function NewTestPage() {
     };
   });
 
+  const [isDirty, setIsDirty] = useState(false);
+  const guard = useLeaveGuard(isDirty);
+
   /* Back to where "Create a test" was pressed. */
   const back = () =>
-    void (exam
-      ? skill
-        ? navigate({ to: '/exams/$examId/$skill', params: { examId: exam.id, skill }, search: { view: 'own' } })
-        : navigate({ to: '/exams/$examId', params: { examId: exam.id }, search: { view: 'own' } })
-      : navigate({ to: '/exams', search: { tab: 'custom' } }));
+    void guard.leave(() =>
+      exam
+        ? skill
+          ? navigate({ to: '/exams/$examId/$skill', params: { examId: exam.id, skill }, search: { view: 'own' } })
+          : navigate({ to: '/exams/$examId', params: { examId: exam.id }, search: { view: 'own' } })
+        : navigate({ to: '/exams', search: { tab: 'custom' } }),
+    );
 
   return (
     <ContentContainer>
@@ -77,13 +84,20 @@ function NewTestPage() {
         isSaving={saveTest.isPending}
         saveFailed={saveTest.isError}
         onCancel={back}
+        onDirtyChange={setIsDirty}
         onSave={(test) =>
           saveTest.mutate(
             { ...test, ownerId: uid ?? test.ownerId, ownerName: name ?? '', updatedAt: Date.now() },
-            { onSuccess: () => void navigate({ to: '/exams/custom/$testId', params: { testId: test.id } }) },
+            {
+              onSuccess: () =>
+                void guard.leave(() =>
+                  navigate({ to: '/exams/custom/$testId', params: { testId: test.id } }),
+                ),
+            },
           )
         }
       />
+      <LeaveGuardDialog blocker={guard.blocker} />
     </ContentContainer>
   );
 }

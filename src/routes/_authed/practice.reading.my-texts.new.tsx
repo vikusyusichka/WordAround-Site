@@ -5,11 +5,13 @@ import { useMemo, useRef, useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
+import { LeaveGuardDialog } from '@/components/shell/LeaveGuardDialog';
 import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { ReadingLanguagePicker } from '@/components/reading/ReadingLanguagePicker';
 import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { useSaveReadingItem } from '@/hooks/useReadingItems';
+import { useLeaveGuard } from '@/hooks/useLeaveGuard';
 import { useReadingLanguage } from '@/hooks/useReadingLanguage';
 import { useUid } from '@/hooks/useUid';
 import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
@@ -132,7 +134,10 @@ function AddTextScreen() {
     });
   };
 
-  const goBack = () => void navigate({ to: '/practice/reading/my-texts' });
+  /* The text and its title are the work worth protecting; the setup pills
+     below are quick to pick again. */
+  const guard = useLeaveGuard(content.trim() !== '' || title.trim() !== '');
+  const goBack = () => void guard.leave(() => navigate({ to: '/practice/reading/my-texts' }));
 
   /* Pasted or imported text: pre-select the language it is written in. A
      language the learner picked by hand wins (the hook ignores the suggestion). */
@@ -288,10 +293,12 @@ function AddTextScreen() {
     saveItem.mutate(item, {
       onSuccess: () => {
         if (start) {
-          void navigate({
-            to: '/practice/reading/session/$itemId',
-            params: { itemId: item.id },
-          });
+          void guard.leave(() =>
+            navigate({
+              to: '/practice/reading/session/$itemId',
+              params: { itemId: item.id },
+            }),
+          );
         } else {
           goBack();
         }
@@ -620,6 +627,7 @@ function AddTextScreen() {
           </p>
         )}
       </div>
+      <LeaveGuardDialog blocker={guard.blocker} />
     </ReadingModePage>
   );
 }

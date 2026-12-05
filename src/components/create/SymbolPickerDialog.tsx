@@ -11,6 +11,7 @@ import { MagnifyingGlass, X } from '@phosphor-icons/react';
 
 import { Icon } from '@/components/primitives/Icon';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import {
   SF_SYMBOL_SECTIONS,
   searchSFSymbols,
@@ -34,7 +35,11 @@ export const SymbolPickerDialog = ({
   const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
+  /* Before the search-focus effect, so closing hands focus back to the
+     "Choose icon" button rather than losing it. */
+  useFocusTrap(dialogRef, true);
   useEffect(() => {
     searchRef.current?.focus();
   }, []);
@@ -53,6 +58,7 @@ export const SymbolPickerDialog = ({
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={t('createSet.iconPicker.title')}

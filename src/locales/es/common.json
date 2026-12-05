@@ -1841,6 +1841,11 @@
     "rename": "Nombre",
     "moveUp": "Subir {{name}}",
     "moveDown": "Bajar {{name}}",
+    "unsaved": {
+      "title": "¿Salir sin guardar?",
+      "body": "Se perderá lo que has escrito aquí.",
+      "leave": "Salir"
+    },
     "datePicker": {
       "choose": "Elige una fecha",
       "clear": "Borrar",

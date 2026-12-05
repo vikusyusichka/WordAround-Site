@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { DownloadSimple } from '@phosphor-icons/react';
 
 import { ContentContainer } from '@/components/shell/ContentContainer';
+import { LeaveGuardDialog } from '@/components/shell/LeaveGuardDialog';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { Icon } from '@/components/primitives/Icon';
 import { CardEditor } from '@/components/create/CardEditor';
@@ -12,6 +13,7 @@ import { ImportCardsScreen } from '@/components/create/ImportCardsScreen';
 import { SetInfoFields } from '@/components/create/SetInfoFields';
 import { SetPreviewCard } from '@/components/create/SetPreviewCard';
 import { ThemedScreen } from '@/components/create/ThemedScreen';
+import { useLeaveGuard } from '@/hooks/useLeaveGuard';
 import { useCreateSet } from '@/hooks/useSets';
 import { themeForColor } from '@/lib/setColors';
 import type { ParsedCard } from '@/lib/importCards';
@@ -36,6 +38,16 @@ function NewSetPage() {
 
   const theme = themeForColor(draft.colorId);
   const patch = (p: Partial<CreateSetDraft>) => setDraft((d) => ({ ...d, ...p }));
+
+  /* Anything typed (title, description, any card field or picture) is worth
+     a "leave without saving?" — picking a colour or icon alone is not. */
+  const isDirty =
+    draft.title.trim() !== '' ||
+    draft.description.trim() !== '' ||
+    draft.cards.some(
+      (c) => c.word.trim() || c.translation.trim() || c.example.trim() || c.imageFile || c.imageURL,
+    );
+  const guard = useLeaveGuard(isDirty);
 
   const validCardCount = draft.cards.filter(
     (c) => c.word.trim() && c.translation.trim(),
@@ -62,7 +74,8 @@ function NewSetPage() {
     }
     setValidationKey(null);
     createSet.mutate(draft, {
-      onSuccess: (set) => void navigate({ to: '/sets/$id', params: { id: set.id } }),
+      onSuccess: (set) =>
+        void guard.leave(() => navigate({ to: '/sets/$id', params: { id: set.id } })),
     });
   };
 
@@ -74,11 +87,14 @@ function NewSetPage() {
 
   if (isImporting) {
     return (
-      <ImportCardsScreen
-        theme={theme}
-        onCancel={() => setIsImporting(false)}
-        onImport={handleImport}
-      />
+      <>
+        <ImportCardsScreen
+          theme={theme}
+          onCancel={() => setIsImporting(false)}
+          onImport={handleImport}
+        />
+        <LeaveGuardDialog blocker={guard.blocker} />
+      </>
     );
   }
 
@@ -132,7 +148,7 @@ function NewSetPage() {
           </button>
           <button
             type="button"
-            onClick={() => void navigate({ to: '/sets' })}
+            onClick={() => void guard.leave(() => navigate({ to: '/sets' }))}
             className="h-14 rounded-[24px] bg-(--color-surface) px-6 text-[15px] font-semibold transition-colors hover:bg-(--color-hover-wash) focus-visible:outline-none md:h-[66px]"
             style={{ color: theme.mutedTextColor }}
           >
@@ -140,6 +156,7 @@ function NewSetPage() {
           </button>
         </div>
       </div>
+      <LeaveGuardDialog blocker={guard.blocker} />
     </ContentContainer>
   );
 }

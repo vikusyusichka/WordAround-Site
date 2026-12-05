@@ -1931,6 +1931,11 @@
     "rename": "Name",
     "moveUp": "Move {{name}} up",
     "moveDown": "Move {{name}} down",
+    "unsaved": {
+      "title": "Leave without saving?",
+      "body": "What you've entered here will be lost.",
+      "leave": "Leave"
+    },
     "datePicker": {
       "choose": "Choose a date",
       "clear": "Clear",

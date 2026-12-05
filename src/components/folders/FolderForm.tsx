@@ -4,7 +4,7 @@
    Everything recolours live with the chosen swatch: the screen wash, the
    section card, the field borders, the labels, the button and the preview
    card underneath. That repaint is the defining trait of this screen on iOS. */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ColorPicker } from '@/components/create/ColorPicker';
@@ -28,6 +28,8 @@ interface FolderFormProps {
   errorKey?: string | null;
   onSubmit: (values: { title: string; description: string; colorHex: string }) => void;
   onCancel: () => void;
+  /** Told whenever the form starts or stops differing from its initial values. */
+  onDirtyChange?: (dirty: boolean) => void;
 }
 
 export const FolderForm = ({
@@ -39,12 +41,21 @@ export const FolderForm = ({
   errorKey,
   onSubmit,
   onCancel,
+  onDirtyChange,
 }: FolderFormProps) => {
   const { t } = useTranslation();
   const [title, setTitle] = useState(initialTitle);
   const [description, setDescription] = useState(initialDescription);
   const [color, setColor] = useState<SetColorId>(initialColor);
   const [validationKey, setValidationKey] = useState<string | null>(null);
+
+  const isDirty =
+    title.trim() !== initialTitle.trim() ||
+    description.trim() !== initialDescription.trim() ||
+    color !== initialColor;
+  useEffect(() => {
+    onDirtyChange?.(isDirty);
+  }, [isDirty, onDirtyChange]);
 
   const theme = themeForColor(color);
 
