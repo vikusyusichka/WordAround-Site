@@ -1,4 +1,10 @@
-# Locking down the AI Worker — draft
+# Locking down the AI Worker
+
+> **Status 2026-12-05: step 1 is live, step 2 ships with the same web change.**
+> The Worker (version `77b3093f`) runs `auth.js` with `AUTH_MODE = "off"` and the origin list
+> below; the web build sends the token (`.env.production`). Before deploying, the live code was
+> downloaded and compared with the iOS repo's `ebb72c2`: identical. Next: step 4
+> (`"optional"`) once a signed-in check on the live site shows the token arriving.
 
 **Problem.** The Cloudflare Worker that holds the Gemini / Groq / Cerebras / Cohere / DeepSeek /
 Azure / Unsplash keys answers anyone. Its URL ships in the public web bundle, CORS is `*`,
@@ -48,10 +54,12 @@ depend on any endpoint's code, so it fits whatever version is deployed.
 3. `wrangler.toml`:
 
    ```toml
+   keep_vars = true             # top level: keep variables set in the dashboard
+
    [vars]
    FIREBASE_PROJECT_ID = "wordaround-97f86"
    AUTH_MODE = "off"            # step 1; then "optional", then "required"
-   ALLOWED_ORIGINS = "https://wordaround-site.pages.dev,https://*.wordaround-site.pages.dev,http://localhost:5173"
+   ALLOWED_ORIGINS = "https://wordaround-site.pages.dev,https://*.wordaround-site.pages.dev,http://localhost:*"
    RATE_LIMIT_PER_MINUTE = "30" # only used without the binding below
 
    # Recommended: a real per-user limit shared across all Worker instances.
@@ -72,8 +80,8 @@ Each step is safe on its own and can be undone by redeploying the previous Worke
 
 | Step | Where | Change | What users notice |
 |---|---|---|---|
-| 1 | Worker | Deploy with `AUTH_MODE = "off"` and `ALLOWED_ORIGINS` set | Nothing. Preflight now allows `Authorization`; other websites can no longer call it from a browser |
-| 2 | Web | Set `VITE_AI_WORKER_SEND_AUTH=true` in Cloudflare Pages env and redeploy | Nothing |
+| 1 ✅ | Worker | Deploy with `AUTH_MODE = "off"` and `ALLOWED_ORIGINS` set | Nothing. Preflight now allows `Authorization`; other websites can no longer call it from a browser |
+| 2 ✅ | Web | `VITE_AI_WORKER_SEND_AUTH=true` in `.env.production` (committed; not secret) | Nothing |
 | 3 | iOS | Send the token on every Worker request (snippet below), ship an update | Nothing |
 | 4 | Worker | `AUTH_MODE = "optional"` — tokens that are present must be valid; missing ones still pass | Nothing for up-to-date apps |
 | 5 | Worker | Once most iOS users have updated: `AUTH_MODE = "required"` | **Old iOS versions lose AI features** — consider a forced-update prompt first |
@@ -111,6 +119,9 @@ if let user = Auth.auth().currentUser {
 
 Signed-out users: with `"required"` they get `401`. Every AI feature in the web app is behind the
 sign-in gate already, so this only affects scripts and old app versions.
+
+Rate limit: per signed-in uid only. Requests without a token (the iOS app today) are not limited
+by IP address — a class on one school network shares one address and would lock itself out.
 
 ## Not covered by this draft
 

@@ -129,6 +129,20 @@ describe('withAuth', () => {
     assert.deepEqual(statuses, [200, 200, 429]);
   });
 
+  it('does not rate-limit requests without a sign-in (iOS today, a class on one network)', async () => {
+    const w = withAuth(app, deps);
+    const e = env({ AUTH_MODE: 'optional', RATE_LIMIT_PER_MINUTE: '2' });
+    const statuses = [];
+    for (let i = 0; i < 5; i += 1) statuses.push((await w.fetch(req(), e)).status);
+    assert.deepEqual(statuses, [200, 200, 200, 200, 200]);
+  });
+
+  it('AUTH_MODE off ignores a token entirely, so a bad one costs nothing', async () => {
+    const res = await withAuth(app, deps).fetch(req({ Authorization: 'Bearer x.y.z' }), env());
+    assert.equal(res.status, 200);
+    assert.equal(jwksFetches, 0);
+  });
+
   it('uses the AI_LIMITER binding when present, keyed by uid', async () => {
     const keys = [];
     const e = env({ AUTH_MODE: 'required', AI_LIMITER: { limit: async ({ key }) => (keys.push(key), { success: false }) } });
@@ -144,11 +158,21 @@ describe('withAuth', () => {
 });
 
 describe('corsHeaders with ALLOWED_ORIGINS', () => {
-  const env = { ALLOWED_ORIGINS: 'https://wordaround-site.pages.dev, https://*.wordaround-site.pages.dev, http://localhost:5173' };
+  const env = { ALLOWED_ORIGINS: 'https://wordaround-site.pages.dev, https://*.wordaround-site.pages.dev, http://localhost:*' };
   const withOrigin = (origin) => new Request('https://worker.test/', { method: 'POST', headers: origin ? { Origin: origin } : {} });
 
   it('echoes an allowed origin', () => {
-    assert.equal(corsHeaders(withOrigin('http://localhost:5173'), env)['Access-Control-Allow-Origin'], 'http://localhost:5173');
+    assert.equal(
+      corsHeaders(withOrigin('https://wordaround-site.pages.dev'), env)['Access-Control-Allow-Origin'],
+      'https://wordaround-site.pages.dev',
+    );
+  });
+  it('allows localhost on any port, and only localhost', () => {
+    assert.equal(corsHeaders(withOrigin('http://localhost:5174'), env)['Access-Control-Allow-Origin'], 'http://localhost:5174');
+    assert.ok(corsHeaders(withOrigin('http://localhost:4173'), env));
+    assert.equal(corsHeaders(withOrigin('http://localhost.evil.test:5173'), env), null);
+    assert.equal(corsHeaders(withOrigin('http://localhost:5173.evil.test'), env), null);
+    assert.equal(corsHeaders(withOrigin('https://localhost:5173'), env), null);
   });
   it('allows Pages preview subdomains', () => {
     assert.ok(corsHeaders(withOrigin('https://abc123.wordaround-site.pages.dev'), env));

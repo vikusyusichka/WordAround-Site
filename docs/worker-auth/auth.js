@@ -16,7 +16,7 @@
  *        AUTH_MODE = "optional"  → verify when present, reject a BAD token,
  *                                  let a missing one through (rollout phase)
  *        AUTH_MODE = "required"  → missing or bad token → 401
- *   3. Rate limit: per uid when signed in, per IP otherwise. Uses the Workers
+ *   3. Rate limit: per uid, for signed-in requests only. Uses the Workers
  *      Rate Limiting binding `AI_LIMITER` when configured; without it, falls
  *      back to a best-effort in-memory counter (per isolate, so leaky — the
  *      binding is the real limit).
@@ -24,7 +24,7 @@
  * Vars (wrangler.toml [vars], not secrets — none of these are secret):
  *   FIREBASE_PROJECT_ID   e.g. "wordaround-97f86"   (required unless AUTH_MODE=off)
  *   AUTH_MODE             "off" | "optional" | "required"   (default "off")
- *   ALLOWED_ORIGINS       comma list, e.g. "https://wordaround-site.pages.dev,https://*.wordaround-site.pages.dev,http://localhost:5173"
+ *   ALLOWED_ORIGINS       comma list, e.g. "https://wordaround-site.pages.dev,https://*.wordaround-site.pages.dev,http://localhost:*"
  *                         (unset = "*", today's behaviour)
  *   RATE_LIMIT_PER_MINUTE fallback limit when there is no AI_LIMITER binding (default 30)
  */
@@ -58,8 +58,11 @@ export const withAuth = (app, deps = {}) => ({
       return json({ error: auth.message }, 401, cors);
     }
 
-    const key = auth.uid ? `uid:${auth.uid}` : `ip:${clientIp(request)}`;
-    if (!(await allowRequest(key, env, deps))) {
+    /* Per signed-in person only. A request without a sign-in (today's iOS
+       app) is not limited by address: a class on one school network shares
+       one, and would lock itself out. In "required" mode every request that
+       gets this far has a uid. */
+    if (auth.uid && !(await allowRequest(`uid:${auth.uid}`, env, deps))) {
       return json({ error: "Too many requests. Please try again in a minute." }, 429, cors);
     }
 
@@ -95,10 +98,13 @@ export const corsHeaders = (request, env) => {
   return { ...base, "Access-Control-Allow-Origin": origin, Vary: "Origin" };
 };
 
-/* Exact match, or `https://*.example.dev` for any one-or-more-label subdomain
-   (Cloudflare Pages preview deploys live at <hash>.<project>.pages.dev). */
+/* Exact match; `https://*.example.dev` for any one-or-more-label subdomain
+   (Cloudflare Pages preview deploys live at <hash>.<project>.pages.dev); or
+   `http://localhost:*` for any port (the dev server takes the next free one). */
 const originMatches = (origin, entry) => {
   if (origin === entry) return true;
+  const anyPort = /^(https?:\/\/[^/:*]+):\*$/.exec(entry);
+  if (anyPort) return new RegExp(`^${escapeRegExp(anyPort[1])}:\\d{1,5}$`).test(origin);
   const wildcard = /^(https?):\/\/\*\.(.+)$/.exec(entry);
   if (!wildcard) return false;
   const [, scheme, suffix] = wildcard;
@@ -241,8 +247,7 @@ export const __resetRateLimit = () => fallbackCounters.clear();
 
 // MARK: - Helpers
 
-const clientIp = (request) =>
-  request.headers.get("CF-Connecting-IP") ?? request.headers.get("X-Forwarded-For") ?? "unknown";
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const json = (body, status, headers) =>
   new Response(JSON.stringify(body), {
