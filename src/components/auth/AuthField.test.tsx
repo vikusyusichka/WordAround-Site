@@ -47,4 +47,17 @@ describe('AuthField', () => {
     );
     expect(screen.getByRole('alert')).toHaveTextContent('Enter a valid email');
   });
+
+  it('marks the input invalid and links it to its error', () => {
+    const { rerender } = render(
+      <AuthField label="Email" icon="envelope" type="email" error="Enter a valid email" />,
+    );
+    const input = screen.getByLabelText('Email');
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    expect(input).toHaveAccessibleDescription('Enter a valid email');
+
+    rerender(<AuthField label="Email" icon="envelope" type="email" />);
+    expect(input).not.toHaveAttribute('aria-invalid');
+    expect(input).not.toHaveAttribute('aria-describedby');
+  });
 });

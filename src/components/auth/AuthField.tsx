@@ -1,7 +1,7 @@
 /* Labeled input with a leading icon — ports the iOS AuthView field stack
    (label above a rounded white field with a colored SF-symbol slot). Password
    fields get a show/hide eye toggle (web nicety, not in iOS). */
-import { forwardRef, useState } from 'react';
+import { forwardRef, useId, useState } from 'react';
 import type { InputHTMLAttributes, ReactNode } from 'react';
 import { Envelope, Eye, EyeSlash, Lock, User } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
@@ -22,11 +22,16 @@ interface AuthFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'cl
 }
 
 export const AuthField = forwardRef<HTMLInputElement, AuthFieldProps>(
-  ({ label, icon, error, type, id, ...rest }, ref) => {
+  ({ label, icon, error, type, id, 'aria-describedby': describedBy, ...rest }, ref) => {
     const { t } = useTranslation();
     const [showPassword, setShowPassword] = useState(false);
     const isPassword = type === 'password';
     const inputId = id ?? `auth-field-${icon}-${label.replace(/\s+/g, '-').toLowerCase()}`;
+    /* The error is tied to the input so a screen reader reads it on focus,
+       not only once when it first appears. */
+    const reactId = useId();
+    const errorId = `${reactId}-error`;
+    const describedByIds = [describedBy, error ? errorId : undefined].filter(Boolean).join(' ');
 
     return (
       <div className="flex flex-col gap-2.5">
@@ -52,6 +57,8 @@ export const AuthField = forwardRef<HTMLInputElement, AuthFieldProps>(
             id={inputId}
             type={isPassword && showPassword ? 'text' : type}
             className="h-full w-full bg-transparent text-[16px] font-medium text-(--color-auth-title) outline-none placeholder:text-(--color-muted-text)"
+            aria-invalid={error ? true : undefined}
+            aria-describedby={describedByIds || undefined}
             {...rest}
           />
           {isPassword && (
@@ -66,7 +73,7 @@ export const AuthField = forwardRef<HTMLInputElement, AuthFieldProps>(
           )}
         </div>
         {error && (
-          <p role="alert" className="text-[13px] font-medium text-red-500">
+          <p id={errorId} role="alert" className="text-[13px] font-medium text-red-500">
             {error}
           </p>
         )}

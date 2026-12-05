@@ -28,6 +28,7 @@ function SignInScreen() {
     register,
     handleSubmit,
     getValues,
+    setFocus,
     formState: { errors },
   } = useForm<SignInValues>({
     resolver: zodResolver(signInSchema),
@@ -57,9 +58,14 @@ function SignInScreen() {
     }
   }, [sessionState, navigate]);
 
-  const onSubmit = handleSubmit((values) => {
-    void useAuthStore.getState().signIn(values.email, values.password);
-  });
+  /* A failed check shows its errors under the fields, so drop any centered
+     message left over from before (it would say the same thing twice). */
+  const onSubmit = handleSubmit(
+    (values) => {
+      void useAuthStore.getState().signIn(values.email, values.password);
+    },
+    () => useAuthStore.getState().clearMessages(),
+  );
 
   const handleGoogle = () => {
     void useAuthStore.getState().signInWithGoogle();
@@ -71,12 +77,12 @@ function SignInScreen() {
     const store = useAuthStore.getState();
     store.clearMessages();
     const email = getValues('email').trim();
-    if (!email) {
-      store.setErrorKey('errors.emailFirst');
-      return;
-    }
-    if (!isValidEmail(email)) {
-      store.setErrorKey('errors.emailInvalid');
+    const problem = !email ? 'errors.emailFirst' : !isValidEmail(email) ? 'errors.emailInvalid' : null;
+    if (problem) {
+      /* The email field may already be saying what is wrong — then point
+         to it instead of repeating it in the centered message. */
+      if (errors.email) setFocus('email');
+      else store.setErrorKey(problem);
       return;
     }
     void store.resetPassword(email);
