@@ -20,6 +20,8 @@
  *      Rate Limiting binding `AI_LIMITER` when configured; without it, falls
  *      back to a best-effort in-memory counter (per isolate, so leaky — the
  *      binding is the real limit).
+ *   4. Usage: with the D1 binding `USAGE_DB`, each successful request adds
+ *      one to today's count for (uid, kind) — see usage.js. Counts only.
  *
  * Vars (wrangler.toml [vars], not secrets — none of these are secret):
  *   FIREBASE_PROJECT_ID   e.g. "wordaround-97f86"   (required unless AUTH_MODE=off)
@@ -28,6 +30,8 @@
  *                         (unset = "*", today's behaviour)
  *   RATE_LIMIT_PER_MINUTE fallback limit when there is no AI_LIMITER binding (default 30)
  */
+
+import { recordUsage, usageKind } from "./usage.js";
 
 const GOOGLE_JWKS_URL =
   "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
@@ -66,7 +70,22 @@ export const withAuth = (app, deps = {}) => ({
       return json({ error: "Too many requests. Please try again in a minute." }, 429, cors);
     }
 
+    /* Read before the endpoint consumes the request; counted only once it
+       answered successfully. */
+    const kind = env.USAGE_DB && request.method === "POST" ? await usageKind(request) : null;
     const response = await app.fetch(request, env, ctx);
+    if (kind && response.ok) {
+      const write = recordUsage(env.USAGE_DB, {
+        uid: auth.uid,
+        kind,
+        now: (deps.now ?? Date.now)(),
+      }).catch((error) =>
+        console.warn("usage not recorded:", error instanceof Error ? error.message : String(error)),
+      );
+      /* After the response, so counting never slows or breaks an answer. */
+      if (ctx?.waitUntil) ctx.waitUntil(write);
+      else await write;
+    }
     /* Re-wrap so the headers are mutable, then put the request's CORS
        headers over whatever the endpoint set. */
     const out = new Response(response.body, response);

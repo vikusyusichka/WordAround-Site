@@ -185,3 +185,88 @@ describe('corsHeaders with ALLOWED_ORIGINS', () => {
     assert.ok(corsHeaders(withOrigin(null), env));
   });
 });
+
+describe('withAuth usage counting (USAGE_DB)', () => {
+  /* Records what would be written; `fail` makes every write throw. */
+  const fakeDb = ({ fail = false } = {}) => {
+    const writes = [];
+    return {
+      writes,
+      prepare: (sql) => ({
+        bind: (...args) => ({
+          run: async () => {
+            if (fail) throw new Error('D1 is down');
+            writes.push({ sql: sql.split(' ')[0], args });
+          },
+        }),
+      }),
+    };
+  };
+  const ctx = () => {
+    const pending = [];
+    return { pending, waitUntil: (p) => pending.push(p) };
+  };
+  const body = (task) => JSON.stringify({ prompt: 'hi', task });
+  const post = (headers = {}, task = 'essay_hints') =>
+    new Request('https://worker.test/', { method: 'POST', headers, body: body(task) });
+  const respondWith = (status) => ({ fetch: async () => new Response('{}', { status }) });
+  const inserts = (db) => db.writes.filter((w) => w.sql === 'INSERT');
+
+  it('counts a successful request after the response, under the signed-in uid', async () => {
+    const db = fakeDb();
+    const c = ctx();
+    const res = await withAuth(app, deps).fetch(
+      post({ Authorization: `Bearer ${await sign()}` }, 'story_generation'),
+      { FIREBASE_PROJECT_ID: PROJECT, AUTH_MODE: 'optional', USAGE_DB: db },
+      c,
+    );
+    assert.equal(res.status, 200);
+    assert.equal(c.pending.length, 1);
+    await Promise.all(c.pending);
+    assert.deepEqual(inserts(db)[0].args, [new Date(NOW).toISOString().slice(0, 10), 'user-123', 'story_generation']);
+  });
+
+  it("counts a request without a sign-in as '-'", async () => {
+    const db = fakeDb();
+    await withAuth(app, deps).fetch(post(), { AUTH_MODE: 'optional', USAGE_DB: db });
+    assert.equal(inserts(db)[0].args[1], '-');
+  });
+
+  it('the endpoint still reads the whole body', async () => {
+    let seen;
+    const echo = { fetch: async (request) => ((seen = await request.json()), new Response('{}')) };
+    await withAuth(echo, deps).fetch(post({}, 'essay_hints'), { USAGE_DB: fakeDb() });
+    assert.deepEqual(seen, { prompt: 'hi', task: 'essay_hints' });
+  });
+
+  for (const status of [400, 401, 429, 500, 503]) {
+    it(`does not count an endpoint answer of ${status}`, async () => {
+      const db = fakeDb();
+      await withAuth(respondWith(status), deps).fetch(post(), { USAGE_DB: db });
+      assert.equal(db.writes.length, 0);
+    });
+  }
+
+  it('does not count refused requests: preflight, bad token, wrong origin', async () => {
+    const db = fakeDb();
+    const w = withAuth(app, deps);
+    await w.fetch(req({}, 'OPTIONS'), { USAGE_DB: db });
+    await w.fetch(post({ Authorization: 'Bearer x.y.z' }), { FIREBASE_PROJECT_ID: PROJECT, AUTH_MODE: 'optional', USAGE_DB: db });
+    await w.fetch(post({ Origin: 'https://evil.test' }), { ALLOWED_ORIGINS: 'https://ok.test', USAGE_DB: db });
+    assert.equal(db.writes.length, 0);
+  });
+
+  it('a failing D1 never touches the answer', async () => {
+    const c = ctx();
+    const res = await withAuth(app, deps).fetch(post(), { USAGE_DB: fakeDb({ fail: true }) }, c);
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { text: 'ok' });
+    await assert.doesNotReject(Promise.all(c.pending));
+  });
+
+  it('without the binding reads nothing and writes nothing', async () => {
+    const request = post();
+    const res = await withAuth({ fetch: async (r) => new Response(JSON.stringify(await r.json())) }, deps).fetch(request, {});
+    assert.equal(res.status, 200);
+  });
+});
