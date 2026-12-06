@@ -1,11 +1,13 @@
 /* Mobile navigation (<lg): a top app bar (hamburger + current page title +
-   profile avatar) plus a slide-in drawer that reuses the Sidebar. */
+   profile avatar; on Home the title gives way to the Discover search and two
+   icons) plus a slide-in drawer that reuses the Sidebar. */
 import { useRef } from 'react';
 import { Link, useRouterState } from '@tanstack/react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { List } from '@phosphor-icons/react';
 
+import { HomeQuickBar } from '@/components/home/HomeQuickBar';
 import { Icon } from '@/components/primitives/Icon';
 import { Sidebar } from '@/components/shell/Sidebar';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
@@ -28,27 +30,34 @@ export const MobileNav = () => {
 
   const copy = pageCopyForPath(pathname);
   const title = t(copy.titleKey);
+  /* On Home the bar carries the Discover search and the My stats / Classes
+     icons instead of the word "Home" (the page keeps a hidden heading). */
+  const isHome = (pathname.replace(/\/+$/, '') || '/') === '/home';
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-black/5 bg-(--color-app-bg)/90 px-3 backdrop-blur-md">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-black/5 bg-(--color-app-bg)/90 px-3 backdrop-blur-md">
         <button
           type="button"
           onClick={openDrawer}
           aria-label={t('nav.menu')}
-          className="grid size-10 place-items-center rounded-xl text-(--color-primary-blue-dark) hover:bg-(--color-hover-wash) focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
+          className="grid size-10 shrink-0 place-items-center rounded-xl text-(--color-primary-blue-dark) hover:bg-(--color-hover-wash) focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
         >
           <List size={22} weight="bold" />
         </button>
 
-        <span className="truncate text-[17px] font-bold text-(--color-primary-blue-dark)">
-          {title}
-        </span>
+        {isHome ? (
+          <HomeQuickBar compact />
+        ) : (
+          <span className="truncate text-[17px] font-bold text-(--color-primary-blue-dark)">
+            {title}
+          </span>
+        )}
 
         <Link
           to="/profile"
           aria-label={t('nav.profile')}
-          className="grid size-9 place-items-center rounded-full bg-(--color-surface)/95 shadow-[0_2px_6px_rgba(0,0,0,0.06)] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-(--color-surface)/95 shadow-[0_2px_6px_rgba(0,0,0,0.06)] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
         >
           <Icon name="person.crop.circle.fill" className="home-avatar-gradient size-7" />
         </Link>

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { FromTeacherCard } from '@/components/assignments/FromTeacherCard';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { DailyGoalCard } from '@/components/home/DailyGoalCard';
-import { HomeShortcuts } from '@/components/home/HomeShortcuts';
+import { HomeQuickBar } from '@/components/home/HomeQuickBar';
 import { LastNoteCard } from '@/components/home/LastNoteCard';
 import { ProgressCard } from '@/components/home/ProgressCard';
 import { SkillProgressGrid } from '@/components/home/SkillProgressGrid';
@@ -49,19 +49,32 @@ function HomeDashboard() {
 
   return (
     <ContentContainer fluid>
-      {/* No visible title: the tiles are the top of the page. */}
-      <h1 className="sr-only">{t('nav.home')}</h1>
+      {/* On a computer: "Home" on the left, the Discover search and the My
+          stats / Classes icons on the right. On a phone those live in the top
+          bar instead (MobileNav), and the heading is only for screen readers. */}
+      <div className="lg:mb-7 lg:flex lg:items-center lg:justify-between lg:gap-8">
+        <h1 className="sr-only lg:not-sr-only lg:shrink-0 lg:text-[34px] lg:font-bold lg:text-(--color-primary-blue-dark)">
+          {t('nav.home')}
+        </h1>
+        <div className="hidden lg:flex lg:w-full lg:max-w-[560px]">
+          <HomeQuickBar />
+        </div>
+      </div>
 
       <div className="flex flex-col gap-5 lg:gap-7">
-        {/* Discover, My stats, Classes — here rather than in the sidebar. */}
-        <HomeShortcuts />
-
         {/* Work a teacher set — only for someone in a class with work set. */}
         <FromTeacherCard />
 
-        {/* Today's intention, and how many days in a row it has been kept. */}
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-5">
-          <DailyGoalCard onChange={() => setGoalVersion((v) => v + 1)} />
+        {/* Today's intention, and how many days in a row it has been kept:
+            two squares side by side on a phone, the goal wide beside a narrow
+            streak on a computer. The goal card sets the square (it can grow
+            past it if its words need more room); the streak stretches to
+            match, so the pair always lines up. */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-5">
+          <DailyGoalCard
+            className="aspect-square sm:aspect-auto"
+            onChange={() => setGoalVersion((v) => v + 1)}
+          />
           <StatCard item={{ ...STREAK_CARD, value: String(streak) }} />
         </div>
 

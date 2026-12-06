@@ -48,23 +48,19 @@ export const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
-/* The tiles at the top of Home, not in the sidebar: what other people share,
-   what I practised, my classes. Each says in a line what it is for. */
-export interface HomeShortcut extends NavItem {
-  /** i18n key for the one-line description under the label. */
-  descriptionKey: string;
-}
-
-export const HOME_SHORTCUTS: HomeShortcut[] = [
+/* Reached from the top of Home, not from the sidebar: what other people share
+   (the search field), what I practised and my classes (two icons). See
+   components/home/HomeQuickBar. */
+export const HOME_SHORTCUTS: NavItem[] = [
   /* What other people share publicly. */
-  { id: 'discover', to: '/discover', labelKey: 'nav.discover', descriptionKey: 'discover.subtitle', icon: 'magnifyingglass' },
+  { id: 'discover', to: '/discover', labelKey: 'nav.discover', icon: 'magnifyingglass' },
   /* What I practised and how it went — the same page a teacher sees. */
-  { id: 'stats', to: '/stats', labelKey: 'nav.stats', descriptionKey: 'stats.subtitle', icon: 'chart.bar.fill' },
+  { id: 'stats', to: '/stats', labelKey: 'nav.stats', icon: 'chart.bar.fill' },
   /* Classes I teach and classes I'm in. */
-  { id: 'classes', to: '/classes', labelKey: 'nav.classes', descriptionKey: 'classes.subtitle', icon: 'person.2.fill' },
+  { id: 'classes', to: '/classes', labelKey: 'nav.classes', icon: 'person.2.fill' },
 ];
 
-/* Pages reached from Home's tiles. With no sidebar item of their own, the
+/* Pages reached from the top of Home. With no sidebar item of their own, the
    sidebar shows the reader is under Home there; joining a class belongs with
    Classes. */
 export const isHomeSection = (pathname: string): boolean => {
