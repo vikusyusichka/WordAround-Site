@@ -52,7 +52,8 @@
     "badgeConfirm": "Onayla",
     "badgeDone": "Tamam",
     "resentInfo": "Doğrulama e-postası tekrar gönderildi",
-    "notVerifiedYet": "E-posta henüz doğrulanmadı"
+    "notVerifiedYet": "E-posta henüz doğrulanmadı",
+    "resendIn": "{{count}} sn sonra yeniden gönder"
   },
   "errors": {
     "emailRequired": "E-posta zorunlu",
@@ -162,7 +163,12 @@
     "saveError": "Kaydedilemedi. Lütfen tekrar dene.",
     "deleteTitle": "Set silinsin mi?",
     "cardsUnit": "kart",
-    "cardsUnit_one": "kart"
+    "cardsUnit_one": "kart",
+    "conflict": {
+      "title": "Bu set başka bir yerde değiştirildi",
+      "body": "Siz düzenlerken aynı bilgiler başka bir sekmede ya da başka bir cihazda değiştirildi. Kaydederseniz sizin sürümünüz bu değişikliklerin yerini alır.",
+      "overwrite": "Benim sürümümü kaydet"
+    }
   },
   "createSet": {
     "title": "Yeni set",

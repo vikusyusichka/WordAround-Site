@@ -52,7 +52,8 @@
     "badgeConfirm": "Bevestigen",
     "badgeDone": "Klaar",
     "resentInfo": "Verificatiemail opnieuw verzonden",
-    "notVerifiedYet": "Het e-mailadres is nog niet geverifieerd"
+    "notVerifiedYet": "Het e-mailadres is nog niet geverifieerd",
+    "resendIn": "Opnieuw sturen over {{count}} s"
   },
   "errors": {
     "emailRequired": "E-mailadres is verplicht",
@@ -162,7 +163,12 @@
     "saveError": "Opslaan is mislukt. Probeer het opnieuw.",
     "deleteTitle": "Set verwijderen?",
     "cardsUnit": "kaarten",
-    "cardsUnit_one": "kaart"
+    "cardsUnit_one": "kaart",
+    "conflict": {
+      "title": "Deze set is ergens anders gewijzigd",
+      "body": "Terwijl je aan het bewerken was, zijn dezelfde gegevens gewijzigd in een ander tabblad of op een ander apparaat. Als je opslaat, vervangt jouw versie die wijzigingen.",
+      "overwrite": "Mijn versie opslaan"
+    }
   },
   "createSet": {
     "title": "Nieuwe set",

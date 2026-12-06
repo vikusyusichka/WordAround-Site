@@ -6,6 +6,7 @@ import { create } from 'zustand';
 
 import * as authService from '@/lib/authService';
 import { authErrorKey } from '@/lib/authErrors';
+import { markVerificationSent } from '@/lib/verificationCooldown';
 import { useSessionStore } from '@/stores/sessionStore';
 
 interface AuthStoreState {
@@ -61,6 +62,8 @@ export const useAuthStore = create<AuthStoreState>((set) => {
     signUp: (name, email, password) =>
       run(async () => {
         await authService.signUp(name, email, password);
+        /* Signing up sends the first verification email. */
+        markVerificationSent();
         await refreshSession();
       }, 'auth.accountCreatedInfo'),
 
@@ -87,9 +90,19 @@ export const useAuthStore = create<AuthStoreState>((set) => {
         await refreshSession();
       }, 'profile.password.savedInfo'),
 
+    /* Each email sent — and Firebase saying it is too soon — starts the
+       minute the Resend button waits (lib/verificationCooldown). */
     resendVerification: () =>
       run(async () => {
-        await authService.resendVerification();
+        try {
+          await authService.resendVerification();
+          markVerificationSent();
+        } catch (error) {
+          if ((error as { code?: unknown } | null)?.code === 'auth/too-many-requests') {
+            markVerificationSent();
+          }
+          throw error;
+        }
       }, 'verify.resentInfo'),
 
     checkVerification: () =>

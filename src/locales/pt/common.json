@@ -52,7 +52,8 @@
     "badgeConfirm": "Confirmar",
     "badgeDone": "Concluído",
     "resentInfo": "E-mail de verificação enviado novamente",
-    "notVerifiedYet": "O e-mail ainda não está verificado"
+    "notVerifiedYet": "O e-mail ainda não está verificado",
+    "resendIn": "Reenviar em {{count}} s"
   },
   "errors": {
     "emailRequired": "O e-mail é obrigatório",
@@ -162,7 +163,12 @@
     "saveError": "Não foi possível guardar. Tente novamente.",
     "deleteTitle": "Eliminar o conjunto?",
     "cardsUnit": "cartões",
-    "cardsUnit_one": "cartão"
+    "cardsUnit_one": "cartão",
+    "conflict": {
+      "title": "Este conjunto foi alterado em outro lugar",
+      "body": "Enquanto você editava, os mesmos dados foram alterados em outra aba ou em outro dispositivo. Ao salvar, a sua versão substituirá essas alterações.",
+      "overwrite": "Salvar a minha versão"
+    }
   },
   "createSet": {
     "title": "Novo conjunto",

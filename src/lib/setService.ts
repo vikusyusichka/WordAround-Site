@@ -2,6 +2,7 @@
    Converts embedded cards, the icon enum, and Timestamps at the boundary so the
    app deals in plain objects + millis. */
 import {
+  getDoc,
   getDocs,
   orderBy,
   query,
@@ -131,19 +132,79 @@ export const deleteSet = async (id: string, ownerUID: string): Promise<void> => 
   await batch.commit();
 };
 
-/* Persist card edits only (mirrors iOS FlashcardSetDetailViewModel.persistCards).
-   Resolves to the updatedAt it wrote, so a shared copy can record the same one. */
-export const updateSetCards = async (
+/** The set as it is now — from the server when online, else the local cache. */
+export const fetchSet = async (uid: string, setId: string): Promise<FlashcardSet | null> => {
+  const snapshot = await getDoc(flashcardSetDoc(uid, setId));
+  return snapshot.exists() ? fromFirestore(snapshot.data(), snapshot.id) : null;
+};
+
+/* One card edit at a time, applied to the cards as they are now — not the
+   whole list as this screen last saw it. Writing the screen's list let a
+   second tab (or the phone) silently undo cards added or changed elsewhere,
+   the same way the info editor lost a rename (QA). */
+export type CardChange =
+  | { type: 'add'; card: Flashcard }
+  | { type: 'edit'; card: Flashcard }
+  | { type: 'delete'; cardId: string };
+
+export const applyCardChange = (cards: Flashcard[], change: CardChange): Flashcard[] => {
+  switch (change.type) {
+    case 'add':
+      return cards.some((c) => c.id === change.card.id)
+        ? cards.map((c) => (c.id === change.card.id ? change.card : c))
+        : [...cards, change.card];
+    case 'edit':
+      /* Deleted elsewhere meanwhile: the edit just made here keeps the card,
+         rather than being thrown away without a word. */
+      return cards.some((c) => c.id === change.card.id)
+        ? cards.map((c) => (c.id === change.card.id ? change.card : c))
+        : [...cards, change.card];
+    case 'delete':
+      return cards.filter((c) => c.id !== change.cardId);
+  }
+};
+
+/* Changes to one set go out one after another. Each reads the cards only once
+   the previous one has handed its write to Firestore, whose reads already
+   include writes still on their way — so two quick edits never both start
+   from the list before either. Waiting for the server to confirm instead
+   would stall every later edit while offline. */
+const cardChangeChains = new Map<string, Promise<void>>();
+
+/** Resolves to the cards it wrote and their updatedAt, so a shared copy can
+    record the same. */
+export const saveCardChange = (
   uid: string,
   setId: string,
-  cards: Flashcard[],
-): Promise<number> => {
-  const now = Date.now();
-  await updateDoc(flashcardSetDoc(uid, setId), {
-    cards: cards.map(cardToFirestore),
-    updatedAt: millisToTs(now),
+  change: CardChange,
+): Promise<{ cards: Flashcard[]; updatedAt: number }> => {
+  const key = `${uid}/${setId}`;
+  const previous = cardChangeChains.get(key) ?? Promise.resolve();
+  let handedOver: () => void = () => {};
+  const issued = new Promise<void>((resolve) => {
+    handedOver = resolve;
   });
-  return now;
+  cardChangeChains.set(key, issued);
+
+  return (async () => {
+    try {
+      await previous;
+      const current = await fetchSet(uid, setId);
+      if (!current) throw new Error('Set not found');
+      const cards = applyCardChange(current.cards, change);
+      const now = Date.now();
+      const write = updateDoc(flashcardSetDoc(uid, setId), {
+        cards: cards.map(cardToFirestore),
+        updatedAt: millisToTs(now),
+      });
+      handedOver();
+      await write;
+      return { cards, updatedAt: now };
+    } finally {
+      handedOver();
+      if (cardChangeChains.get(key) === issued) cardChangeChains.delete(key);
+    }
+  })();
 };
 
 /* Everything except the cards (mirrors the web edit screen, which leaves the
@@ -158,22 +219,25 @@ export interface SetInfoUpdate {
   icon: SetIconType;
 }
 
+/** Writes only the fields given (what the editor changed) + updatedAt, so a
+    field changed elsewhere meanwhile is left as it is. */
 export const updateSetInfo = async (
   uid: string,
   setId: string,
-  info: SetInfoUpdate,
+  info: Partial<SetInfoUpdate>,
 ): Promise<number> => {
   const now = Date.now();
-  await updateDoc(flashcardSetDoc(uid, setId), {
-    title: info.title,
-    description: info.description,
-    privacy: info.privacy,
-    folderID: info.folderID ?? null,
-    folderName: info.folderName ?? null,
-    colorHex: info.colorHex,
-    icon: { type: info.icon.type, value: info.icon.value },
-    updatedAt: millisToTs(now),
-  });
+  const data: Record<string, unknown> = { updatedAt: millisToTs(now) };
+  if (info.title !== undefined) data.title = info.title;
+  if (info.description !== undefined) data.description = info.description;
+  if (info.privacy !== undefined) data.privacy = info.privacy;
+  if (info.folderID !== undefined) {
+    data.folderID = info.folderID ?? null;
+    data.folderName = info.folderName ?? null;
+  }
+  if (info.colorHex !== undefined) data.colorHex = info.colorHex;
+  if (info.icon !== undefined) data.icon = { type: info.icon.type, value: info.icon.value };
+  await updateDoc(flashcardSetDoc(uid, setId), data);
   return now;
 };
 

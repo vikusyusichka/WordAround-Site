@@ -52,7 +52,8 @@
     "badgeConfirm": "Erősítsd meg",
     "badgeDone": "Kész",
     "resentInfo": "Újraküldtük a megerősítő e-mailt",
-    "notVerifiedYet": "Az e-mail-cím még nincs megerősítve"
+    "notVerifiedYet": "Az e-mail-cím még nincs megerősítve",
+    "resendIn": "Újraküldés {{count}} mp múlva"
   },
   "errors": {
     "emailRequired": "Az e-mail-cím kötelező",
@@ -162,7 +163,12 @@
     "saveError": "A mentés nem sikerült. Próbáld újra.",
     "deleteTitle": "Törlöd a szettet?",
     "cardsUnit": "kártya",
-    "cardsUnit_one": "kártya"
+    "cardsUnit_one": "kártya",
+    "conflict": {
+      "title": "Ezt a csomagot máshol módosították",
+      "body": "Amíg szerkesztettél, ugyanezeket az adatokat egy másik lapon vagy eszközön módosították. Mentéskor a te változatod lép a helyükre.",
+      "overwrite": "Saját változat mentése"
+    }
   },
   "createSet": {
     "title": "Új csomag",

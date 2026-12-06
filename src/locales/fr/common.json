@@ -52,7 +52,8 @@
     "badgeConfirm": "Confirmer",
     "badgeDone": "Terminé",
     "resentInfo": "E-mail de vérification renvoyé",
-    "notVerifiedYet": "L'e-mail n'est pas encore vérifié"
+    "notVerifiedYet": "L'e-mail n'est pas encore vérifié",
+    "resendIn": "Renvoyer dans {{count}} s"
   },
   "errors": {
     "emailRequired": "L'e-mail est obligatoire",
@@ -162,7 +163,12 @@
     "saveError": "Enregistrement impossible. Veuillez réessayer.",
     "deleteTitle": "Supprimer la liste ?",
     "cardsUnit": "cartes",
-    "cardsUnit_one": "carte"
+    "cardsUnit_one": "carte",
+    "conflict": {
+      "title": "Cette liste a été modifiée ailleurs",
+      "body": "Pendant que vous la modifiiez, les mêmes informations ont été changées dans un autre onglet ou sur un autre appareil. En enregistrant, votre version remplacera ces changements.",
+      "overwrite": "Enregistrer ma version"
+    }
   },
   "createSet": {
     "title": "Nouvelle liste",

@@ -52,7 +52,8 @@
     "badgeConfirm": "Bestätigen",
     "badgeDone": "Fertig",
     "resentInfo": "Bestätigungs-E-Mail erneut gesendet",
-    "notVerifiedYet": "E-Mail ist noch nicht bestätigt"
+    "notVerifiedYet": "E-Mail ist noch nicht bestätigt",
+    "resendIn": "Erneut senden in {{count}} s"
   },
   "errors": {
     "emailRequired": "E-Mail ist erforderlich",
@@ -168,7 +169,12 @@
     "cardCount_other": "{{count}} Karten",
     "cardsUnit": "Karten",
     "cardsUnit_one": "Karte",
-    "cardsUnit_other": "Karten"
+    "cardsUnit_other": "Karten",
+    "conflict": {
+      "title": "Dieses Set wurde woanders geändert",
+      "body": "Während du bearbeitet hast, wurden dieselben Angaben in einem anderen Tab oder auf einem anderen Gerät geändert. Beim Speichern ersetzt deine Version diese Änderungen.",
+      "overwrite": "Meine Version speichern"
+    }
   },
   "createSet": {
     "title": "Neues Set",

@@ -52,7 +52,8 @@
     "badgeConfirm": "Potvrdite",
     "badgeDone": "Gotovo",
     "resentInfo": "E-poruka za potvrdu poslana je ponovno",
-    "notVerifiedYet": "E-pošta još nije potvrđena"
+    "notVerifiedYet": "E-pošta još nije potvrđena",
+    "resendIn": "Ponovno pošalji za {{count}} s"
   },
   "errors": {
     "emailRequired": "E-pošta je obavezna",
@@ -165,7 +166,12 @@
     "cardCount_few": "{{count}} kartice",
     "cardsUnit": "kartica",
     "cardsUnit_one": "kartica",
-    "cardsUnit_few": "kartice"
+    "cardsUnit_few": "kartice",
+    "conflict": {
+      "title": "Ovaj set promijenjen je negdje drugdje",
+      "body": "Dok ste uređivali, isti su podaci promijenjeni u drugoj kartici ili na drugom uređaju. Ako spremite, vaša će verzija zamijeniti te promjene.",
+      "overwrite": "Spremi moju verziju"
+    }
   },
   "createSet": {
     "title": "Novi set",

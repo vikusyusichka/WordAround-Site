@@ -14,6 +14,7 @@ import {
 } from '@/lib/createSetValidation';
 import { resolveIcon } from '@/lib/iconSuggester';
 import { SET_COLOR_HEX } from '@/lib/setColors';
+import { SetEditConflictError, buildSetInfoPatch, conflictingFields } from '@/lib/setInfoPatch';
 import type { Flashcard, FlashcardSet } from '@/lib/models';
 import {
   applySetVisibility,
@@ -22,7 +23,7 @@ import {
   refreshSharedSet,
   unpublishIfShared,
 } from '@/lib/sharedSetService';
-import { privacyLabelFor, type ShareVisibility } from '@/lib/sharing';
+import { privacyLabelFor } from '@/lib/sharing';
 import { currentOwnerName, logShareError, mySharedSetsKey } from '@/hooks/useSharedSets';
 import { useUid } from '@/hooks/useUid';
 
@@ -110,46 +111,46 @@ export const useCreateSet = () => {
 };
 
 interface UpdateSetInput {
+  /** The set and the form as the editor opened them (see lib/setInfoPatch). */
   set: FlashcardSet;
+  baseValues: SetInfoValues;
   values: SetInfoValues;
-  /** Who could see the set before this edit, to tell whether it changed. */
-  previousVisibility: ShareVisibility;
+  /** Save even over fields changed elsewhere — the person chose their version. */
+  force?: boolean;
 }
 
 /* Title, description, visibility, colour, icon and folder — the cards have
-   their own editor on the set screen, so this deliberately leaves them alone. */
+   their own editor on the set screen, so this deliberately leaves them alone.
+   Only the fields changed in this editor are written; one also changed in
+   another tab or on another device since it opened stops the save with a
+   SetEditConflictError, until it is saved again with `force`. */
 export const useUpdateSet = () => {
   const qc = useQueryClient();
   const uid = useUid();
   return useMutation({
-    mutationFn: async ({ set, values, previousVisibility }: UpdateSetInput) => {
+    mutationFn: async ({ set, baseValues, values, force = false }: UpdateSetInput) => {
       const errorKey = validateSetInfo(values);
       if (errorKey) throw new CreateSetError(errorKey);
 
-      const info = {
-        title: values.title.trim(),
-        description: values.description.trim(),
-        /* iOS's own label. Left as it was unless the visibility changed, so
-           an old "Public" set that was never actually shared isn't relabelled
-           just because its title was edited. */
-        privacy:
-          values.visibility === previousVisibility ? set.privacy : privacyLabelFor(values.visibility),
-        folderID: values.folderID,
-        folderName: values.folderName,
-        colorHex: SET_COLOR_HEX[values.colorId],
-        /* resolveIcon as on create, so what the preview card shows is what
-           gets stored — the default icon still means "suggest from the title". */
-        icon: {
-          type: 'systemName' as const,
-          value: resolveIcon(values.iconName, values.title),
-        },
-      };
-      const updatedAt = await setService.updateSetInfo(uid as string, set.id, info);
+      const patch = buildSetInfoPatch({ base: set, baseValues, values });
+      if (Object.keys(patch).length === 0) return;
+
+      /* The set as it is now. Offline with nothing cached, the save still
+         goes out (Firestore queues it); it just can't be checked first. */
+      const server = (await setService.fetchSet(uid as string, set.id).catch(() => null)) ?? set;
+      if (!force) {
+        const conflicts = conflictingFields(set, server, patch);
+        if (conflicts.length > 0) throw new SetEditConflictError(conflicts);
+      }
+      const updatedAt = await setService.updateSetInfo(uid as string, set.id, patch);
 
       /* The copy follows: a new title for a shared set, or sharing switched
-         on or off. Unlike the cards' best-effort refresh, a visibility the
-         owner just chose must not fail silently. */
-      const updated: FlashcardSet = { ...set, ...info, updatedAt };
+         on or off. Built from the set as it is now plus this edit, so the
+         copy does not bring back what this editor had seen. Unlike the cards'
+         best-effort refresh, a visibility the owner just chose must not fail
+         silently. */
+      const updated: FlashcardSet = { ...server, ...patch, updatedAt };
+      const previousVisibility = baseValues.visibility;
       if (values.visibility !== previousVisibility || values.visibility !== 'private') {
         try {
           const previous = await fetchSharedSet(set.id);
@@ -196,13 +197,14 @@ export const useReorderSets = () => {
   });
 };
 
-/** Persist card edits (add/edit/delete) for a set. */
+/** Persist one card edit (add/edit/delete), applied to the set's cards as
+    they are now — see setService.saveCardChange. */
 export const useUpdateSetCards = () => {
   const qc = useQueryClient();
   const uid = useUid();
   return useMutation({
-    mutationFn: async ({ setId, cards }: { setId: string; cards: Flashcard[] }) => {
-      const updatedAt = await setService.updateSetCards(uid as string, setId, cards);
+    mutationFn: async ({ setId, change }: { setId: string; change: setService.CardChange }) => {
+      const { cards, updatedAt } = await setService.saveCardChange(uid as string, setId, change);
       /* A shared set's copy follows its cards — best effort; see logShareError. */
       const set = qc.getQueryData<FlashcardSet[]>(setsKey(uid))?.find((s) => s.id === setId);
       if (set) {

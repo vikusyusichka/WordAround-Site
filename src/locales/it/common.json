@@ -52,7 +52,8 @@
     "badgeConfirm": "Conferma",
     "badgeDone": "Fatto",
     "resentInfo": "E-mail di verifica inviata di nuovo",
-    "notVerifiedYet": "L'e-mail non è ancora verificata"
+    "notVerifiedYet": "L'e-mail non è ancora verificata",
+    "resendIn": "Invia di nuovo tra {{count}} s"
   },
   "errors": {
     "emailRequired": "L'e-mail è obbligatoria",
@@ -162,7 +163,12 @@
     "saveError": "Impossibile salvare. Riprova.",
     "deleteTitle": "Eliminare il set?",
     "cardsUnit": "carte",
-    "cardsUnit_one": "carta"
+    "cardsUnit_one": "carta",
+    "conflict": {
+      "title": "Questo set è stato modificato altrove",
+      "body": "Mentre lo modificavi, gli stessi dati sono stati cambiati in un’altra scheda o su un altro dispositivo. Salvando, la tua versione sostituirà quelle modifiche.",
+      "overwrite": "Salva la mia versione"
+    }
   },
   "createSet": {
     "title": "Nuovo set",

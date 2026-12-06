@@ -107,7 +107,13 @@ export const logActivity = (input: NewActivityEvent): void => {
   const committing = batch.commit();
   refreshViews();
   committing.catch((error: unknown) => warnOnce('an exercise', error));
+  /* The time in the app is saved with it (useActivityTracker), so a teacher
+     looking right after a test does not see it next to 0 s (QA). */
+  window.dispatchEvent(new Event(EXERCISE_LOGGED_EVENT));
 };
+
+/** Fired once an exercise is logged; the time tracker saves on it. */
+export const EXERCISE_LOGGED_EVENT = 'wa:exercise-logged';
 
 /** Day totals from `fromDay` to `toDay` (YYYY-MM-DD, both included). */
 export const fetchActivityDays = async (

@@ -52,7 +52,8 @@
     "badgeConfirm": "Confirma",
     "badgeDone": "Fet",
     "resentInfo": "Correu de verificació enviat de nou",
-    "notVerifiedYet": "El correu encara no està verificat"
+    "notVerifiedYet": "El correu encara no està verificat",
+    "resendIn": "Torna a enviar d’aquí a {{count}} s"
   },
   "errors": {
     "emailRequired": "El correu és obligatori",
@@ -162,7 +163,12 @@
     "saveError": "No s'ha pogut desar. Torna-ho a provar.",
     "deleteTitle": "Vols eliminar el conjunt?",
     "cardsUnit": "targetes",
-    "cardsUnit_one": "targeta"
+    "cardsUnit_one": "targeta",
+    "conflict": {
+      "title": "Aquest conjunt s’ha canviat en un altre lloc",
+      "body": "Mentre l’editaves, les mateixes dades s’han canviat en una altra pestanya o en un altre dispositiu. Si deses, la teva versió substituirà aquests canvis.",
+      "overwrite": "Desa la meva versió"
+    }
   },
   "createSet": {
     "title": "Conjunt nou",

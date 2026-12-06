@@ -8,7 +8,10 @@ vi.mock('@tanstack/react-router', () => ({
 }));
 const session = vi.hoisted(() => ({ uid: 'u1' as string | null }));
 vi.mock('@/hooks/useUid', () => ({ useUid: () => session.uid }));
-const store = vi.hoisted(() => ({ saveActivityTime: vi.fn().mockResolvedValue(true) }));
+const store = vi.hoisted(() => ({
+  saveActivityTime: vi.fn().mockResolvedValue(true),
+  EXERCISE_LOGGED_EVENT: 'wa:exercise-logged',
+}));
 vi.mock('@/lib/activity/activityStore', () => store);
 
 import { SAVE_EVERY_MS, useActivityTracker } from './useActivityTracker';
@@ -104,6 +107,18 @@ describe('useActivityTracker', () => {
     rerender();
     expect(store.saveActivityTime).toHaveBeenCalledTimes(1);
     expect(savedByArea()).toEqual({ cards: 45 });
+  });
+
+  /* QA: a teacher saw a 1-second test next to 0 s in the app. */
+  it('saves the time so far as soon as an exercise is logged', () => {
+    renderHook(() => useActivityTracker());
+    useFor(20_000);
+    expect(store.saveActivityTime).not.toHaveBeenCalled();
+    act(() => {
+      window.dispatchEvent(new Event(store.EXERCISE_LOGGED_EVENT));
+    });
+    expect(store.saveActivityTime).toHaveBeenCalledTimes(1);
+    expect(savedByArea()).toEqual({ cards: 20 });
   });
 
   it('does nothing signed out', () => {

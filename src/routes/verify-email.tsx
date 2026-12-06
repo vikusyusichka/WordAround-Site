@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +8,7 @@ import { AuthMessages } from '@/components/auth/AuthMessages';
 import { AuthSplitLayout } from '@/components/auth/AuthSplitLayout';
 import { PrimaryButton } from '@/components/auth/PrimaryButton';
 import { auth } from '@/lib/firebase';
+import { resendSecondsLeft } from '@/lib/verificationCooldown';
 import { useAuthStore } from '@/stores/authStore';
 import { useSessionStore, waitForAuthReady } from '@/stores/sessionStore';
 
@@ -47,6 +48,17 @@ function VerifyEmailScreen() {
   useEffect(() => {
     useAuthStore.getState().clearMessages();
   }, []);
+
+  /* Seconds before another email may be asked for (lib/verificationCooldown). */
+  const [resendLeft, setResendLeft] = useState(() => resendSecondsLeft());
+  useEffect(() => {
+    const timer = window.setInterval(() => setResendLeft(resendSecondsLeft()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const resend = async () => {
+    await useAuthStore.getState().resendVerification();
+    setResendLeft(resendSecondsLeft());
+  };
 
   useEffect(() => {
     if (sessionState.kind === 'authenticated') {
@@ -153,11 +165,11 @@ function VerifyEmailScreen() {
 
         <button
           type="button"
-          onClick={() => void useAuthStore.getState().resendVerification()}
-          disabled={isLoading}
-          className="h-14 w-full rounded-full border border-(--color-auth-field-border) bg-white/95 text-[16px] font-bold text-(--color-auth-title) transition-transform active:scale-[0.98]"
+          onClick={() => void resend()}
+          disabled={isLoading || resendLeft > 0}
+          className="h-14 w-full rounded-full border border-(--color-auth-field-border) bg-white/95 text-[16px] font-bold text-(--color-auth-title) transition-transform active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100"
         >
-          {t('verify.resend')}
+          {resendLeft > 0 ? t('verify.resendIn', { count: resendLeft }) : t('verify.resend')}
         </button>
 
         <button

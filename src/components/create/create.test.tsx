@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -9,18 +9,26 @@ import { IconPicker } from './IconPicker';
 import { CardEditor } from './CardEditor';
 import { EditSetScreen } from './EditSetScreen';
 import { emptyCard, type DraftCard } from '@/lib/createSetValidation';
+import { SetEditConflictError } from '@/lib/setInfoPatch';
 import { themeForColor } from '@/lib/setColors';
 import type { FlashcardSet } from '@/lib/models';
 
 /* The edit screen talks to Firestore through two hooks; stubbing them keeps
    this a test of the screen. */
-const hooks = vi.hoisted(() => ({ mutate: vi.fn(), isPending: false, isError: false }));
+const hooks = vi.hoisted(() => ({
+  mutate: vi.fn(),
+  reset: vi.fn(),
+  isPending: false,
+  isError: false,
+  error: null as Error | null,
+}));
 vi.mock('@/hooks/useSets', () => ({
   useUpdateSet: () => ({
     mutate: hooks.mutate,
+    reset: hooks.reset,
     isPending: hooks.isPending,
     isError: hooks.isError,
-    error: null,
+    error: hooks.error,
   }),
 }));
 vi.mock('@/hooks/useFolders', () => ({ useFoldersQuery: () => ({ data: [] }) }));
@@ -166,9 +174,11 @@ describe('EditSetScreen', () => {
     await user.click(screen.getByRole('button', { name: /Save changes/ }));
 
     expect(hooks.mutate).toHaveBeenCalledOnce();
-    const [{ set, values, previousVisibility }] = hooks.mutate.mock.calls[0];
+    const [{ set, baseValues, values, force }] = hooks.mutate.mock.calls[0];
     expect(set.id).toBe('set1');
-    expect(previousVisibility).toBe('private');
+    expect(force).toBe(false);
+    /* What the editor opened with, so only the title gets written. */
+    expect(baseValues).toMatchObject({ title: 'Travel', description: 'Trips', visibility: 'private' });
     expect(values).toMatchObject({
       title: 'Travel v2',
       description: 'Trips',
@@ -190,5 +200,29 @@ describe('EditSetScreen', () => {
 
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('asks before saving over a change made in another tab', async () => {
+    const user = userEvent.setup();
+    hooks.mutate.mockClear();
+    hooks.reset.mockClear();
+    hooks.isError = true;
+    hooks.error = new SetEditConflictError(['title']);
+    try {
+      render(<EditSetScreen set={existingSet} onClose={vi.fn()} />);
+      const dialog = screen.getByRole('alertdialog', { name: 'This set was changed somewhere else' });
+      /* The general save error is not shown on top of it. */
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+
+      await user.click(within(dialog).getByRole('button', { name: 'Save my version' }));
+      expect(hooks.mutate).toHaveBeenCalledOnce();
+      expect(hooks.mutate.mock.calls[0][0].force).toBe(true);
+
+      await user.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+      expect(hooks.reset).toHaveBeenCalledOnce();
+    } finally {
+      hooks.isError = false;
+      hooks.error = null;
+    }
   });
 });

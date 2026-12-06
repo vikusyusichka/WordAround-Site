@@ -52,7 +52,8 @@
     "badgeConfirm": "Potwierdź",
     "badgeDone": "Gotowe",
     "resentInfo": "E-mail weryfikacyjny wysłany ponownie",
-    "notVerifiedYet": "E-mail nie został jeszcze zweryfikowany"
+    "notVerifiedYet": "E-mail nie został jeszcze zweryfikowany",
+    "resendIn": "Wyślij ponownie za {{count}} s"
   },
   "errors": {
     "emailRequired": "E-mail jest wymagany",
@@ -174,7 +175,12 @@
     "cardsUnit_one": "fiszka",
     "cardsUnit_few": "fiszki",
     "cardsUnit_many": "fiszek",
-    "cardsUnit_other": "fiszek"
+    "cardsUnit_other": "fiszek",
+    "conflict": {
+      "title": "Ten zestaw zmieniono gdzie indziej",
+      "body": "Podczas edycji te same dane zmieniono w innej karcie lub na innym urządzeniu. Po zapisaniu Twoja wersja zastąpi te zmiany.",
+      "overwrite": "Zapisz moją wersję"
+    }
   },
   "createSet": {
     "title": "Nowy zestaw",

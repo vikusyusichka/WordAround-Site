@@ -52,7 +52,8 @@
     "badgeConfirm": "Confirm",
     "badgeDone": "Done",
     "resentInfo": "Verification email sent again",
-    "notVerifiedYet": "Email is not verified yet"
+    "notVerifiedYet": "Email is not verified yet",
+    "resendIn": "Resend in {{count}} s"
   },
   "errors": {
     "emailRequired": "Email is required",
@@ -165,7 +166,12 @@
     "saveError": "Couldn't save. Please try again.",
     "deleteTitle": "Delete set?",
     "cardsUnit": "cards",
-    "cardsUnit_one": "card"
+    "cardsUnit_one": "card",
+    "conflict": {
+      "title": "This set was changed somewhere else",
+      "body": "While you were editing, the same details were changed in another tab or on another device. Saving puts your version in their place.",
+      "overwrite": "Save my version"
+    }
   },
   "createSet": {
     "title": "New set",

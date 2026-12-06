@@ -1,6 +1,6 @@
 /* Save a translated word into a flashcard set — web port of
    ListeningSetSavingService. The only Firestore-backed path in Listening. */
-import { createSet, fetchSets, updateSetCards } from '@/lib/setService';
+import { createSet, fetchSets, saveCardChange } from '@/lib/setService';
 import type { Flashcard, FlashcardSet } from '@/lib/models';
 
 export interface ListeningWordTranslation {
@@ -26,9 +26,9 @@ export const addCardToSet = async (
   setId: string,
   card: Flashcard,
 ): Promise<void> => {
-  const target = sets.find((s) => s.id === setId);
-  if (!target) throw new Error('Set not found');
-  await updateSetCards(uid, setId, [...target.cards, card]);
+  if (!sets.some((s) => s.id === setId)) throw new Error('Set not found');
+  /* Added to the cards as they are now, not to this screen's copy of them. */
+  await saveCardChange(uid, setId, { type: 'add', card });
 };
 
 /** iOS createSet(title, description, color, firstCard) — icon film.stack. */

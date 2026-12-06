@@ -2,7 +2,8 @@
    LocalListeningQuestionGenerator.swift. Fully offline; language/level are
    accepted by iOS but ignored, so the web omits them. Build order mainIdea →
    details → vocabulary → trueFalse; per-type caps 1/4/4/5; dedup by prompt;
-   forced mainIdea fallback. All prompts/clips/stopwords iOS-verbatim. */
+   forced mainIdea fallback. Main idea, true/false and the stopwords are
+   iOS-verbatim; details and vocabulary are web-only (see makeDetail). */
 import type { ListeningQuestion, ListeningQuestionType } from '@/lib/listeningTypes';
 import { LISTENING_QUESTION_TYPES } from '@/lib/listeningTypes';
 
@@ -91,9 +92,11 @@ const MAIN_IDEA_FILLERS = [
 const makeMainIdea = (sentences: string[]): ListeningQuestion | null => {
   const lead = sentences[0];
   if (!lead) return null;
+  /* All options cut to the same length: a longer right answer next to
+     shortened ones gave it away. */
   const correct = clip(lead, 120);
   const options = [correct];
-  for (const s of sentences.slice(1, 3)) options.push(clip(s, 90));
+  for (const s of sentences.slice(1, 3)) options.push(clip(s, 120));
   let fillerIndex = 0;
   while (options.length < 4) {
     options.push(MAIN_IDEA_FILLERS[Math.min(fillerIndex, MAIN_IDEA_FILLERS.length - 1)]);
@@ -108,45 +111,90 @@ const makeMainIdea = (sentences: string[]): ListeningQuestion | null => {
   );
 };
 
+/* Details and vocabulary used to ask "Which statement is mentioned in the
+   passage?" and "Which of these words was used in the passage?" with the
+   wrong options taken from the same passage — so every option was in fact
+   mentioned, and a learner who picked another true one was marked wrong (QA).
+   Options that are truly absent from a text need a word list or an AI in each
+   of 30 languages; instead each question is now tied to one sentence, where
+   the other options, though from the passage, are plainly not what was said
+   there. Still fully offline and language-blind. */
+
+const words = (sentence: string): string[] => sentence.split(/\s+/).filter(Boolean);
+
+/** A sentence split near its middle: what is shown, and how it goes on. */
+const splitSentence = (sentence: string): { start: string; end: string } | null => {
+  const parts = words(sentence);
+  if (parts.length < 6) return null;
+  const at = Math.ceil(parts.length / 2);
+  return { start: parts.slice(0, at).join(' '), end: parts.slice(at).join(' ') };
+};
+
+const sameText = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
 const makeDetail = (sentence: string, sentences: string[]): ListeningQuestion | null => {
   if (sentence.length < 20) return null;
-  const correct = clip(sentence, 110);
+  const split = splitSentence(sentence);
+  if (!split) return null;
+  const correct = clip(split.end, 90);
   const options = [correct];
   for (const other of sentences) {
     if (options.length >= 4) break;
     if (other === sentence) continue;
-    const clipped = clip(other, 90);
-    if (!options.includes(clipped)) options.push(clipped);
+    const ending = splitSentence(other)?.end;
+    if (!ending) continue;
+    const clipped = clip(ending, 90);
+    if (!options.some((o) => sameText(o, clipped))) options.push(clipped);
   }
-  while (options.length < 4) options.push('This is never mentioned in the passage.');
+  /* No other sentence to borrow an ending from: nothing to choose between. */
+  if (options.length < 2) return null;
   return question(
     'details',
-    'Which statement is mentioned in the passage?',
+    `How does this sentence end: “${clip(split.start, 100)} …”?`,
     options,
     correct,
-    'This detail appears in the passage.',
+    'This is how the sentence ends in the passage.',
   );
 };
 
+/** The sentence with every whole-word use of `word` blanked out. */
+const blankOut = (sentence: string, word: string): string => {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return sentence.replace(new RegExp(`(?<!\\p{L})${escaped}(?!\\p{L})`, 'giu'), '____');
+};
+
+/** Clipped around the gap, so a long sentence never loses it. */
+const clipAroundGap = (text: string, max: number): string => {
+  if (text.length <= max) return text;
+  const gap = text.indexOf('____');
+  const start = Math.max(0, Math.min(gap - Math.floor(max / 2), text.length - max));
+  const end = start + max;
+  return `${start > 0 ? '…' : ''}${text.slice(start, end).trim()}${end < text.length ? '…' : ''}`;
+};
+
 const makeVocabulary = (sentence: string, allText: string): ListeningQuestion | null => {
-  const candidates = meaningfulWords(sentence).filter((w) => w.length >= 6);
+  const inSentence = new Set(meaningfulWords(sentence));
+  const candidates = [...inSentence].filter((w) => w.length >= 6);
   if (candidates.length === 0) return null;
   const target = candidates.reduce((a, b) => (b.length > a.length ? b : a));
+  const gapped = blankOut(sentence, target);
+  if (!gapped.includes('____')) return null;
   const display = capitalize(target);
   const options = [display];
   for (const w of meaningfulWords(allText)) {
     if (options.length >= 4) break;
-    if (w.toLowerCase() === target.toLowerCase() || w.length < 5) continue;
+    /* A word that is in this sentence anyway could be the one that fits. */
+    if (inSentence.has(w) || w.length < 5) continue;
     const cap = capitalize(w);
     if (!options.some((o) => o.toLowerCase() === cap.toLowerCase())) options.push(cap);
   }
   if (options.length < 2) return null;
   return question(
     'vocabulary',
-    'Which of these words was used in the passage?',
+    `Which word fills the gap: “${clipAroundGap(gapped, 140)}”?`,
     options,
     display,
-    `"${display}" appears in the passage.`,
+    `The passage says “${display}” here.`,
   );
 };
 
@@ -189,34 +237,42 @@ export const generateListeningQuestions = (params: {
   const sentences = sentencesFrom(params.text);
   if (sentences.length === 0) return [];
 
-  const questions: ListeningQuestion[] = [];
-  const usedPrompts = new Set<string>();
-  const append = (q: ListeningQuestion | null) => {
-    if (!q || usedPrompts.has(q.prompt) || questions.length >= maxQuestions) return;
-    usedPrompts.add(q.prompt);
-    questions.push(q);
-  };
-
-  if (enabled.has('mainIdea')) append(makeMainIdea(sentences));
+  const present = (q: ListeningQuestion | null): q is ListeningQuestion => q !== null;
+  /* Candidates per type, in the iOS build order and caps (1/4/4/5). */
+  const pools: ListeningQuestion[][] = [];
+  if (enabled.has('mainIdea')) pools.push([makeMainIdea(sentences)].filter(present));
   if (enabled.has('details')) {
-    for (const sentence of sentences.slice(1, 5)) {
-      if (questions.length >= maxQuestions) break;
-      append(makeDetail(sentence, sentences));
-    }
+    pools.push(sentences.slice(1, 5).map((s) => makeDetail(s, sentences)).filter(present));
   }
   if (enabled.has('vocabulary')) {
-    for (const sentence of sentences.slice(0, 4)) {
-      if (questions.length >= maxQuestions) break;
-      append(makeVocabulary(sentence, params.text));
-    }
+    pools.push(sentences.slice(0, 4).map((s) => makeVocabulary(s, params.text)).filter(present));
   }
   if (enabled.has('trueFalse')) {
-    sentences.slice(0, 5).forEach((sentence, index) => {
-      if (questions.length >= maxQuestions) return;
-      append(makeTrueFalse(sentence, index % 2 === 0));
+    pools.push(sentences.slice(0, 5).map((s, i) => makeTrueFalse(s, i % 2 === 0)).filter(present));
+  }
+
+  /* One of each type in turn, so a short quiz still mixes them. (The prompts
+     used to be the same for every detail or word question, so dedup-by-prompt
+     quietly allowed only one of each; now each names its own sentence.) The
+     result stays grouped by type, in build order. */
+  const picked: ListeningQuestion[][] = pools.map(() => []);
+  const usedPrompts = new Set<string>();
+  let total = 0;
+  const longest = Math.max(0, ...pools.map((p) => p.length));
+  for (let round = 0; round < longest && total < maxQuestions; round += 1) {
+    pools.forEach((pool, i) => {
+      const q = pool[round];
+      if (!q || total >= maxQuestions || usedPrompts.has(q.prompt)) return;
+      usedPrompts.add(q.prompt);
+      picked[i].push(q);
+      total += 1;
     });
   }
-  if (questions.length === 0) append(makeMainIdea(sentences));
 
-  return questions.slice(0, maxQuestions);
+  const questions = picked.flat();
+  if (questions.length === 0) {
+    const fallback = makeMainIdea(sentences);
+    return fallback ? [fallback] : [];
+  }
+  return questions;
 };

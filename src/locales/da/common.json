@@ -52,7 +52,8 @@
     "badgeConfirm": "Bekræft",
     "badgeDone": "Færdig",
     "resentInfo": "Bekræftelsesmailen er sendt igen",
-    "notVerifiedYet": "E-mailen er ikke bekræftet endnu"
+    "notVerifiedYet": "E-mailen er ikke bekræftet endnu",
+    "resendIn": "Send igen om {{count}} s"
   },
   "errors": {
     "emailRequired": "E-mail er påkrævet",
@@ -162,7 +163,12 @@
     "saveError": "Kunne ikke gemme. Prøv igen.",
     "deleteTitle": "Slet sættet?",
     "cardsUnit": "kort",
-    "cardsUnit_one": "kort"
+    "cardsUnit_one": "kort",
+    "conflict": {
+      "title": "Dette sæt er ændret et andet sted",
+      "body": "Mens du redigerede, blev de samme oplysninger ændret i en anden fane eller på en anden enhed. Gemmer du, erstatter din version de ændringer.",
+      "overwrite": "Gem min version"
+    }
   },
   "createSet": {
     "title": "Nyt sæt",

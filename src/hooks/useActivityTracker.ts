@@ -19,7 +19,7 @@ import {
   TICK_MS,
   type ClockReading,
 } from '@/lib/activity/activityClock';
-import { saveActivityTime } from '@/lib/activity/activityStore';
+import { EXERCISE_LOGGED_EVENT, saveActivityTime } from '@/lib/activity/activityStore';
 import { areaForPath, type ActivityArea } from '@/lib/activity/model';
 
 export const SAVE_EVERY_MS = 2 * 60_000;
@@ -105,6 +105,13 @@ export const useActivityTracker = (): void => {
       save();
     };
 
+    /* An exercise just finished: its time goes out with it, so the time in
+       the app shown next to it (by a teacher, too) is not still 0 s. */
+    const onExerciseLogged = () => {
+      state = tick(state, reading());
+      save();
+    };
+
     tickNowRef.current = () => {
       state = tick(state, reading());
     };
@@ -124,6 +131,7 @@ export const useActivityTracker = (): void => {
     }
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('pagehide', onPageHide);
+    window.addEventListener(EXERCISE_LOGGED_EVENT, onExerciseLogged);
 
     return () => {
       window.clearInterval(interval);
@@ -132,6 +140,7 @@ export const useActivityTracker = (): void => {
       }
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pagehide', onPageHide);
+      window.removeEventListener(EXERCISE_LOGGED_EVENT, onExerciseLogged);
       tickNowRef.current = null;
       saveNowRef.current = null;
       /* Signing out or leaving: save what is left. */

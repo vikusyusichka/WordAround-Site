@@ -52,7 +52,8 @@
     "badgeConfirm": "Bekreft",
     "badgeDone": "Ferdig",
     "resentInfo": "Bekreftelses-e-posten er sendt på nytt",
-    "notVerifiedYet": "E-posten er ikke bekreftet ennå"
+    "notVerifiedYet": "E-posten er ikke bekreftet ennå",
+    "resendIn": "Send igjen om {{count}} s"
   },
   "errors": {
     "emailRequired": "E-post er påkrevd",
@@ -162,7 +163,12 @@
     "saveError": "Kunne ikke lagre. Prøv igjen.",
     "deleteTitle": "Slette settet?",
     "cardsUnit": "kort",
-    "cardsUnit_one": "kort"
+    "cardsUnit_one": "kort",
+    "conflict": {
+      "title": "Dette settet er endret et annet sted",
+      "body": "Mens du redigerte, ble de samme opplysningene endret i en annen fane eller på en annen enhet. Lagrer du, erstatter din versjon de endringene.",
+      "overwrite": "Lagre min versjon"
+    }
   },
   "createSet": {
     "title": "Nytt sett",

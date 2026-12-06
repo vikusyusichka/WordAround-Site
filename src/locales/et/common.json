@@ -52,7 +52,8 @@
     "badgeConfirm": "Kinnita",
     "badgeDone": "Valmis",
     "resentInfo": "Kinnituskiri saadeti uuesti",
-    "notVerifiedYet": "E-post pole veel kinnitatud"
+    "notVerifiedYet": "E-post pole veel kinnitatud",
+    "resendIn": "Saada uuesti {{count}} s pärast"
   },
   "errors": {
     "emailRequired": "E-post on kohustuslik",
@@ -162,7 +163,12 @@
     "saveError": "Salvestamine ebaõnnestus. Proovi uuesti.",
     "deleteTitle": "Kas kustutada komplekt?",
     "cardsUnit": "kaarti",
-    "cardsUnit_one": "kaart"
+    "cardsUnit_one": "kaart",
+    "conflict": {
+      "title": "Seda komplekti muudeti mujal",
+      "body": "Sel ajal kui sa muutsid, muudeti samu andmeid teisel vahekaardil või teises seadmes. Salvestamisel asendab sinu versioon need muudatused.",
+      "overwrite": "Salvesta minu versioon"
+    }
   },
   "createSet": {
     "title": "Uus komplekt",

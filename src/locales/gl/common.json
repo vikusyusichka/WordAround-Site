@@ -52,7 +52,8 @@
     "badgeConfirm": "Confirmar",
     "badgeDone": "Feito",
     "resentInfo": "Correo de verificación enviado de novo",
-    "notVerifiedYet": "O correo aínda non está verificado"
+    "notVerifiedYet": "O correo aínda non está verificado",
+    "resendIn": "Reenviar en {{count}} s"
   },
   "errors": {
     "emailRequired": "O correo é obrigatorio",
@@ -162,7 +163,12 @@
     "saveError": "Non se puido gardar. Téntao de novo.",
     "deleteTitle": "Queres eliminar o conxunto?",
     "cardsUnit": "tarxetas",
-    "cardsUnit_one": "tarxeta"
+    "cardsUnit_one": "tarxeta",
+    "conflict": {
+      "title": "Este conxunto cambiouse noutro lugar",
+      "body": "Mentres o editabas, os mesmos datos cambiáronse noutra lapela ou noutro dispositivo. Se gardas, a túa versión substituirá eses cambios.",
+      "overwrite": "Gardar a miña versión"
+    }
   },
   "createSet": {
     "title": "Novo conxunto",

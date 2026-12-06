@@ -7,6 +7,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { Icon } from '@/components/primitives/Icon';
@@ -19,6 +20,7 @@ import { useMySharedSets, visibilityOf } from '@/hooks/useSharedSets';
 import { DEFAULT_SET_ICON } from '@/lib/iconSuggester';
 import { colorIdForHex, themeForColor } from '@/lib/setColors';
 import { validateSetInfo, type SetInfoValues } from '@/lib/createSetValidation';
+import { SetEditConflictError } from '@/lib/setInfoPatch';
 import type { FlashcardSet } from '@/lib/models';
 import type { ShareVisibility } from '@/lib/sharing';
 
@@ -71,13 +73,17 @@ const EditSetForm = ({
 }: EditSetScreenProps & { initialVisibility: ShareVisibility }) => {
   const { t } = useTranslation();
   const updateSet = useUpdateSet();
-  const [values, setValues] = useState<SetInfoValues>(() => valuesFrom(set, initialVisibility));
+  /* The set and form as opened. Kept as they were even when the set is
+     refetched meanwhile: saving compares against them to write only what was
+     changed here, and to notice what was changed elsewhere (lib/setInfoPatch). */
+  const [base] = useState(() => ({ set, values: valuesFrom(set, initialVisibility) }));
+  const [values, setValues] = useState<SetInfoValues>(base.values);
   const [validationKey, setValidationKey] = useState<string | null>(null);
 
   const theme = themeForColor(values.colorId);
   const patch = (p: Partial<SetInfoValues>) => setValues((v) => ({ ...v, ...p }));
 
-  const handleSave = () => {
+  const save = (force: boolean) => {
     const errorKey = validateSetInfo(values);
     if (errorKey) {
       setValidationKey(errorKey);
@@ -85,17 +91,18 @@ const EditSetForm = ({
     }
     setValidationKey(null);
     updateSet.mutate(
-      { set, values, previousVisibility: initialVisibility },
+      { set: base.set, baseValues: base.values, values, force },
       { onSuccess: onClose },
     );
   };
 
+  const isConflict = updateSet.error instanceof SetEditConflictError;
   const mutationErrorKey =
     updateSet.error instanceof Error &&
     (updateSet.error.message.startsWith('createSet.') || updateSet.error.message.startsWith('share.'))
       ? updateSet.error.message
       : 'sets.saveError';
-  const shownError = validationKey ?? (updateSet.isError ? mutationErrorKey : null);
+  const shownError = validationKey ?? (updateSet.isError && !isConflict ? mutationErrorKey : null);
 
   return (
     <ContentContainer>
@@ -123,7 +130,7 @@ const EditSetForm = ({
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={handleSave}
+            onClick={() => save(false)}
             disabled={updateSet.isPending}
             className="flex h-14 flex-1 items-center justify-between rounded-[24px] px-6 text-[18px] font-semibold text-white transition-transform hover:brightness-105 active:scale-[0.99] disabled:opacity-70 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:h-[66px] md:rounded-[28px] md:text-[21px]"
             style={{ background: theme.accent, boxShadow: `0 8px 12px ${theme.shadowColor}` }}
@@ -141,6 +148,20 @@ const EditSetForm = ({
           </button>
         </div>
       </div>
+
+      {/* Something this editor changed was also changed in another tab or on
+          another device after it opened. Nothing is written until the person
+          says whose version stays. */}
+      {isConflict && (
+        <ConfirmDialog
+          title={t('sets.conflict.title')}
+          body={t('sets.conflict.body')}
+          confirmLabel={t('sets.conflict.overwrite')}
+          isBusy={updateSet.isPending}
+          onConfirm={() => save(true)}
+          onCancel={() => updateSet.reset()}
+        />
+      )}
     </ContentContainer>
   );
 };

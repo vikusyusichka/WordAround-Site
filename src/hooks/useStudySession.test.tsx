@@ -120,10 +120,23 @@ describe('useStudySession — one progress store for every screen', () => {
     expect(service.queueProgressSave).toHaveBeenLastCalledWith('u1', 's1', {}, { scope: 'own' });
   });
 
-  it('deleting a card forgets its progress and saves the cards', () => {
+  it('deleting a card forgets its progress and saves the change', () => {
     const { result } = setup({ b: 'mastered' });
     act(() => result.current.study.deleteCard('b'));
     expect(result.current.study.statuses).toEqual({});
-    expect(mutate).toHaveBeenCalledWith({ setId: 's1', cards: [set.cards[0], set.cards[2]] });
+    expect(result.current.study.state.cards).toEqual([set.cards[0], set.cards[2]]);
+    /* The one change, not this screen's list — which would undo cards
+       changed in another tab meanwhile. */
+    expect(mutate).toHaveBeenCalledWith({ setId: 's1', change: { type: 'delete', cardId: 'b' } });
+  });
+
+  it('adding and editing save just that card', () => {
+    const { result } = setup({});
+    const added = { id: 'n', word: 'new', translation: 'nuevo', example: '' };
+    act(() => result.current.study.addCard(added));
+    expect(mutate).toHaveBeenLastCalledWith({ setId: 's1', change: { type: 'add', card: added } });
+    const edited = { ...set.cards[0], word: 'changed' };
+    act(() => result.current.study.saveEdit(edited));
+    expect(mutate).toHaveBeenLastCalledWith({ setId: 's1', change: { type: 'edit', card: edited } });
   });
 });

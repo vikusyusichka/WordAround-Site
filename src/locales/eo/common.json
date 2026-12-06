@@ -52,7 +52,8 @@
     "badgeConfirm": "Konfirmu",
     "badgeDone": "Farite",
     "resentInfo": "Kontrolmesaĝo denove sendita",
-    "notVerifiedYet": "La retadreso ankoraŭ ne estas kontrolita"
+    "notVerifiedYet": "La retadreso ankoraŭ ne estas kontrolita",
+    "resendIn": "Resendi post {{count}} s"
   },
   "errors": {
     "emailRequired": "Retadreso estas deviga",
@@ -162,7 +163,12 @@
     "saveError": "Ne eblis konservi. Bonvolu provi denove.",
     "deleteTitle": "Ĉu forigi la aron?",
     "cardsUnit": "kartoj",
-    "cardsUnit_one": "karto"
+    "cardsUnit_one": "karto",
+    "conflict": {
+      "title": "Ĉi tiu aro estis ŝanĝita aliloke",
+      "body": "Dum vi redaktis, la samaj datumoj estis ŝanĝitaj en alia langeto aŭ aparato. Se vi konservos, via versio anstataŭos tiujn ŝanĝojn.",
+      "overwrite": "Konservi mian version"
+    }
   },
   "createSet": {
     "title": "Nova aro",

@@ -52,7 +52,8 @@
     "badgeConfirm": "Apstipriniet",
     "badgeDone": "Gatavs",
     "resentInfo": "Apstiprinājuma e-pasts nosūtīts vēlreiz",
-    "notVerifiedYet": "E-pasts vēl nav apstiprināts"
+    "notVerifiedYet": "E-pasts vēl nav apstiprināts",
+    "resendIn": "Sūtīt vēlreiz pēc {{count}} s"
   },
   "errors": {
     "emailRequired": "E-pasts ir obligāts",
@@ -165,7 +166,12 @@
     "cardCount_zero": "{{count}} kartīšu",
     "cardsUnit": "kartītes",
     "cardsUnit_one": "kartīte",
-    "cardsUnit_zero": "kartīšu"
+    "cardsUnit_zero": "kartīšu",
+    "conflict": {
+      "title": "Šis komplekts mainīts citur",
+      "body": "Kamēr rediģējāt, tie paši dati tika mainīti citā cilnē vai citā ierīcē. Saglabājot jūsu versija aizstās šīs izmaiņas.",
+      "overwrite": "Saglabāt manu versiju"
+    }
   },
   "createSet": {
     "title": "Jauns komplekts",

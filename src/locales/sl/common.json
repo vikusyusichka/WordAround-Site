@@ -52,7 +52,8 @@
     "badgeConfirm": "Potrdite",
     "badgeDone": "Končano",
     "resentInfo": "Potrditvena e-pošta je bila znova poslana",
-    "notVerifiedYet": "E-pošta še ni potrjena"
+    "notVerifiedYet": "E-pošta še ni potrjena",
+    "resendIn": "Ponovno pošlji čez {{count}} s"
   },
   "errors": {
     "emailRequired": "E-pošta je obvezna",
@@ -168,7 +169,12 @@
     "cardsUnit": "kartic",
     "cardsUnit_one": "kartica",
     "cardsUnit_two": "kartici",
-    "cardsUnit_few": "kartice"
+    "cardsUnit_few": "kartice",
+    "conflict": {
+      "title": "Ta komplet je bil spremenjen drugje",
+      "body": "Medtem ko ste urejali, so bili isti podatki spremenjeni v drugem zavihku ali na drugi napravi. Če shranite, bo vaša različica nadomestila te spremembe.",
+      "overwrite": "Shrani mojo različico"
+    }
   },
   "createSet": {
     "title": "Nov komplet",

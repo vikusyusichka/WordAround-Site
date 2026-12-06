@@ -52,7 +52,8 @@
     "badgeConfirm": "Potvrďte",
     "badgeDone": "Hotovo",
     "resentInfo": "Overovací e-mail odoslaný znova",
-    "notVerifiedYet": "E-mail zatiaľ nie je overený"
+    "notVerifiedYet": "E-mail zatiaľ nie je overený",
+    "resendIn": "Znova odoslať o {{count}} s"
   },
   "errors": {
     "emailRequired": "E-mail je povinný",
@@ -168,7 +169,12 @@
     "cardsUnit": "kartičiek",
     "cardsUnit_one": "kartička",
     "cardsUnit_few": "kartičky",
-    "cardsUnit_other": "kartičiek"
+    "cardsUnit_other": "kartičiek",
+    "conflict": {
+      "title": "Táto sada bola zmenená inde",
+      "body": "Kým ste upravovali, rovnaké údaje sa zmenili na inej karte alebo v inom zariadení. Uložením ich nahradí vaša verzia.",
+      "overwrite": "Uložiť moju verziu"
+    }
   },
   "createSet": {
     "title": "Nová sada",

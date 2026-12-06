@@ -52,7 +52,8 @@
     "badgeConfirm": "Patvirtinkite",
     "badgeDone": "Atlikta",
     "resentInfo": "Patvirtinimo laiškas išsiųstas dar kartą",
-    "notVerifiedYet": "El. paštas dar nepatvirtintas"
+    "notVerifiedYet": "El. paštas dar nepatvirtintas",
+    "resendIn": "Siųsti dar kartą po {{count}} s"
   },
   "errors": {
     "emailRequired": "El. paštas privalomas",
@@ -165,7 +166,12 @@
     "cardCount_few": "{{count}} kortelės",
     "cardsUnit": "kortelių",
     "cardsUnit_one": "kortelė",
-    "cardsUnit_few": "kortelės"
+    "cardsUnit_few": "kortelės",
+    "conflict": {
+      "title": "Šis rinkinys pakeistas kitur",
+      "body": "Kol redagavote, tie patys duomenys buvo pakeisti kitame skirtuke arba kitame įrenginyje. Išsaugojus jūsų versija pakeis tuos pakeitimus.",
+      "overwrite": "Išsaugoti mano versiją"
+    }
   },
   "createSet": {
     "title": "Naujas rinkinys",

@@ -25,6 +25,7 @@ import {
 } from '@/lib/cardProgress';
 import { logActivity } from '@/lib/activity/activityStore';
 import type { Flashcard, FlashcardSet } from '@/lib/models';
+import type { CardChange } from '@/lib/setService';
 import {
   activeCard,
   canGoBack,
@@ -75,14 +76,20 @@ export const useStudySession = (set: FlashcardSet): CardStudy => {
   );
   const updateCards = useUpdateSetCards();
 
-  /* Dispatch + persist the resulting cards (compute the next state to get them). */
-  const persistCards = (action: StudyAction) => {
+  /* Dispatch, and save the one change — not this screen's whole list, which
+     would undo cards changed in another tab or on another device. */
+  const persistCards = (action: StudyAction & { type: 'ADD_CARD' | 'SAVE_EDIT' | 'DELETE_CARD' }) => {
     /* Someone else's set can be studied, not edited: the screen offers no
        editing, and there would be nowhere to save it. */
     if (set.sharedFrom) return;
-    const next = studyReducer(state, action);
     dispatch(action);
-    updateCards.mutate({ setId: set.id, cards: next.cards });
+    const change: CardChange =
+      action.type === 'ADD_CARD'
+        ? { type: 'add', card: action.card }
+        : action.type === 'SAVE_EDIT'
+          ? { type: 'edit', card: action.card }
+          : { type: 'delete', cardId: action.cardId };
+    updateCards.mutate({ setId: set.id, change });
   };
 
   const card = activeCard(state);

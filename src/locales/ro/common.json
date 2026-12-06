@@ -52,7 +52,8 @@
     "badgeConfirm": "Confirmă",
     "badgeDone": "Gata",
     "resentInfo": "E-mailul de verificare a fost trimis din nou",
-    "notVerifiedYet": "E-mailul nu este încă verificat"
+    "notVerifiedYet": "E-mailul nu este încă verificat",
+    "resendIn": "Retrimite în {{count}} s"
   },
   "errors": {
     "emailRequired": "E-mailul este obligatoriu",
@@ -165,7 +166,12 @@
     "cardCount_few": "{{count}} cartonașe",
     "cardsUnit": "de cartonașe",
     "cardsUnit_one": "cartonaș",
-    "cardsUnit_few": "cartonașe"
+    "cardsUnit_few": "cartonașe",
+    "conflict": {
+      "title": "Acest set a fost modificat în altă parte",
+      "body": "În timp ce editai, aceleași date au fost modificate în altă filă sau pe alt dispozitiv. Dacă salvezi, versiunea ta va înlocui acele modificări.",
+      "overwrite": "Salvează versiunea mea"
+    }
   },
   "createSet": {
     "title": "Set nou",

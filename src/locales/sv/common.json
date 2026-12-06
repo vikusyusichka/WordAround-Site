@@ -52,7 +52,8 @@
     "badgeConfirm": "Bekräfta",
     "badgeDone": "Klart",
     "resentInfo": "Verifieringsmejlet har skickats igen",
-    "notVerifiedYet": "E-postadressen är inte verifierad än"
+    "notVerifiedYet": "E-postadressen är inte verifierad än",
+    "resendIn": "Skicka igen om {{count}} s"
   },
   "errors": {
     "emailRequired": "E-postadress krävs",
@@ -162,7 +163,12 @@
     "saveError": "Det gick inte att spara. Försök igen.",
     "deleteTitle": "Radera setet?",
     "cardsUnit": "kort",
-    "cardsUnit_one": "kort"
+    "cardsUnit_one": "kort",
+    "conflict": {
+      "title": "Det här setet har ändrats någon annanstans",
+      "body": "Medan du redigerade ändrades samma uppgifter i en annan flik eller på en annan enhet. Om du sparar ersätter din version de ändringarna.",
+      "overwrite": "Spara min version"
+    }
   },
   "createSet": {
     "title": "Nytt set",
