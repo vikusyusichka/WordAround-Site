@@ -7,9 +7,11 @@ interface GrammarSearchBarProps {
   value: string;
   placeholder: string;
   onChange: (value: string) => void;
+  /** The most characters the field takes, pasted text included. */
+  maxLength?: number;
 }
 
-export const GrammarSearchBar = ({ value, placeholder, onChange }: GrammarSearchBarProps) => {
+export const GrammarSearchBar = ({ value, placeholder, onChange, maxLength }: GrammarSearchBarProps) => {
   const { t } = useTranslation();
 
   return (
@@ -22,7 +24,8 @@ export const GrammarSearchBar = ({ value, placeholder, onChange }: GrammarSearch
       <input
         type="search"
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        maxLength={maxLength}
+        onChange={(e) => onChange(maxLength ? e.target.value.slice(0, maxLength) : e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
         className="h-11 w-full rounded-2xl border border-(--color-surface) bg-(--color-surface)/95 pl-11 pr-10 text-[15px] font-medium text-(--color-primary-blue-dark) shadow-[0_2px_8px_rgba(0,0,0,0.04)] outline-none focus-visible:border-(--color-home-brand) [&::-webkit-search-cancel-button]:hidden"

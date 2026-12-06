@@ -3,7 +3,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 
 import { DiscoverPage } from '@/components/share/DiscoverPage';
 import { PublicFrame } from '@/components/shell/PublicFrame';
-import { isDiscoverKind, type DiscoverKind } from '@/lib/discoverService';
+import { DISCOVER_QUERY_MAX, isDiscoverKind, type DiscoverKind } from '@/lib/discoverService';
 import { waitForAuthReady } from '@/stores/sessionStore';
 
 interface DiscoverSearch {
@@ -15,7 +15,10 @@ interface DiscoverSearch {
    visitor can look around before making an account. */
 export const Route = createFileRoute('/discover')({
   validateSearch: (search: Record<string, unknown>): DiscoverSearch => ({
-    q: typeof search.q === 'string' && search.q.trim() ? search.q.slice(0, 100) : undefined,
+    q:
+      typeof search.q === 'string' && search.q.trim()
+        ? search.q.slice(0, DISCOVER_QUERY_MAX)
+        : undefined,
     /* Sets are the default, so they need no parameter. */
     tab: isDiscoverKind(search.tab) && search.tab !== 'sets' ? search.tab : undefined,
   }),

@@ -96,7 +96,11 @@ export const MemorizeScreen = ({ set, theme, memorize: m, onExit }: MemorizeScre
 
   return (
     <motion.div
-      className="fixed inset-0 z-[70] flex flex-col overflow-y-auto"
+      /* Memorize is a page, not a dialog: on desktop it leaves the sidebar
+         uncovered, so the menu still goes anywhere (the session is saved and
+         offers to resume). Covering it made the menu look clickable while
+         every click landed on this layer instead (QA). */
+      className="fixed inset-0 z-[70] flex flex-col overflow-y-auto lg:left-(--spacing-shell-sidebar)"
       style={{ background: theme.screenBackground }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}

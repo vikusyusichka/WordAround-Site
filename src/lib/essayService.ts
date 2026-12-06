@@ -20,15 +20,16 @@ import {
 export const generateSuggestedTask = async (
   language: GrammarLanguage,
   avoidTitles: string[],
+  level: EssayDifficulty,
   signal?: AbortSignal,
 ): Promise<GeneratedEssayTask> => {
   const attempt = async (avoid: string[]): Promise<GeneratedEssayTask> => {
-    const prompt = buildSuggestedTopicPrompt(language, avoid);
+    const prompt = buildSuggestedTopicPrompt(language, avoid, level);
     const raw = await aiClient.generateJSON<Partial<GeneratedEssayTask>>(
       { prompt, task: 'essay_generation' },
       signal,
     );
-    return sanitizeTask(raw);
+    return { ...sanitizeTask(raw), detectedLevel: level };
   };
 
   const first = await attempt(avoidTitles);
@@ -45,14 +46,16 @@ export const generateSuggestedTask = async (
 export const generateCustomTopicTask = async (
   topic: string,
   language: GrammarLanguage,
+  level: EssayDifficulty,
   signal?: AbortSignal,
 ): Promise<GeneratedEssayTask> => {
-  const prompt = buildCustomTopicPrompt(topic, language);
+  const prompt = buildCustomTopicPrompt(topic, language, level);
   const raw = await aiClient.generateJSON<Partial<GeneratedEssayTask>>(
     { prompt, task: 'essay_generation' },
     signal,
   );
-  return sanitizeTask(raw);
+  /* The topic is for the level the learner picked, whatever the AI answers. */
+  return { ...sanitizeTask(raw), detectedLevel: level };
 };
 
 /** iOS-verbatim fallback used when the AI returns a duplicate of a previous

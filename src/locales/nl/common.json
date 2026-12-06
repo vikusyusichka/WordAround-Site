@@ -180,6 +180,7 @@
     "example": "Voorbeeld (optioneel)",
     "addImage": "Afbeelding toevoegen",
     "removeImage": "Afbeelding verwijderen",
+    "incompleteCard": "Vul zowel woord als vertaling in, of verwijder deze kaart.",
     "customizeSection": "Aanpassen",
     "color": "Kleur",
     "icon": "Icoon",
@@ -196,7 +197,8 @@
       "titleTooLong": "De settitel mag maximaal 150 tekens bevatten.",
       "descTooLong": "De beschrijving mag maximaal 200 tekens bevatten.",
       "noValidCards": "Voeg minstens één kaart toe met een woord en een vertaling.",
-      "exampleTooLong": "Voorbeelden op kaarten mogen maximaal 150 tekens bevatten."
+      "exampleTooLong": "Voorbeelden op kaarten mogen maximaal 150 tekens bevatten.",
+      "incompleteCards": "Bij sommige kaarten ontbreekt het woord of de vertaling. Vul ze aan of verwijder ze en sla opnieuw op."
     },
     "imageTimeout": "Time-out bij het uploaden van de afbeelding. Controleer je verbinding en probeer het opnieuw.",
     "import": {

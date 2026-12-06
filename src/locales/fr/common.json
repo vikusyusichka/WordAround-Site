@@ -180,6 +180,7 @@
     "example": "Exemple (facultatif)",
     "addImage": "Ajouter une image",
     "removeImage": "Retirer l'image",
+    "incompleteCard": "Ajoutez un mot et une traduction, ou supprimez cette carte.",
     "customizeSection": "Personnaliser",
     "color": "Couleur",
     "icon": "Icône",
@@ -196,7 +197,8 @@
       "titleTooLong": "Le titre de la liste doit faire moins de 150 caractères.",
       "descTooLong": "La description doit faire moins de 200 caractères.",
       "noValidCards": "Ajoutez au moins une carte avec un mot et une traduction.",
-      "exampleTooLong": "Les exemples des cartes doivent faire moins de 150 caractères."
+      "exampleTooLong": "Les exemples des cartes doivent faire moins de 150 caractères.",
+      "incompleteCards": "Il manque un mot ou une traduction sur certaines cartes. Complétez-les ou supprimez-les, puis enregistrez."
     },
     "imageTimeout": "Délai dépassé lors de l'envoi de l'image. Vérifiez votre connexion et réessayez.",
     "import": {

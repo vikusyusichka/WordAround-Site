@@ -28,6 +28,10 @@ import { matchesSearch, searchTokenForQuery } from '@/lib/sharing';
 /** How many public items one search reads at most. */
 export const DISCOVER_LIMIT = 60;
 
+/** The longest search the page takes. The field stops at the same length, so
+    what is typed and what is searched never differ. */
+export const DISCOVER_QUERY_MAX = 100;
+
 export type DiscoverKind = 'sets' | 'folders' | 'tests';
 export const DISCOVER_KINDS: DiscoverKind[] = ['sets', 'folders', 'tests'];
 

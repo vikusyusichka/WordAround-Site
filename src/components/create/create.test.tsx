@@ -30,9 +30,22 @@ vi.mock('@/hooks/useSharedSets', () => ({
 }));
 
 /* Stateful harness so the controlled inputs update on change (like the app). */
-function CardEditorHarness() {
-  const [cards, setCards] = useState<DraftCard[]>([emptyCard()]);
-  return <CardEditor cards={cards} onChange={setCards} theme={themeForColor('red')} />;
+function CardEditorHarness({
+  initial = [emptyCard()],
+  showIncomplete,
+}: {
+  initial?: DraftCard[];
+  showIncomplete?: boolean;
+}) {
+  const [cards, setCards] = useState<DraftCard[]>(initial);
+  return (
+    <CardEditor
+      cards={cards}
+      onChange={setCards}
+      theme={themeForColor('red')}
+      showIncomplete={showIncomplete}
+    />
+  );
 }
 
 describe('VisibilityPicker', () => {
@@ -96,6 +109,30 @@ describe('CardEditor', () => {
     const word = screen.getByPlaceholderText('Word');
     await user.type(word, 'hola');
     expect(word).toHaveValue('hola');
+  });
+
+  it('marks a card missing its translation until it is filled in', async () => {
+    const user = userEvent.setup();
+    render(
+      <CardEditorHarness
+        showIncomplete
+        initial={[
+          { ...emptyCard(), word: 'snow', translation: 'nieve' },
+          { ...emptyCard(), word: 'rain' },
+          emptyCard(),
+        ]}
+      />,
+    );
+    const translations = screen.getAllByPlaceholderText('Translation');
+    expect(translations[0]).not.toHaveAttribute('aria-invalid');
+    expect(translations[1]).toHaveAttribute('aria-invalid', 'true');
+    /* A blank spare row is not an unfinished card. */
+    expect(translations[2]).not.toHaveAttribute('aria-invalid');
+    expect(screen.getByText(/Add both a word and a translation/)).toBeInTheDocument();
+
+    await user.type(translations[1], 'lluvia');
+    expect(translations[1]).not.toHaveAttribute('aria-invalid');
+    expect(screen.queryByText(/Add both a word and a translation/)).not.toBeInTheDocument();
   });
 });
 

@@ -189,6 +189,7 @@
     "example": "Przykład (opcjonalnie)",
     "addImage": "Dodaj obraz",
     "removeImage": "Usuń obraz",
+    "incompleteCard": "Dodaj słowo i tłumaczenie albo usuń tę fiszkę.",
     "customizeSection": "Dostosuj",
     "color": "Kolor",
     "icon": "Ikona",
@@ -205,7 +206,8 @@
       "titleTooLong": "Tytuł zestawu musi mieć mniej niż 150 znaków.",
       "descTooLong": "Opis musi mieć mniej niż 200 znaków.",
       "noValidCards": "Dodaj co najmniej jedną fiszkę ze słowem i tłumaczeniem.",
-      "exampleTooLong": "Przykłady na fiszkach muszą mieć mniej niż 150 znaków."
+      "exampleTooLong": "Przykłady na fiszkach muszą mieć mniej niż 150 znaków.",
+      "incompleteCards": "Niektórym fiszkom brakuje słowa lub tłumaczenia. Uzupełnij je lub usuń i zapisz ponownie."
     },
     "imageTimeout": "Przesyłanie obrazu przekroczyło limit czasu. Sprawdź połączenie i spróbuj ponownie.",
     "import": {

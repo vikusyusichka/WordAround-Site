@@ -184,6 +184,7 @@
     "example": "Primer (neobvezno)",
     "addImage": "Dodaj sliko",
     "removeImage": "Odstrani sliko",
+    "incompleteCard": "Dodajte besedo in prevod ali izbrišite to kartico.",
     "customizeSection": "Prilagoditev",
     "color": "Barva",
     "icon": "Ikona",
@@ -200,7 +201,8 @@
       "titleTooLong": "Naslov kompleta mora imeti manj kot 150 znakov.",
       "descTooLong": "Opis mora imeti manj kot 200 znakov.",
       "noValidCards": "Dodajte vsaj eno kartico z besedo in prevodom.",
-      "exampleTooLong": "Primeri na karticah morajo imeti manj kot 150 znakov."
+      "exampleTooLong": "Primeri na karticah morajo imeti manj kot 150 znakov.",
+      "incompleteCards": "Nekaterim karticam manjka beseda ali prevod. Dopolnite jih ali izbrišite in znova shranite."
     },
     "imageTimeout": "Nalaganje slike je poteklo. Preverite povezavo in poskusite znova.",
     "import": {

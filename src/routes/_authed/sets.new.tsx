@@ -20,6 +20,8 @@ import type { ParsedCard } from '@/lib/importCards';
 import {
   emptyCard,
   emptyDraft,
+  isBlankCard,
+  isIncompleteCard,
   validateCreateSet,
   type CreateSetDraft,
 } from '@/lib/createSetValidation';
@@ -35,6 +37,9 @@ function NewSetPage() {
   const [draft, setDraft] = useState<CreateSetDraft>(emptyDraft);
   const [validationKey, setValidationKey] = useState<string | null>(null);
   const [isImporting, setIsImporting] = useState(false);
+  /* Set once a save is refused over unfinished cards; from then on the editor
+     marks them as they are, so the marks go away as each one is filled in. */
+  const [showIncomplete, setShowIncomplete] = useState(false);
 
   const theme = themeForColor(draft.colorId);
   const patch = (p: Partial<CreateSetDraft>) => setDraft((d) => ({ ...d, ...p }));
@@ -56,7 +61,7 @@ function NewSetPage() {
   /* Imported cards are appended, so anything already typed in the editor
      survives the round trip; only the untouched blank rows are dropped. */
   const handleImport = (imported: ParsedCard[]) => {
-    const kept = draft.cards.filter((c) => c.word.trim() || c.translation.trim());
+    const kept = draft.cards.filter((c) => !isBlankCard(c));
     const added = imported.map((c) => ({
       ...emptyCard(),
       word: c.term,
@@ -70,6 +75,16 @@ function NewSetPage() {
     const { errorKey } = validateCreateSet(draft);
     if (errorKey) {
       setValidationKey(errorKey);
+      if (errorKey === 'createSet.error.incompleteCards') {
+        setShowIncomplete(true);
+        /* Take the learner to the first card that needs them — it may be far
+           up the list, after an import. */
+        requestAnimationFrame(() => {
+          const first = document.querySelector<HTMLElement>('[data-incomplete] [aria-invalid="true"]');
+          first?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          first?.focus({ preventScroll: true });
+        });
+      }
       return;
     }
     setValidationKey(null);
@@ -83,7 +98,11 @@ function NewSetPage() {
     createSet.error instanceof Error && createSet.error.message.startsWith('createSet.')
       ? createSet.error.message
       : 'createSet.saveError';
-  const shownError = validationKey ?? (createSet.isError ? mutationErrorKey : null);
+  /* The unfinished-cards message lasts only while there are unfinished cards. */
+  const staleIncomplete =
+    validationKey === 'createSet.error.incompleteCards' && !draft.cards.some(isIncompleteCard);
+  const shownError =
+    (staleIncomplete ? null : validationKey) ?? (createSet.isError ? mutationErrorKey : null);
 
   if (isImporting) {
     return (
@@ -116,7 +135,12 @@ function NewSetPage() {
               {t('createSet.import.button')}
             </button>
 
-            <CardEditor cards={draft.cards} onChange={(cards) => patch({ cards })} theme={theme} />
+            <CardEditor
+              cards={draft.cards}
+              onChange={(cards) => patch({ cards })}
+              theme={theme}
+              showIncomplete={showIncomplete}
+            />
           </CreateSection>
         </SetInfoFields>
 

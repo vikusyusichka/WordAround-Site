@@ -10,11 +10,14 @@ import { LastNoteCard } from '@/components/home/LastNoteCard';
 import { ProgressCard } from '@/components/home/ProgressCard';
 import { SkillProgressGrid } from '@/components/home/SkillProgressGrid';
 import { StatCard } from '@/components/home/StatCard';
+import { progressScopeFor, useCardProgress } from '@/hooks/useCardProgress';
 import { useStreak } from '@/hooks/useDailyProgress';
 import { useSetsQuery } from '@/hooks/useSets';
+import { progressCounts } from '@/lib/cardProgress';
 import { recentlyOpenedNotes } from '@/lib/grammarRecommendations';
 import { STREAK_CARD } from '@/lib/homeTypes';
 import { lastOpenedSetId } from '@/lib/recentSets';
+import type { FlashcardSet } from '@/lib/models';
 import { mapSetToPreview } from '@/lib/setPreview';
 
 export const Route = createFileRoute('/_authed/home')({
@@ -29,7 +32,6 @@ export const Route = createFileRoute('/_authed/home')({
    Every card is live; nothing on this screen is a placeholder. */
 function HomeDashboard() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { data: sets, isLoading, isError, refetch } = useSetsQuery();
   const streak = useStreak();
 
@@ -39,14 +41,11 @@ function HomeDashboard() {
 
   const lastId = lastOpenedSetId();
   const continueSet = sets?.find((s) => s.id === lastId) ?? sets?.[0];
-  const continuePreview = continueSet
-    ? mapSetToPreview(continueSet, t('sets.cardCount', { count: continueSet.cards.length }))
-    : null;
   const lastNote = recentlyOpenedNotes()[0] ?? null;
 
   /* Two cards side by side only when there are two — a lone half-width card
      in an empty row reads as something failed to load. */
-  const pickUpColumns = continuePreview && lastNote ? 'lg:grid-cols-2' : '';
+  const pickUpColumns = continueSet && lastNote ? 'lg:grid-cols-2' : '';
 
   return (
     <ContentContainer fluid>
@@ -90,23 +89,35 @@ function HomeDashboard() {
             </button>
           </div>
         ) : (
-          (continuePreview || lastNote) && (
+          (continueSet || lastNote) && (
             <div className={`grid gap-4 lg:gap-5 ${pickUpColumns}`}>
-              {continuePreview && continueSet && (
-                <ProgressCard
-                  item={continuePreview}
-                  layout="action"
-                  title={t('home.continueLearning')}
-                  subtitle={continuePreview.title}
-                  actionSystemName="arrow.right"
-                  onClick={() => void navigate({ to: '/sets/$id', params: { id: continueSet.id } })}
-                />
-              )}
+              {continueSet && <ContinueLearningCard set={continueSet} />}
               {lastNote && <LastNoteCard note={lastNote} />}
             </div>
           )
         )}
       </div>
     </ContentContainer>
+  );
+}
+
+/* The set to pick up again, counted the way the set page counts it: Mastered
+   cards out of all of them. Reads the same progress cache as the set page and
+   Memorize, so a finished round shows here at once. */
+function ContinueLearningCard({ set }: { set: FlashcardSet }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { statuses } = useCardProgress(set.id, progressScopeFor(set));
+  const mastered = progressCounts(set.cards, statuses).mastered;
+  const preview = mapSetToPreview(set, t('sets.cardCount', { count: set.cards.length }), mastered);
+  return (
+    <ProgressCard
+      item={preview}
+      layout="action"
+      title={t('home.continueLearning')}
+      subtitle={preview.title}
+      actionSystemName="arrow.right"
+      onClick={() => void navigate({ to: '/sets/$id', params: { id: set.id } })}
+    />
   );
 }

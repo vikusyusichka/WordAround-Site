@@ -180,6 +180,7 @@
     "example": "Örnek (isteğe bağlı)",
     "addImage": "Görsel ekle",
     "removeImage": "Görseli kaldır",
+    "incompleteCard": "Hem kelime hem çeviri ekle ya da bu kartı sil.",
     "customizeSection": "Kişiselleştir",
     "color": "Renk",
     "icon": "Simge",
@@ -196,7 +197,8 @@
       "titleTooLong": "Set başlığı 150 karakterden kısa olmalı.",
       "descTooLong": "Açıklama 200 karakterden kısa olmalı.",
       "noValidCards": "Kelime ve çeviri içeren en az bir kart ekle.",
-      "exampleTooLong": "Karttaki örnekler 150 karakterden kısa olmalı."
+      "exampleTooLong": "Karttaki örnekler 150 karakterden kısa olmalı.",
+      "incompleteCards": "Bazı kartlarda kelime ya da çeviri eksik. Onları tamamla ya da sil, sonra yeniden kaydet."
     },
     "imageTimeout": "Görsel yükleme zaman aşımına uğradı. Bağlantını kontrol edip tekrar dene.",
     "import": {

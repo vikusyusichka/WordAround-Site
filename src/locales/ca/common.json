@@ -180,6 +180,7 @@
     "example": "Exemple (opcional)",
     "addImage": "Afegeix una imatge",
     "removeImage": "Treu la imatge",
+    "incompleteCard": "Afegeix una paraula i una traducció o elimina aquesta targeta.",
     "customizeSection": "Personalitza",
     "color": "Color",
     "icon": "Icona",
@@ -196,7 +197,8 @@
       "titleTooLong": "El títol del conjunt ha de tenir menys de 150 caràcters.",
       "descTooLong": "La descripció ha de tenir menys de 200 caràcters.",
       "noValidCards": "Afegeix com a mínim una targeta amb paraula i traducció.",
-      "exampleTooLong": "Els exemples de les targetes han de tenir menys de 150 caràcters."
+      "exampleTooLong": "Els exemples de les targetes han de tenir menys de 150 caràcters.",
+      "incompleteCards": "A algunes targetes els falta la paraula o la traducció. Completa-les o elimina-les i torna a desar."
     },
     "imageTimeout": "S'ha esgotat el temps en pujar la imatge. Comprova la connexió i torna-ho a provar.",
     "import": {

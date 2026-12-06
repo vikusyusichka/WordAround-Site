@@ -180,6 +180,7 @@
     "example": "Exempel (valfritt)",
     "addImage": "Lägg till bild",
     "removeImage": "Ta bort bild",
+    "incompleteCard": "Lägg till både ord och översättning, eller ta bort kortet.",
     "customizeSection": "Anpassa",
     "color": "Färg",
     "icon": "Ikon",
@@ -196,7 +197,8 @@
       "titleTooLong": "Settiteln får vara högst 150 tecken.",
       "descTooLong": "Beskrivningen får vara högst 200 tecken.",
       "noValidCards": "Lägg till minst ett kort med ord och översättning.",
-      "exampleTooLong": "Exempel på kort får vara högst 150 tecken."
+      "exampleTooLong": "Exempel på kort får vara högst 150 tecken.",
+      "incompleteCards": "Några kort saknar ord eller översättning. Fyll i eller ta bort dem och spara igen."
     },
     "imageTimeout": "Tiden gick ut när bilden laddades upp. Kontrollera anslutningen och försök igen.",
     "import": {

@@ -130,7 +130,12 @@ describe('EssaysScreen — every button', () => {
     await user.type(screen.getByPlaceholderText('Write your own essay topic...'), 'gardening');
     await user.click(generate);
     expect(await screen.findByText('My garden')).toBeInTheDocument();
-    expect(fakes.generateCustomTopicTask).toHaveBeenCalledWith('gardening', expect.anything(), expect.anything());
+    expect(fakes.generateCustomTopicTask).toHaveBeenCalledWith(
+      'gardening',
+      expect.anything(),
+      'B1',
+      expect.anything(),
+    );
 
     fakes.generateSuggestedTask.mockResolvedValueOnce(makeTask('Sea trip'));
     await user.click(screen.getByRole('tab', { name: 'Suggested' }));
@@ -149,6 +154,27 @@ describe('EssaysScreen — every button', () => {
     await user.click(screen.getByRole('button', { name: /Difficulty/ }));
     await user.click(screen.getByRole('option', { name: /A1/ }));
     expect(screen.getByText('Hints left: 15')).toBeInTheDocument();
+  });
+
+  it('a new topic is asked for the picked level and leaves the level alone', async () => {
+    const user = userEvent.setup();
+    renderScreen();
+    await screen.findByText('Rainy days');
+
+    await user.click(screen.getByRole('button', { name: /Difficulty/ }));
+    await user.click(screen.getByRole('option', { name: /C1/ }));
+    /* Even if a topic came back marked with another level. */
+    fakes.generateSuggestedTask.mockResolvedValueOnce(makeTask('City life', 'B2'));
+    await user.click(screen.getByRole('button', { name: /New topic/ }));
+    expect(await screen.findByText('City life')).toBeInTheDocument();
+
+    expect(fakes.generateSuggestedTask).toHaveBeenLastCalledWith(
+      expect.anything(),
+      expect.anything(),
+      'C1',
+      expect.anything(),
+    );
+    expect(screen.getByRole('button', { name: /Difficulty/ })).toHaveTextContent('C1');
   });
 
   it('Hint opens the hint window and keeps the hint in the card', async () => {

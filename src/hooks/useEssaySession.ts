@@ -58,11 +58,13 @@ export const useEssaySession = () => {
           ? await essayService.generateSuggestedTask(
               state.selectedLanguage,
               state.usedTaskTitles,
+              state.selectedDifficulty,
               controller.signal,
             )
           : await essayService.generateCustomTopicTask(
               state.customTopicText,
               state.selectedLanguage,
+              state.selectedDifficulty,
               controller.signal,
             );
       if (topicControllerRef.current !== controller) return;
@@ -74,7 +76,10 @@ export const useEssaySession = () => {
         e instanceof Error && e.message ? e.message : t('writing.essays.error.generationFailed');
       dispatch({ type: 'GENERATION_FAIL', error: message });
     }
-  }, [state.topicMode, state.customTopicText, state.selectedLanguage, state.usedTaskTitles, t]);
+  }, [
+    state.topicMode, state.customTopicText, state.selectedLanguage, state.usedTaskTitles,
+    state.selectedDifficulty, t,
+  ]);
 
   const requestHint = useCallback(async () => {
     if (!state.task) return;

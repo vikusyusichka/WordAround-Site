@@ -180,6 +180,7 @@
     "example": "Ekzemplo (nedeviga)",
     "addImage": "Aldoni bildon",
     "removeImage": "Forigi la bildon",
+    "incompleteCard": "Aldonu kaj vorton kaj tradukon, aŭ forigu ĉi tiun karton.",
     "customizeSection": "Agordi",
     "color": "Koloro",
     "icon": "Piktogramo",
@@ -196,7 +197,8 @@
       "titleTooLong": "La titolo de la aro devas esti sub 150 signoj.",
       "descTooLong": "La priskribo devas esti sub 200 signoj.",
       "noValidCards": "Aldonu almenaŭ unu karton kun vorto kaj traduko.",
-      "exampleTooLong": "La ekzemploj de la kartoj devas esti sub 150 signoj."
+      "exampleTooLong": "La ekzemploj de la kartoj devas esti sub 150 signoj.",
+      "incompleteCards": "Al kelkaj kartoj mankas vorto aŭ traduko. Kompletigu aŭ forigu ilin, poste konservu denove."
     },
     "imageTimeout": "La alŝuto de la bildo eltempiĝis. Kontrolu vian konekton kaj provu denove.",
     "import": {

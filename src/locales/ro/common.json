@@ -182,6 +182,7 @@
     "example": "Exemplu (opțional)",
     "addImage": "Adaugă imagine",
     "removeImage": "Elimină imaginea",
+    "incompleteCard": "Adaugă și cuvântul, și traducerea sau șterge acest cartonaș.",
     "customizeSection": "Personalizare",
     "color": "Culoare",
     "icon": "Pictogramă",
@@ -198,7 +199,8 @@
       "titleTooLong": "Titlul setului trebuie să aibă sub 150 de caractere.",
       "descTooLong": "Descrierea trebuie să aibă sub 200 de caractere.",
       "noValidCards": "Adaugă cel puțin un cartonaș cu cuvânt și traducere.",
-      "exampleTooLong": "Exemplele de pe cartonașe trebuie să aibă sub 150 de caractere."
+      "exampleTooLong": "Exemplele de pe cartonașe trebuie să aibă sub 150 de caractere.",
+      "incompleteCards": "Unor cartonașe le lipsește cuvântul sau traducerea. Completează-le sau șterge-le, apoi salvează din nou."
     },
     "imageTimeout": "Încărcarea imaginii a expirat. Verifică-ți conexiunea și încearcă din nou.",
     "import": {

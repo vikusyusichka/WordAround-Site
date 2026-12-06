@@ -180,6 +180,7 @@
     "example": "Ejemplo (opcional)",
     "addImage": "Añadir imagen",
     "removeImage": "Quitar imagen",
+    "incompleteCard": "Añade la palabra y la traducción o elimina esta tarjeta.",
     "customizeSection": "Personalizar",
     "color": "Color",
     "icon": "Icono",
@@ -196,7 +197,8 @@
       "titleTooLong": "El título del conjunto debe tener menos de 150 caracteres.",
       "descTooLong": "La descripción debe tener menos de 200 caracteres.",
       "noValidCards": "Añade al menos una tarjeta con palabra y traducción.",
-      "exampleTooLong": "Los ejemplos de las tarjetas deben tener menos de 150 caracteres."
+      "exampleTooLong": "Los ejemplos de las tarjetas deben tener menos de 150 caracteres.",
+      "incompleteCards": "A algunas tarjetas les falta la palabra o la traducción. Complétalas o elimínalas y vuelve a guardar."
     },
     "imageTimeout": "Se agotó el tiempo al subir la imagen. Comprueba tu conexión e inténtalo de nuevo.",
     "import": {

@@ -60,6 +60,16 @@ export interface ValidationResult {
   validCards: DraftCard[];
 }
 
+/** A row nothing was put into — the editor's spare blank row. Dropped quietly. */
+export const isBlankCard = (c: DraftCard): boolean =>
+  !c.word.trim() && !c.translation.trim() && !c.example.trim() && !c.imageFile && !c.imageURL;
+
+/** Something was put in, but the word or the translation is missing. Saving
+    such a card would lose it without a word, so saving waits until it is
+    filled in or deleted (QA: a word-only card vanished on save). */
+export const isIncompleteCard = (c: DraftCard): boolean =>
+  !isBlankCard(c) && (!c.word.trim() || !c.translation.trim());
+
 /* Title and description only, so the edit screen — which never touches the
    cards — can reuse the same rules and the same error keys. */
 export const validateSetInfo = (values: SetInfoValues): string | null => {
@@ -75,6 +85,9 @@ export const validateSetInfo = (values: SetInfoValues): string | null => {
 export const validateCreateSet = (draft: CreateSetDraft): ValidationResult => {
   const infoError = validateSetInfo(draft);
   if (infoError) return { errorKey: infoError, validCards: [] };
+
+  if (draft.cards.some(isIncompleteCard))
+    return { errorKey: 'createSet.error.incompleteCards', validCards: [] };
 
   const validCards = draft.cards.filter(
     (c) => c.word.trim().length > 0 && c.translation.trim().length > 0,

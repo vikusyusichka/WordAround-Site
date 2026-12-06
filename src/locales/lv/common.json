@@ -182,6 +182,7 @@
     "example": "Piemērs (nav obligāts)",
     "addImage": "Pievienot attēlu",
     "removeImage": "Noņemt attēlu",
+    "incompleteCard": "Pievienojiet gan vārdu, gan tulkojumu vai izdzēsiet šo kartīti.",
     "customizeSection": "Pielāgot",
     "color": "Krāsa",
     "icon": "Ikona",
@@ -198,7 +199,8 @@
       "titleTooLong": "Komplekta nosaukumam jābūt īsākam par 150 rakstzīmēm.",
       "descTooLong": "Aprakstam jābūt īsākam par 200 rakstzīmēm.",
       "noValidCards": "Pievienojiet vismaz vienu kartīti ar vārdu un tulkojumu.",
-      "exampleTooLong": "Kartīšu piemēriem jābūt īsākiem par 150 rakstzīmēm."
+      "exampleTooLong": "Kartīšu piemēriem jābūt īsākiem par 150 rakstzīmēm.",
+      "incompleteCards": "Dažām kartītēm trūkst vārda vai tulkojuma. Aizpildiet vai izdzēsiet tās un saglabājiet vēlreiz."
     },
     "imageTimeout": "Attēla augšupielādei beidzās laiks. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
     "import": {

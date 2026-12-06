@@ -185,6 +185,7 @@
     "example": "Beispiel (optional)",
     "addImage": "Bild hinzufügen",
     "removeImage": "Bild entfernen",
+    "incompleteCard": "Gib Wort und Übersetzung ein oder lösche diese Karte.",
     "customizeSection": "Anpassen",
     "color": "Farbe",
     "icon": "Symbol",
@@ -201,7 +202,8 @@
       "titleTooLong": "Der Set-Titel muss unter 150 Zeichen liegen.",
       "descTooLong": "Die Beschreibung muss unter 200 Zeichen liegen.",
       "noValidCards": "Füge mindestens eine Karte mit Wort und Übersetzung hinzu.",
-      "exampleTooLong": "Beispiele auf Karten müssen unter 150 Zeichen liegen."
+      "exampleTooLong": "Beispiele auf Karten müssen unter 150 Zeichen liegen.",
+      "incompleteCards": "Einigen Karten fehlt das Wort oder die Übersetzung. Ergänze oder lösche sie und speichere erneut."
     },
     "imageTimeout": "Zeitüberschreitung beim Hochladen des Bildes. Prüfe deine Verbindung und versuche es erneut.",
     "import": {

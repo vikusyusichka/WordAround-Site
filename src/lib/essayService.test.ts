@@ -27,7 +27,7 @@ afterEach(() => {
 describe('generateSuggestedTask', () => {
   it('calls the AI once when the returned title is not in the avoid list', async () => {
     vi.mocked(generateJSON).mockResolvedValueOnce(rawTopic('A new hobby'));
-    const out = await generateSuggestedTask(english, ['Old topic']);
+    const out = await generateSuggestedTask(english, ['Old topic'], 'B1');
     expect(out.title).toBe('A new hobby');
     expect(generateJSON).toHaveBeenCalledTimes(1);
   });
@@ -37,7 +37,7 @@ describe('generateSuggestedTask', () => {
       .mockResolvedValueOnce(rawTopic('Space travel'))
       .mockResolvedValueOnce(rawTopic('Ocean life'));
 
-    const out = await generateSuggestedTask(english, ['space travel']); // case-insensitive
+    const out = await generateSuggestedTask(english, ['space travel'], 'B1'); // case-insensitive
     expect(out.title).toBe('Ocean life');
     expect(generateJSON).toHaveBeenCalledTimes(2);
 
@@ -56,15 +56,22 @@ describe('generateSuggestedTask', () => {
       wordLimitMax: 150,
       quickTips: [],
     });
-    const out = await generateSuggestedTask(english, []);
+    const out = await generateSuggestedTask(english, [], 'B1');
     expect(out.quickTips).toHaveLength(3);
+  });
+
+  it('writes for the picked level and keeps it, whatever the AI answers', async () => {
+    vi.mocked(generateJSON).mockResolvedValueOnce({ ...rawTopic('X'), detectedLevel: 'A2' });
+    const out = await generateSuggestedTask(english, [], 'C1');
+    expect(out.detectedLevel).toBe('C1');
+    expect(vi.mocked(generateJSON).mock.calls[0][0].prompt).toContain('CEFR level is C1');
   });
 });
 
 describe('generateCustomTopicTask', () => {
   it('passes the seed topic and language to the prompt', async () => {
     vi.mocked(generateJSON).mockResolvedValueOnce(rawTopic('Robots at home'));
-    await generateCustomTopicTask('robots', english);
+    await generateCustomTopicTask('robots', english, 'B1');
     const prompt = vi.mocked(generateJSON).mock.calls[0][0].prompt;
     expect(prompt).toContain('"robots"');
     expect(prompt).toContain('English');
@@ -72,8 +79,14 @@ describe('generateCustomTopicTask', () => {
 
   it('does not retry — one call only', async () => {
     vi.mocked(generateJSON).mockResolvedValueOnce(rawTopic('X'));
-    await generateCustomTopicTask('anything', english);
+    await generateCustomTopicTask('anything', english, 'B1');
     expect(generateJSON).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the picked level, whatever the AI answers', async () => {
+    vi.mocked(generateJSON).mockResolvedValueOnce({ ...rawTopic('X'), detectedLevel: 'B2' });
+    const out = await generateCustomTopicTask('anything', english, 'A1');
+    expect(out.detectedLevel).toBe('A1');
   });
 });
 

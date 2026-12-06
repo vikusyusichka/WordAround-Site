@@ -28,8 +28,15 @@ describe('validateCreateSet', () => {
   });
 
   it('requires at least one card with word + translation', () => {
-    const d = draftWith({ title: 'T', cards: [card('only-word', '')] });
+    const d = draftWith({ title: 'T', cards: [card('', '')] });
     expect(validateCreateSet(d).errorKey).toBe('createSet.error.noValidCards');
+  });
+
+  it('refuses to save while a card has only a word, a translation or an example', () => {
+    for (const half of [card('snow', ''), card('', 'nieve'), card('', '', 'It snows.')]) {
+      const d = draftWith({ title: 'T', cards: [card('a', 'b'), half] });
+      expect(validateCreateSet(d).errorKey).toBe('createSet.error.incompleteCards');
+    }
   });
 
   it('rejects an example over 150 chars', () => {

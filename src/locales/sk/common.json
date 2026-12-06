@@ -184,6 +184,7 @@
     "example": "Príklad (nepovinné)",
     "addImage": "Pridať obrázok",
     "removeImage": "Odobrať obrázok",
+    "incompleteCard": "Doplňte slovo aj preklad, alebo túto kartičku odstráňte.",
     "customizeSection": "Vzhľad",
     "color": "Farba",
     "icon": "Ikona",
@@ -200,7 +201,8 @@
       "titleTooLong": "Názov sady musí mať menej ako 150 znakov.",
       "descTooLong": "Popis musí mať menej ako 200 znakov.",
       "noValidCards": "Pridajte aspoň jednu kartičku so slovom a prekladom.",
-      "exampleTooLong": "Príklady na kartičkách musia mať menej ako 150 znakov."
+      "exampleTooLong": "Príklady na kartičkách musia mať menej ako 150 znakov.",
+      "incompleteCards": "Niektorým kartičkám chýba slovo alebo preklad. Doplňte ich alebo odstráňte a uložte znova."
     },
     "imageTimeout": "Nahrávanie obrázka vypršalo. Skontrolujte pripojenie a skúste to znova.",
     "import": {

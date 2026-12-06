@@ -180,6 +180,7 @@
     "example": "Esimerkki (valinnainen)",
     "addImage": "Lisää kuva",
     "removeImage": "Poista kuva",
+    "incompleteCard": "Lisää sekä sana että käännös tai poista tämä kortti.",
     "customizeSection": "Mukauta",
     "color": "Väri",
     "icon": "Kuvake",
@@ -196,7 +197,8 @@
       "titleTooLong": "Setin otsikon on oltava alle 150 merkkiä.",
       "descTooLong": "Kuvauksen on oltava alle 200 merkkiä.",
       "noValidCards": "Lisää vähintään yksi kortti, jossa on sana ja käännös.",
-      "exampleTooLong": "Korttien esimerkkien on oltava alle 150 merkkiä."
+      "exampleTooLong": "Korttien esimerkkien on oltava alle 150 merkkiä.",
+      "incompleteCards": "Joistakin korteista puuttuu sana tai käännös. Täydennä tai poista ne ja tallenna uudelleen."
     },
     "imageTimeout": "Kuvan lataus aikakatkaistiin. Tarkista yhteytesi ja yritä uudelleen.",
     "import": {

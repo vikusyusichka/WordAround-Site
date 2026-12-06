@@ -180,6 +180,7 @@
     "example": "Példa (nem kötelező)",
     "addImage": "Kép hozzáadása",
     "removeImage": "Kép eltávolítása",
+    "incompleteCard": "Adj meg szót és fordítást is, vagy töröld ezt a kártyát.",
     "customizeSection": "Testreszabás",
     "color": "Szín",
     "icon": "Ikon",
@@ -196,7 +197,8 @@
       "titleTooLong": "A csomag címe legfeljebb 150 karakter lehet.",
       "descTooLong": "A leírás legfeljebb 200 karakter lehet.",
       "noValidCards": "Adj hozzá legalább egy kártyát szóval és fordítással.",
-      "exampleTooLong": "A kártyák példái legfeljebb 150 karakter lehetnek."
+      "exampleTooLong": "A kártyák példái legfeljebb 150 karakter lehetnek.",
+      "incompleteCards": "Néhány kártyáról hiányzik a szó vagy a fordítás. Töltsd ki vagy töröld őket, majd mentsd újra."
     },
     "imageTimeout": "A kép feltöltése időtúllépés miatt megszakadt. Ellenőrizd a kapcsolatot, és próbáld újra.",
     "import": {

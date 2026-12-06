@@ -11,7 +11,7 @@ import { SharedItemGrid } from '@/components/share/SharedItemGrid';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { useDiscover } from '@/hooks/useDiscover';
-import type { DiscoverKind } from '@/lib/discoverService';
+import { DISCOVER_QUERY_MAX, type DiscoverKind } from '@/lib/discoverService';
 
 /** How long typing has to pause before the search runs. */
 const SEARCH_DELAY_MS = 350;
@@ -41,7 +41,12 @@ export const DiscoverPage = ({ query, kind, onChange }: DiscoverPageProps) => {
       <PageHeader title={t('discover.title')} subtitle={t('discover.subtitle')} />
 
       <div className="mb-6 flex flex-col gap-4">
-        <GrammarSearchBar value={draft} placeholder={t('discover.searchPlaceholder')} onChange={setDraft} />
+        <GrammarSearchBar
+          value={draft}
+          placeholder={t('discover.searchPlaceholder')}
+          onChange={setDraft}
+          maxLength={DISCOVER_QUERY_MAX}
+        />
         <OptionPillGroup<DiscoverKind>
           options={[
             { id: 'sets', label: t('discover.tabs.sets') },

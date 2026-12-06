@@ -180,6 +180,7 @@
     "example": "Exemplo (opcional)",
     "addImage": "Engadir imaxe",
     "removeImage": "Quitar imaxe",
+    "incompleteCard": "Engade a palabra e a tradución ou elimina esta tarxeta.",
     "customizeSection": "Personalizar",
     "color": "Cor",
     "icon": "Icona",
@@ -196,7 +197,8 @@
       "titleTooLong": "O título do conxunto debe ter menos de 150 caracteres.",
       "descTooLong": "A descrición debe ter menos de 200 caracteres.",
       "noValidCards": "Engade polo menos unha tarxeta con palabra e tradución.",
-      "exampleTooLong": "Os exemplos das tarxetas deben ter menos de 150 caracteres."
+      "exampleTooLong": "Os exemplos das tarxetas deben ter menos de 150 caracteres.",
+      "incompleteCards": "Nalgunhas tarxetas falta a palabra ou a tradución. Complétaas ou elimínaas e garda de novo."
     },
     "imageTimeout": "Esgotouse o tempo ao subir a imaxe. Comproba a conexión e téntao de novo.",
     "import": {

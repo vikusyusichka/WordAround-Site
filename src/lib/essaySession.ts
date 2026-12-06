@@ -217,7 +217,8 @@ export const essayReducer = (s: EssayState, action: EssayAction): EssayState => 
         task,
         isGenerating: false,
         generationError: null,
-        selectedDifficulty: task.detectedLevel,
+        /* The learner's level stays as they picked it: the topic is written
+           for it, so the AI never moves it (QA: B1 turned into A2). */
         essayText: '',
         wordCount: 0,
         validation: 'empty',

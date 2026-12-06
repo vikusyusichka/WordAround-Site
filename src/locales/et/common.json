@@ -180,6 +180,7 @@
     "example": "Näide (valikuline)",
     "addImage": "Lisa pilt",
     "removeImage": "Eemalda pilt",
+    "incompleteCard": "Lisa nii sõna kui ka tõlge või kustuta see kaart.",
     "customizeSection": "Kohanda",
     "color": "Värv",
     "icon": "Ikoon",
@@ -196,7 +197,8 @@
       "titleTooLong": "Komplekti pealkiri peab olema alla 150 märgi.",
       "descTooLong": "Kirjeldus peab olema alla 200 märgi.",
       "noValidCards": "Lisa vähemalt üks kaart sõna ja tõlkega.",
-      "exampleTooLong": "Kaartide näited peavad olema alla 150 märgi."
+      "exampleTooLong": "Kaartide näited peavad olema alla 150 märgi.",
+      "incompleteCards": "Mõnel kaardil puudub sõna või tõlge. Täida või kustuta need ja salvesta uuesti."
     },
     "imageTimeout": "Pildi üleslaadimine aegus. Kontrolli ühendust ja proovi uuesti.",
     "import": {

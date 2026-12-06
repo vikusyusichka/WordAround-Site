@@ -105,15 +105,16 @@ describe('GENERATION lifecycle', () => {
     expect(s.generationError).toBeNull();
   });
 
-  it('GENERATION_SUCCESS syncs difficulty, resets essay, appends title to history', () => {
+  it('GENERATION_SUCCESS keeps the picked level, resets essay, appends title to history', () => {
     const s = run(
       init(),
+      { type: 'SET_DIFFICULTY', difficulty: 'C1' },
       { type: 'GENERATION_START' },
       { type: 'GENERATION_SUCCESS', task: task({ title: 'A rainy day', detectedLevel: 'A2' }) },
     );
     expect(s.isGenerating).toBe(false);
     expect(s.task?.title).toBe('A rainy day');
-    expect(s.selectedDifficulty).toBe('A2');
+    expect(s.selectedDifficulty).toBe('C1');
     expect(s.usedTaskTitles).toEqual(['A rainy day']);
     expect(s.essayText).toBe('');
     expect(s.validation).toBe('empty');

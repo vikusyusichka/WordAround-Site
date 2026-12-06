@@ -7,15 +7,16 @@ const english: GrammarLanguage = { id: 'english', title: 'English', shortTitle: 
 const ukrainian: GrammarLanguage = { id: 'ukrainian', title: 'Ukrainian', shortTitle: 'UK' };
 
 describe('buildSuggestedTopicPrompt', () => {
-  it('names the target language and asks for CEFR detection', () => {
-    const p = buildSuggestedTopicPrompt(english, []);
+  it("names the target language and the learner's CEFR level", () => {
+    const p = buildSuggestedTopicPrompt(english, [], 'B1');
     expect(p).toContain('English');
-    expect(p).toContain('CEFR level');
+    expect(p).toContain('CEFR level is B1');
+    expect(p).not.toContain('Auto-detect');
     expect(p).toContain('essay-practice topic');
   });
 
   it('includes the JSON contract with all required keys', () => {
-    const p = buildSuggestedTopicPrompt(ukrainian, []);
+    const p = buildSuggestedTopicPrompt(ukrainian, [], 'B1');
     expect(p).toContain('"title"');
     expect(p).toContain('"task"');
     expect(p).toContain('"detectedLevel"');
@@ -26,8 +27,8 @@ describe('buildSuggestedTopicPrompt', () => {
   });
 
   it('embeds the avoid list only when non-empty', () => {
-    expect(buildSuggestedTopicPrompt(english, [])).not.toContain('Do not reuse');
-    const p = buildSuggestedTopicPrompt(english, ['My favorite pet', 'A rainy day']);
+    expect(buildSuggestedTopicPrompt(english, [], 'B1')).not.toContain('Do not reuse');
+    const p = buildSuggestedTopicPrompt(english, ['My favorite pet', 'A rainy day'], 'B1');
     expect(p).toContain('Do not reuse');
     expect(p).toContain('My favorite pet | A rainy day');
   });
@@ -35,14 +36,14 @@ describe('buildSuggestedTopicPrompt', () => {
 
 describe('buildCustomTopicPrompt', () => {
   it("embeds the learner's seed topic and target language", () => {
-    const p = buildCustomTopicPrompt('space travel', ukrainian);
+    const p = buildCustomTopicPrompt('space travel', ukrainian, 'B1');
     expect(p).toContain('Ukrainian');
     expect(p).toContain('space travel');
     expect(p).toContain("Base the topic on the learner's idea");
   });
 
   it('trims whitespace in the seed', () => {
-    const p = buildCustomTopicPrompt('   hobbies   ', english);
+    const p = buildCustomTopicPrompt('   hobbies   ', english, 'B1');
     expect(p).toContain('"hobbies"');
   });
 });

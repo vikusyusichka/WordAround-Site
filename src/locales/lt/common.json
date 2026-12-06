@@ -182,6 +182,7 @@
     "example": "Pavyzdys (neprivaloma)",
     "addImage": "Pridėti paveikslėlį",
     "removeImage": "Pašalinti paveikslėlį",
+    "incompleteCard": "Įrašykite ir žodį, ir vertimą arba ištrinkite šią kortelę.",
     "customizeSection": "Pritaikyti",
     "color": "Spalva",
     "icon": "Piktograma",
@@ -198,7 +199,8 @@
       "titleTooLong": "Rinkinio pavadinimas turi būti trumpesnis nei 150 simbolių.",
       "descTooLong": "Aprašymas turi būti trumpesnis nei 200 simbolių.",
       "noValidCards": "Pridėkite bent vieną kortelę su žodžiu ir vertimu.",
-      "exampleTooLong": "Kortelių pavyzdžiai turi būti trumpesni nei 150 simbolių."
+      "exampleTooLong": "Kortelių pavyzdžiai turi būti trumpesni nei 150 simbolių.",
+      "incompleteCards": "Kai kurioms kortelėms trūksta žodžio ar vertimo. Užpildykite arba ištrinkite jas ir išsaugokite dar kartą."
     },
     "imageTimeout": "Baigėsi paveikslėlio įkėlimo laikas. Patikrinkite ryšį ir bandykite dar kartą.",
     "import": {

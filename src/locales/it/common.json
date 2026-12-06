@@ -180,6 +180,7 @@
     "example": "Esempio (facoltativo)",
     "addImage": "Aggiungi immagine",
     "removeImage": "Rimuovi immagine",
+    "incompleteCard": "Aggiungi parola e traduzione oppure elimina questa carta.",
     "customizeSection": "Personalizza",
     "color": "Colore",
     "icon": "Icona",
@@ -196,7 +197,8 @@
       "titleTooLong": "Il titolo del set deve stare sotto i 150 caratteri.",
       "descTooLong": "La descrizione deve stare sotto i 200 caratteri.",
       "noValidCards": "Aggiungi almeno una carta con parola e traduzione.",
-      "exampleTooLong": "Gli esempi delle carte devono stare sotto i 150 caratteri."
+      "exampleTooLong": "Gli esempi delle carte devono stare sotto i 150 caratteri.",
+      "incompleteCards": "Ad alcune carte manca la parola o la traduzione. Completale o eliminale e salva di nuovo."
     },
     "imageTimeout": "Tempo scaduto durante il caricamento dell'immagine. Controlla la connessione e riprova.",
     "import": {

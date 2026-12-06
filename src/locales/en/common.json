@@ -183,6 +183,7 @@
     "example": "Example (optional)",
     "addImage": "Add image",
     "removeImage": "Remove image",
+    "incompleteCard": "Add both a word and a translation, or delete this card.",
     "customizeSection": "Customize",
     "color": "Color",
     "icon": "Icon",
@@ -199,7 +200,8 @@
       "titleTooLong": "Set title must be under 150 characters.",
       "descTooLong": "Description must be under 200 characters.",
       "noValidCards": "Add at least one card with a word and translation.",
-      "exampleTooLong": "Card examples must be under 150 characters."
+      "exampleTooLong": "Card examples must be under 150 characters.",
+      "incompleteCards": "Some cards are missing a word or a translation. Fill them in or delete them, then save."
     },
     "imageTimeout": "Image upload timed out. Check your connection and try again.",
     "import": {

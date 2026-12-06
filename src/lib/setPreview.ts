@@ -9,21 +9,26 @@ const iconName = (set: FlashcardSet): string =>
   set.icon.type === 'systemName' ? set.icon.value : 'rectangle.stack.fill';
 
 /** `subtitleFallback` is the translated "N cards" string, used when the set has
-    no description (keeps this mapper pure / i18n-agnostic). */
+    no description (keeps this mapper pure / i18n-agnostic). `masteredCount` is
+    how many of its cards are Mastered — the same number the set page shows —
+    for screens that read the set's progress; the rest leave it at 0. */
 export const mapSetToPreview = (
   set: FlashcardSet,
   subtitleFallback: string,
+  masteredCount = 0,
 ): HomeSetPreviewItem => {
   const theme = themeForHex(set.colorHex);
+  const total = Math.max(set.cards.length, 1);
+  const done = Math.min(Math.max(masteredCount, 0), set.cards.length);
   return {
     id: set.id,
     title: set.title,
     subtitle: set.description.trim() || subtitleFallback,
     iconSystemName: iconName(set),
-    currentValue: 0,
-    totalValue: Math.max(set.cards.length, 1),
+    currentValue: done,
+    totalValue: total,
     unit: 'cards',
-    progress: 0,
+    progress: done / total,
     accentColor: theme.accent,
     accentTextColor: theme.accentText,
     backgroundColor: theme.bg,
