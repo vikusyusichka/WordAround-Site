@@ -84,6 +84,36 @@ describe('ProgressCard', () => {
     await userEvent.click(screen.getByRole('button'));
     expect(onClick).toHaveBeenCalledOnce();
   });
+
+  /* QA: Continue learning showed "0 / 1" after a reload, then "1 / 1". */
+  it('action layout shows no count while it is still being read', () => {
+    const { rerender } = render(
+      <ProgressCard
+        item={sampleSet}
+        layout="action"
+        title="Continue learning"
+        subtitle="Travel"
+        onClick={() => {}}
+        pending
+      />,
+    );
+    expect(screen.queryByText(/\/ 42 words/)).not.toBeInTheDocument();
+    expect(screen.getByTestId('progress-pending')).toBeInTheDocument();
+    expect(screen.getByRole('button')).toHaveAttribute('aria-busy', 'true');
+
+    rerender(
+      <ProgressCard
+        item={{ ...sampleSet, currentValue: 40, progress: 40 / 42 }}
+        layout="action"
+        title="Continue learning"
+        subtitle="Travel"
+        onClick={() => {}}
+      />,
+    );
+    expect(screen.getByText('40 / 42 words')).toBeInTheDocument();
+    expect(screen.queryByTestId('progress-pending')).not.toBeInTheDocument();
+    expect(screen.getByRole('button')).not.toHaveAttribute('aria-busy');
+  });
 });
 
 describe('SetItem', () => {

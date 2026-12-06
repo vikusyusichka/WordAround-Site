@@ -18,6 +18,9 @@ interface ProgressCardProps {
   subtitle: string;
   /** action layout only — trailing button glyph (e.g. arrow.right). */
   actionSystemName?: string;
+  /** action layout only — the count is still being read: show a placeholder
+      where the bar and "x / y" go, never a provisional 0 that then jumps. */
+  pending?: boolean;
   onClick?: () => void;
 }
 
@@ -25,19 +28,23 @@ const ProgressBar = ({
   progress,
   tint,
   track,
+  pending = false,
 }: {
   progress: number;
   tint: string;
   track: string;
+  pending?: boolean;
 }) => (
   <div
-    className="h-[7px] w-full overflow-hidden rounded-full @min-[420px]:h-2.5"
+    className={`h-[7px] w-full overflow-hidden rounded-full @min-[420px]:h-2.5 ${pending ? 'animate-pulse' : ''}`}
     style={{ background: track }}
   >
-    <div
-      className="h-full rounded-full"
-      style={{ width: `${Math.max(0, Math.min(progress, 1)) * 100}%`, background: tint }}
-    />
+    {!pending && (
+      <div
+        className="h-full rounded-full"
+        style={{ width: `${Math.max(0, Math.min(progress, 1)) * 100}%`, background: tint }}
+      />
+    )}
   </div>
 );
 
@@ -47,6 +54,7 @@ export const ProgressCard = ({
   title,
   subtitle,
   actionSystemName,
+  pending = false,
   onClick,
 }: ProgressCardProps) => {
   /* Three tiers: tight (four across), regular (two across or a phone) and
@@ -165,12 +173,25 @@ export const ProgressCard = ({
                 progress={item.progress}
                 tint={item.accentColor}
                 track={item.progressBackgroundColor}
+                pending={pending}
               />
               <span
                 className="text-[14px] font-medium @min-[420px]:text-[18px]"
                 style={{ color: item.subtitleColor }}
               >
-                {item.currentValue} / {item.totalValue} {item.unit}
+                {pending ? (
+                  /* Same line height as the count, so nothing moves when it lands. */
+                  <span
+                    aria-hidden
+                    data-testid="progress-pending"
+                    className="inline-block h-[0.8em] w-[6em] animate-pulse rounded-full align-middle"
+                    style={{ background: item.progressBackgroundColor }}
+                  />
+                ) : (
+                  <>
+                    {item.currentValue} / {item.totalValue} {item.unit}
+                  </>
+                )}
               </span>
             </div>
 
@@ -193,7 +214,12 @@ export const ProgressCard = ({
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className="block w-full text-left">
+      <button
+        type="button"
+        onClick={onClick}
+        aria-busy={pending || undefined}
+        className="block w-full text-left"
+      >
         {shell}
       </button>
     );

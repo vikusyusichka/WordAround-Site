@@ -116,11 +116,15 @@ function HomeDashboard() {
 
 /* The set to pick up again, counted the way the set page counts it: Mastered
    cards out of all of them. Reads the same progress cache as the set page and
-   Memorize, so a finished round shows here at once. */
+   Memorize, so a finished round shows here at once.
+
+   Until that progress has been read the count is left blank: counting the
+   empty "nothing read yet" as 0 showed "0 / 1" after every reload, then
+   jumped to the real number (QA). */
 function ContinueLearningCard({ set }: { set: FlashcardSet }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { statuses } = useCardProgress(set.id, progressScopeFor(set));
+  const { statuses, isLoading } = useCardProgress(set.id, progressScopeFor(set));
   const mastered = progressCounts(set.cards, statuses).mastered;
   const preview = mapSetToPreview(set, t('sets.cardCount', { count: set.cards.length }), mastered);
   /* The card prints the unit as given; the mapper's is the English fallback. */
@@ -132,6 +136,7 @@ function ContinueLearningCard({ set }: { set: FlashcardSet }) {
       title={t('home.continueLearning')}
       subtitle={preview.title}
       actionSystemName="arrow.right"
+      pending={isLoading}
       onClick={() => void navigate({ to: '/sets/$id', params: { id: set.id } })}
     />
   );
