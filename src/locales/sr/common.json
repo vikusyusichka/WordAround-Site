@@ -1568,6 +1568,15 @@
         "completed": "Завршена"
       },
       "deleteTitle": "Обрисати сесију?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Ова врста датотеке није подржана. Користите MP3, M4A, WAV или AAC.",
+        "video": "Ова врста датотеке није подржана. Користите MP4, MOV или M4V."
+      },
+      "empty": "Ова датотека је празна. Изаберите другу.",
+      "tooLarge": "Датотека је превелика. Изаберите датотеку мању од {{mb}} MB.",
+      "unreadable": "Ову датотеку није могуће отворити. Изаберите другу."
     }
   },
   "speaking": {
@@ -1608,7 +1617,9 @@
       "stop": "Заустави",
       "listening": "Слушамо…",
       "placeholder": "Упишите свој одговор…",
-      "noVoice": "Овај прегледач не подржава гласовни унос — упишите одговор."
+      "noVoice": "Овај прегледач не подржава гласовни унос — упишите одговор.",
+      "send": "Пошаљи одговор",
+      "answer": "Ваш одговор"
     },
     "conversation": {
       "title": "Разговор са AI-јем",
@@ -1990,7 +2001,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

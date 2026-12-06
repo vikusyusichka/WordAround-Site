@@ -22,6 +22,7 @@ import { saveProfile, uploadAvatar } from '@/lib/userProfileService';
 import { usePreferences } from '@/stores/preferencesStore';
 import { useSessionStore } from '@/stores/sessionStore';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface EditProfileDialogProps {
   open: boolean;
@@ -62,6 +63,8 @@ export const EditProfileDialog = ({
     setErrorKey(null);
   }, [open, displayName, avatarColor]);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   useEscapeKey(open && !isSaving, onClose, 'document');
 
   /* A blob URL that outlives its picker leaks; revoke it with the preview. */
@@ -142,6 +145,7 @@ export const EditProfileDialog = ({
           onClick={() => !isSaving && onClose()}
         >
           <motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={t('profile.edit.title')}

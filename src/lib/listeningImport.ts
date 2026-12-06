@@ -11,10 +11,20 @@ export const VIDEO_EXTENSIONS = ['mp4', 'mov', 'm4v'];
 export const VIDEO_MAX_BYTES = 80 * 1024 * 1024;
 
 export class ListeningImportError extends Error {
-  code: 'unsupportedFormat' | 'fileTooLarge' | 'unreadable';
-  constructor(code: ListeningImportError['code'], message: string) {
+  code: 'unsupportedFormat' | 'fileTooLarge' | 'unreadable' | 'empty';
+  /** Text to show: listening.importErrors.* with `params`. */
+  messageKey: string;
+  params: Record<string, string | number>;
+  constructor(
+    code: ListeningImportError['code'],
+    message: string,
+    messageKey: string,
+    params: Record<string, string | number> = {},
+  ) {
     super(message);
     this.code = code;
+    this.messageKey = messageKey;
+    this.params = params;
   }
 }
 
@@ -49,12 +59,28 @@ const importMedia = async (
   formatMessage: string,
 ): Promise<ImportedListeningMedia> => {
   if (!extensions.includes(extensionOf(file.name))) {
-    throw new ListeningImportError('unsupportedFormat', formatMessage);
+    throw new ListeningImportError(
+      'unsupportedFormat',
+      formatMessage,
+      `listening.importErrors.format.${kind}`,
+    );
+  }
+  /* QA: a 0-byte MP4 was taken, sent off, and came back from the server as
+     "No file was uploaded." */
+  if (file.size === 0) {
+    throw new ListeningImportError(
+      'empty',
+      'This file is empty. Choose another one.',
+      'listening.importErrors.empty',
+    );
   }
   if (file.size > maxBytes) {
+    const mb = Math.round(maxBytes / (1024 * 1024));
     throw new ListeningImportError(
       'fileTooLarge',
-      `That file is too big. Please choose one under ${Math.round(maxBytes / (1024 * 1024))} MB.`,
+      `That file is too big. Please choose one under ${mb} MB.`,
+      'listening.importErrors.tooLarge',
+      { mb },
     );
   }
   const durationSeconds = await readMediaDuration(file, kind);
@@ -62,7 +88,11 @@ const importMedia = async (
   try {
     await saveListeningMedia(mediaKey, file);
   } catch {
-    throw new ListeningImportError('unreadable', 'Could not store this file.');
+    throw new ListeningImportError(
+      'unreadable',
+      'Could not store this file.',
+      'listening.importErrors.unreadable',
+    );
   }
   return {
     mediaKey,

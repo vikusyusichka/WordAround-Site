@@ -1544,6 +1544,15 @@
         "completed": "Tamamlandı"
       },
       "deleteTitle": "Oturum silinsin mi?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Bu dosya türü desteklenmiyor. MP3, M4A, WAV veya AAC kullan.",
+        "video": "Bu dosya türü desteklenmiyor. MP4, MOV veya M4V kullan."
+      },
+      "empty": "Bu dosya boş. Başka bir dosya seç.",
+      "tooLarge": "Dosya çok büyük. {{mb}} MB’tan küçük bir dosya seç.",
+      "unreadable": "Bu dosya açılamadı. Başka bir dosya seç."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Durdur",
       "listening": "Dinliyoruz…",
       "placeholder": "Cevabını yaz…",
-      "noVoice": "Bu tarayıcı sesli girişi desteklemiyor — cevabını yaz."
+      "noVoice": "Bu tarayıcı sesli girişi desteklemiyor — cevabını yaz.",
+      "send": "Cevabı gönder",
+      "answer": "Cevabın"
     },
     "conversation": {
       "title": "Yapay zekâ ile sohbet",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

@@ -1,8 +1,35 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/lib/speech', () => ({ speak: vi.fn() }));
+
+/* Navigation stands in for the router: `leave()` is any way out (✕, the
+   sidebar, Back), held while the screen's blocker says so; `left` counts the
+   times it went through. */
+const nav = vi.hoisted(() => ({ leave: () => {}, left: 0 }));
+vi.mock('@tanstack/react-router', async () => {
+  const { useState } = await import('react');
+  return {
+    useBlocker: ({ shouldBlockFn }: { shouldBlockFn: () => boolean }) => {
+      const [blocked, setBlocked] = useState(false);
+      nav.leave = () => {
+        if (shouldBlockFn()) setBlocked(true);
+        else nav.left += 1;
+      };
+      return blocked
+        ? {
+            status: 'blocked',
+            proceed: () => {
+              setBlocked(false);
+              nav.left += 1;
+            },
+            reset: () => setBlocked(false),
+          }
+        : { status: 'idle' };
+    },
+  };
+});
 
 import '@/lib/i18n';
 import { SetTestScreen } from './SetTestScreen';
@@ -35,16 +62,15 @@ const makeSet = (over: Partial<FlashcardSet> = {}): FlashcardSet => ({
   ...over,
 });
 
-const Harness = ({ set, onExit }: { set: FlashcardSet; onExit: () => void }) => {
+const Harness = ({ set }: { set: FlashcardSet }) => {
   const test = useSetTest(set);
-  return <SetTestScreen set={set} theme={themeForColor('blue')} test={test} onExit={onExit} />;
+  return <SetTestScreen set={set} theme={themeForColor('blue')} test={test} onExit={() => nav.leave()} />;
 };
 
 const renderTest = (settings: SetTestSettings, set = makeSet()) => {
   saveSetTestSettings(settings);
-  const onExit = vi.fn();
-  render(<Harness set={set} onExit={onExit} />);
-  return { onExit };
+  nav.left = 0;
+  render(<Harness set={set} />);
 };
 
 const questions = () => screen.getAllByRole('group', { name: /^Question \d+ of \d+$/ });
@@ -127,18 +153,40 @@ describe('Test from a set', () => {
 
   it('asks before leaving with answers given, not before', async () => {
     const user = userEvent.setup();
-    const { onExit } = renderTest({ count: 2, direction: 'translationToWord', types: ['written'] });
+    renderTest({ count: 2, direction: 'translationToWord', types: ['written'] });
     await user.click(screen.getByRole('button', { name: 'Start test' }));
 
     await user.click(screen.getByRole('button', { name: 'Back to set' }));
-    expect(onExit).toHaveBeenCalledTimes(1);
+    expect(nav.left).toBe(1);
 
     await user.type(within(questions()[0]).getByRole('textbox'), 'x');
     await user.click(screen.getByRole('button', { name: 'Back to set' }));
     expect(screen.getByRole('alertdialog', { name: 'Leave the test?' })).toBeInTheDocument();
-    expect(onExit).toHaveBeenCalledTimes(1);
+    expect(nav.left).toBe(1);
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(within(questions()[0]).getByRole('textbox')).toHaveValue('x');
+
+    await user.click(screen.getByRole('button', { name: 'Back to set' }));
     await user.click(screen.getByRole('button', { name: 'Leave' }));
-    expect(onExit).toHaveBeenCalledTimes(2);
+    expect(nav.left).toBe(2);
+  });
+
+  /* QA: the sidebar did nothing during the test, nor after the mark. */
+  it('the sidebar (any way out) asks during the test and just goes after it', async () => {
+    const user = userEvent.setup();
+    renderTest({ count: 2, direction: 'translationToWord', types: ['written'] });
+    await user.click(screen.getByRole('button', { name: 'Start test' }));
+    await user.type(within(questions()[0]).getByRole('textbox'), 'x');
+
+    act(() => nav.leave());
+    expect(screen.getByRole('alertdialog', { name: 'Leave the test?' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+
+    await user.click(screen.getByRole('button', { name: 'Submit test' }));
+    await user.click(screen.getByRole('button', { name: 'Submit anyway' }));
+    act(() => nav.leave());
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    expect(nav.left).toBe(1);
   });
 
   it('Enter in a written answer moves to the next question', async () => {

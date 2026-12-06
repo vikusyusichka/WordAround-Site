@@ -2,7 +2,7 @@
    the review summary, the two review-highlight rows, and the topics list with
    quick capture + reorder. `.index` so the nested $topicId routes sit below
    without turning this into a layout-without-Outlet (Phase-3 trap). */
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'motion/react';
@@ -25,6 +25,7 @@ import { QuickNoteSheet } from '@/components/grammar/QuickNoteSheet';
 import { ReviewHighlightsRow } from '@/components/grammar/ReviewHighlightsRow';
 import { ReviewTodayCard } from '@/components/grammar/ReviewTodayCard';
 import { TemplateLibraryModal } from '@/components/grammar/TemplateLibraryModal';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useAllNotesQuery, useCreateQuickNote } from '@/hooks/useGrammarNotes';
 import {
   useCreateTopic,
@@ -85,6 +86,8 @@ function GrammarHome() {
   const [quickMistakeSession, setQuickMistakeSession] = useState(0);
   const [quickMistakeOpen, setQuickMistakeOpen] = useState(false);
   const quickKey = `quick-${quickMistakeSession}`;
+  const topicSheetRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(topicSheetRef, formOpen || editingTopic !== null);
 
   /* iOS refreshFilteredTopics: title, description or language name. */
   const visibleTopics = useMemo(() => {
@@ -337,6 +340,7 @@ function GrammarHome() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeTopicSheet}
+            ref={topicSheetRef}
             role="dialog"
             aria-modal="true"
           >

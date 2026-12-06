@@ -1544,6 +1544,15 @@
         "completed": "Valmis"
       },
       "deleteTitle": "Poistetaanko istunto?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Tätä tiedostotyyppiä ei tueta. Käytä MP3-, M4A-, WAV- tai AAC-tiedostoa.",
+        "video": "Tätä tiedostotyyppiä ei tueta. Käytä MP4-, MOV- tai M4V-tiedostoa."
+      },
+      "empty": "Tiedosto on tyhjä. Valitse toinen.",
+      "tooLarge": "Tiedosto on liian suuri. Valitse alle {{mb}} Mt:n tiedosto.",
+      "unreadable": "Tiedostoa ei voitu avata. Valitse toinen."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Lopeta",
       "listening": "Kuunnellaan…",
       "placeholder": "Kirjoita vastauksesi…",
-      "noVoice": "Tämä selain ei tue puhesyötettä — kirjoita vastauksesi."
+      "noVoice": "Tämä selain ei tue puhesyötettä — kirjoita vastauksesi.",
+      "send": "Lähetä vastaus",
+      "answer": "Vastauksesi"
     },
     "conversation": {
       "title": "Tekoälykeskustelu",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

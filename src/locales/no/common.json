@@ -1544,6 +1544,15 @@
         "completed": "Fullført"
       },
       "deleteTitle": "Slette økten?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Denne filtypen støttes ikke. Bruk MP3, M4A, WAV eller AAC.",
+        "video": "Denne filtypen støttes ikke. Bruk MP4, MOV eller M4V."
+      },
+      "empty": "Filen er tom. Velg en annen.",
+      "tooLarge": "Filen er for stor. Velg en fil under {{mb}} MB.",
+      "unreadable": "Kunne ikke åpne filen. Velg en annen."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Stopp",
       "listening": "Lytter…",
       "placeholder": "Skriv svaret ditt…",
-      "noVoice": "Denne nettleseren støtter ikke taleinntasting — skriv svaret ditt i stedet."
+      "noVoice": "Denne nettleseren støtter ikke taleinntasting — skriv svaret ditt i stedet.",
+      "send": "Send svar",
+      "answer": "Svaret ditt"
     },
     "conversation": {
       "title": "KI-samtale",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

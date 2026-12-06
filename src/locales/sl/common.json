@@ -1592,6 +1592,15 @@
         "completed": "Končana"
       },
       "deleteTitle": "Izbrišem sejo?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Ta vrsta datoteke ni podprta. Uporabite MP3, M4A, WAV ali AAC.",
+        "video": "Ta vrsta datoteke ni podprta. Uporabite MP4, MOV ali M4V."
+      },
+      "empty": "Ta datoteka je prazna. Izberite drugo.",
+      "tooLarge": "Datoteka je prevelika. Izberite datoteko, manjšo od {{mb}} MB.",
+      "unreadable": "Te datoteke ni bilo mogoče odpreti. Izberite drugo."
     }
   },
   "speaking": {
@@ -1632,7 +1641,9 @@
       "stop": "Ustavi",
       "listening": "Poslušamo…",
       "placeholder": "Vpišite svoj odgovor…",
-      "noVoice": "Ta brskalnik ne podpira glasovnega vnosa — vpišite odgovor."
+      "noVoice": "Ta brskalnik ne podpira glasovnega vnosa — vpišite odgovor.",
+      "send": "Pošlji odgovor",
+      "answer": "Vaš odgovor"
     },
     "conversation": {
       "title": "Pogovor z UI",
@@ -2014,7 +2025,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

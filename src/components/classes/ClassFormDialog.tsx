@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { CLASS_NAME_MAX, PERSON_NAME_MAX, cleanName } from '@/lib/classes/model';
 
 interface ClassFormDialogProps {
@@ -41,6 +42,8 @@ export const ClassFormDialog = ({
   useEffect(() => {
     nameRef.current?.select();
   }, []);
+  const dialogRef = useRef<HTMLFormElement>(null);
+  useFocusTrap(dialogRef, true);
   useEscapeKey(true, () => {
     if (!isBusy) onCancel();
   }, 'document');
@@ -58,6 +61,7 @@ export const ClassFormDialog = ({
       }}
     >
       <form
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="class-form-title"

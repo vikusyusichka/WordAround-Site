@@ -166,6 +166,66 @@ export const sentenceCues = (cues: ListeningSubtitleCue[]): ListeningSubtitleCue
   return merged;
 };
 
+/* --- Words the cues lost ---
+
+   The worker reads Whisper's word-level VTT and skips every text line made
+   only of digits, taking it for a cue number. A spoken "8" is exactly such a
+   line, so QA's subtitles read "opens at in the morning" while the transcript
+   (and the questions built from it) said "opens at 8 in the morning". The
+   transcript is whole, so each cue is laid over it in order and the words it
+   skipped are put back — inside a cue, or at its end when the gap falls
+   between two cues. Only small gaps are filled: a bigger one means the two
+   texts disagree for some other reason, and the cue is left as it came. */
+
+const MAX_GAP = 3;
+const LOOKAHEAD = MAX_GAP + 1;
+
+const comparable = (word: string) => word.toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+export const restoreDroppedWords = (
+  cues: ListeningSubtitleCue[],
+  transcript: string,
+): ListeningSubtitleCue[] => {
+  const tokens = transcript.split(/\s+/).filter((w) => w.length > 0);
+  const keys = tokens.map(comparable);
+  let pos = 0;
+
+  /* Where each cue's words sit in the transcript: [first, last] or null. */
+  const spans = cues.map((cue) => {
+    let first = -1;
+    let last = -1;
+    let matched = 0;
+    for (const word of cue.text.split(/\s+/)) {
+      const key = comparable(word);
+      if (key.length === 0) continue;
+      const end = Math.min(keys.length, pos + LOOKAHEAD);
+      for (let k = pos; k < end; k += 1) {
+        if (keys[k] !== key) continue;
+        if (first < 0) first = k;
+        last = k;
+        matched += 1;
+        pos = k + 1;
+        break;
+      }
+    }
+    if (first < 0) return null;
+    return last - first + 1 - matched <= MAX_GAP ? { first, last } : null;
+  });
+
+  return cues.map((cue, i) => {
+    const span = spans[i];
+    if (!span) return cue;
+    /* Words between this cue and the next one belong to the end of this one —
+       unless the next cue could not be placed, when they may be its own. */
+    const next = spans[i + 1];
+    const gapEnd = next === undefined ? tokens.length : next === null ? span.last + 1 : next.first;
+    const end = gapEnd - span.last - 1 <= MAX_GAP ? gapEnd : span.last + 1;
+    /* Words before the first cue open it. */
+    const start = i === 0 && span.first <= MAX_GAP ? 0 : span.first;
+    return { ...cue, text: tokens.slice(start, end).join(' ') };
+  });
+};
+
 /** Fallback when no cues exist: split the transcript into sentences and
     spread them evenly across the duration. */
 export const estimatedCues = (

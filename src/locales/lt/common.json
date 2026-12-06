@@ -1568,6 +1568,15 @@
         "completed": "Baigta"
       },
       "deleteTitle": "Ištrinti sesiją?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Šis failo tipas nepalaikomas. Naudokite MP3, M4A, WAV arba AAC.",
+        "video": "Šis failo tipas nepalaikomas. Naudokite MP4, MOV arba M4V."
+      },
+      "empty": "Šis failas tuščias. Pasirinkite kitą.",
+      "tooLarge": "Failas per didelis. Pasirinkite mažesnį nei {{mb}} MB.",
+      "unreadable": "Nepavyko atidaryti šio failo. Pasirinkite kitą."
     }
   },
   "speaking": {
@@ -1608,7 +1617,9 @@
       "stop": "Stabdyti",
       "listening": "Klausomasi…",
       "placeholder": "Įrašykite savo atsakymą…",
-      "noVoice": "Ši naršyklė nepalaiko balso įvesties – įrašykite atsakymą."
+      "noVoice": "Ši naršyklė nepalaiko balso įvesties – įrašykite atsakymą.",
+      "send": "Siųsti atsakymą",
+      "answer": "Jūsų atsakymas"
     },
     "conversation": {
       "title": "Pokalbis su DI",
@@ -1990,7 +2001,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

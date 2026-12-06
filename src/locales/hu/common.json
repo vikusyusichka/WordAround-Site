@@ -1544,6 +1544,15 @@
         "completed": "Kész"
       },
       "deleteTitle": "Törlöd a munkamenetet?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Ez a fájltípus nem támogatott. Használj MP3, M4A, WAV vagy AAC fájlt.",
+        "video": "Ez a fájltípus nem támogatott. Használj MP4, MOV vagy M4V fájlt."
+      },
+      "empty": "Ez a fájl üres. Válassz másikat.",
+      "tooLarge": "A fájl túl nagy. Válassz {{mb}} MB-nál kisebbet.",
+      "unreadable": "Ezt a fájlt nem sikerült megnyitni. Válassz másikat."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Leállítás",
       "listening": "Hallgatunk…",
       "placeholder": "Írd be a válaszod…",
-      "noVoice": "Ez a böngésző nem támogatja a hangbevitelt — írd be a válaszod."
+      "noVoice": "Ez a böngésző nem támogatja a hangbevitelt — írd be a válaszod.",
+      "send": "Válasz elküldése",
+      "answer": "A válaszod"
     },
     "conversation": {
       "title": "Beszélgetés MI-vel",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

@@ -17,6 +17,7 @@ import { allowAI, countAI } from '@/stores/premiumStore';
 import { AllowanceHint } from '@/components/premium/AllowanceHint';
 import { validateQuizQuestions } from '@/lib/grammarQuizValidator';
 import type { GrammarNote, GrammarQuizQuestion, GrammarQuizQuestionType } from '@/lib/models';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 export type QuizCreationMode = 'manual' | 'smartLocal' | 'aiGenerated';
 
@@ -55,6 +56,8 @@ export const CreateQuizSheet = ({ open, note, isSaving, onSave, onClose }: Creat
   const [manualQuestions, setManualQuestions] = useState<GrammarQuizQuestion[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<'notEnoughContent' | 'noMatchingQuestionTypes' | 'aiFailed' | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   const abortRef = useRef<AbortController | null>(null);
 
   /* Re-seed per open (title from the note; everything else back to defaults). */
@@ -181,6 +184,7 @@ export const CreateQuizSheet = ({ open, note, isSaving, onSave, onClose }: Creat
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="create-quiz-title"

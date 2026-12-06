@@ -5,6 +5,7 @@ vi.mock('@/lib/env', () => ({ env: { aiWorkerUrl: 'https://worker.test' } }));
 import {
   activeCueAt,
   estimatedCues,
+  restoreDroppedWords,
   sentenceCues,
   transcribeLanguageCode,
   transcribeMedia,
@@ -117,5 +118,59 @@ describe('estimatedCues + activeCueAt', () => {
     expect(activeCueAt(cues, 4.9)?.text).toBe('a');
     expect(activeCueAt(cues, 5)?.text).toBe('b');
     expect(activeCueAt(cues, 11)).toBeUndefined();
+  });
+});
+
+/* QA: subtitles read "opens at in the morning", the questions "opens at 8". */
+describe('restoreDroppedWords', () => {
+  const transcript = 'The town library opens at 8 in the morning. It closes at 6.';
+
+  it('puts back a number lost inside a cue', () => {
+    const cues = [
+      cue(0, 3, 'The town library opens at in the morning.'),
+      cue(3, 5, 'It closes at 6.'),
+    ];
+    expect(restoreDroppedWords(cues, transcript).map((c) => c.text)).toEqual([
+      'The town library opens at 8 in the morning.',
+      'It closes at 6.',
+    ]);
+  });
+
+  it('puts a word lost between two cues at the end of the first', () => {
+    const cues = [cue(0, 2, 'The town library opens at'), cue(2, 4, 'in the morning. It closes at')];
+    expect(restoreDroppedWords(cues, transcript).map((c) => c.text)).toEqual([
+      'The town library opens at 8',
+      'in the morning. It closes at 6.',
+    ]);
+  });
+
+  it('keeps times, ids and cues that already match', () => {
+    const cues = [cue(0, 3, 'The town library opens at 8 in the morning.'), cue(3, 5, 'It closes at 6.')];
+    const restored = restoreDroppedWords(cues, transcript);
+    expect(restored.map((c) => c.text)).toEqual(cues.map((c) => c.text));
+    expect(restored.map((c) => [c.id, c.startTime, c.endTime])).toEqual(
+      cues.map((c) => [c.id, c.startTime, c.endTime]),
+    );
+  });
+
+  it('leaves a cue alone when it does not follow the transcript', () => {
+    const cues = [cue(0, 3, 'Something nobody said at all.'), cue(3, 5, 'It closes at 6.')];
+    expect(restoreDroppedWords(cues, transcript).map((c) => c.text)).toEqual([
+      'Something nobody said at all.',
+      'It closes at 6.',
+    ]);
+  });
+
+  it('does not copy a cue it could not place into the cue before it', () => {
+    const cues = [
+      cue(0, 3, 'The town library opens at 8 in the morning.'),
+      cue(3, 4, 'Ich schließt'),
+      cue(4, 5, 'at 6.'),
+    ];
+    expect(restoreDroppedWords(cues, transcript).map((c) => c.text)).toEqual([
+      'The town library opens at 8 in the morning.',
+      'Ich schließt',
+      'at 6.',
+    ]);
   });
 });

@@ -2,7 +2,7 @@
    GrammarTemplatePreviewView, merged into one bottom-sheet: search +
    language/difficulty pills + template cards; clicking a card expands an
    inline preview (included notes / included blocks) with a Use button. */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
@@ -18,6 +18,7 @@ import {
   type GrammarTopicTemplate,
 } from '@/lib/grammarTemplates';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface TemplateLibraryModalProps {
   open: boolean;
@@ -57,6 +58,8 @@ export const TemplateLibraryModal = ({
     setExpandedId(null);
   }, [open, kind]);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   useEscapeKey(open, onClose);
 
   const filter = {
@@ -77,6 +80,7 @@ export const TemplateLibraryModal = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="template-library-title"

@@ -1544,6 +1544,15 @@
         "completed": "Færdig"
       },
       "deleteTitle": "Slet sessionen?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Den filtype understøttes ikke. Brug MP3, M4A, WAV eller AAC.",
+        "video": "Den filtype understøttes ikke. Brug MP4, MOV eller M4V."
+      },
+      "empty": "Filen er tom. Vælg en anden.",
+      "tooLarge": "Filen er for stor. Vælg en fil under {{mb}} MB.",
+      "unreadable": "Filen kunne ikke åbnes. Vælg en anden."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Stop",
       "listening": "Lytter…",
       "placeholder": "Skriv dit svar…",
-      "noVoice": "Denne browser understøtter ikke taleindtastning — skriv dit svar i stedet."
+      "noVoice": "Denne browser understøtter ikke taleindtastning — skriv dit svar i stedet.",
+      "send": "Send svar",
+      "answer": "Dit svar"
     },
     "conversation": {
       "title": "AI-samtale",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

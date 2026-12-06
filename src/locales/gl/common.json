@@ -1544,6 +1544,15 @@
         "completed": "Completada"
       },
       "deleteTitle": "Queres eliminar a sesión?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Este tipo de ficheiro non é compatible. Usa MP3, M4A, WAV ou AAC.",
+        "video": "Este tipo de ficheiro non é compatible. Usa MP4, MOV ou M4V."
+      },
+      "empty": "Este ficheiro está baleiro. Escolle outro.",
+      "tooLarge": "O ficheiro é demasiado grande. Escolle un de menos de {{mb}} MB.",
+      "unreadable": "Non se puido abrir este ficheiro. Escolle outro."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Parar",
       "listening": "Escoitando…",
       "placeholder": "Escribe a túa resposta…",
-      "noVoice": "Este navegador non admite a entrada por voz: escribe a túa resposta."
+      "noVoice": "Este navegador non admite a entrada por voz: escribe a túa resposta.",
+      "send": "Enviar resposta",
+      "answer": "A túa resposta"
     },
     "conversation": {
       "title": "Conversa con IA",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

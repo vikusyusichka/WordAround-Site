@@ -2,6 +2,7 @@
    after a set is picked in SetSelectionModal and lists its cards; each row
    toggles the word in or out of the essay's word list. A badge counts the
    picks and Done closes. */
+import { useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
@@ -9,6 +10,7 @@ import { Icon } from '@/components/primitives/Icon';
 import type { EssaySetHint } from '@/lib/essaySession';
 import type { FlashcardSet } from '@/lib/models';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface EssaySetHintsModalProps {
   set: FlashcardSet | null;
@@ -35,6 +37,8 @@ export const EssaySetHintsModal = ({
   const { t } = useTranslation();
   const open = set !== null;
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   useEscapeKey(open, onDone);
 
   return (
@@ -46,6 +50,7 @@ export const EssaySetHintsModal = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onDone}
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="set-hints-title"

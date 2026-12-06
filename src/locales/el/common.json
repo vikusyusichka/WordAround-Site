@@ -1544,6 +1544,15 @@
         "completed": "Ολοκληρωμένη"
       },
       "deleteTitle": "Διαγραφή συνεδρίας;"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Αυτός ο τύπος αρχείου δεν υποστηρίζεται. Χρησιμοποιήστε MP3, M4A, WAV ή AAC.",
+        "video": "Αυτός ο τύπος αρχείου δεν υποστηρίζεται. Χρησιμοποιήστε MP4, MOV ή M4V."
+      },
+      "empty": "Αυτό το αρχείο είναι κενό. Επιλέξτε άλλο.",
+      "tooLarge": "Το αρχείο είναι πολύ μεγάλο. Επιλέξτε ένα κάτω από {{mb}} MB.",
+      "unreadable": "Δεν ήταν δυνατό να ανοίξει αυτό το αρχείο. Επιλέξτε άλλο."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Διακοπή",
       "listening": "Ακούμε…",
       "placeholder": "Γράψτε την απάντησή σας…",
-      "noVoice": "Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει φωνητική εισαγωγή — γράψτε την απάντησή σας."
+      "noVoice": "Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει φωνητική εισαγωγή — γράψτε την απάντησή σας.",
+      "send": "Αποστολή απάντησης",
+      "answer": "Η απάντησή σας"
     },
     "conversation": {
       "title": "Συζήτηση με AI",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

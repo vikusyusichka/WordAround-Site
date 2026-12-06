@@ -27,7 +27,7 @@ interface ScoreEntryCardProps {
 }
 
 export const ScoreEntryCard = ({ exam, variant, initialLabel, onlySkill, onSaved, id }: ScoreEntryCardProps) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const saveAttempt = useSaveAttempt();
   const [raw, setRaw] = useState<Record<string, string>>({});
   const [label, setLabel] = useState(initialLabel ?? '');
@@ -37,10 +37,17 @@ export const ScoreEntryCard = ({ exam, variant, initialLabel, onlySkill, onSaved
   const values = Object.fromEntries(variant.sections.map((s) => [s.id, parseEntry(raw[s.id] ?? '')]));
   const entry = computeEntry(variant, values);
   const anyScore = Object.keys(entry.sectionScores).length > 0;
-  const invalid = variant.sections.some((s) => {
-    const value = values[s.id];
-    return value !== undefined && !isValidEntry(entryFieldFor(s), value);
-  });
+  /* Something typed that cannot count: out of range, off the step, or not a
+     number at all ("abc" used to be skipped as if the box were empty). */
+  const isBad = (section: (typeof variant.sections)[number]) => {
+    if ((raw[section.id] ?? '').trim() === '') return false;
+    const value = values[section.id];
+    return value === undefined || !isValidEntry(entryFieldFor(section), value);
+  };
+  /* QA: 37 of 36 in DELE reading left Save greyed out with nothing saying why. */
+  const badSections = shown.filter(isBad);
+  const invalid = variant.sections.some(isBad);
+  const number = (value: number) => new Intl.NumberFormat(i18n.language).format(value);
 
   const save = () => {
     saveAttempt.mutate(
@@ -87,14 +94,15 @@ export const ScoreEntryCard = ({ exam, variant, initialLabel, onlySkill, onSaved
       <div className="flex flex-col gap-3">
         {shown.map((section) => {
           const field = entryFieldFor(section);
-          const value = values[section.id];
-          const bad = value !== undefined && !isValidEntry(field, value);
+          const bad = isBad(section);
           const score = entry.sectionScores[section.id];
+          const hintId = `entry-${section.id}-hint`;
+          const errorId = `entry-${section.id}-error`;
           return (
             <div key={section.id} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1">
               <label htmlFor={`entry-${section.id}`} className="flex flex-col">
                 <span className="text-[15px] font-bold text-(--color-primary-blue-dark)">{section.title}</span>
-                <span className="text-[12px] font-semibold" style={{ color: bad ? 'var(--color-profile-danger)' : 'var(--color-muted-text)' }}>
+                <span id={hintId} className="text-[12px] font-semibold" style={{ color: bad ? 'var(--color-profile-danger)' : 'var(--color-muted-text)' }}>
                   {field.input === 'correct'
                     ? t('exams.entry.correctHint', { max: field.max })
                     : t('exams.entry.scoreHint', { max: field.max })}
@@ -110,12 +118,20 @@ export const ScoreEntryCard = ({ exam, variant, initialLabel, onlySkill, onSaved
                     setRaw((prev) => ({ ...prev, [section.id]: e.target.value }));
                   }}
                   aria-invalid={bad}
+                  aria-describedby={bad ? `${hintId} ${errorId}` : hintId}
                   className={`${FIELD} w-[84px] text-center`}
                 />
                 <span className="w-[68px] text-[14px] font-bold tabular-nums text-(--color-primary-blue)">
                   {score !== undefined && field.input === 'correct' ? `= ${formatSectionScore(section, score)}` : ''}
                 </span>
               </div>
+              {bad && (
+                <p id={errorId} className="col-span-2 text-[13px] font-semibold text-(--color-profile-danger)">
+                  {field.input === 'correct'
+                    ? t('exams.entry.errorCorrect', { max: field.max })
+                    : t('exams.entry.errorScore', { max: number(field.max), step: number(field.step) })}
+                </p>
+              )}
             </div>
           );
         })}
@@ -148,6 +164,10 @@ export const ScoreEntryCard = ({ exam, variant, initialLabel, onlySkill, onSaved
           {t('exams.entry.save')}
         </button>
         {saved && <span className="text-[14px] font-semibold text-(--color-green-accent)">{t('exams.entry.saved')}</span>}
+        <span aria-live="polite" className="text-[14px] font-semibold text-(--color-profile-danger)">
+          {badSections.length > 0 &&
+            t('exams.entry.fixToSave', { sections: badSections.map((s) => s.title).join(', ') })}
+        </span>
         {saveAttempt.isError && (
           <span className="text-[14px] font-semibold text-(--color-profile-danger)">{t('exams.history.unavailable')}</span>
         )}

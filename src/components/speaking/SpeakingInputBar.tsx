@@ -70,6 +70,7 @@ export const SpeakingInputBar = ({
             if (e.key === 'Enter') submit();
           }}
           disabled={disabled || isListening}
+          aria-label={t('speaking.input.answer')}
           placeholder={t('speaking.input.placeholder')}
           className="h-12 flex-1 rounded-2xl border border-(--color-auth-field-border) bg-(--color-surface) px-4 text-[15px] font-medium text-(--color-primary-blue-dark) outline-none focus-visible:border-(--color-home-brand) disabled:opacity-60"
         />
@@ -78,6 +79,8 @@ export const SpeakingInputBar = ({
           type="button"
           onClick={submit}
           disabled={disabled || isListening || text.trim().length === 0}
+          aria-label={t('speaking.input.send')}
+          title={t('speaking.input.send')}
           className="grid size-12 shrink-0 place-items-center rounded-full text-white shadow-[0_8px_14px_color-mix(in_srgb,var(--color-primary-blue-solid)_22%,transparent)] transition-transform active:scale-95 disabled:opacity-40"
           style={{ background: accentColor }}
         >

@@ -11,7 +11,7 @@
    (useStudySession), so a card answered here is the same card answered behind
    the overlay, and both save through the one progress store. Swipes and keys
    go through the same calls the buttons under the small card use. */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useAnimationControls, useReducedMotion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { ArrowUUpLeft, SpeakerHigh, X } from '@phosphor-icons/react';
@@ -26,6 +26,7 @@ import type { Flashcard } from '@/lib/models';
 import { speak } from '@/lib/speech';
 import { isTypingTarget, isUndoKey } from '@/lib/studyKeys';
 import type { SetTheme } from '@/lib/setColors';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface ExpandedCardProps {
   open: boolean;
@@ -47,6 +48,9 @@ export const ExpandedCard = ({
   isSuspended = false,
 }: ExpandedCardProps) => {
   const { t } = useTranslation();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  /* Stays on while a dialog sits over it: the newer one takes Tab over. */
+  useFocusTrap(dialogRef, open);
   const { state, card, stats } = study;
 
   /* Which side the next card should be dealt in from. */
@@ -230,6 +234,7 @@ export const ExpandedCard = ({
       style={{ background: theme.screenBackground }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={t('study.expandedTitle')}

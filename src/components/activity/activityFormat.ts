@@ -44,9 +44,10 @@ export const exerciseResult = (event: ActivityEvent, t: TFunction): string => {
   if (event.correct !== undefined && event.total) parts.push(`${event.correct}/${event.total}`);
   if (event.percent !== undefined) parts.push(`${Math.round(event.percent)}%`);
   if (event.band !== undefined) parts.push(t('stats.result.band', { band: event.band }));
-  if (event.points !== undefined) parts.push(t('stats.result.points', { n: event.points }));
+  /* `count`, so each language picks its own form — QA saw "1 words". */
+  if (event.points !== undefined) parts.push(t('stats.result.points', { count: event.points }));
   if (event.passed !== undefined) parts.push(t(event.passed ? 'stats.result.passed' : 'stats.result.notPassed'));
-  if (event.words) parts.push(t('stats.result.words', { n: event.words }));
+  if (event.words) parts.push(t('stats.result.words', { count: event.words }));
   if (parts.length === 0 && event.items) parts.push(t('stats.result.items', { n: event.items }));
   return parts.join(' · ');
 };

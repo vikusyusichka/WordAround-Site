@@ -2,7 +2,7 @@
    part as one paragraph, a note type, the destination topic, and the
    "open editor after saving" switch (persisted in Notes settings, like iOS
    @AppStorage). */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
@@ -13,6 +13,7 @@ import type { QuickNoteDraft } from '@/lib/grammarQuickNoteService';
 import type { GrammarNoteTopic } from '@/lib/models';
 import { useGrammarSettings } from '@/stores/grammarSettingsStore';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface QuickNoteSheetProps {
   open: boolean;
@@ -82,6 +83,8 @@ export const QuickNoteSheet = ({
     if (topicId === '' && selectableTopics[0]) setTopicId(selectableTopics[0].id);
   }, [open, lockedTopicId, topicId, selectableTopics]);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   useEscapeKey(open, onClose);
 
   const isNewTopic = topicId === NEW_TOPIC;
@@ -137,6 +140,7 @@ export const QuickNoteSheet = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={t('writing.grammar.quickNote.title')}

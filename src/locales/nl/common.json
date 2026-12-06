@@ -1544,6 +1544,15 @@
         "completed": "Voltooid"
       },
       "deleteTitle": "Sessie verwijderen?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Dit bestandstype wordt niet ondersteund. Gebruik MP3, M4A, WAV of AAC.",
+        "video": "Dit bestandstype wordt niet ondersteund. Gebruik MP4, MOV of M4V."
+      },
+      "empty": "Dit bestand is leeg. Kies een ander bestand.",
+      "tooLarge": "Het bestand is te groot. Kies er een kleiner dan {{mb}} MB.",
+      "unreadable": "Dit bestand kon niet worden geopend. Kies een ander bestand."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Stoppen",
       "listening": "Aan het luisteren…",
       "placeholder": "Typ je antwoord…",
-      "noVoice": "Spraakinvoer wordt niet ondersteund in deze browser — typ je antwoord."
+      "noVoice": "Spraakinvoer wordt niet ondersteund in deze browser — typ je antwoord.",
+      "send": "Antwoord versturen",
+      "answer": "Je antwoord"
     },
     "conversation": {
       "title": "AI-gesprek",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

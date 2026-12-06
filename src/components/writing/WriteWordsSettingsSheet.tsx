@@ -2,6 +2,7 @@
    fires the callback (which resets the round in the reducer) and closes.
    Built on the CardEditDialog / SetSelectionModal pattern. Web port of
    WriteWordsSettingsSheet. */
+import { useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
@@ -14,6 +15,7 @@ import {
   type WriteWordsTrainingMode,
 } from '@/lib/writingTypes';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface WriteWordsSettingsSheetProps {
   open: boolean;
@@ -39,6 +41,8 @@ export const WriteWordsSettingsSheet = ({
 }: WriteWordsSettingsSheetProps) => {
   const { t } = useTranslation();
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   useEscapeKey(open, onClose);
 
   return (
@@ -50,6 +54,7 @@ export const WriteWordsSettingsSheet = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="ww-settings-title"

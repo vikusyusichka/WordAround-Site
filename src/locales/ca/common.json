@@ -1544,6 +1544,15 @@
         "completed": "Completada"
       },
       "deleteTitle": "Vols eliminar la sessió?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Aquest tipus de fitxer no és compatible. Fes servir MP3, M4A, WAV o AAC.",
+        "video": "Aquest tipus de fitxer no és compatible. Fes servir MP4, MOV o M4V."
+      },
+      "empty": "Aquest fitxer és buit. Tria’n un altre.",
+      "tooLarge": "El fitxer és massa gran. Tria’n un de menys de {{mb}} MB.",
+      "unreadable": "No s’ha pogut obrir aquest fitxer. Tria’n un altre."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Atura",
       "listening": "Escoltant…",
       "placeholder": "Escriu la teva resposta…",
-      "noVoice": "Aquest navegador no admet l'entrada de veu: escriu la teva resposta."
+      "noVoice": "Aquest navegador no admet l'entrada de veu: escriu la teva resposta.",
+      "send": "Envia la resposta",
+      "answer": "La teva resposta"
     },
     "conversation": {
       "title": "Conversa amb IA",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

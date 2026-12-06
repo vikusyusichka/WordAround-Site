@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface ConfirmDialogProps {
   title: string;
@@ -36,6 +37,8 @@ export const ConfirmDialog = ({
   useEffect(() => {
     cancelRef.current?.focus();
   }, []);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, true);
   useEscapeKey(true, onCancel, 'document');
 
   return (
@@ -45,6 +48,7 @@ export const ConfirmDialog = ({
       onClick={onCancel}
     >
       <div
+        ref={dialogRef}
         role="alertdialog"
         aria-modal="true"
         aria-label={title}

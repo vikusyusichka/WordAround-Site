@@ -1544,6 +1544,15 @@
         "completed": "Lõpetatud"
       },
       "deleteTitle": "Kas kustutada seanss?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Seda failitüüpi ei toetata. Kasuta MP3, M4A, WAV või AAC.",
+        "video": "Seda failitüüpi ei toetata. Kasuta MP4, MOV või M4V."
+      },
+      "empty": "See fail on tühi. Vali mõni teine.",
+      "tooLarge": "Fail on liiga suur. Vali fail, mis on alla {{mb}} MB.",
+      "unreadable": "Seda faili ei õnnestunud avada. Vali mõni teine."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Peata",
       "listening": "Kuulame…",
       "placeholder": "Kirjuta oma vastus…",
-      "noVoice": "See brauser ei toeta häälsisestust — kirjuta vastus."
+      "noVoice": "See brauser ei toeta häälsisestust — kirjuta vastus.",
+      "send": "Saada vastus",
+      "answer": "Sinu vastus"
     },
     "conversation": {
       "title": "Vestlus tehisintellektiga",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

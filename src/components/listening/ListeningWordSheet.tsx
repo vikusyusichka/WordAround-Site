@@ -17,6 +17,7 @@ import {
 } from '@/lib/listeningSetSaving';
 import { SET_COLOR_HEX, SET_COLOR_IDS } from '@/lib/setColors';
 import type { FlashcardSet } from '@/lib/models';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 type SheetMode = 'translation' | 'setPicker' | 'createSet';
 
@@ -55,6 +56,8 @@ export const ListeningWordSheet = ({
   const [newColor, setNewColor] = useState(SET_COLOR_HEX.green);
   const [isSaving, setIsSaving] = useState(false);
   const [savedTo, setSavedTo] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   const abortRef = useRef<AbortController | null>(null);
 
   const runTranslate = async (target: string) => {
@@ -158,6 +161,7 @@ export const ListeningWordSheet = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
         >

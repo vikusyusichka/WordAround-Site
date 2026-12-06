@@ -6,6 +6,7 @@
    handing the test in: only the button at the bottom does that. */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { motion } from 'motion/react';
+import { useBlocker } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowClockwise,
@@ -66,7 +67,6 @@ const formatDuration = (ms: number): string => {
 export const SetTestScreen = ({ set, theme, test, onExit }: SetTestScreenProps) => {
   const { t } = useTranslation();
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [confirmLeave, setConfirmLeave] = useState(false);
 
   /* The page behind must not scroll while this covers it. */
   useEffect(() => {
@@ -84,13 +84,21 @@ export const SetTestScreen = ({ set, theme, test, onExit }: SetTestScreenProps) 
 
   const total = test.questions.length;
   const answered = total - unansweredCount(test.questions, test.answers);
-  /* Leaving with answers given loses them, so it asks first. */
-  const exit = () => (test.phase === 'taking' && answered > 0 ? setConfirmLeave(true) : onExit());
+  /* Leaving with answers given loses them, so it asks first — whichever way
+     the learner leaves: the ✕ here, the sidebar, the browser's Back, a
+     reload. Once handed in, nothing is lost and nothing asks. */
+  const blocker = useBlocker({
+    shouldBlockFn: () => test.phase === 'taking' && answered > 0,
+    enableBeforeUnload: () => test.phase === 'taking' && answered > 0,
+    withResolver: true,
+  });
 
   return (
     <motion.div
       ref={scrollRef}
-      className="fixed inset-0 z-[70] flex flex-col overflow-y-auto"
+      /* A page, like Memorize: on desktop the sidebar stays uncovered and
+         working. QA: covered by this layer, Home and Notes did nothing. */
+      className="fixed inset-0 z-[70] flex flex-col overflow-y-auto lg:left-(--spacing-shell-sidebar)"
       style={{ background: theme.screenBackground }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -100,7 +108,7 @@ export const SetTestScreen = ({ set, theme, test, onExit }: SetTestScreenProps) 
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={exit}
+            onClick={onExit}
             aria-label={t('memorize.backToSet')}
             className="grid size-11 shrink-0 place-items-center rounded-full shadow-[0_5px_10px_rgba(0,0,0,0.06)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none lg:size-12"
             style={{ background: theme.fieldBackground, color: theme.titleColor }}
@@ -152,14 +160,14 @@ export const SetTestScreen = ({ set, theme, test, onExit }: SetTestScreenProps) 
         </div>
       </div>
 
-      {confirmLeave && (
+      {blocker.status === 'blocked' && (
         <ConfirmDialog
           title={t('setTest.leaveTitle')}
           body={t('setTest.leaveBody')}
           confirmLabel={t('setTest.leave')}
           layerClassName="z-[80]"
-          onConfirm={onExit}
-          onCancel={() => setConfirmLeave(false)}
+          onConfirm={blocker.proceed}
+          onCancel={blocker.reset}
         />
       )}
     </motion.div>

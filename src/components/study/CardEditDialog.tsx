@@ -6,11 +6,13 @@
    but the upload happens here rather than in the save mutation: this dialog
    hands back a finished Flashcard, so the file has to become a URL before it
    leaves. */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { ImageSquare, X } from '@phosphor-icons/react';
 
+import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useUid } from '@/hooks/useUid';
 import { uploadCardImage } from '@/lib/setImageService';
 import type { Flashcard } from '@/lib/models';
@@ -29,6 +31,10 @@ export const CardEditDialog = ({ card, setId, open, onSave, onClose }: CardEditD
   const { t } = useTranslation();
   const uid = useUid();
   const fileRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  useFocusTrap(dialogRef, open);
+  useEscapeKey(open, onClose);
 
   const [word, setWord] = useState(card?.word ?? '');
   const [translation, setTranslation] = useState(card?.translation ?? '');
@@ -97,6 +103,10 @@ export const CardEditDialog = ({ card, setId, open, onSave, onClose }: CardEditD
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
         >
           <motion.div
             className="flex w-full max-w-md flex-col gap-4 rounded-3xl bg-(--color-app-bg) p-6 shadow-[0_20px_40px_rgba(0,0,0,0.2)]"
@@ -105,7 +115,7 @@ export const CardEditDialog = ({ card, setId, open, onSave, onClose }: CardEditD
             exit={{ scale: 0.96, y: 8 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="text-[18px] font-bold text-(--color-cs-dark-text)">
+            <h2 id={titleId} className="text-[18px] font-bold text-(--color-cs-dark-text)">
               {card ? t('study.editCard') : t('study.addCard')}
             </h2>
             <input

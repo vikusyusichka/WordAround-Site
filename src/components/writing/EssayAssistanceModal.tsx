@@ -17,6 +17,7 @@ import {
   type GrammarLanguage,
 } from '@/lib/essayTypes';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 export type AssistanceModalType = 'translate' | 'synonym';
 
@@ -83,6 +84,8 @@ export const EssayAssistanceModal = ({
 
   useEffect(() => () => controllerRef.current?.abort(), []);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   useEscapeKey(open, onClose);
 
   const canSubmit = inputText.trim().length > 0 && remaining > 0 && !isLoading;
@@ -145,6 +148,7 @@ export const EssayAssistanceModal = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="assist-title"

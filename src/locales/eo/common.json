@@ -1544,6 +1544,15 @@
         "completed": "Finita"
       },
       "deleteTitle": "Ĉu forigi la seancon?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Ĉi tiu dosiertipo ne estas subtenata. Uzu MP3, M4A, WAV aŭ AAC.",
+        "video": "Ĉi tiu dosiertipo ne estas subtenata. Uzu MP4, MOV aŭ M4V."
+      },
+      "empty": "Ĉi tiu dosiero estas malplena. Elektu alian.",
+      "tooLarge": "La dosiero estas tro granda. Elektu iun sub {{mb}} MB.",
+      "unreadable": "Ne eblis malfermi ĉi tiun dosieron. Elektu alian."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Halti",
       "listening": "Aŭskultante…",
       "placeholder": "Tajpu vian respondon…",
-      "noVoice": "Voĉa enigo ne estas subtenata en ĉi tiu retumilo — tajpu vian respondon anstataŭe."
+      "noVoice": "Voĉa enigo ne estas subtenata en ĉi tiu retumilo — tajpu vian respondon anstataŭe.",
+      "send": "Sendi respondon",
+      "answer": "Via respondo"
     },
     "conversation": {
       "title": "AI-konversacio",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

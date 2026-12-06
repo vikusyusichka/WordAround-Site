@@ -11,6 +11,9 @@ const fs = vi.hoisted(() => {
     static fromMillis(m: number) {
       return new Timestamp(m);
     }
+    toMillis() {
+      return this.millis;
+    }
   }
   return {
     Timestamp,
@@ -40,6 +43,7 @@ describe('cardProgressService', () => {
     vi.useFakeTimers();
     fs.setDoc.mockClear();
     fs.deleteDoc.mockClear();
+    localStorage.clear();
   });
   afterEach(() => {
     vi.useRealTimers();
@@ -108,5 +112,58 @@ describe('cardProgressService', () => {
     await vi.advanceTimersByTimeAsync(1000);
     expect(hasPendingProgressSave('u1', 's1')).toBe(false);
     expect(fs.setDoc).not.toHaveBeenCalled();
+    expect(localStorage.length).toBe(0);
+  });
+
+  /* QA: Mastered, F5 at once, and the card was not mastered any more. */
+  describe('a reload before the save is out', () => {
+    const UNSENT = 'wa.progress.unsent:u1/s1';
+    const serverDoc = (statuses: object, updatedAt: number) => ({
+      exists: () => true,
+      data: () => ({ statuses, updatedAt: fs.Timestamp.fromMillis(updatedAt) }),
+    });
+
+    it('keeps the map in the browser until the server has it', async () => {
+      queueProgressSave('u1', 's1', { a: 'mastered' });
+      expect(JSON.parse(localStorage.getItem(UNSENT) ?? 'null').statuses).toEqual({ a: 'mastered' });
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(fs.setDoc).toHaveBeenCalledOnce();
+      expect(localStorage.getItem(UNSENT)).toBeNull();
+    });
+
+    it('the next visit shows the unsent map and sends it', async () => {
+      vi.setSystemTime(10_000);
+      localStorage.setItem(UNSENT, JSON.stringify({ statuses: { a: 'mastered' }, seq: 'old', at: 9_000 }));
+      fs.getDoc.mockResolvedValueOnce(serverDoc({}, 5_000));
+      expect(await fetchCardProgress('u1', 's1')).toEqual({ a: 'mastered' });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(fs.setDoc).toHaveBeenCalledOnce();
+      expect(fs.setDoc.mock.calls[0][1].statuses).toEqual({ a: 'mastered' });
+      expect(localStorage.getItem(UNSENT)).toBeNull();
+    });
+
+    it('a newer copy on the server wins over it', async () => {
+      localStorage.setItem(UNSENT, JSON.stringify({ statuses: { a: 'mastered' }, seq: 'old', at: 9_000 }));
+      fs.getDoc.mockResolvedValueOnce(serverDoc({ b: 'learning' }, 12_000));
+      expect(await fetchCardProgress('u1', 's1')).toEqual({ b: 'learning' });
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(fs.setDoc).not.toHaveBeenCalled();
+      expect(localStorage.getItem(UNSENT)).toBeNull();
+    });
+
+    it('a slow older write does not clear a newer unsent map', async () => {
+      let finishFirst: () => void = () => {};
+      fs.setDoc.mockImplementationOnce(() => new Promise<void>((resolve) => (finishFirst = resolve)));
+      queueProgressSave('u1', 's1', { a: 'mastered' });
+      await vi.advanceTimersByTimeAsync(1000);
+      queueProgressSave('u1', 's1', { a: 'mastered', b: 'mastered' });
+      finishFirst();
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(JSON.parse(localStorage.getItem(UNSENT) ?? 'null').statuses).toEqual({
+        a: 'mastered',
+        b: 'mastered',
+      });
+    });
   });
 });

@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface RenameDialogProps {
   title: string;
@@ -36,6 +37,8 @@ export const RenameDialog = ({
   useEffect(() => {
     inputRef.current?.select();
   }, []);
+  const dialogRef = useRef<HTMLFormElement>(null);
+  useFocusTrap(dialogRef, true);
   useEscapeKey(true, onCancel, 'document');
 
   const trimmed = value.trim();
@@ -53,6 +56,7 @@ export const RenameDialog = ({
       onClick={onCancel}
     >
       <form
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={title}

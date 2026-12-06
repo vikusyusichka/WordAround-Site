@@ -3,6 +3,7 @@
    dialog: AnimatePresence + backdrop, click-outside/Esc closes. Filters out
    sets with 0 cards (mirrors WritingSetSelectionViewModel). Modelled on
    CardEditDialog.tsx (src/components/study/CardEditDialog.tsx). */
+import { useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,6 +13,7 @@ import { useSetsQuery } from '@/hooks/useSets';
 import type { FlashcardSet } from '@/lib/models';
 import { mapSetToPreview } from '@/lib/setPreview';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface SetSelectionModalProps {
   open: boolean;
@@ -23,6 +25,8 @@ export const SetSelectionModal = ({ open, onClose, onSelect }: SetSelectionModal
   const { t } = useTranslation();
   const { data: sets, isLoading } = useSetsQuery();
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   useEscapeKey(open, onClose);
 
   const eligibleSets = (sets ?? []).filter((s) => s.cards.length > 0);
@@ -36,6 +40,7 @@ export const SetSelectionModal = ({ open, onClose, onSelect }: SetSelectionModal
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="set-selection-title"

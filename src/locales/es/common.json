@@ -1544,6 +1544,15 @@
         "completed": "Completada"
       },
       "deleteTitle": "¿Eliminar la sesión?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Este tipo de archivo no es compatible. Usa MP3, M4A, WAV o AAC.",
+        "video": "Este tipo de archivo no es compatible. Usa MP4, MOV o M4V."
+      },
+      "empty": "Este archivo está vacío. Elige otro.",
+      "tooLarge": "El archivo es demasiado grande. Elige uno de menos de {{mb}} MB.",
+      "unreadable": "No se pudo abrir este archivo. Elige otro."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Parar",
       "listening": "Escuchando…",
       "placeholder": "Escribe tu respuesta…",
-      "noVoice": "Este navegador no admite la entrada por voz: escribe tu respuesta."
+      "noVoice": "Este navegador no admite la entrada por voz: escribe tu respuesta.",
+      "send": "Enviar respuesta",
+      "answer": "Tu respuesta"
     },
     "conversation": {
       "title": "Conversación con IA",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "Por ahora: {{sections}}. Completa todas las pruebas para ver el resultado global.",
       "save": "Guardar resultado",
-      "saved": "Guardado en tu progreso."
+      "saved": "Guardado en tu progreso.",
+      "errorCorrect": "Introduce un número entero de 0 a {{max}}.",
+      "errorScore": "Introduce una puntuación de 0 a {{max}}, en pasos de {{step}}.",
+      "fixToSave": "Para guardar, corrige: {{sections}}."
     },
     "result": {
       "passed": "Apto",

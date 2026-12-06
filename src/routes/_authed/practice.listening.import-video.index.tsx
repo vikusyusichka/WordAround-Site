@@ -4,7 +4,7 @@
    80 MB cap) → session: <video> player + a synced subtitle card whose
    active-cue words are tappable (translate → save to a flashcard set),
    questions locked until the video ends → result. */
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
@@ -29,6 +29,7 @@ import {
   formatDuration,
   formatFileSize,
   importListeningVideo,
+  ListeningImportError,
   type ImportedListeningMedia,
 } from '@/lib/listeningImport';
 import { generateListeningQuestions } from '@/lib/listeningQuestionGenerator';
@@ -41,6 +42,7 @@ import {
 import {
   activeCueAt,
   estimatedCues,
+  restoreDroppedWords,
   sentenceCues,
   transcribeMedia,
   type ListeningSubtitleCue,
@@ -126,7 +128,11 @@ function ImportVideoScreen() {
       if (media) await deleteListeningMedia(media.mediaKey).catch(() => {});
       setMedia(await importListeningVideo(file));
     } catch (e) {
-      setImportError(e instanceof Error ? e.message : String(e));
+      setImportError(
+        e instanceof ListeningImportError
+          ? t(e.messageKey, e.params)
+          : t('listening.importErrors.unreadable'),
+      );
     }
   };
 
@@ -182,7 +188,10 @@ function ImportVideoScreen() {
       });
       countAI('transcription');
       setProcessingStep(2);
-      const merged = sentenceCues(transcription.subtitles);
+      const merged = restoreDroppedWords(
+        sentenceCues(transcription.subtitles),
+        transcription.transcriptText,
+      );
       const finalCues =
         merged.length > 0
           ? merged
@@ -504,21 +513,29 @@ function ImportVideoScreen() {
                 ) : activeCue ? (
                   <>
                     <p className="text-[16px] font-medium leading-relaxed text-(--color-primary-blue-dark)">
-                      {activeCue.text.split(/\s+/).map((rawWord, i) => {
+                      {/* The space sits between the buttons, not inside them:
+                          a button drops its own trailing space, and QA saw
+                          "Thetownlibraryopensat…". */}
+                      {activeCue.text.split(/\s+/).filter(Boolean).map((rawWord, i) => {
                         const cleaned = rawWord.replace(/[^\p{L}\p{N}'-]/gu, '');
-                        if (cleaned.length === 0) return <span key={i}>{rawWord} </span>;
                         return (
-                          <button
-                            key={i}
-                            type="button"
-                            onClick={() => {
-                              setSheetWord(cleaned);
-                              setSheetContext(activeCue.text);
-                            }}
-                            className="cursor-pointer border-0 bg-transparent p-0 font-medium text-inherit hover:underline"
-                          >
-                            {rawWord}{' '}
-                          </button>
+                          <Fragment key={i}>
+                            {i > 0 && ' '}
+                            {cleaned.length === 0 ? (
+                              <span>{rawWord}</span>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSheetWord(cleaned);
+                                  setSheetContext(activeCue.text);
+                                }}
+                                className="cursor-pointer border-0 bg-transparent p-0 font-medium text-inherit hover:underline"
+                              >
+                                {rawWord}
+                              </button>
+                            )}
+                          </Fragment>
                         );
                       })}
                     </p>

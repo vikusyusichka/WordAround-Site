@@ -1634,6 +1634,15 @@
         "completed": "Completed"
       },
       "deleteTitle": "Delete session?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "That file type isn’t supported. Use MP3, M4A, WAV or AAC.",
+        "video": "That file type isn’t supported. Use MP4, MOV or M4V."
+      },
+      "empty": "This file is empty. Choose another one.",
+      "tooLarge": "That file is too big. Choose one under {{mb}} MB.",
+      "unreadable": "Couldn’t open this file. Choose another one."
     }
   },
   "speaking": {
@@ -1674,7 +1683,9 @@
       "stop": "Stop",
       "listening": "Listening…",
       "placeholder": "Type your answer…",
-      "noVoice": "Voice input isn’t supported in this browser — type your answer instead."
+      "noVoice": "Voice input isn’t supported in this browser — type your answer instead.",
+      "send": "Send answer",
+      "answer": "Your answer"
     },
     "conversation": {
       "title": "AI Conversation",
@@ -2056,7 +2067,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",
@@ -2413,11 +2427,13 @@
     },
     "result": {
       "band": "Band {{band}}",
-      "points": "{{n}} points",
       "passed": "passed",
       "notPassed": "not passed",
-      "words": "{{n}} words",
-      "items": "{{n}} done"
+      "items": "{{n}} done",
+      "words_one": "{{count}} word",
+      "words_other": "{{count}} words",
+      "points_one": "{{count}} point",
+      "points_other": "{{count}} points"
     }
   },
   "activity": {

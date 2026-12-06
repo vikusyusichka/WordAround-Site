@@ -1572,6 +1572,15 @@
         "completed": "Dokončené"
       },
       "deleteTitle": "Zmazať reláciu?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Tento typ súboru nie je podporovaný. Použite MP3, M4A, WAV alebo AAC.",
+        "video": "Tento typ súboru nie je podporovaný. Použite MP4, MOV alebo M4V."
+      },
+      "empty": "Tento súbor je prázdny. Vyberte iný.",
+      "tooLarge": "Súbor je príliš veľký. Vyberte súbor menší ako {{mb}} MB.",
+      "unreadable": "Tento súbor sa nepodarilo otvoriť. Vyberte iný."
     }
   },
   "speaking": {
@@ -1612,7 +1621,9 @@
       "stop": "Zastaviť",
       "listening": "Počúvame…",
       "placeholder": "Napíšte svoju odpoveď…",
-      "noVoice": "Hlasový vstup tento prehliadač nepodporuje — napíšte odpoveď."
+      "noVoice": "Hlasový vstup tento prehliadač nepodporuje — napíšte odpoveď.",
+      "send": "Odoslať odpoveď",
+      "answer": "Vaša odpoveď"
     },
     "conversation": {
       "title": "Konverzácia s AI",
@@ -1994,7 +2005,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

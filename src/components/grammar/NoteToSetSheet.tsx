@@ -6,11 +6,12 @@
    card and sometimes gives a bad one, and the learner can see which in a
    second. Creating the set first and asking them to clean it up afterwards
    would put the work in the harder place. */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
 import type { CardPair } from '@/lib/grammarNoteToCards';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface NoteToSetSheetProps {
   open: boolean;
@@ -34,6 +35,8 @@ export const NoteToSetSheet = ({
   onClose,
 }: NoteToSetSheetProps) => {
   const { t } = useTranslation();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   const [title, setTitle] = useState(defaultTitle);
   const [excluded, setExcluded] = useState<Set<string>>(new Set());
 
@@ -65,6 +68,7 @@ export const NoteToSetSheet = ({
   return (
     <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/30 p-0 backdrop-blur-sm md:items-center md:p-4"
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={t('writing.grammar.toSet.title')}

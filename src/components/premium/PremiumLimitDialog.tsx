@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { renewalDate } from '@/components/premium/renewal';
 import { usePremium } from '@/hooks/usePremium';
 import { usePremiumStore, type LimitPrompt } from '@/stores/premiumStore';
@@ -30,6 +31,8 @@ const LimitDialog = ({ prompt }: { prompt: LimitPrompt }) => {
   const laterRef = useRef<HTMLButtonElement>(null);
 
   const close = () => usePremiumStore.getState().dismissPrompt();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, true);
   useEscapeKey(true, close, 'document');
   useEffect(() => {
     laterRef.current?.focus();
@@ -51,6 +54,7 @@ const LimitDialog = ({ prompt }: { prompt: LimitPrompt }) => {
       onClick={close}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="premium-limit-title"

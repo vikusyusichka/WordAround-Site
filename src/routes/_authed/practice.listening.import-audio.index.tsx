@@ -25,6 +25,7 @@ import {
   formatDuration,
   formatFileSize,
   importListeningAudio,
+  ListeningImportError,
   type ImportedListeningMedia,
 } from '@/lib/listeningImport';
 import { generateListeningQuestions } from '@/lib/listeningQuestionGenerator';
@@ -165,7 +166,11 @@ function ImportAudioScreen() {
       const imported = await importListeningAudio(file);
       setMedia(imported);
     } catch (e) {
-      setImportError(e instanceof Error ? e.message : String(e));
+      setImportError(
+        e instanceof ListeningImportError
+          ? t(e.messageKey, e.params)
+          : t('listening.importErrors.unreadable'),
+      );
     }
   };
 

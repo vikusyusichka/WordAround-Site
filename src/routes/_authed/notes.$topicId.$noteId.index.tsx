@@ -19,6 +19,7 @@ import { LanguageSelect } from '@/components/grammar/LanguageSelect';
 import { TagsInput } from '@/components/grammar/TagsInput';
 import { NoteToSetSheet } from '@/components/grammar/NoteToSetSheet';
 import { TemplateLibraryModal } from '@/components/grammar/TemplateLibraryModal';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useUid } from '@/hooks/useUid';
 import {
   useCreateNote,
@@ -173,6 +174,10 @@ function NoteEditor({ topicId, topic, existing, isNew }: NoteEditorProps) {
     enableBeforeUnload: () => isDirty && !isBlank(state),
     withResolver: true,
   });
+  const templateConfirmRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(templateConfirmRef, pendingTemplate !== null);
+  const unsavedConfirmRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(unsavedConfirmRef, blocker.status === 'blocked');
 
   const goBack = () => void navigate({ to: '/notes/$topicId', params: { topicId } });
 
@@ -551,6 +556,7 @@ function NoteEditor({ topicId, topic, existing, isNew }: NoteEditorProps) {
           onClick={() => setPendingTemplate(null)}
         >
           <div
+            ref={templateConfirmRef}
             role="alertdialog"
             aria-modal="true"
             aria-label={t('writing.grammar.templates.applyTitle', { title: pendingTemplate.title })}
@@ -610,6 +616,7 @@ function NoteEditor({ topicId, topic, existing, isNew }: NoteEditorProps) {
           style={{ background: 'rgba(20, 24, 40, 0.28)' }}
         >
           <div
+            ref={unsavedConfirmRef}
             role="alertdialog"
             aria-modal="true"
             aria-label={t('writing.grammar.editor.unsavedTitle')}

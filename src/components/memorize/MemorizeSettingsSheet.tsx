@@ -2,7 +2,7 @@
    to ask, whether mastered cards come along, and sound. Changing what is asked
    starts the session over (the dialog says so before saving); sound alone
    applies in place. */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X } from '@phosphor-icons/react';
 
@@ -11,6 +11,7 @@ import { changesSession } from '@/hooks/useMemorize';
 import type { MemorizeSettings } from '@/lib/memorizeSession';
 import type { SetTheme } from '@/lib/setColors';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface MemorizeSettingsSheetProps {
   settings: MemorizeSettings;
@@ -32,6 +33,8 @@ export const MemorizeSettingsSheet = ({
   const [draft, setDraft] = useState(settings);
   const restarts = hasProgress && changesSession(settings, draft);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, true);
   useEscapeKey(true, onClose, 'document');
 
   const pill = (active: boolean, label: string, onClick: () => void) => (
@@ -57,6 +60,7 @@ export const MemorizeSettingsSheet = ({
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={t('memorize.settings.title')}

@@ -6,7 +6,7 @@
    DELETE is NOT translated, in any language. It is the same literal iOS asks
    for, and a confirmation word that changes with the interface language is a
    confirmation word you can get wrong by having switched languages. */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
@@ -19,6 +19,7 @@ import { usePreferences } from '@/stores/preferencesStore';
 import { usePremiumStore } from '@/stores/premiumStore';
 import { useSessionStore } from '@/stores/sessionStore';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 export const DELETE_CONFIRMATION_WORD = 'DELETE';
 
@@ -39,6 +40,8 @@ export const DeleteAccountDialog = ({ open, onClose }: DeleteAccountDialogProps)
     setErrorKey(null);
   }, [open]);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   useEscapeKey(open && !isDeleting, onClose, 'document');
 
   const matches = typed.trim().toUpperCase() === DELETE_CONFIRMATION_WORD;
@@ -85,6 +88,7 @@ export const DeleteAccountDialog = ({ open, onClose }: DeleteAccountDialogProps)
           onClick={() => !isDeleting && onClose()}
         >
           <motion.div
+            ref={dialogRef}
             role="alertdialog"
             aria-modal="true"
             aria-label={t('profile.delete.title')}

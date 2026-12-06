@@ -115,9 +115,18 @@ export const useWriteWords = (setId: string) => {
   const recordedRef = useRef(false);
   /* For the activity log: the round's clock starts when its words arrive. */
   const roundStartedAtRef = useRef<number | null>(null);
+  /* Every round is its own exercise. QA: "Try again" and a second "Round
+     complete!" added one to My stats, not two — the flag that stops a round
+     being counted twice stayed set from the first one. A round that is live
+     again (Try again, a new mode or difficulty) clears it and starts the
+     clock. */
+  const roundOver = state.isRoundCompleted || state.gameOver;
+  const hasWords = state.exercises.length > 0;
   useEffect(() => {
-    if (state.exercises.length > 0) roundStartedAtRef.current ??= Date.now();
-  }, [state.exercises.length]);
+    if (roundOver) return;
+    recordedRef.current = false;
+    if (hasWords) roundStartedAtRef.current = Date.now();
+  }, [roundOver, hasWords]);
   useEffect(() => {
     if (recordedRef.current) return;
     if (!state.isRoundCompleted && !state.gameOver) return;

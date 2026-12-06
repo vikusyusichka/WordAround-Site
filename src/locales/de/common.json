@@ -1638,6 +1638,15 @@
         "completed": "Abgeschlossen"
       },
       "deleteTitle": "Sitzung löschen?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Dieser Dateityp wird nicht unterstützt. Verwende MP3, M4A, WAV oder AAC.",
+        "video": "Dieser Dateityp wird nicht unterstützt. Verwende MP4, MOV oder M4V."
+      },
+      "empty": "Diese Datei ist leer. Wähle eine andere.",
+      "tooLarge": "Die Datei ist zu groß. Wähle eine unter {{mb}} MB.",
+      "unreadable": "Diese Datei ließ sich nicht öffnen. Wähle eine andere."
     }
   },
   "speaking": {
@@ -1678,7 +1687,9 @@
       "stop": "Stopp",
       "listening": "Ich höre zu…",
       "placeholder": "Tippe deine Antwort…",
-      "noVoice": "Spracheingabe wird in diesem Browser nicht unterstützt — tippe deine Antwort stattdessen."
+      "noVoice": "Spracheingabe wird in diesem Browser nicht unterstützt — tippe deine Antwort stattdessen.",
+      "send": "Antwort senden",
+      "answer": "Deine Antwort"
     },
     "conversation": {
       "title": "KI-Gespräch",
@@ -2060,7 +2071,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "Bisher: {{sections}}. Füll alle Teile aus, um das Gesamtergebnis zu sehen.",
       "save": "Ergebnis speichern",
-      "saved": "In deinem Fortschritt gespeichert."
+      "saved": "In deinem Fortschritt gespeichert.",
+      "errorCorrect": "Gib eine ganze Zahl von 0 bis {{max}} ein.",
+      "errorScore": "Gib eine Punktzahl von 0 bis {{max}} in Schritten von {{step}} ein.",
+      "fixToSave": "Zum Speichern korrigieren: {{sections}}."
     },
     "result": {
       "passed": "Bestanden",
@@ -2417,11 +2431,13 @@
     },
     "result": {
       "band": "Band {{band}}",
-      "points": "{{n}} Punkte",
       "passed": "bestanden",
       "notPassed": "nicht bestanden",
-      "words": "{{n}} Wörter",
-      "items": "{{n}} erledigt"
+      "items": "{{n}} erledigt",
+      "words_one": "{{count}} Wort",
+      "words_other": "{{count}} Wörter",
+      "points_one": "{{count}} Punkt",
+      "points_other": "{{count}} Punkte"
     }
   },
   "activity": {

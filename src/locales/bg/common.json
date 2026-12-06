@@ -1544,6 +1544,15 @@
         "completed": "Завършена"
       },
       "deleteTitle": "Да се изтрие ли сесията?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Този тип файл не се поддържа. Използвайте MP3, M4A, WAV или AAC.",
+        "video": "Този тип файл не се поддържа. Използвайте MP4, MOV или M4V."
+      },
+      "empty": "Този файл е празен. Изберете друг.",
+      "tooLarge": "Файлът е твърде голям. Изберете файл под {{mb}} MB.",
+      "unreadable": "Този файл не може да бъде отворен. Изберете друг."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Спри",
       "listening": "Слушаме…",
       "placeholder": "Напишете отговора си…",
-      "noVoice": "Този браузър не поддържа гласов вход — напишете отговора си."
+      "noVoice": "Този браузър не поддържа гласов вход — напишете отговора си.",
+      "send": "Изпрати отговора",
+      "answer": "Вашият отговор"
     },
     "conversation": {
       "title": "Разговор с ИИ",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

@@ -1,7 +1,7 @@
 /* Quick-mistake bottom sheet — web port of QuickGrammarMistakeSheet: original
    sentence (required) + correction (required) + optional explanation, saved
    into the auto-provisioned Common Mistakes topic. */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
@@ -9,6 +9,7 @@ import { Icon } from '@/components/primitives/Icon';
 import type { MistakeSaveState } from '@/hooks/useSaveMistake';
 import { useGrammarSettings } from '@/stores/grammarSettingsStore';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface QuickMistakeSheetProps {
   open: boolean;
@@ -43,6 +44,8 @@ export const QuickMistakeSheet = ({
     setValidation(null);
   }, [open]);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   useEscapeKey(open, onClose);
 
   const handleSave = () => {
@@ -73,6 +76,7 @@ export const QuickMistakeSheet = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="quick-mistake-title"

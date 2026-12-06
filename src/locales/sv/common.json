@@ -1544,6 +1544,15 @@
         "completed": "Klart"
       },
       "deleteTitle": "Radera sessionen?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Den filtypen stöds inte. Använd MP3, M4A, WAV eller AAC.",
+        "video": "Den filtypen stöds inte. Använd MP4, MOV eller M4V."
+      },
+      "empty": "Filen är tom. Välj en annan.",
+      "tooLarge": "Filen är för stor. Välj en fil under {{mb}} MB.",
+      "unreadable": "Filen kunde inte öppnas. Välj en annan."
     }
   },
   "speaking": {
@@ -1584,7 +1593,9 @@
       "stop": "Stoppa",
       "listening": "Lyssnar…",
       "placeholder": "Skriv ditt svar…",
-      "noVoice": "Röstinmatning stöds inte i den här webbläsaren — skriv ditt svar istället."
+      "noVoice": "Röstinmatning stöds inte i den här webbläsaren — skriv ditt svar istället.",
+      "send": "Skicka svar",
+      "answer": "Ditt svar"
     },
     "conversation": {
       "title": "AI-samtal",
@@ -1966,7 +1977,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",

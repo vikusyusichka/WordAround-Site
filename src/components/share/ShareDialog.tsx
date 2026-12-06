@@ -12,6 +12,7 @@ import { Copy, ShareNetwork, X } from '@phosphor-icons/react';
 
 import { VISIBILITY_OPTIONS } from '@/components/create/visibilityOptions';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import type { ShareVisibility } from '@/lib/sharing';
 
 interface ShareDialogProps {
@@ -55,6 +56,8 @@ export const ShareDialog = ({
   useEffect(() => {
     closeRef.current?.focus();
   }, []);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, true);
   useEscapeKey(true, onClose, 'document');
 
   /* A copied message about the old link would be misleading after a change. */
@@ -86,6 +89,7 @@ export const ShareDialog = ({
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="share-dialog-title"

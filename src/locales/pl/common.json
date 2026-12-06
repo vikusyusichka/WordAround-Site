@@ -1708,6 +1708,15 @@
         "completed": "Ukończone"
       },
       "deleteTitle": "Usunąć sesję?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Ten typ pliku nie jest obsługiwany. Użyj MP3, M4A, WAV lub AAC.",
+        "video": "Ten typ pliku nie jest obsługiwany. Użyj MP4, MOV lub M4V."
+      },
+      "empty": "Ten plik jest pusty. Wybierz inny.",
+      "tooLarge": "Plik jest za duży. Wybierz plik mniejszy niż {{mb}} MB.",
+      "unreadable": "Nie udało się otworzyć tego pliku. Wybierz inny."
     }
   },
   "speaking": {
@@ -1748,7 +1757,9 @@
       "stop": "Zatrzymaj",
       "listening": "Słucham…",
       "placeholder": "Wpisz odpowiedź…",
-      "noVoice": "Ta przeglądarka nie obsługuje wprowadzania głosem — wpisz odpowiedź."
+      "noVoice": "Ta przeglądarka nie obsługuje wprowadzania głosem — wpisz odpowiedź.",
+      "send": "Wyślij odpowiedź",
+      "answer": "Twoja odpowiedź"
     },
     "conversation": {
       "title": "Rozmowa z AI",
@@ -2134,7 +2145,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "Na razie: {{sections}}. Uzupełnij wszystkie części, by zobaczyć wynik ogólny.",
       "save": "Zapisz wynik",
-      "saved": "Zapisano w Twoich postępach."
+      "saved": "Zapisano w Twoich postępach.",
+      "errorCorrect": "Wpisz liczbę całkowitą od 0 do {{max}}.",
+      "errorScore": "Wpisz wynik od 0 do {{max}} co {{step}}.",
+      "fixToSave": "Aby zapisać, popraw: {{sections}}."
     },
     "result": {
       "passed": "Zdany",
@@ -2512,11 +2526,17 @@
     },
     "result": {
       "band": "Wynik {{band}}",
-      "points": "{{n}} pkt",
       "passed": "zdany",
       "notPassed": "niezdany",
-      "words": "{{n}} słów",
-      "items": "zrobiono {{n}}"
+      "items": "zrobiono {{n}}",
+      "words_one": "{{count}} słowo",
+      "words_few": "{{count}} słowa",
+      "words_many": "{{count}} słów",
+      "words_other": "{{count}} słowa",
+      "points_one": "{{count}} pkt",
+      "points_few": "{{count}} pkt",
+      "points_many": "{{count}} pkt",
+      "points_other": "{{count}} pkt"
     }
   },
   "activity": {

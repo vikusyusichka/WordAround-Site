@@ -2,12 +2,14 @@
    when Hint is tapped: it shows "Generating hint..." and then the hint
    (category + text), or the error. Nothing to type; the only action is to
    close it. The hint also stays in the "Your essay" card afterwards. */
+import { useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
 import type { EssayGeneratedHint } from '@/lib/essayTypes';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface EssayHintModalProps {
   open: boolean;
@@ -28,6 +30,8 @@ export const EssayHintModal = ({
 }: EssayHintModalProps) => {
   const { t } = useTranslation();
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
   useEscapeKey(open, onClose);
 
   return (
@@ -39,6 +43,7 @@ export const EssayHintModal = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="hint-title"

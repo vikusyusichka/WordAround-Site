@@ -14,7 +14,7 @@
 import { getDoc, setDoc } from 'firebase/firestore';
 
 import { isCardStatus, type CardStatus, type CardStatuses } from '@/lib/cardProgress';
-import { cardProgressDoc, millisToTs, sharedSetProgressDoc } from '@/lib/firestore';
+import { cardProgressDoc, millisToTs, sharedSetProgressDoc, tsToMillis } from '@/lib/firestore';
 
 /** Whose set the progress is for: the learner's own, or a shared one. */
 export type ProgressScope = 'own' | 'shared';
@@ -38,7 +38,24 @@ export const fetchCardProgress = async (
   setId: string,
   scope: ProgressScope = 'own',
 ): Promise<CardStatuses> => {
-  const snapshot = await getDoc(progressDoc(uid, setId, scope));
+  const key = keyOf(uid, setId, scope);
+  const unsent = readUnsent(key);
+  let snapshot;
+  try {
+    snapshot = await getDoc(progressDoc(uid, setId, scope));
+  } catch (error) {
+    if (unsent) return unsent.statuses;
+    throw error;
+  }
+  const serverUpdatedAt = snapshot.exists() ? tsToMillis(snapshot.data().updatedAt) : 0;
+  /* A save the last visit could not finish (see "Unsent saves") wins over an
+     older server copy: show it, and send it again. If the server's copy is
+     newer, that save did land (or another device has moved on since). */
+  if (unsent && unsent.at > serverUpdatedAt) {
+    queueProgressSave(uid, setId, unsent.statuses, { scope, delay: 0 });
+    return unsent.statuses;
+  }
+  if (unsent) clearUnsent(key);
   return snapshot.exists() ? parseStatuses(snapshot.data()) : {};
 };
 
@@ -54,6 +71,56 @@ export const saveCardProgress = async (
   });
 };
 
+// MARK: - Unsent saves
+//
+// QA: Mastered on a card, F5 straight away, and the card was back to not
+// mastered. The write waits out PROGRESS_SAVE_DELAY, and the one sent on
+// `pagehide` does not get out before the page is gone. So every queued map is
+// also put in localStorage at once (synchronous, survives the reload) and
+// taken out when the server has it; the next fetch of that set finds it there.
+
+const UNSENT_PREFIX = 'wa.progress.unsent:';
+
+interface UnsentSave {
+  statuses: CardStatuses;
+  /** Which queued map this is, so an older write landing late does not clear a newer one. */
+  seq: string;
+  /** When it was queued, to tell it apart from a newer copy on the server. */
+  at: number;
+}
+
+const readUnsent = (key: string): UnsentSave | null => {
+  try {
+    const raw = localStorage.getItem(UNSENT_PREFIX + key);
+    if (!raw) return null;
+    const data = JSON.parse(raw) as Partial<UnsentSave> | null;
+    if (!data || typeof data.seq !== 'string' || typeof data.at !== 'number') return null;
+    return { statuses: parseStatuses(data), seq: data.seq, at: data.at };
+  } catch {
+    return null;
+  }
+};
+
+const writeUnsent = (key: string, value: UnsentSave) => {
+  try {
+    localStorage.setItem(UNSENT_PREFIX + key, JSON.stringify(value));
+  } catch {
+    /* Storage full or blocked: the debounced write still goes out. */
+  }
+};
+
+const clearUnsent = (key: string, seq?: string) => {
+  try {
+    if (seq !== undefined) {
+      const raw = localStorage.getItem(UNSENT_PREFIX + key);
+      if (raw && (JSON.parse(raw) as UnsentSave).seq !== seq) return;
+    }
+    localStorage.removeItem(UNSENT_PREFIX + key);
+  } catch {
+    /* nothing to clean */
+  }
+};
+
 // MARK: - Debounced saving
 
 /** How long answers are collected before one write goes out. */
@@ -65,19 +132,24 @@ interface PendingSave {
   setId: string;
   statuses: CardStatuses;
   scope: ProgressScope;
+  seq: string;
 }
 
 const pending = new Map<string, PendingSave>();
-const keyOf = (uid: string, setId: string, scope: ProgressScope = 'own') =>
-  scope === 'own' ? `${uid}/${setId}` : `${scope}:${uid}/${setId}`;
+function keyOf(uid: string, setId: string, scope: ProgressScope = 'own') {
+  return scope === 'own' ? `${uid}/${setId}` : `${scope}:${uid}/${setId}`;
+}
 
 const send = (entry: PendingSave): Promise<void> =>
-  saveCardProgress(entry.uid, entry.setId, entry.statuses, entry.scope).catch((error: unknown) => {
-    /* The offline cache queues writes while there is no network, so an error
-       here is a real refusal (rules, quota). The screen keeps the answers; the
-       next answer tries again with the whole map. */
-    console.error('Saving card progress failed', error);
-  });
+  saveCardProgress(entry.uid, entry.setId, entry.statuses, entry.scope).then(
+    () => clearUnsent(keyOf(entry.uid, entry.setId, entry.scope), entry.seq),
+    (error: unknown) => {
+      /* The offline cache queues writes while there is no network, so an
+         error here is a real refusal (rules, quota). The screen keeps the
+         answers; the next answer tries again with the whole map. */
+      console.error('Saving card progress failed', error);
+    },
+  );
 
 /** Saves `statuses` for the set after a short pause. A newer call for the same
     set replaces the waiting one, so a burst of answers is a single write. */
@@ -90,11 +162,14 @@ export const queueProgressSave = (
   const key = keyOf(uid, setId, scope);
   const existing = pending.get(key);
   if (existing) clearTimeout(existing.timer);
+  const seq = crypto.randomUUID();
+  writeUnsent(key, { statuses, seq, at: Date.now() });
   const entry: PendingSave = {
     uid,
     setId,
     statuses,
     scope,
+    seq,
     timer: setTimeout(() => {
       pending.delete(key);
       void send(entry);
@@ -111,6 +186,7 @@ export const cancelProgressSave = (uid: string, setId: string): void => {
   const existing = pending.get(key);
   if (existing) clearTimeout(existing.timer);
   pending.delete(key);
+  clearUnsent(key);
 };
 
 /** Sends every waiting save now. */

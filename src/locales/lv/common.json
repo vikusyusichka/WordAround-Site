@@ -1568,6 +1568,15 @@
         "completed": "Pabeigta"
       },
       "deleteTitle": "Vai dzēst sesiju?"
+    },
+    "importErrors": {
+      "format": {
+        "audio": "Šis faila tips netiek atbalstīts. Izmantojiet MP3, M4A, WAV vai AAC.",
+        "video": "Šis faila tips netiek atbalstīts. Izmantojiet MP4, MOV vai M4V."
+      },
+      "empty": "Šis fails ir tukšs. Izvēlieties citu.",
+      "tooLarge": "Fails ir pārāk liels. Izvēlieties failu, kas mazāks par {{mb}} MB.",
+      "unreadable": "Šo failu neizdevās atvērt. Izvēlieties citu."
     }
   },
   "speaking": {
@@ -1608,7 +1617,9 @@
       "stop": "Apturēt",
       "listening": "Klausās…",
       "placeholder": "Ierakstiet savu atbildi…",
-      "noVoice": "Šī pārlūkprogramma neatbalsta balss ievadi – ierakstiet atbildi."
+      "noVoice": "Šī pārlūkprogramma neatbalsta balss ievadi – ierakstiet atbildi.",
+      "send": "Sūtīt atbildi",
+      "answer": "Jūsu atbilde"
     },
     "conversation": {
       "title": "Saruna ar MI",
@@ -1990,7 +2001,10 @@
       "overallGroups": "{{total}} / {{max}} — {{verdict}}",
       "partial": "So far: {{sections}}. Fill in every section for the overall result.",
       "save": "Save result",
-      "saved": "Saved to your progress."
+      "saved": "Saved to your progress.",
+      "errorCorrect": "Enter a whole number from 0 to {{max}}.",
+      "errorScore": "Enter a score from 0 to {{max}}, in steps of {{step}}.",
+      "fixToSave": "To save, fix: {{sections}}."
     },
     "result": {
       "passed": "Pass",
