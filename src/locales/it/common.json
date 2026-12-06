@@ -1770,7 +1770,8 @@
       "saving": "Salvataggio...",
       "photoFailed": "Non è stato possibile caricare la foto. Nome e colore sono stati salvati.",
       "photoTimeout": "Il caricamento della foto ha richiesto troppo tempo. Nome e colore sono stati salvati.",
-      "saveFailed": "Non è stato possibile salvare il profilo. Riprova."
+      "saveFailed": "Non è stato possibile salvare il profilo. Riprova.",
+      "adjustPhoto": "Regola"
     },
     "color": {
       "blue": "Blu",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Guarda che cosa hai imparato questa settimana e che cosa vale la pena ripassare.",
       "streakPushTitle": "Non perdere la tua serie",
       "streakPushBody": "Oggi non ti sei ancora esercitato — anche pochi minuti contano."
+    },
+    "crop": {
+      "title": "Regola la foto",
+      "hint": "Trascina la foto per spostarla e usa il cursore per lo zoom. Ciò che è nel cerchio diventa il tuo avatar.",
+      "area": "Posizione della foto. Le frecce spostano la foto, più e meno regolano lo zoom.",
+      "zoom": "Zoom",
+      "use": "Usa la foto",
+      "loadFailed": "Impossibile aprire questa immagine. Provane un’altra."
     }
   },
   "units": {

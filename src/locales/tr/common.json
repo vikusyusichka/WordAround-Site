@@ -1770,7 +1770,8 @@
       "saving": "Kaydediliyor...",
       "photoFailed": "Fotoğraf yüklenemedi. Adınız ve renginiz kaydedildi.",
       "photoTimeout": "Fotoğraf yüklemesi çok uzun sürdü. Adınız ve renginiz kaydedildi.",
-      "saveFailed": "Profil kaydedilemedi. Lütfen tekrar deneyin."
+      "saveFailed": "Profil kaydedilemedi. Lütfen tekrar deneyin.",
+      "adjustPhoto": "Ayarla"
     },
     "color": {
       "blue": "Mavi",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Bu hafta ne öğrendiğinizi ve neyi tekrar etmeye değer olduğunu görün.",
       "streakPushTitle": "Serini kaybetme",
       "streakPushBody": "Bugün henüz çalışmadın — birkaç dakika bile sayılır."
+    },
+    "crop": {
+      "title": "Fotoğrafını ayarla",
+      "hint": "Fotoğrafı taşımak için sürükle, yakınlaştırmak için kaydırıcıyı kullan. Dairenin içinde kalan kısım avatarın olur.",
+      "area": "Fotoğrafın konumu. Ok tuşları fotoğrafı taşır, artı ve eksi yakınlaştırır.",
+      "zoom": "Yakınlaştırma",
+      "use": "Fotoğrafı kullan",
+      "loadFailed": "Bu görsel açılamıyor. Başka bir tane dene."
     }
   },
   "units": {

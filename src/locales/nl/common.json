@@ -1770,7 +1770,8 @@
       "saving": "Opslaan...",
       "photoFailed": "De foto kon niet worden geüpload. Je naam en kleur zijn wel opgeslagen.",
       "photoTimeout": "Het uploaden van de foto duurde te lang. Je naam en kleur zijn wel opgeslagen.",
-      "saveFailed": "Je profiel kon niet worden opgeslagen. Probeer het opnieuw."
+      "saveFailed": "Je profiel kon niet worden opgeslagen. Probeer het opnieuw.",
+      "adjustPhoto": "Aanpassen"
     },
     "color": {
       "blue": "Blauw",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Bekijk wat je deze week hebt geleerd en wat het herhalen waard is.",
       "streakPushTitle": "Verlies je reeks niet",
       "streakPushBody": "Je hebt vandaag nog niet geoefend — een paar minuten tellen al."
+    },
+    "crop": {
+      "title": "Pas je foto aan",
+      "hint": "Sleep de foto om hem te verplaatsen en zoom met de schuifregelaar. Wat in de cirkel staat, wordt je avatar.",
+      "area": "Positie van de foto. Pijltjestoetsen verplaatsen de foto, plus en min zoomen.",
+      "zoom": "Zoom",
+      "use": "Foto gebruiken",
+      "loadFailed": "Deze afbeelding kan niet worden geopend. Probeer een andere."
     }
   },
   "units": {

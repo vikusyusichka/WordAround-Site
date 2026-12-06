@@ -1770,7 +1770,8 @@
       "saving": "Tallennetaan...",
       "photoFailed": "Kuvaa ei voitu ladata. Nimesi ja värisi tallennettiin.",
       "photoTimeout": "Kuvan lataus kesti liian kauan. Nimesi ja värisi tallennettiin.",
-      "saveFailed": "Profiilia ei voitu tallentaa. Yritä uudelleen."
+      "saveFailed": "Profiilia ei voitu tallentaa. Yritä uudelleen.",
+      "adjustPhoto": "Säädä"
     },
     "color": {
       "blue": "Sininen",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Katso, mitä opit tällä viikolla ja mitä kannattaa kerrata.",
       "streakPushTitle": "Älä menetä putkeasi",
       "streakPushBody": "Et ole vielä harjoitellut tänään — muutamakin minuutti riittää."
+    },
+    "crop": {
+      "title": "Säädä kuvaa",
+      "hint": "Siirrä kuvaa vetämällä ja zoomaa liukusäätimellä. Ympyrän sisällä oleva osa tulee profiilikuvaksesi.",
+      "area": "Kuvan sijainti. Nuolinäppäimet siirtävät kuvaa, plus ja miinus zoomaavat.",
+      "zoom": "Zoomaus",
+      "use": "Käytä kuvaa",
+      "loadFailed": "Tätä kuvaa ei voi avata. Kokeile toista."
     }
   },
   "units": {

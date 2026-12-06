@@ -1770,7 +1770,8 @@
       "saving": "Mentés...",
       "photoFailed": "A fényképet nem sikerült feltölteni. A neved és a színed elmentve.",
       "photoTimeout": "A fénykép feltöltése túl sokáig tartott. A neved és a színed elmentve.",
-      "saveFailed": "A profilt nem sikerült menteni. Próbáld újra."
+      "saveFailed": "A profilt nem sikerült menteni. Próbáld újra.",
+      "adjustPhoto": "Igazítás"
     },
     "color": {
       "blue": "Kék",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Nézd meg, mit tanultál ezen a héten, és mit érdemes átismételni.",
       "streakPushTitle": "Ne veszítsd el a sorozatod",
       "streakPushBody": "Ma még nem gyakoroltál — pár perc is számít."
+    },
+    "crop": {
+      "title": "Igazítsd a fényképet",
+      "hint": "Húzd a fényképet a mozgatáshoz, és nagyíts a csúszkával. Ami a körben van, az lesz a profilképed.",
+      "area": "A fénykép helyzete. A nyilak mozgatják a fényképet, a plusz és a mínusz nagyít.",
+      "zoom": "Nagyítás",
+      "use": "Fénykép használata",
+      "loadFailed": "Ez a kép nem nyitható meg. Próbálj egy másikat."
     }
   },
   "units": {

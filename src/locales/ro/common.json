@@ -1797,7 +1797,8 @@
       "saving": "Se salvează...",
       "photoFailed": "Fotografia nu a putut fi încărcată. Numele și culoarea au fost salvate.",
       "photoTimeout": "Încărcarea fotografiei a durat prea mult. Numele și culoarea au fost salvate.",
-      "saveFailed": "Profilul nu a putut fi salvat. Încearcă din nou."
+      "saveFailed": "Profilul nu a putut fi salvat. Încearcă din nou.",
+      "adjustPhoto": "Ajustează"
     },
     "color": {
       "blue": "Albastru",
@@ -1860,6 +1861,14 @@
       "weeklyPushBody": "Vezi ce ai învățat săptămâna aceasta și ce merită repetat.",
       "streakPushTitle": "Nu-ți pierde seria",
       "streakPushBody": "Astăzi încă nu ai exersat — și câteva minute contează."
+    },
+    "crop": {
+      "title": "Ajustează fotografia",
+      "hint": "Trage fotografia ca s-o muți și folosește glisorul pentru zoom. Ce e în cerc devine avatarul tău.",
+      "area": "Poziția fotografiei. Săgețile mută fotografia, plus și minus fac zoom.",
+      "zoom": "Zoom",
+      "use": "Folosește fotografia",
+      "loadFailed": "Imaginea nu poate fi deschisă. Încearcă alta."
     }
   },
   "units": {

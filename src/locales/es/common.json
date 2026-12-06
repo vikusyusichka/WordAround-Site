@@ -1770,7 +1770,8 @@
       "saving": "Guardando...",
       "photoFailed": "No se pudo subir la foto. Tu nombre y tu color sí se guardaron.",
       "photoTimeout": "La subida de la foto tardó demasiado. Tu nombre y tu color sí se guardaron.",
-      "saveFailed": "No se pudo guardar el perfil. Inténtalo de nuevo."
+      "saveFailed": "No se pudo guardar el perfil. Inténtalo de nuevo.",
+      "adjustPhoto": "Ajustar"
     },
     "color": {
       "blue": "Azul",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Mira lo que has aprendido esta semana y lo que conviene repasar.",
       "streakPushTitle": "No pierdas tu racha",
       "streakPushBody": "Aún no has practicado hoy: unos minutos ya cuentan."
+    },
+    "crop": {
+      "title": "Ajusta tu foto",
+      "hint": "Arrastra la foto para moverla y usa el control deslizante para hacer zoom. Lo que quede dentro del círculo será tu avatar.",
+      "area": "Posición de la foto. Las flechas mueven la foto; más y menos hacen zoom.",
+      "zoom": "Zoom",
+      "use": "Usar foto",
+      "loadFailed": "No se puede abrir esta imagen. Prueba con otra."
     }
   },
   "units": {

@@ -8,16 +8,25 @@ import { useTranslation } from 'react-i18next';
 import { List } from '@phosphor-icons/react';
 
 import { HomeQuickBar } from '@/components/home/HomeQuickBar';
-import { Icon } from '@/components/primitives/Icon';
+import { ProfileAvatar } from '@/components/profile/ProfileAvatar';
 import { Sidebar } from '@/components/shell/Sidebar';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { pageCopyForPath } from '@/lib/navigation';
+import { initialsFrom } from '@/lib/profileStats';
+import { usePreferences } from '@/stores/preferencesStore';
+import { useSessionStore } from '@/stores/sessionStore';
 import { useUiStore } from '@/stores/uiStore';
 
 export const MobileNav = () => {
   const { t } = useTranslation();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const avatarColor = usePreferences((s) => s.avatarColor);
+  const currentName = useSessionStore((s) => s.currentName);
+  const currentEmail = useSessionStore((s) => s.currentEmail);
+  const photoURL = useSessionStore((s) =>
+    s.state.kind === 'authenticated' ? s.state.user.photoURL : null,
+  );
   const isDrawerOpen = useUiStore((s) => s.isDrawerOpen);
   const openDrawer = useUiStore((s) => s.openDrawer);
   const closeDrawer = useUiStore((s) => s.closeDrawer);
@@ -54,12 +63,20 @@ export const MobileNav = () => {
           </span>
         )}
 
+        {/* The learner's own avatar — photo, else initials on their colour —
+            the same one the Profile page shows, rather than a generic glyph. */}
         <Link
           to="/profile"
           aria-label={t('nav.profile')}
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-(--color-surface)/95 shadow-[0_2px_6px_rgba(0,0,0,0.06)] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
+          className="grid size-9 shrink-0 place-items-center rounded-full shadow-[0_2px_6px_rgba(0,0,0,0.08)] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
         >
-          <Icon name="person.crop.circle.fill" className="home-avatar-gradient size-7" />
+          <ProfileAvatar
+            size={36}
+            ringWidth={2}
+            color={avatarColor}
+            initials={initialsFrom(currentName, currentEmail)}
+            photoURL={photoURL}
+          />
         </Link>
       </header>
 

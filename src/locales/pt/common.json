@@ -1770,7 +1770,8 @@
       "saving": "A guardar...",
       "photoFailed": "Não foi possível carregar a foto. O nome e a cor foram guardados.",
       "photoTimeout": "O carregamento da foto demorou demasiado. O nome e a cor foram guardados.",
-      "saveFailed": "Não foi possível guardar o perfil. Tente novamente."
+      "saveFailed": "Não foi possível guardar o perfil. Tente novamente.",
+      "adjustPhoto": "Ajustar"
     },
     "color": {
       "blue": "Azul",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Veja o que aprendeu esta semana e o que vale a pena rever.",
       "streakPushTitle": "Não percas a tua sequência",
       "streakPushBody": "Ainda não praticaste hoje — alguns minutos já contam."
+    },
+    "crop": {
+      "title": "Ajuste sua foto",
+      "hint": "Arraste a foto para movê-la e use o controle deslizante para dar zoom. O que ficar dentro do círculo será o seu avatar.",
+      "area": "Posição da foto. As setas movem a foto; mais e menos ajustam o zoom.",
+      "zoom": "Zoom",
+      "use": "Usar foto",
+      "loadFailed": "Não foi possível abrir esta imagem. Tente outra."
     }
   },
   "units": {

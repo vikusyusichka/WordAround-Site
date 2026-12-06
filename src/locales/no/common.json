@@ -1770,7 +1770,8 @@
       "saving": "Lagrer...",
       "photoFailed": "Bildet kunne ikke lastes opp. Navnet og fargen din ble lagret.",
       "photoTimeout": "Opplastingen av bildet tok for lang tid. Navnet og fargen din ble lagret.",
-      "saveFailed": "Profilen kunne ikke lagres. Prøv igjen."
+      "saveFailed": "Profilen kunne ikke lagres. Prøv igjen.",
+      "adjustPhoto": "Juster"
     },
     "color": {
       "blue": "Blå",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Se hva du har lært denne uken og hva som er verdt å repetere.",
       "streakPushTitle": "Ikke mist rekken din",
       "streakPushBody": "Du har ikke øvd i dag ennå — noen få minutter teller også."
+    },
+    "crop": {
+      "title": "Juster bildet",
+      "hint": "Dra bildet for å flytte det, og zoom med glidebryteren. Det som er inni sirkelen, blir avataren din.",
+      "area": "Bildets plassering. Piltastene flytter bildet, pluss og minus zoomer.",
+      "zoom": "Zoom",
+      "use": "Bruk bildet",
+      "loadFailed": "Bildet kan ikke åpnes. Prøv et annet."
     }
   },
   "units": {

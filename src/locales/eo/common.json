@@ -1770,7 +1770,8 @@
       "saving": "Konservado...",
       "photoFailed": "La foto ne alŝuteblis. Via nomo kaj koloro estis konservitaj.",
       "photoTimeout": "La alŝuto de la foto daŭris tro longe. Via nomo kaj koloro estis konservitaj.",
-      "saveFailed": "La profilo ne konserveblis. Bonvolu reprovi."
+      "saveFailed": "La profilo ne konserveblis. Bonvolu reprovi.",
+      "adjustPhoto": "Alĝustigi"
     },
     "color": {
       "blue": "Blua",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Vidu, kion vi lernis ĉi-semajne kaj kion indas ripeti.",
       "streakPushTitle": "Ne perdu vian serion",
       "streakPushBody": "Vi ankoraŭ ne ekzercis hodiaŭ — kelkaj minutoj jam gravas."
+    },
+    "crop": {
+      "title": "Alĝustigu vian foton",
+      "hint": "Trenu la foton por movi ĝin kaj zomu per la ŝovilo. Kio estas en la cirklo, fariĝos via avataro.",
+      "area": "Pozicio de la foto. La sagoklavoj movas la foton, plus kaj minus zomas.",
+      "zoom": "Zomo",
+      "use": "Uzi la foton",
+      "loadFailed": "Ĉi tiu bildo ne malfermiĝas. Provu alian."
     }
   },
   "units": {

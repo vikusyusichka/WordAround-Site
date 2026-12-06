@@ -1794,7 +1794,8 @@
       "saving": "Įrašoma...",
       "photoFailed": "Nuotraukos įkelti nepavyko. Vardas ir spalva išsaugoti.",
       "photoTimeout": "Nuotraukos įkėlimas užtruko per ilgai. Vardas ir spalva išsaugoti.",
-      "saveFailed": "Profilio išsaugoti nepavyko. Bandykite dar kartą."
+      "saveFailed": "Profilio išsaugoti nepavyko. Bandykite dar kartą.",
+      "adjustPhoto": "Koreguoti"
     },
     "color": {
       "blue": "Mėlyna",
@@ -1857,6 +1858,14 @@
       "weeklyPushBody": "Pažiūrėkite, ko išmokote šią savaitę ir ką verta pakartoti.",
       "streakPushTitle": "Neprarask savo serijos",
       "streakPushBody": "Šiandien dar nesimokei — net kelios minutės skaičiuojamos."
+    },
+    "crop": {
+      "title": "Pakoreguokite nuotrauką",
+      "hint": "Vilkite nuotrauką, kad ją perkeltumėte, ir keiskite mastelį slankikliu. Tai, kas apskritime, taps jūsų avataru.",
+      "area": "Nuotraukos padėtis. Rodyklės perkelia nuotrauką, pliusas ir minusas keičia mastelį.",
+      "zoom": "Mastelis",
+      "use": "Naudoti nuotrauką",
+      "loadFailed": "Šio paveikslėlio atidaryti nepavyksta. Pabandykite kitą."
     }
   },
   "units": {

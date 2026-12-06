@@ -1770,7 +1770,8 @@
       "saving": "Sparar...",
       "photoFailed": "Bilden kunde inte laddas upp. Ditt namn och din färg sparades.",
       "photoTimeout": "Uppladdningen av bilden tog för lång tid. Ditt namn och din färg sparades.",
-      "saveFailed": "Profilen kunde inte sparas. Försök igen."
+      "saveFailed": "Profilen kunde inte sparas. Försök igen.",
+      "adjustPhoto": "Justera"
     },
     "color": {
       "blue": "Blå",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Se vad du lärt dig den här veckan och vad som är värt att repetera.",
       "streakPushTitle": "Tappa inte din svit",
       "streakPushBody": "Du har inte övat i dag än — några minuter räcker långt."
+    },
+    "crop": {
+      "title": "Justera bilden",
+      "hint": "Dra bilden för att flytta den och zooma med reglaget. Det som syns i cirkeln blir din avatar.",
+      "area": "Bildens position. Piltangenterna flyttar bilden, plus och minus zoomar.",
+      "zoom": "Zoom",
+      "use": "Använd bilden",
+      "loadFailed": "Bilden kan inte öppnas. Prova en annan."
     }
   },
   "units": {

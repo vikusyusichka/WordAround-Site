@@ -1794,7 +1794,8 @@
       "saving": "Spremanje...",
       "photoFailed": "Fotografiju nije bilo moguće prenijeti. Ime i boja su spremljeni.",
       "photoTimeout": "Prijenos fotografije trajao je predugo. Ime i boja su spremljeni.",
-      "saveFailed": "Profil nije bilo moguće spremiti. Pokušajte ponovno."
+      "saveFailed": "Profil nije bilo moguće spremiti. Pokušajte ponovno.",
+      "adjustPhoto": "Prilagodi"
     },
     "color": {
       "blue": "Plava",
@@ -1857,6 +1858,14 @@
       "weeklyPushBody": "Pogledajte što ste naučili ovaj tjedan i što vrijedi ponoviti.",
       "streakPushTitle": "Ne izgubi svoj niz",
       "streakPushBody": "Danas još nisi vježbao — i nekoliko minuta se računa."
+    },
+    "crop": {
+      "title": "Prilagodite fotografiju",
+      "hint": "Povucite fotografiju da biste je pomaknuli i zumirajte klizačem. Ono što je u krugu postat će vaš avatar.",
+      "area": "Položaj fotografije. Strelice pomiču fotografiju, plus i minus mijenjaju zum.",
+      "zoom": "Zum",
+      "use": "Upotrijebi fotografiju",
+      "loadFailed": "Ova se slika ne može otvoriti. Pokušajte s drugom."
     }
   },
   "units": {

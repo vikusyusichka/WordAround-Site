@@ -1770,7 +1770,8 @@
       "saving": "S’està desant...",
       "photoFailed": "No s’ha pogut pujar la foto. El nom i el color s’han desat.",
       "photoTimeout": "La pujada de la foto ha trigat massa. El nom i el color s’han desat.",
-      "saveFailed": "No s’ha pogut desar el perfil. Torna-ho a provar."
+      "saveFailed": "No s’ha pogut desar el perfil. Torna-ho a provar.",
+      "adjustPhoto": "Ajusta"
     },
     "color": {
       "blue": "Blau",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Mira què has après aquesta setmana i què val la pena repassar.",
       "streakPushTitle": "No perdis la teva ratxa",
       "streakPushBody": "Encara no has practicat avui: uns quants minuts ja compten."
+    },
+    "crop": {
+      "title": "Ajusta la foto",
+      "hint": "Arrossega la foto per moure-la i fes servir el control lliscant per fer zoom. El que quedi dins del cercle serà el teu avatar.",
+      "area": "Posició de la foto. Les fletxes mouen la foto; més i menys fan zoom.",
+      "zoom": "Zoom",
+      "use": "Fes servir la foto",
+      "loadFailed": "No es pot obrir aquesta imatge. Prova’n una altra."
     }
   },
   "units": {

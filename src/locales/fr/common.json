@@ -1770,7 +1770,8 @@
       "saving": "Enregistrement...",
       "photoFailed": "La photo n’a pas pu être envoyée. Votre nom et votre couleur ont bien été enregistrés.",
       "photoTimeout": "L’envoi de la photo a pris trop de temps. Votre nom et votre couleur ont bien été enregistrés.",
-      "saveFailed": "Impossible d’enregistrer le profil. Réessayez."
+      "saveFailed": "Impossible d’enregistrer le profil. Réessayez.",
+      "adjustPhoto": "Ajuster"
     },
     "color": {
       "blue": "Bleu",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Voyez ce que vous avez appris cette semaine et ce qui mérite une révision.",
       "streakPushTitle": "Ne perds pas ta série",
       "streakPushBody": "Tu n'as pas encore pratiqué aujourd'hui — quelques minutes comptent déjà."
+    },
+    "crop": {
+      "title": "Ajustez votre photo",
+      "hint": "Faites glisser la photo pour la déplacer et utilisez le curseur pour zoomer. Ce qui est dans le cercle devient votre avatar.",
+      "area": "Position de la photo. Les flèches déplacent la photo, plus et moins zooment.",
+      "zoom": "Zoom",
+      "use": "Utiliser la photo",
+      "loadFailed": "Impossible d’ouvrir cette image. Essayez-en une autre."
     }
   },
   "units": {

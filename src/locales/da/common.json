@@ -1770,7 +1770,8 @@
       "saving": "Gemmer...",
       "photoFailed": "Billedet kunne ikke uploades. Dit navn og din farve blev gemt.",
       "photoTimeout": "Upload af billedet tog for lang tid. Dit navn og din farve blev gemt.",
-      "saveFailed": "Profilen kunne ikke gemmes. Prøv igen."
+      "saveFailed": "Profilen kunne ikke gemmes. Prøv igen.",
+      "adjustPhoto": "Tilpas"
     },
     "color": {
       "blue": "Blå",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Se, hvad du har lært i denne uge, og hvad der er værd at repetere.",
       "streakPushTitle": "Mist ikke din stime",
       "streakPushBody": "Du har ikke øvet dig i dag endnu — et par minutter tæller også."
+    },
+    "crop": {
+      "title": "Tilpas billedet",
+      "hint": "Træk billedet for at flytte det, og zoom med skyderen. Det, der er inde i cirklen, bliver din avatar.",
+      "area": "Billedets placering. Piletasterne flytter billedet, plus og minus zoomer.",
+      "zoom": "Zoom",
+      "use": "Brug billedet",
+      "loadFailed": "Billedet kan ikke åbnes. Prøv et andet."
     }
   },
   "units": {

@@ -1798,7 +1798,8 @@
       "saving": "Ukladá sa...",
       "photoFailed": "Fotku sa nepodarilo nahrať. Meno a farba sa uložili.",
       "photoTimeout": "Nahrávanie fotky trvalo príliš dlho. Meno a farba sa uložili.",
-      "saveFailed": "Profil sa nepodarilo uložiť. Skúste to znova."
+      "saveFailed": "Profil sa nepodarilo uložiť. Skúste to znova.",
+      "adjustPhoto": "Upraviť"
     },
     "color": {
       "blue": "Modrá",
@@ -1861,6 +1862,14 @@
       "weeklyPushBody": "Pozrite sa, čo ste sa tento týždeň naučili a čo sa oplatí zopakovať.",
       "streakPushTitle": "Nepríďte o svoju sériu",
       "streakPushBody": "Dnes ste ešte necvičili — aj pár minút sa počíta."
+    },
+    "crop": {
+      "title": "Upravte fotku",
+      "hint": "Potiahnutím fotku posuniete, posúvačom ju priblížite. Čo je v kruhu, bude váš avatar.",
+      "area": "Poloha fotky. Šípky fotku posúvajú, plus a mínus menia priblíženie.",
+      "zoom": "Priblíženie",
+      "use": "Použiť fotku",
+      "loadFailed": "Tento obrázok sa nedá otvoriť. Skúste iný."
     }
   },
   "units": {

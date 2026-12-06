@@ -1934,7 +1934,8 @@
       "saving": "Zapisywanie...",
       "photoFailed": "Nie udało się przesłać zdjęcia. Imię i kolor zostały zapisane.",
       "photoTimeout": "Przesyłanie zdjęcia trwało zbyt długo. Imię i kolor zostały zapisane.",
-      "saveFailed": "Nie udało się zapisać profilu. Spróbuj ponownie."
+      "saveFailed": "Nie udało się zapisać profilu. Spróbuj ponownie.",
+      "adjustPhoto": "Dopasuj"
     },
     "color": {
       "blue": "Niebieski",
@@ -1997,6 +1998,14 @@
       "weeklyPushBody": "Zobacz, czego nauczyłeś się w tym tygodniu i co warto powtórzyć.",
       "streakPushTitle": "Nie strać swojej serii",
       "streakPushBody": "Dziś jeszcze nie ćwiczyłeś — kilka minut też się liczy."
+    },
+    "crop": {
+      "title": "Dopasuj zdjęcie",
+      "hint": "Przeciągnij zdjęcie, aby je przesunąć, i powiększ suwakiem. To, co jest w kółku, stanie się Twoim awatarem.",
+      "area": "Położenie zdjęcia. Strzałki przesuwają zdjęcie, plus i minus zmieniają powiększenie.",
+      "zoom": "Powiększenie",
+      "use": "Użyj zdjęcia",
+      "loadFailed": "Nie można otworzyć tego obrazu. Spróbuj innego."
     }
   },
   "units": {

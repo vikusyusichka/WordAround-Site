@@ -1864,7 +1864,8 @@
       "saving": "Wird gespeichert...",
       "photoFailed": "Das Foto konnte nicht hochgeladen werden. Name und Farbe wurden gespeichert.",
       "photoTimeout": "Der Foto-Upload hat zu lange gedauert. Name und Farbe wurden gespeichert.",
-      "saveFailed": "Das Profil konnte nicht gespeichert werden. Bitte versuche es erneut."
+      "saveFailed": "Das Profil konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "adjustPhoto": "Anpassen"
     },
     "color": {
       "blue": "Blau",
@@ -1927,6 +1928,14 @@
       "weeklyPushBody": "Sieh dir an, was du diese Woche gelernt hast und was sich zu wiederholen lohnt.",
       "streakPushTitle": "Verlier deine Serie nicht",
       "streakPushBody": "Du hast heute noch nicht geübt — ein paar Minuten zählen schon."
+    },
+    "crop": {
+      "title": "Foto anpassen",
+      "hint": "Ziehe das Foto, um es zu verschieben, und zoome mit dem Regler. Was im Kreis ist, wird dein Profilbild.",
+      "area": "Position des Fotos. Pfeiltasten verschieben das Foto, Plus und Minus zoomen.",
+      "zoom": "Zoom",
+      "use": "Foto verwenden",
+      "loadFailed": "Dieses Bild lässt sich nicht öffnen. Versuche ein anderes."
     }
   },
   "units": {

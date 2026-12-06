@@ -1794,7 +1794,8 @@
       "saving": "Saglabā...",
       "photoFailed": "Fotoattēlu neizdevās augšupielādēt. Vārds un krāsa tika saglabāti.",
       "photoTimeout": "Fotoattēla augšupielāde ilga pārāk ilgi. Vārds un krāsa tika saglabāti.",
-      "saveFailed": "Profilu neizdevās saglabāt. Mēģiniet vēlreiz."
+      "saveFailed": "Profilu neizdevās saglabāt. Mēģiniet vēlreiz.",
+      "adjustPhoto": "Pielāgot"
     },
     "color": {
       "blue": "Zila",
@@ -1857,6 +1858,14 @@
       "weeklyPushBody": "Apskatiet, ko šonedēļ iemācījāties un ko ir vērts atkārtot.",
       "streakPushTitle": "Nezaudē savu sēriju",
       "streakPushBody": "Šodien vēl neesi mācījies — arī dažas minūtes skaitās."
+    },
+    "crop": {
+      "title": "Pielāgojiet fotoattēlu",
+      "hint": "Velciet fotoattēlu, lai to pārvietotu, un tāliniet ar slīdni. Tas, kas ir aplī, kļūs par jūsu avataru.",
+      "area": "Fotoattēla novietojums. Bultiņas pārvieto fotoattēlu, plus un mīnus maina tālummaiņu.",
+      "zoom": "Tālummaiņa",
+      "use": "Izmantot fotoattēlu",
+      "loadFailed": "Šo attēlu nevar atvērt. Mēģiniet citu."
     }
   },
   "units": {

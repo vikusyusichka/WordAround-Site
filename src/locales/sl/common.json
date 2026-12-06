@@ -1818,7 +1818,8 @@
       "saving": "Shranjevanje...",
       "photoFailed": "Fotografije ni bilo mogoče naložiti. Ime in barva sta shranjena.",
       "photoTimeout": "Nalaganje fotografije je trajalo predolgo. Ime in barva sta shranjena.",
-      "saveFailed": "Profila ni bilo mogoče shraniti. Poskusite znova."
+      "saveFailed": "Profila ni bilo mogoče shraniti. Poskusite znova.",
+      "adjustPhoto": "Prilagodi"
     },
     "color": {
       "blue": "Modra",
@@ -1881,6 +1882,14 @@
       "weeklyPushBody": "Poglejte, kaj ste se naučili ta teden in kaj je vredno ponoviti.",
       "streakPushTitle": "Ne izgubi svojega niza",
       "streakPushBody": "Danes še nisi vadil — tudi nekaj minut šteje."
+    },
+    "crop": {
+      "title": "Prilagodite fotografijo",
+      "hint": "Povlecite fotografijo, da jo premaknete, in jo povečajte z drsnikom. Kar je v krogu, bo vaš avatar.",
+      "area": "Položaj fotografije. Puščice premikajo fotografijo, plus in minus spreminjata povečavo.",
+      "zoom": "Povečava",
+      "use": "Uporabi fotografijo",
+      "loadFailed": "Te slike ni mogoče odpreti. Poskusite z drugo."
     }
   },
   "units": {

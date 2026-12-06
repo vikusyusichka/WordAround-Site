@@ -1770,7 +1770,8 @@
       "saving": "Salvestamine...",
       "photoFailed": "Fotot ei õnnestunud üles laadida. Nimi ja värv salvestati.",
       "photoTimeout": "Foto üleslaadimine võttis liiga kaua aega. Nimi ja värv salvestati.",
-      "saveFailed": "Profiili ei õnnestunud salvestada. Proovi uuesti."
+      "saveFailed": "Profiili ei õnnestunud salvestada. Proovi uuesti.",
+      "adjustPhoto": "Kohanda"
     },
     "color": {
       "blue": "Sinine",
@@ -1833,6 +1834,14 @@
       "weeklyPushBody": "Vaata, mida sel nädalal õppisid ja mida tasub üle korrata.",
       "streakPushTitle": "Ära kaota oma seeriat",
       "streakPushBody": "Sa pole täna veel harjutanud — ka paar minutit loeb."
+    },
+    "crop": {
+      "title": "Kohanda fotot",
+      "hint": "Lohista fotot, et seda nihutada, ja suumi liuguriga. See, mis on ringi sees, saab sinu avatariks.",
+      "area": "Foto asukoht. Nooleklahvid nihutavad fotot, pluss ja miinus suumivad.",
+      "zoom": "Suum",
+      "use": "Kasuta fotot",
+      "loadFailed": "Seda pilti ei saa avada. Proovi mõnda teist."
     }
   },
   "units": {

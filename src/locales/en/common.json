@@ -1860,7 +1860,8 @@
       "saving": "Saving...",
       "photoFailed": "The photo couldn't be uploaded. Your name and colour were saved.",
       "photoTimeout": "The photo upload took too long. Your name and colour were saved.",
-      "saveFailed": "Couldn't save your profile. Please try again."
+      "saveFailed": "Couldn't save your profile. Please try again.",
+      "adjustPhoto": "Adjust"
     },
     "color": {
       "blue": "Blue",
@@ -1923,6 +1924,14 @@
       "weeklyPushBody": "See what you learned this week and what's worth reviewing.",
       "streakPushTitle": "Don't lose your streak",
       "streakPushBody": "You haven't practised today yet — a few minutes still counts."
+    },
+    "crop": {
+      "title": "Adjust your photo",
+      "hint": "Drag the photo to move it and use the slider to zoom. What’s inside the circle becomes your avatar.",
+      "area": "Photo position. Arrow keys move the photo, plus and minus zoom.",
+      "zoom": "Zoom",
+      "use": "Use photo",
+      "loadFailed": "This picture can’t be opened. Try another one."
     }
   },
   "units": {

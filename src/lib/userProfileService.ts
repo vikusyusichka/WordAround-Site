@@ -39,10 +39,16 @@ export const saveProfile = async (uid: string, payload: ProfilePayload): Promise
 const MAX_DIMENSION = 512;
 const JPEG_QUALITY = 0.85;
 
-const downscale = async (file: File): Promise<Blob> => {
+const downscale = async (file: Blob): Promise<Blob> => {
   try {
     const bitmap = await createImageBitmap(file);
     const scale = Math.min(1, MAX_DIMENSION / Math.max(bitmap.width, bitmap.height));
+    /* The cropper already hands over a small JPEG: encoding it again would
+       only lose quality. */
+    if (scale === 1 && file.type === 'image/jpeg') {
+      bitmap.close?.();
+      return file;
+    }
     const width = Math.round(bitmap.width * scale);
     const height = Math.round(bitmap.height * scale);
 
@@ -75,13 +81,27 @@ const withTimeout = <T>(promise: Promise<T>, ms: number): Promise<T> =>
     ),
   ]);
 
-/** Uploads the picked file and returns its download URL. Throws on failure —
+/** Uploads the picture and returns its download URL. Throws on failure —
     the caller saves the name and colour anyway and shows the error. */
-export const uploadAvatar = async (uid: string, file: File): Promise<string> => {
-  const blob = await downscale(file);
+export const uploadAvatar = async (uid: string, image: Blob): Promise<string> => {
+  const blob = await downscale(image);
   const storageRef = ref(storage, avatarPath(uid));
   await withTimeout(uploadBytes(storageRef, blob, { contentType: 'image/jpeg' }), UPLOAD_TIMEOUT_MS);
-  return getDownloadURL(storageRef);
+  return withVersion(await getDownloadURL(storageRef));
+};
+
+/** Every new photo lands at the same path, so its download URL can come back
+    unchanged — and the browser would keep showing the old picture it already
+    has for that URL. A version stamp makes each upload a URL of its own;
+    Storage ignores the extra parameter. */
+export const withVersion = (url: string, version: number = Date.now()): string => {
+  try {
+    const next = new URL(url);
+    next.searchParams.set('v', String(version));
+    return next.toString();
+  } catch {
+    return url;
+  }
 };
 
 /** Best-effort: "there was no avatar" is the normal case, not an error. */
