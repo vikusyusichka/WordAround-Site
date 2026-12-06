@@ -555,7 +555,8 @@
           "hints": "Ledtrådar",
           "translations": "Översättningar",
           "synonyms": "Synonymer"
-        }
+        },
+        "relevanceHint": "Visar om texten använder ämnets nyckelord. Under 60 begränsas också totalpoängen – använd ord från ämnets rubrik."
       },
       "grammar": {
         "sectionTitle": "Grammatikproblem",
@@ -1622,7 +1623,14 @@
       "corrections": "Rättelser",
       "transcript": "Transkription",
       "practiceAgain": "Öva igen",
-      "back": "Tillbaka till Tal"
+      "back": "Tillbaka till Tal",
+      "offTask": {
+        "title": "Inte om uppgiften",
+        "topic": "Ditt svar handlar om något annat, så poängen blir högst {{max}} %. Prata om det givna ämnet nästa gång.",
+        "picture": "Din beskrivning stämmer inte med fotot, så poängen blir högst {{max}} %. Beskriv det du ser på bilden nästa gång."
+      },
+      "pictureUnchecked": "Bara språket har bedömts. Om beskrivningen stämmer med fotot har inte kontrollerats.",
+      "notMeasured": "Inte mätt (kräver ljud)"
     },
     "free": {
       "title": "Fritt tal",

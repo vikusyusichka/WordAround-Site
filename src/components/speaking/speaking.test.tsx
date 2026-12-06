@@ -55,6 +55,43 @@ describe('ConversationResultView', () => {
     expect(screen.getByText('Nice fluent answers.')).toBeInTheDocument();
     expect(screen.getByText('I went yesterday')).toBeInTheDocument();
   });
+
+  const view = (fb: SpeakingFeedback, taskKind?: 'topic' | 'picture') =>
+    render(
+      <ConversationResultView
+        feedback={fb}
+        subtitle="Describe Picture"
+        chips={['English', 'B1']}
+        accentColor="#3CCF91"
+        fallbackReason={null}
+        taskKind={taskKind}
+        onBack={() => {}}
+      />,
+    );
+
+  /* QA: a description of another photo got 85% and no word about it. */
+  it('says plainly when the answer was not about the task', () => {
+    view({ ...feedback, overallScore: 40, taskFit: 'offTask' }, 'picture');
+    expect(screen.getByText('Not about the task')).toBeInTheDocument();
+    expect(screen.getByText(/doesn’t match the photo, so the score is 40% at most/)).toBeInTheDocument();
+  });
+
+  it('says when the photo was not compared, and nothing when the answer fits', () => {
+    const { unmount } = view({ ...feedback, taskFit: 'unchecked' }, 'picture');
+    expect(screen.getByText(/Whether your description matches the photo was not checked/)).toBeInTheDocument();
+    unmount();
+    view({ ...feedback, taskFit: 'onTask' }, 'topic');
+    expect(screen.queryByText('Not about the task')).not.toBeInTheDocument();
+    expect(screen.queryByText(/was not checked/)).not.toBeInTheDocument();
+  });
+
+  /* QA: a Pronunciation number for text that was never heard. */
+  it('shows no number for a metric that was not measured', () => {
+    view({ ...feedback, pronunciation: { ...feedback.pronunciation, unmeasured: true } });
+    expect(screen.getByText('Not measured (needs audio)')).toBeInTheDocument();
+    expect(screen.queryByText('70')).not.toBeInTheDocument();
+    expect(screen.getByText('80')).toBeInTheDocument();
+  });
 });
 
 describe('DescribePictureImageCard', () => {
@@ -63,6 +100,7 @@ describe('DescribePictureImageCard', () => {
     imageURL: 'https://images.unsplash.com/photo-1',
     authorName: 'Ada Lovelace',
     authorURL: 'https://unsplash.com/@ada',
+    description: null,
   };
 
   it('renders the photo, the required Unsplash attribution link and the prompt chips', () => {

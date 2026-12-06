@@ -4,6 +4,7 @@
    single blue (not per-threshold) and tints only the header by quality. */
 import { useTranslation } from 'react-i18next';
 
+import { RELEVANCE_CAP_BELOW } from '@/lib/essayScoring';
 import type { EssayQualityLabel, EssayScore, GrammarIssue } from '@/lib/essayTypes';
 
 interface EssayScoreCardProps {
@@ -101,6 +102,13 @@ export const EssayScoreCard = ({
         <ScoreRow labelKey="writing.essays.score.category.length" value={score.length} />
         <ScoreRow labelKey="writing.essays.score.category.complexity" value={score.complexity} />
         <ScoreRow labelKey="writing.essays.score.category.relevance" value={score.relevance} />
+        {/* Below 60 relevance also caps the total (essayScoring); without a
+            word on it a low total with perfect grammar looked arbitrary (QA). */}
+        {score.relevance < RELEVANCE_CAP_BELOW && (
+          <p className="-mt-1 text-[12px] font-medium text-(--color-text-secondary) md:text-[13px]">
+            {t('writing.essays.score.relevanceHint')}
+          </p>
+        )}
         <ScoreRow labelKey="writing.essays.score.category.independence" value={score.independence} />
       </div>
 

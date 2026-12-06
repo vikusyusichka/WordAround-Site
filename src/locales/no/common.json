@@ -555,7 +555,8 @@
           "hints": "Hint",
           "translations": "Oversettelser",
           "synonyms": "Synonymer"
-        }
+        },
+        "relevanceHint": "Viser om teksten bruker nøkkelordene i emnet. Under 60 begrenser det også den samlede poengsummen – bruk ord fra emnetittelen."
       },
       "grammar": {
         "sectionTitle": "Grammatikkproblemer",
@@ -1622,7 +1623,14 @@
       "corrections": "Rettelser",
       "transcript": "Transkripsjon",
       "practiceAgain": "Øv igjen",
-      "back": "Tilbake til Muntlig"
+      "back": "Tilbake til Muntlig",
+      "offTask": {
+        "title": "Ikke om oppgaven",
+        "topic": "Svaret ditt handler om noe annet, så poengsummen er høyst {{max}} %. Snakk om det gitte emnet neste gang.",
+        "picture": "Beskrivelsen din passer ikke til bildet, så poengsummen er høyst {{max}} %. Beskriv det du ser på bildet neste gang."
+      },
+      "pictureUnchecked": "Bare språket er vurdert. Om beskrivelsen passer til bildet, er ikke sjekket.",
+      "notMeasured": "Ikke målt (krever lyd)"
     },
     "free": {
       "title": "Fri tale",

@@ -555,7 +555,8 @@
           "hints": "Helpindikoj",
           "translations": "Tradukoj",
           "synonyms": "Sinonimoj"
-        }
+        },
+        "relevanceHint": "Montras, ĉu via teksto uzas la ŝlosilvortojn de la temo. Sub 60 ĝi ankaŭ limigas la tutan poentaron – uzu vortojn el la titolo de la temo."
       },
       "grammar": {
         "sectionTitle": "Gramatikaj problemoj",
@@ -1622,7 +1623,14 @@
       "corrections": "Korektoj",
       "transcript": "Transskribo",
       "practiceAgain": "Ekzerci denove",
-      "back": "Reen al Parolado"
+      "back": "Reen al Parolado",
+      "offTask": {
+        "title": "Ne pri la tasko",
+        "topic": "Via respondo temas pri io alia, do la poentaro estas maksimume {{max}}%. Venontfoje parolu pri la donita temo.",
+        "picture": "Via priskribo ne kongruas kun la foto, do la poentaro estas maksimume {{max}}%. Venontfoje priskribu tion, kion vi vidas en la bildo."
+      },
+      "pictureUnchecked": "Nur la lingvo estis taksita. Ĉu la priskribo kongruas kun la foto, ne estis kontrolite.",
+      "notMeasured": "Ne mezurita (bezonas sonon)"
     },
     "free": {
       "title": "Libera parolado",

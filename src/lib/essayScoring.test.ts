@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { GrammarIssue } from './essayTypes';
-import { normalizedWords, scoreEssay, topicProfileFor } from './essayScoring';
+import { normalizedWords, sameWordFamily, scoreEssay, topicProfileFor } from './essayScoring';
 
 const noIssues: GrammarIssue[] = [];
 
@@ -76,6 +76,44 @@ describe('scoreEssay', () => {
     expect(s.relevance).toBeGreaterThanOrEqual(60);
     expect(['B1', 'B2', 'C1']).toContain(s.cefrLevel);
     expect(['Good', 'Very good', 'Excellent']).toContain(s.qualityLabel);
+  });
+
+  /* QA: an on-topic essay that wrote "smartphone" under the title
+     "Smartphones…" scored relevance 28, total 58 and level A1. */
+  it('counts other forms of the topic words as on topic', () => {
+    const text = [
+      'I use my smartphone every day because it helps me study and talk to my family.',
+      'However, a smartphone can also take too much of my time in the evening.',
+      'In my opinion, phones are useful when we use them with care.',
+    ].join(' ');
+    const s = scoreEssay(baseInput({ text, topic: 'Smartphones in our lives' }));
+    expect(s.relevance).toBe(100);
+    expect(s.cefrLevel).not.toBe('A1');
+
+    const parks = 'City parks are green and quiet. Children play there and old people walk.';
+    expect(scoreEssay(baseInput({ text: parks, topic: 'Smartphones in our lives' })).relevance).toBe(0);
+  });
+
+  it('an AI topic: half of the title words make it fully on topic', () => {
+    const topic = 'The best way to spend a weekend'; // best, spend, weekend
+    const one = scoreEssay(baseInput({ text: 'My weekend is calm and I read books.', topic }));
+    const two = scoreEssay(baseInput({ text: 'I spend my weekends at home and read.', topic }));
+    expect(one.relevance).toBe(50);
+    expect(two.relevance).toBe(100);
+  });
+
+  it('a title with no word to look for neither helps nor caps', () => {
+    const s = scoreEssay(baseInput({ text: 'I like to paint and draw.', topic: 'Art' }));
+    expect(s.relevance).toBe(60);
+  });
+
+  it('word families: plural and case endings, not unrelated words', () => {
+    expect(sameWordFamily('smartphone', 'smartphones')).toBe(true);
+    expect(sameWordFamily('friends', 'friend')).toBe(true);
+    expect(sameWordFamily('смартфонів', 'смартфон')).toBe(true);
+    expect(sameWordFamily('word', 'work')).toBe(false);
+    expect(sameWordFamily('park', 'parents')).toBe(false);
+    expect(sameWordFamily('car', 'cars')).toBe(false);
   });
 
   it('off-topic essay triggers the relevance floor', () => {

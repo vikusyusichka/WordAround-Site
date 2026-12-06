@@ -1,7 +1,19 @@
 /* Speaking feedback — web port of SpeakingFeedbackService +
    GeminiSpeakingFeedbackAIClient. generateJSON task speaking_feedback (4
-   metrics) or debate_feedback (7 metrics); prompt + schema iOS-verbatim; 2
-   attempts then local fallback scoring. */
+   metrics) or debate_feedback (7 metrics); prompt + schema from iOS, plus the
+   web's task check; 2 attempts then local fallback scoring.
+
+   Task check (web addition, QA): the iOS prompt only judged the language, so a
+   fluent answer about something else entirely — parks for "A Day Without
+   Technology", a supermarket under a photo of mountains — scored 85% and was
+   praised as a good description. Free Speaking and Describe Picture now say
+   what the learner was asked to do; the model reports `onTask`, and an answer
+   that is clearly about something else is capped at OFF_TASK_SCORE_CAP here,
+   whatever number the model chose.
+
+   Pronunciation is never measured in these modes (the answer reaches the
+   evaluator as text), so its card shows no number and it no longer counts in
+   the local fallback's overall score. */
 import { generateJSON } from '@/lib/aiClient';
 import { findLanguage } from '@/lib/essayTypes';
 import type {
@@ -10,8 +22,22 @@ import type {
   SpeakingFeedback,
   SpeakingFeedbackMetric,
   SpeakingMessage,
+  SpeakingTaskFit,
 } from '@/lib/speakingTypes';
 import { contextPromptContext, contextTitle } from '@/lib/speakingTypes';
+
+/** What a monologue answer is checked against. `photo` is a short text of what
+    the picture shows, or null when the image service did not say. */
+export type SpeakingTaskCheck =
+  | { kind: 'topic'; task: string }
+  | { kind: 'picture'; photo: string | null };
+
+/** The highest overall score an answer that misses the task can get. */
+export const OFF_TASK_SCORE_CAP = 40;
+
+/** True when the evaluator has something to compare the answer with. */
+const canCheck = (check: SpeakingTaskCheck): boolean =>
+  check.kind === 'topic' ? check.task.trim().length > 0 : !!check.photo?.trim();
 
 interface MetricDTO {
   rating: string;
@@ -20,6 +46,8 @@ interface MetricDTO {
 }
 interface FeedbackDTO {
   overallScore: number;
+  /** Only asked for with a task check; models sometimes send it as a string. */
+  onTask?: boolean | string;
   summary: string;
   grammar: MetricDTO;
   pronunciation: MetricDTO;
@@ -45,8 +73,11 @@ export const buildFeedbackPrompt = (params: {
   scenarioOrTopicContext: string;
   messages: SpeakingMessage[];
   includeDebateMetrics: boolean;
+  taskCheck?: SpeakingTaskCheck | null;
 }): string => {
   const debate = params.includeDebateMetrics;
+  const check = params.taskCheck ?? null;
+  const checkable = check !== null && canCheck(check);
   const userTurns = params.messages
     .filter((m) => m.role === 'user')
     .map((m, i) => `U${i + 1}: ${m.text}`)
@@ -69,6 +100,17 @@ export const buildFeedbackPrompt = (params: {
     `Learner level: ${params.level}`,
     `Scenario/Topic: ${params.scenarioOrTopicTitle}`,
     `Scenario context: ${params.scenarioOrTopicContext}`,
+  ];
+  if (check?.kind === 'topic' && checkable) {
+    lines.push(`Task the learner was given: ${check.task.trim()}`);
+  } else if (check?.kind === 'picture') {
+    lines.push(
+      checkable
+        ? `What the photo shows (a short description that may leave details out): ${check.photo?.trim()}`
+        : 'The photo itself is not available to you.',
+    );
+  }
+  lines.push(
     '',
     'Full conversation (for context only — do NOT grade the opponent lines):',
     allTurns.length > 0 ? allTurns : '(no conversation)',
@@ -87,8 +129,19 @@ export const buildFeedbackPrompt = (params: {
     "- Corrections MUST quote the learner's actual wording in `originalText`. Never invent sentences the learner did not say.",
     '- If a learner message contains no clear mistake, do NOT add a correction for it.',
     '- If there are no mistakes at all, return an empty `corrections` array.',
-    "- Pronunciation cannot be truly measured from text — set `rating` to something like 'Estimated' or 'Needs audio' and mention this in `explanation`.",
-  ];
+    "- Pronunciation cannot be truly measured from text — set `rating` to something like 'Estimated' or 'Needs audio' and mention this in `explanation`. Do not let this estimate raise or lower `overallScore`.",
+  );
+  if (check && checkable) {
+    const picture = check.kind === 'picture';
+    lines.push(
+      `- Task fit: decide whether the learner actually did the task — ${picture ? 'described this photo' : 'spoke about this task'}. Set \`onTask\` to false only when what they said is clearly about something else (${picture ? 'a different scene, place or people than the photo shows' : 'a different subject that does not answer the task'}); short, partial or loosely related answers are on task.`,
+      `- When \`onTask\` is false: the FIRST sentence of \`summary\` must say plainly that the answer ${picture ? 'does not describe the photo' : 'does not answer the task'}, \`overallScore\` must be ${OFF_TASK_SCORE_CAP} or lower, and no text may praise it as ${picture ? 'a description of the picture' : 'being on topic'}. Grammar and vocabulary may still be scored on the language itself.`,
+    );
+  } else if (check?.kind === 'picture') {
+    lines.push(
+      '- You cannot see the photo: never say that the description matches, fits or covers the picture — judge the language only. Set `onTask` to true.',
+    );
+  }
   if (debate) {
     lines.push(
       '- argumentQuality, persuasiveness and structure judge HOW the learner argued (logic, convincing reasons, clear organisation) — base them ONLY on the learner messages.',
@@ -104,6 +157,9 @@ export const buildFeedbackPrompt = (params: {
     'Return ONLY a JSON object matching this exact schema:',
     '{',
     '  "overallScore": <int 0-100>,',
+  );
+  if (check) lines.push('  "onTask": <true|false>,');
+  lines.push(
     '  "summary": "<short English summary>",',
     '  "grammar":       {"rating":"<rating>","score":<int>,"explanation":"<short>"},',
     '  "pronunciation": {"rating":"<rating>","score":<int>,"explanation":"<short>"},',
@@ -147,7 +203,25 @@ const validate = (dto: FeedbackDTO): void => {
   if (!dto.summary || dto.summary.trim().length === 0) throw new Error('summary empty');
 };
 
-const feedbackFromDTO = (dto: FeedbackDTO, transcript: string): SpeakingFeedback => {
+/** What the task check concluded. Only a clear "false" from the model counts as
+    off task; a missing or odd value is read as on task. */
+const taskFitFrom = (
+  check: SpeakingTaskCheck | null | undefined,
+  onTask: FeedbackDTO['onTask'],
+): SpeakingTaskFit | undefined => {
+  if (!check) return undefined;
+  if (!canCheck(check)) return 'unchecked';
+  const no = onTask === false || (typeof onTask === 'string' && onTask.trim().toLowerCase() === 'false');
+  return no ? 'offTask' : 'onTask';
+};
+
+const feedbackFromDTO = (
+  dto: FeedbackDTO,
+  transcript: string,
+  taskCheck?: SpeakingTaskCheck | null,
+): SpeakingFeedback => {
+  const taskFit = taskFitFrom(taskCheck, dto.onTask);
+  const overall = clampScore(dto.overallScore);
   const extra: SpeakingFeedbackMetric[] = [];
   if (dto.argumentQuality) extra.push(metricFrom('Argument Quality', 'megaphone.fill', dto.argumentQuality));
   if (dto.persuasiveness) extra.push(metricFrom('Persuasiveness', 'megaphone.fill', dto.persuasiveness));
@@ -163,16 +237,20 @@ const feedbackFromDTO = (dto: FeedbackDTO, transcript: string): SpeakingFeedback
     .filter((c) => c.originalText.length > 0 && c.correctedText.length > 0);
 
   return {
-    overallScore: clampScore(dto.overallScore),
+    overallScore: taskFit === 'offTask' ? Math.min(overall, OFF_TASK_SCORE_CAP) : overall,
     summary: dto.summary.trim(),
     grammar: metricFrom('Grammar', 'checkmark.circle.fill', dto.grammar),
-    pronunciation: metricFrom('Pronunciation', 'mic.fill', dto.pronunciation),
+    pronunciation: {
+      ...metricFrom('Pronunciation', 'mic.fill', dto.pronunciation),
+      unmeasured: true,
+    },
     vocabulary: metricFrom('Vocabulary', 'text.book.closed.fill', dto.vocabulary),
     fluency: metricFrom('Fluency', 'waveform', dto.fluency),
     corrections,
     extraMetrics: extra,
     transcript,
     isFallback: false,
+    ...(taskFit ? { taskFit } : {}),
   };
 };
 
@@ -240,7 +318,8 @@ export const localFallbackFeedback = (params: {
   const vocabularyScore = hasUser ? Math.min(95, 30 + uniqueWords * 2) : 0;
   const grammarScore = hasUser ? 70 : 0;
   const pronunciationScore = hasUser ? 65 : 0;
-  const overall = hasUser ? Math.min(95, Math.floor((grammarScore + pronunciationScore + vocabularyScore + fluencyScore) / 4)) : 0;
+  /* Pronunciation is a placeholder here, so it stays out of the overall. */
+  const overall = hasUser ? Math.min(95, Math.floor((grammarScore + vocabularyScore + fluencyScore) / 3)) : 0;
 
   return {
     overallScore: overall,
@@ -258,6 +337,7 @@ export const localFallbackFeedback = (params: {
       score: pronunciationScore,
       explanation: 'Pronunciation needs audio analysis. This score is estimated.',
       iconName: 'mic.fill',
+      unmeasured: true,
     },
     vocabulary: {
       title: 'Vocabulary',
@@ -293,6 +373,8 @@ export const generateSpeakingFeedback = async (params: {
   /** Set when the free plan's AI allowance is used up: skips the AI and gives
       the basic local feedback with this as the banner. */
   aiBlockedReason?: string | null;
+  /** Monologue modes: what the answer must be about (see SpeakingTaskCheck). */
+  taskCheck?: SpeakingTaskCheck | null;
 }): Promise<{ feedback: SpeakingFeedback; fallbackReason: string | null }> => {
   const includeDebateMetrics = params.includeDebateMetrics ?? false;
   const transcript = buildTranscript(params.messages);
@@ -319,6 +401,7 @@ export const generateSpeakingFeedback = async (params: {
     scenarioOrTopicContext: params.context ? contextPromptContext(params.context) : 'Generic conversation practice.',
     messages: params.messages,
     includeDebateMetrics,
+    taskCheck: params.taskCheck,
   });
   const task = includeDebateMetrics ? 'debate_feedback' : 'speaking_feedback';
 
@@ -327,7 +410,7 @@ export const generateSpeakingFeedback = async (params: {
     try {
       const dto = await generateJSON<FeedbackDTO>({ prompt, task });
       validate(dto);
-      return { feedback: feedbackFromDTO(dto, transcript), fallbackReason: null };
+      return { feedback: feedbackFromDTO(dto, transcript, params.taskCheck), fallbackReason: null };
     } catch (e) {
       lastError = e instanceof Error ? e.message : String(e);
     }

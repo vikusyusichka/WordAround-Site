@@ -18,6 +18,20 @@ describe('computeWordCount', () => {
     expect(computeWordCount('')).toBe(0);
     expect(computeWordCount('   \n  \t ')).toBe(0);
   });
+
+  /* QA: 90 emoji, or 90 "...", passed a 90–150 word task. */
+  it('does not count emoji or punctuation on their own', () => {
+    expect(computeWordCount(Array(90).fill('😀').join(' '))).toBe(0);
+    expect(computeWordCount(Array(90).fill('...').join(' '))).toBe(0);
+    expect(computeWordCount('Hello , world — ok ! 🙂')).toBe(3);
+  });
+
+  it('still counts words with punctuation, digits and other alphabets', () => {
+    expect(computeWordCount("I don't like e-mail, really.")).toBe(5);
+    expect(computeWordCount('In 2024 I paid 5€')).toBe(5);
+    expect(computeWordCount('Привіт, як справи? ¿Qué tal?')).toBe(5);
+    expect(computeWordCount('niño😀 café')).toBe(2);
+  });
 });
 
 describe('evaluateValidation', () => {

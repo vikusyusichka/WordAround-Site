@@ -577,7 +577,8 @@
           "hints": "Tipps",
           "translations": "Übersetzungen",
           "synonyms": "Synonyme"
-        }
+        },
+        "relevanceHint": "Zeigt, ob dein Text die Schlüsselwörter des Themas enthält. Liegt der Wert unter 60, wird auch die Gesamtpunktzahl begrenzt – verwende Wörter aus dem Thementitel."
       },
       "grammar": {
         "sectionTitle": "Grammatikhinweise",
@@ -1716,7 +1717,14 @@
       "corrections": "Korrekturen",
       "transcript": "Transkript",
       "practiceAgain": "Nochmal üben",
-      "back": "Zurück zum Sprechen"
+      "back": "Zurück zum Sprechen",
+      "offTask": {
+        "title": "Nicht zur Aufgabe",
+        "topic": "Deine Antwort handelt von etwas anderem, daher gibt es höchstens {{max}} %. Sprich beim nächsten Mal über das vorgegebene Thema.",
+        "picture": "Deine Beschreibung passt nicht zum Foto, daher gibt es höchstens {{max}} %. Beschreibe beim nächsten Mal, was du auf dem Bild siehst."
+      },
+      "pictureUnchecked": "Bewertet wurde nur die Sprache. Ob die Beschreibung zum Foto passt, wurde nicht geprüft.",
+      "notMeasured": "Nicht gemessen (Audio nötig)"
     },
     "free": {
       "title": "Freies Sprechen",

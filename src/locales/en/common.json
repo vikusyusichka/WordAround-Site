@@ -573,7 +573,8 @@
           "hints": "Hints",
           "translations": "Translations",
           "synonyms": "Synonyms"
-        }
+        },
+        "relevanceHint": "Shows whether your essay uses the key words of the topic. Below 60 it also caps the total score — use words from the topic title."
       },
       "grammar": {
         "sectionTitle": "Grammar issues",
@@ -1712,7 +1713,14 @@
       "corrections": "Corrections",
       "transcript": "Transcript",
       "practiceAgain": "Practice again",
-      "back": "Back to Speaking"
+      "back": "Back to Speaking",
+      "offTask": {
+        "title": "Not about the task",
+        "topic": "Your answer is about something else, so the score is {{max}}% at most. Next time, speak about the topic you were given.",
+        "picture": "Your description doesn’t match the photo, so the score is {{max}}% at most. Next time, describe what you can see in the picture."
+      },
+      "pictureUnchecked": "Only your language was scored. Whether your description matches the photo was not checked.",
+      "notMeasured": "Not measured (needs audio)"
     },
     "free": {
       "title": "Free Speaking",

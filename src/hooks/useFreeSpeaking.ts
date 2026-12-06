@@ -149,9 +149,8 @@ export const useFreeSpeaking = (setup: FreeSpeakingSetup) => {
     setPartialTranscript('');
     setFinished(true);
     setIsGeneratingFeedback(true);
-    const context: SpeakingContext | null = topicRef.current
-      ? { kind: 'topic', topic: topicRef.current }
-      : null;
+    const topicNow = topicRef.current;
+    const context: SpeakingContext | null = topicNow ? { kind: 'topic', topic: topicNow } : null;
     /* Out of free AI actions: basic feedback instead of a blocking prompt —
        the session is already over and should still end with something. */
     const aiAllowed = hasAIAllowance('ai');
@@ -161,6 +160,10 @@ export const useFreeSpeaking = (setup: FreeSpeakingSetup) => {
       context,
       messages: transcriptRef.current.messages,
       aiBlockedReason: aiAllowed ? null : t('premium.feedbackLimited'),
+      /* The topic card the learner saw: its title and the line under it. */
+      taskCheck: topicNow
+        ? { kind: 'topic', task: [topicNow.title, topicNow.description].filter((s) => s.trim()).join(' — ') }
+        : null,
     }).then((result) => {
       if (aiAllowed && result.fallbackReason === null) countAI('ai');
       setFeedback(result.feedback);

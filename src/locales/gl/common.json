@@ -555,7 +555,8 @@
           "hints": "Pistas",
           "translations": "Traducións",
           "synonyms": "Sinónimos"
-        }
+        },
+        "relevanceHint": "Indica se o teu texto usa as palabras clave do tema. Por baixo de 60, tamén limita a puntuación total: usa palabras do título do tema."
       },
       "grammar": {
         "sectionTitle": "Problemas de gramática",
@@ -1622,7 +1623,14 @@
       "corrections": "Correccións",
       "transcript": "Transcrición",
       "practiceAgain": "Practicar de novo",
-      "back": "Volver a Fala"
+      "back": "Volver a Fala",
+      "offTask": {
+        "title": "Fóra do tema",
+        "topic": "A túa resposta trata doutra cousa, así que a puntuación é como máximo {{max}} %. A próxima vez, fala do tema que che deron.",
+        "picture": "A túa descrición non coincide coa foto, así que a puntuación é como máximo {{max}} %. A próxima vez, describe o que ves na imaxe."
+      },
+      "pictureUnchecked": "Só se avaliou a lingua. Non se comprobou se a descrición coincide coa foto.",
+      "notMeasured": "Non medida (precisa audio)"
     },
     "free": {
       "title": "Fala libre",

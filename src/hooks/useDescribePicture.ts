@@ -65,6 +65,8 @@ export const useDescribePicture = (setup: DescribePictureSetup) => {
   const recognizerRef = useRef<SpeechRecognizer | null>(null);
   const transcriptRef = useRef<FreeSpeakingTranscript>(transcript);
   transcriptRef.current = transcript;
+  const imageRef = useRef<DescribePictureImage | null>(image);
+  imageRef.current = image;
   const seededRef = useRef(false);
   const loadingRef = useRef(false);
   const endedRef = useRef(false);
@@ -174,6 +176,9 @@ export const useDescribePicture = (setup: DescribePictureSetup) => {
       context: PICTURE_CONTEXT,
       messages: transcriptRef.current.messages,
       aiBlockedReason: aiAllowed ? null : t('premium.feedbackLimited'),
+      /* The evaluator cannot see the photo; it gets the image service's own
+         words for it when there are any. */
+      taskCheck: { kind: 'picture', photo: imageRef.current?.description ?? null },
     }).then((result) => {
       if (aiAllowed && result.fallbackReason === null) countAI('ai');
       setFeedback(result.feedback);

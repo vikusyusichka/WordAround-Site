@@ -76,6 +76,7 @@ function FreeSpeakingSession({
               chips={[findLanguage(languageId).title, level, t('speaking.free.title')]}
               accentColor={ACCENT}
               fallbackReason={fs.feedbackReason}
+              taskKind="topic"
               onBack={onExit}
             />
           )}

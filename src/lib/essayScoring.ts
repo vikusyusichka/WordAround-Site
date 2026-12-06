@@ -262,14 +262,49 @@ const calculateComplexityScore = (
   return clamp(score);
 };
 
+/** Relevance below this caps the total score (see scoreEssay). */
+export const RELEVANCE_CAP_BELOW = 60;
+
+/** The same word in another form: "smartphone" / "smartphones", "friend" /
+    "friends", "смартфон" / "смартфонів". They share a start of at least four
+    letters that covers all but the last two letters of the shorter one.
+    iOS matched exact words only, so an essay on "Smartphones" that said
+    "smartphone" matched nothing and was capped as off topic (QA: relevance 28,
+    total 58, level A1 for an on-topic essay). */
+export const sameWordFamily = (a: string, b: string): boolean => {
+  if (a === b) return true;
+  const shorter = Math.min(a.length, b.length);
+  if (shorter < 4) return false;
+  let common = 0;
+  while (common < shorter && a[common] === b[common]) common += 1;
+  return common >= Math.max(4, shorter - 2);
+};
+
 const calculateRelevanceScore = (words: string[], topic: string): number => {
   if (words.length === 0) return 0;
   const wordSet = new Set(words);
+  const unique = [...wordSet];
+  const used = (keyword: string) =>
+    wordSet.has(keyword) || unique.some((w) => sameWordFamily(w, keyword));
   const profile = topicProfileFor(topic);
 
-  const requiredMatches = [...profile.requiredKeywords].filter((w) => wordSet.has(w)).length;
-  const supportingMatches = [...profile.supportingKeywords].filter((w) => wordSet.has(w)).length;
-  const taskMatches = [...profile.taskKeywords].filter((w) => wordSet.has(w)).length;
+  const requiredMatches = [...profile.requiredKeywords].filter(used).length;
+  const supportingMatches = [...profile.supportingKeywords].filter(used).length;
+  const taskMatches = [...profile.taskKeywords].filter(used).length;
+
+  /* A topic outside the known list — nearly every AI topic — has only the
+     title's own words. iOS still weighed them as 55 of 100, so a fully on-topic
+     essay topped out at 55 (total capped at 72) and one that used one of the
+     two title words got 28 (total capped at 58, level A1). Using half of the
+     title's words, in any form, now counts as fully on topic. A title with no
+     long word to look for cannot be checked, so it neither helps nor hurts. */
+  const fromTitleOnly = profile.supportingKeywords.size === 0 && profile.taskKeywords.size === 0;
+  if (fromTitleOnly) {
+    const size = profile.requiredKeywords.size;
+    if (size === 0) return RELEVANCE_CAP_BELOW;
+    if (requiredMatches === 0) return 0;
+    return clamp((requiredMatches / Math.ceil(size / 2)) * 100);
+  }
 
   const requiredRatio = profile.requiredKeywords.size === 0
     ? 0 : requiredMatches / profile.requiredKeywords.size;
@@ -359,7 +394,7 @@ export const scoreEssay = (input: EssayScoringInput): EssayScore => {
   /* Relevance floor rules (iOS post-weight caps). */
   if (relevance < 25) total = Math.min(total, 42);
   else if (relevance < 45) total = Math.min(total, 58);
-  else if (relevance < 60) total = Math.min(total, 72);
+  else if (relevance < RELEVANCE_CAP_BELOW) total = Math.min(total, 72);
 
   total = clamp(total);
 

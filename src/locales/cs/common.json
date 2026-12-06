@@ -564,7 +564,8 @@
           "hints": "Nápovědy",
           "translations": "Překlady",
           "synonyms": "Synonyma"
-        }
+        },
+        "relevanceHint": "Ukazuje, zda text používá klíčová slova tématu. Pod 60 omezuje i celkové hodnocení – použijte slova z názvu tématu."
       },
       "grammar": {
         "sectionTitle": "Gramatické chyby",
@@ -1650,7 +1651,14 @@
       "corrections": "Opravy",
       "transcript": "Přepis",
       "practiceAgain": "Procvičit znovu",
-      "back": "Zpět na mluvení"
+      "back": "Zpět na mluvení",
+      "offTask": {
+        "title": "Není k zadání",
+        "topic": "Vaše odpověď je o něčem jiném, proto je hodnocení nejvýše {{max}} %. Příště mluvte na zadané téma.",
+        "picture": "Váš popis neodpovídá fotografii, proto je hodnocení nejvýše {{max}} %. Příště popište, co vidíte na obrázku."
+      },
+      "pictureUnchecked": "Hodnotil se jen jazyk. Zda popis odpovídá fotografii, se nekontrolovalo.",
+      "notMeasured": "Neměřeno (chybí zvuk)"
     },
     "free": {
       "title": "Volné mluvení",

@@ -560,7 +560,8 @@
           "hints": "Užuominos",
           "translations": "Vertimai",
           "synonyms": "Sinonimai"
-        }
+        },
+        "relevanceHint": "Rodo, ar jūsų tekste vartojami temos raktažodžiai. Jei mažiau nei 60, ribojamas ir bendras įvertinimas – vartokite žodžius iš temos pavadinimo."
       },
       "grammar": {
         "sectionTitle": "Gramatikos problemos",
@@ -1646,7 +1647,14 @@
       "corrections": "Pataisymai",
       "transcript": "Transkripcija",
       "practiceAgain": "Praktikuotis dar kartą",
-      "back": "Atgal į kalbėjimą"
+      "back": "Atgal į kalbėjimą",
+      "offTask": {
+        "title": "Ne pagal užduotį",
+        "topic": "Jūsų atsakymas apie kitką, todėl įvertinimas ne didesnis nei {{max}} %. Kitą kartą kalbėkite duota tema.",
+        "picture": "Jūsų aprašymas neatitinka nuotraukos, todėl įvertinimas ne didesnis nei {{max}} %. Kitą kartą aprašykite, ką matote nuotraukoje."
+      },
+      "pictureUnchecked": "Įvertinta tik kalba. Ar aprašymas atitinka nuotrauką, netikrinta.",
+      "notMeasured": "Neišmatuota (reikia garso)"
     },
     "free": {
       "title": "Laisvas kalbėjimas",

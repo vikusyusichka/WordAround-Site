@@ -8,6 +8,7 @@ import {
   buildTranscript,
   generateSpeakingFeedback,
   localFallbackFeedback,
+  OFF_TASK_SCORE_CAP,
 } from './speakingFeedback';
 import type { SpeakingMessage } from './speakingTypes';
 
@@ -132,5 +133,114 @@ describe('generateSpeakingFeedback', () => {
     });
     expect(ai.generateJSON.mock.calls[0][0].task).toBe('debate_feedback');
     expect(feedback.extraMetrics).toHaveLength(3);
+  });
+});
+
+/* QA: a fluent answer about something else scored 85% — parks under "A Day
+   Without Technology", a supermarket under a photo of mountains — and was
+   praised as "a clear description of the picture". */
+describe('task check (Free Speaking, Describe Picture)', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  const monologue: SpeakingMessage[] = [
+    { role: 'user', text: 'City parks are great. People walk their dogs and children play on the grass.' },
+  ];
+  const aiSays = (over: Record<string, unknown>) =>
+    ai.generateJSON.mockResolvedValue({
+      overallScore: 85, summary: 'Clear and well-structured.',
+      grammar: { rating: 'Great', score: 88, explanation: 'g' },
+      pronunciation: { rating: 'Estimated', score: 70, explanation: 'p' },
+      vocabulary: { rating: 'Good', score: 80, explanation: 'v' },
+      fluency: { rating: 'Great', score: 86, explanation: 'f' },
+      corrections: [],
+      ...over,
+    });
+  const run = (taskCheck: Parameters<typeof generateSpeakingFeedback>[0]['taskCheck']) =>
+    generateSpeakingFeedback({ languageId: 'english', level: 'B1', context: null, messages: monologue, taskCheck });
+
+  it('tells the model the task and asks whether the answer did it', () => {
+    const prompt = buildFeedbackPrompt({
+      languageId: 'english', level: 'B1', scenarioOrTopicTitle: 'A Day Without Technology',
+      scenarioOrTopicContext: 'ctx', messages: monologue, includeDebateMetrics: false,
+      taskCheck: { kind: 'topic', task: 'A Day Without Technology — Talk about a day with no phone or internet.' },
+    });
+    expect(prompt).toContain('Task the learner was given: A Day Without Technology — Talk about a day');
+    expect(prompt).toContain('"onTask": <true|false>');
+    expect(prompt).toContain(`must be ${OFF_TASK_SCORE_CAP} or lower`);
+  });
+
+  it('gives the model what the photo shows', () => {
+    const prompt = buildFeedbackPrompt({
+      languageId: 'english', level: 'B1', scenarioOrTopicTitle: 'Describe a picture',
+      scenarioOrTopicContext: 'ctx', messages: monologue, includeDebateMetrics: false,
+      taskCheck: { kind: 'picture', photo: 'snow covered mountains under a blue sky' },
+    });
+    expect(prompt).toContain('What the photo shows (a short description that may leave details out): snow covered mountains');
+    expect(prompt).toContain('does not describe the photo');
+  });
+
+  it('caps an off-task answer, whatever score the model gave', async () => {
+    aiSays({ onTask: false });
+    const { feedback } = await run({ kind: 'topic', task: 'A Day Without Technology' });
+    expect(feedback.taskFit).toBe('offTask');
+    expect(feedback.overallScore).toBe(OFF_TASK_SCORE_CAP);
+  });
+
+  it('reads "false" sent as a string too', async () => {
+    aiSays({ onTask: 'false' });
+    const { feedback } = await run({ kind: 'picture', photo: 'mountains' });
+    expect(feedback.taskFit).toBe('offTask');
+    expect(feedback.overallScore).toBe(OFF_TASK_SCORE_CAP);
+  });
+
+  it('an on-task answer keeps its score', async () => {
+    aiSays({ onTask: true });
+    const { feedback } = await run({ kind: 'topic', task: 'City parks' });
+    expect(feedback.taskFit).toBe('onTask');
+    expect(feedback.overallScore).toBe(85);
+  });
+
+  it('a photo nobody described stays unchecked, and the model is told not to claim a match', async () => {
+    aiSays({ onTask: false });
+    const { feedback } = await run({ kind: 'picture', photo: null });
+    expect(feedback.taskFit).toBe('unchecked');
+    expect(feedback.overallScore).toBe(85);
+    const prompt = ai.generateJSON.mock.calls[0][0].prompt as string;
+    expect(prompt).toContain('You cannot see the photo');
+  });
+
+  it('modes without a task check are unchanged', async () => {
+    aiSays({});
+    const { feedback } = await run(null);
+    expect(feedback.taskFit).toBeUndefined();
+    expect(ai.generateJSON.mock.calls[0][0].prompt).not.toContain('onTask');
+  });
+});
+
+/* QA: every text answer showed a Pronunciation number, though no audio was
+   ever analysed. */
+describe('pronunciation is not measured from text', () => {
+  it('AI feedback marks it unmeasured', async () => {
+    ai.generateJSON.mockResolvedValue({
+      overallScore: 70, summary: 's',
+      grammar: { rating: 'Good', score: 70, explanation: 'g' },
+      pronunciation: { rating: 'Estimated', score: 65, explanation: 'p' },
+      vocabulary: { rating: 'Good', score: 70, explanation: 'v' },
+      fluency: { rating: 'Good', score: 70, explanation: 'f' },
+      corrections: [],
+    });
+    const { feedback } = await generateSpeakingFeedback({
+      languageId: 'english', level: 'B1', context: null, messages: msgs,
+    });
+    expect(feedback.pronunciation.unmeasured).toBe(true);
+    expect(feedback.grammar.unmeasured).toBeUndefined();
+  });
+
+  it('the local fallback leaves its placeholder out of the overall', () => {
+    const fb = localFallbackFeedback({ messages: msgs, transcript: 'x', includeDebateMetrics: false });
+    expect(fb.pronunciation.unmeasured).toBe(true);
+    expect(fb.overallScore).toBe(
+      Math.floor((fb.grammar.score + fb.vocabulary.score + fb.fluency.score) / 3),
+    );
   });
 });

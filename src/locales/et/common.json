@@ -555,7 +555,8 @@
           "hints": "Vihjed",
           "translations": "Tõlked",
           "synonyms": "Sünonüümid"
-        }
+        },
+        "relevanceHint": "Näitab, kas su tekst kasutab teema märksõnu. Alla 60 piirab see ka koondtulemust – kasuta teema pealkirja sõnu."
       },
       "grammar": {
         "sectionTitle": "Grammatikaprobleemid",
@@ -1622,7 +1623,14 @@
       "corrections": "Parandused",
       "transcript": "Transkriptsioon",
       "practiceAgain": "Harjuta uuesti",
-      "back": "Tagasi rääkimise juurde"
+      "back": "Tagasi rääkimise juurde",
+      "offTask": {
+        "title": "Ei vasta ülesandele",
+        "topic": "Sinu vastus räägib millestki muust, seega on tulemus kuni {{max}}%. Räägi järgmine kord antud teemal.",
+        "picture": "Sinu kirjeldus ei vasta fotole, seega on tulemus kuni {{max}}%. Kirjelda järgmine kord seda, mida pildil näed."
+      },
+      "pictureUnchecked": "Hinnati ainult keelt. Seda, kas kirjeldus vastab fotole, ei kontrollitud.",
+      "notMeasured": "Mõõtmata (vaja heli)"
     },
     "free": {
       "title": "Vaba rääkimine",

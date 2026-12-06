@@ -142,7 +142,15 @@ export interface SpeakingFeedbackMetric {
   score: number;
   explanation: string;
   iconName: string;
+  /** Nothing was actually measured (pronunciation from text): the card shows
+      no number for it. */
+  unmeasured?: boolean;
 }
+
+/** Monologue modes (Free Speaking, Describe Picture): did the answer do the
+    task? `unchecked` when it could not be told — the evaluator does not know
+    what the photo shows, or the AI review did not run. */
+export type SpeakingTaskFit = 'onTask' | 'offTask' | 'unchecked';
 
 export interface SpeakingCorrection {
   originalText: string;
@@ -162,6 +170,8 @@ export interface SpeakingFeedback {
   extraMetrics: SpeakingFeedbackMetric[];
   transcript: string;
   isFallback: boolean;
+  /** Only for modes that check the task; see SpeakingTaskCheck. */
+  taskFit?: SpeakingTaskFit;
 }
 
 /* --- 6 conversation languages with first-messages (iOS parity) --- */

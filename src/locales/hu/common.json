@@ -555,7 +555,8 @@
           "hints": "Tippek",
           "translations": "Fordítások",
           "synonyms": "Szinonimák"
-        }
+        },
+        "relevanceHint": "Megmutatja, hogy a szöveged használja-e a téma kulcsszavait. 60 alatt az összpontszámot is korlátozza – használj szavakat a téma címéből."
       },
       "grammar": {
         "sectionTitle": "Nyelvtani hibák",
@@ -1622,7 +1623,14 @@
       "corrections": "Javítások",
       "transcript": "Átirat",
       "practiceAgain": "Gyakorlás újra",
-      "back": "Vissza a beszédhez"
+      "back": "Vissza a beszédhez",
+      "offTask": {
+        "title": "Nem a feladatról szól",
+        "topic": "A válaszod másról szól, ezért legfeljebb {{max}}% az eredmény. Legközelebb a megadott témáról beszélj.",
+        "picture": "A leírásod nem illik a fotóhoz, ezért legfeljebb {{max}}% az eredmény. Legközelebb azt írd le, amit a képen látsz."
+      },
+      "pictureUnchecked": "Csak a nyelvhasználatot értékeltük. Azt nem ellenőriztük, hogy a leírás illik-e a fotóhoz.",
+      "notMeasured": "Nem mérve (hang kell hozzá)"
     },
     "free": {
       "title": "Szabad beszéd",

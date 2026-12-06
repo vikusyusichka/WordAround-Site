@@ -560,7 +560,8 @@
           "hints": "Padomi",
           "translations": "Tulkojumi",
           "synonyms": "Sinonīmi"
-        }
+        },
+        "relevanceHint": "Parāda, vai jūsu tekstā ir tēmas atslēgvārdi. Ja vērtība ir zem 60, tiek ierobežots arī kopvērtējums — izmantojiet vārdus no tēmas nosaukuma."
       },
       "grammar": {
         "sectionTitle": "Gramatikas problēmas",
@@ -1646,7 +1647,14 @@
       "corrections": "Labojumi",
       "transcript": "Transkripcija",
       "practiceAgain": "Praktizēties vēlreiz",
-      "back": "Atpakaļ uz runāšanu"
+      "back": "Atpakaļ uz runāšanu",
+      "offTask": {
+        "title": "Neatbilst uzdevumam",
+        "topic": "Jūsu atbilde ir par ko citu, tāpēc vērtējums ir ne augstāks par {{max}}%. Nākamreiz runājiet par doto tēmu.",
+        "picture": "Jūsu apraksts neatbilst fotoattēlam, tāpēc vērtējums ir ne augstāks par {{max}}%. Nākamreiz aprakstiet to, ko redzat attēlā."
+      },
+      "pictureUnchecked": "Tika vērtēta tikai valoda. Vai apraksts atbilst fotoattēlam, netika pārbaudīts.",
+      "notMeasured": "Nav mērīts (vajag audio)"
     },
     "free": {
       "title": "Brīvā runa",

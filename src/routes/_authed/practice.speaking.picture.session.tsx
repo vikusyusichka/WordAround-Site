@@ -76,6 +76,7 @@ function DescribePictureSession({
               chips={[findLanguage(languageId).title, level, t('speaking.picture.title')]}
               accentColor={ACCENT}
               fallbackReason={dp.feedbackReason}
+              taskKind="picture"
               onBack={onExit}
             />
           )}

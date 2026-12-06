@@ -14,6 +14,10 @@ export interface DescribePictureImage {
   imageURL: string;
   authorName: string;
   authorURL: string;
+  /** A short text of what the photo shows (Unsplash's alt text), so the
+      feedback can tell whether a description is about this photo at all. Null
+      while the Worker does not send one — then that is not checked. */
+  description: string | null;
 }
 
 export type DescribePictureErrorCode =
@@ -40,8 +44,20 @@ interface RandomImageDTO {
   imageURL?: string;
   authorName?: string;
   authorURL?: string;
+  /* Either name works, so the Worker can pass Unsplash's fields through. */
+  description?: string | null;
+  altDescription?: string | null;
   error?: string;
 }
+
+/** Unsplash's alt text is the plainer one ("a snowy mountain under a blue
+    sky"); its description is the photographer's caption. Both if both differ. */
+const photoDescription = (dto: RandomImageDTO): string | null => {
+  const parts = [dto.altDescription, dto.description]
+    .map((s) => (typeof s === 'string' ? s.trim() : ''))
+    .filter((s, i, all) => s.length > 0 && all.indexOf(s) === i);
+  return parts.length > 0 ? parts.join('. ').slice(0, 400) : null;
+};
 
 /* Fixed context for feedback — Describe Picture is a monologue, so the prompt
    tells the model there is no interlocutor. Verbatim from iOS pictureContext. */
@@ -110,5 +126,6 @@ export const fetchRandomImage = async (
     imageURL,
     authorName: dto.authorName?.trim() ? dto.authorName.trim() : 'Unknown',
     authorURL: dto.authorURL?.trim() ? dto.authorURL.trim() : 'https://unsplash.com',
+    description: photoDescription(dto),
   };
 };

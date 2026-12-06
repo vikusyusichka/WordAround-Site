@@ -587,7 +587,8 @@
           "hints": "Podpowiedzi",
           "translations": "Tłumaczenia",
           "synonyms": "Synonimy"
-        }
+        },
+        "relevanceHint": "Pokazuje, czy tekst zawiera słowa kluczowe tematu. Poniżej 60 ogranicza też wynik ogólny — używaj słów z tytułu tematu."
       },
       "grammar": {
         "sectionTitle": "Uwagi gramatyczne",
@@ -1786,7 +1787,14 @@
       "corrections": "Poprawki",
       "transcript": "Transkrypcja",
       "practiceAgain": "Ćwicz ponownie",
-      "back": "Powrót do mówienia"
+      "back": "Powrót do mówienia",
+      "offTask": {
+        "title": "Nie na temat",
+        "topic": "Twoja odpowiedź dotyczy czegoś innego, więc wynik wynosi najwyżej {{max}}%. Następnym razem mów na zadany temat.",
+        "picture": "Twój opis nie pasuje do zdjęcia, więc wynik wynosi najwyżej {{max}}%. Następnym razem opisz to, co widzisz na zdjęciu."
+      },
+      "pictureUnchecked": "Oceniono tylko język. Nie sprawdzono, czy opis pasuje do zdjęcia.",
+      "notMeasured": "Nie zmierzono (potrzebne audio)"
     },
     "free": {
       "title": "Swobodne mówienie",

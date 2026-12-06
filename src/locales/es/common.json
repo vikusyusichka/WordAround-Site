@@ -555,7 +555,8 @@
           "hints": "Pistas",
           "translations": "Traducciones",
           "synonyms": "Sinónimos"
-        }
+        },
+        "relevanceHint": "Indica si tu texto usa las palabras clave del tema. Si está por debajo de 60, también limita la puntuación total: usa palabras del título del tema."
       },
       "grammar": {
         "sectionTitle": "Problemas de gramática",
@@ -1622,7 +1623,14 @@
       "corrections": "Correcciones",
       "transcript": "Transcripción",
       "practiceAgain": "Practicar otra vez",
-      "back": "Volver a Expresión oral"
+      "back": "Volver a Expresión oral",
+      "offTask": {
+        "title": "No responde a la tarea",
+        "topic": "Tu respuesta trata de otra cosa, así que la puntuación es como máximo {{max}} %. La próxima vez, habla del tema que te dieron.",
+        "picture": "Tu descripción no coincide con la foto, así que la puntuación es como máximo {{max}} %. La próxima vez, describe lo que ves en la imagen."
+      },
+      "pictureUnchecked": "Solo se ha evaluado el idioma. No se ha comprobado si la descripción coincide con la foto.",
+      "notMeasured": "No medida (requiere audio)"
     },
     "free": {
       "title": "Habla libre",

@@ -555,7 +555,8 @@
           "hints": "Vihjeet",
           "translations": "Käännökset",
           "synonyms": "Synonyymit"
-        }
+        },
+        "relevanceHint": "Kertoo, käyttääkö tekstisi aiheen avainsanoja. Alle 60 rajoittaa myös kokonaispisteitä – käytä aiheen otsikon sanoja."
       },
       "grammar": {
         "sectionTitle": "Kielioppiongelmat",
@@ -1622,7 +1623,14 @@
       "corrections": "Korjaukset",
       "transcript": "Litterointi",
       "practiceAgain": "Harjoittele uudelleen",
-      "back": "Takaisin Puhumiseen"
+      "back": "Takaisin Puhumiseen",
+      "offTask": {
+        "title": "Ei tehtävän mukainen",
+        "topic": "Vastauksesi käsittelee muuta asiaa, joten pisteet ovat enintään {{max}} %. Puhu ensi kerralla annetusta aiheesta.",
+        "picture": "Kuvauksesi ei vastaa kuvaa, joten pisteet ovat enintään {{max}} %. Kuvaile ensi kerralla, mitä näet kuvassa."
+      },
+      "pictureUnchecked": "Vain kieli arvioitiin. Sitä, vastaako kuvaus kuvaa, ei tarkistettu.",
+      "notMeasured": "Ei mitattu (vaatii äänen)"
     },
     "free": {
       "title": "Vapaa puhe",

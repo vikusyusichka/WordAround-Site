@@ -74,13 +74,14 @@ export interface GeneratedEssayTask {
 
 /* MARK: - Pure helpers */
 
-/** Word count = split on any Unicode whitespace, filter empty. Matches the
-    iOS definition used by EssayPracticeViewModel.updateWordCount. */
-export const computeWordCount = (text: string): number => {
-  const trimmed = text.trim();
-  if (trimmed.length === 0) return 0;
-  return trimmed.split(/\s+/).filter((w) => w.length > 0).length;
-};
+/** Word count = pieces between Unicode whitespace that hold at least one
+    letter or digit. The iOS definition (EssayPracticeViewModel.updateWordCount)
+    counted every piece, so 90 emoji or 90 "..." met a 90-word minimum (QA);
+    "don't", "e-mail", "2024" and "word," still count as one word each. */
+const HAS_LETTER_OR_DIGIT = /[\p{L}\p{N}]/u;
+
+export const computeWordCount = (text: string): number =>
+  text.split(/\s+/).filter((w) => HAS_LETTER_OR_DIGIT.test(w)).length;
 
 export const evaluateValidation = (
   count: number,
@@ -91,6 +92,21 @@ export const evaluateValidation = (
   if (count < min) return 'belowMinimum';
   if (count > max) return 'aboveMaximum';
   return 'valid';
+};
+
+/** Essay length per CEFR level, close to what the exams ask at that level
+    (DELE A1 20–30 words a task, Cambridge A2 Key 35+, B1 Preliminary about
+    100, B2 First 140–190, C1 Advanced 220–260). The topic prompt hands the AI
+    this range and generated tasks keep it whatever the AI answers: with
+    "90–150" as the only example in the prompt, an A1 task asked a beginner
+    for 90 words (QA). */
+export const ESSAY_WORD_LIMITS: Record<EssayDifficulty, { min: number; max: number }> = {
+  A1: { min: 30, max: 60 },
+  A2: { min: 50, max: 90 },
+  B1: { min: 90, max: 150 },
+  B2: { min: 140, max: 200 },
+  C1: { min: 200, max: 280 },
+  Native: { min: 250, max: 400 },
 };
 
 /* Fallback data used when the AI response is missing fields or gives values

@@ -555,7 +555,8 @@
           "hints": "Pistes",
           "translations": "Traduccions",
           "synonyms": "Sinònims"
-        }
+        },
+        "relevanceHint": "Indica si el teu text fa servir les paraules clau del tema. Per sota de 60, també limita la puntuació total: fes servir paraules del títol del tema."
       },
       "grammar": {
         "sectionTitle": "Problemes de gramàtica",
@@ -1622,7 +1623,14 @@
       "corrections": "Correccions",
       "transcript": "Transcripció",
       "practiceAgain": "Practica de nou",
-      "back": "Torna a Expressió oral"
+      "back": "Torna a Expressió oral",
+      "offTask": {
+        "title": "Fora de tema",
+        "topic": "La teva resposta parla d’una altra cosa, així que la puntuació és com a màxim {{max}} %. La propera vegada, parla del tema que et van donar.",
+        "picture": "La teva descripció no coincideix amb la foto, així que la puntuació és com a màxim {{max}} %. La propera vegada, descriu el que veus a la imatge."
+      },
+      "pictureUnchecked": "Només s’ha avaluat la llengua. No s’ha comprovat si la descripció coincideix amb la foto.",
+      "notMeasured": "No mesurada (cal àudio)"
     },
     "free": {
       "title": "Parla lliure",

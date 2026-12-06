@@ -555,7 +555,8 @@
           "hints": "Hints",
           "translations": "Oversættelser",
           "synonyms": "Synonymer"
-        }
+        },
+        "relevanceHint": "Viser, om din tekst bruger emnets nøgleord. Under 60 begrænser det også den samlede score – brug ord fra emnets titel."
       },
       "grammar": {
         "sectionTitle": "Grammatikproblemer",
@@ -1622,7 +1623,14 @@
       "corrections": "Rettelser",
       "transcript": "Transskription",
       "practiceAgain": "Træn igen",
-      "back": "Tilbage til Tale"
+      "back": "Tilbage til Tale",
+      "offTask": {
+        "title": "Ikke om opgaven",
+        "topic": "Dit svar handler om noget andet, så scoren er højst {{max}} %. Tal om det givne emne næste gang.",
+        "picture": "Din beskrivelse passer ikke til billedet, så scoren er højst {{max}} %. Beskriv det, du ser på billedet, næste gang."
+      },
+      "pictureUnchecked": "Kun sproget er bedømt. Om beskrivelsen passer til billedet, er ikke kontrolleret.",
+      "notMeasured": "Ikke målt (kræver lyd)"
     },
     "free": {
       "title": "Fri tale",

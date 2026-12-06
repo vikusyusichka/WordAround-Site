@@ -3,16 +3,22 @@
    AI produces title/task text IN the target language). Response contracts are
    verbatim from iOS GeminiEssayAPIClient.essayTaskResponseContract so
    sanitizeTask decodes exactly what iOS decodes. */
-import type { EssayDifficulty, GrammarLanguage } from '@/lib/essayTypes';
+import { ESSAY_WORD_LIMITS, type EssayDifficulty, type GrammarLanguage } from '@/lib/essayTypes';
 
 const ESSAY_TASK_RESPONSE_CONTRACT = `Return ONLY a JSON object that matches:
 {"title":"<short topic title in target language>","task":"<one-paragraph essay prompt in target language>","detectedLevel":"A1|A2|B1|B2|C1|Native","estimatedTimeMinutes":12,"wordLimitMin":90,"wordLimitMax":150,"quickTips":["<2-5 word tip>","<2-5 word tip>","<2-5 word tip>"]}
 Rules: estimatedTimeMinutes, wordLimitMin and wordLimitMax MUST be integers (not strings). quickTips MUST be an array of exactly 3 strings. Do not wrap the JSON in markdown or prose.`;
 
 /** The learner picks the level on the page; the topic is written for it
-    rather than the AI choosing one and overriding their pick. */
-const levelLine = (level: EssayDifficulty): string =>
-  `The learner's CEFR level is ${level}. Write the topic, task and word limits for that level, and set "detectedLevel" to "${level}".`;
+    rather than the AI choosing one and overriding their pick. The length is
+    the level's own (ESSAY_WORD_LIMITS), not the contract's 90–150 example. */
+const levelLine = (level: EssayDifficulty): string => {
+  const { min, max } = ESSAY_WORD_LIMITS[level];
+  return [
+    `The learner's CEFR level is ${level}. Write the topic and task for that level, and set "detectedLevel" to "${level}".`,
+    `The essay length for this level is ${min}-${max} words: set "wordLimitMin" to ${min} and "wordLimitMax" to ${max}, and ask only for what fits in that many words. If the task text mentions a length, it must be this one.`,
+  ].join('\n');
+};
 
 /** Prompt for the "Suggested" mode — the AI invents a topic. Passing recent
     `avoidTitles` reduces duplicates within a session. */

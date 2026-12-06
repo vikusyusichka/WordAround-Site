@@ -565,7 +565,8 @@
           "hints": "Namigi",
           "translations": "Prevodi",
           "synonyms": "Sopomenke"
-        }
+        },
+        "relevanceHint": "Pokaže, ali besedilo uporablja ključne besede teme. Pod 60 omeji tudi skupno oceno – uporabite besede iz naslova teme."
       },
       "grammar": {
         "sectionTitle": "Slovnične napake",
@@ -1670,7 +1671,14 @@
       "corrections": "Popravki",
       "transcript": "Prepis",
       "practiceAgain": "Vadi znova",
-      "back": "Nazaj na govorjenje"
+      "back": "Nazaj na govorjenje",
+      "offTask": {
+        "title": "Ni na temo",
+        "topic": "Vaš odgovor govori o nečem drugem, zato je ocena največ {{max}} %. Naslednjič govorite o dani temi.",
+        "picture": "Vaš opis se ne ujema s fotografijo, zato je ocena največ {{max}} %. Naslednjič opišite, kar vidite na sliki."
+      },
+      "pictureUnchecked": "Ocenjen je bil samo jezik. Ali se opis ujema s fotografijo, ni bilo preverjeno.",
+      "notMeasured": "Ni izmerjeno (potreben zvok)"
     },
     "free": {
       "title": "Prosto govorjenje",

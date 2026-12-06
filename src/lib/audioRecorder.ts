@@ -5,7 +5,15 @@
    Browsers disagree on container support (Chromium → webm/opus, Safari → mp4),
    so we pick the first supported mime type instead of hard-coding one. */
 
-export type AudioRecorderErrorCode = 'unsupported' | 'permission' | 'failed';
+/* `no-microphone`: the browser sees no input device at all (QA: Claude's
+   built-in browser exposes none); `busy`: there is one but it would not open
+   (another app holds it, or the system blocked it). */
+export type AudioRecorderErrorCode =
+  | 'unsupported'
+  | 'permission'
+  | 'no-microphone'
+  | 'busy'
+  | 'failed';
 
 export interface AudioRecorderError extends Error {
   code: AudioRecorderErrorCode;
@@ -45,6 +53,24 @@ export interface AudioRecorder {
   cancel: () => void;
 }
 
+/** Turns a getUserMedia failure into something the learner can act on. */
+export const micError = (e: unknown): AudioRecorderError => {
+  const name = e instanceof Error || e instanceof DOMException ? e.name : '';
+  if (name === 'NotAllowedError' || name === 'SecurityError') {
+    return makeError('permission', 'Microphone access is required to record.');
+  }
+  if (name === 'NotFoundError' || name === 'OverconstrainedError') {
+    return makeError('no-microphone', 'No microphone was found.');
+  }
+  if (name === 'NotReadableError' || name === 'AbortError') {
+    return makeError('busy', 'The microphone could not be opened.');
+  }
+  /* Unknown: leave its name where a tester can find it — the screen only
+     says that recording did not start. */
+  console.warn('Microphone could not start:', name || e);
+  return makeError('failed', 'Could not start recording.');
+};
+
 /** Starts recording immediately. Rejects with an AudioRecorderError if the mic
     is unavailable or permission is denied. */
 export const startAudioRecording = async (): Promise<AudioRecorder> => {
@@ -56,25 +82,28 @@ export const startAudioRecording = async (): Promise<AudioRecorder> => {
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch (e) {
-    const name = e instanceof Error ? e.name : '';
-    if (name === 'NotAllowedError' || name === 'SecurityError') {
-      throw makeError('permission', 'Microphone access is required to record.');
-    }
-    throw makeError('failed', 'Could not start recording.');
+    throw micError(e);
   }
 
+  const releaseStream = () => stream.getTracks().forEach((t) => t.stop());
+
   const mimeType = pickMimeType();
-  const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
   const chunks: BlobPart[] = [];
+  let recorder: MediaRecorder;
+  try {
+    recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+    recorder.ondataavailable = (e) => {
+      if (e.data.size > 0) chunks.push(e.data);
+    };
+    recorder.start();
+  } catch (e) {
+    /* Without this the mic stayed on after a recorder that would not start. */
+    releaseStream();
+    console.warn('Recording could not start:', e instanceof Error ? e.name : e);
+    throw makeError('failed', 'Could not start recording.');
+  }
   const startedAt = Date.now();
   let settled = false;
-
-  recorder.ondataavailable = (e) => {
-    if (e.data.size > 0) chunks.push(e.data);
-  };
-  recorder.start();
-
-  const releaseStream = () => stream.getTracks().forEach((t) => t.stop());
 
   return {
     stop: () =>

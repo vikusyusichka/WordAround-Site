@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
 import { StatBlobShape } from '@/components/home/blobs';
+import { OFF_TASK_SCORE_CAP } from '@/lib/speakingFeedback';
 import type { SpeakingFeedback, SpeakingFeedbackMetric } from '@/lib/speakingTypes';
 import { tint } from '@/lib/colorMix';
 
@@ -17,6 +18,8 @@ interface ConversationResultViewProps {
   chips: string[];
   accentColor: string;
   fallbackReason: string | null;
+  /** Monologue modes: what the answer had to be about, for the off-task note. */
+  taskKind?: 'topic' | 'picture';
   onPracticeAgain?: () => void;
   onBack: () => void;
 }
@@ -49,30 +52,40 @@ const MetricCard = ({
 }: {
   metric: SpeakingFeedbackMetric;
   colors: { accent: string; blob: string };
-}) => (
-  <div className="relative overflow-hidden rounded-[18px] border border-(--color-surface)/90 bg-(--color-surface) shadow-[0_4px_10px_rgba(0,0,0,0.05)]">
-    <div className="pointer-events-none absolute -bottom-1.5 -right-1.5 h-12 w-[60px]">
-      <StatBlobShape color={colors.blob} opacity={0.65} className="size-full" />
-    </div>
-    <div className="relative flex items-center gap-3 p-3.5">
-      <span
-        className="grid size-11 shrink-0 place-items-center rounded-full"
-        style={{ background: `color-mix(in srgb, ${colors.accent} 12%, transparent)` }}
-      >
-        <Icon name={metric.iconName} className="size-5" style={{ color: colors.accent }} />
-      </span>
-      <div className="flex min-w-0 flex-col gap-1">
-        <span className="text-[15px] font-bold text-(--color-primary-blue-dark)">{metric.title}</span>
-        <span className="text-[13px] font-semibold" style={{ color: colors.accent }}>
-          {metric.rating}
+}) => {
+  const { t } = useTranslation();
+  /* Pronunciation from a text answer is a guess; a number would read as a
+     measurement of the learner's voice (QA). */
+  const unmeasured = metric.unmeasured === true;
+  return (
+    <div className="relative overflow-hidden rounded-[18px] border border-(--color-surface)/90 bg-(--color-surface) shadow-[0_4px_10px_rgba(0,0,0,0.05)]">
+      <div className="pointer-events-none absolute -bottom-1.5 -right-1.5 h-12 w-[60px]">
+        <StatBlobShape color={colors.blob} opacity={0.65} className="size-full" />
+      </div>
+      <div className="relative flex items-center gap-3 p-3.5">
+        <span
+          className="grid size-11 shrink-0 place-items-center rounded-full"
+          style={{ background: `color-mix(in srgb, ${colors.accent} 12%, transparent)` }}
+        >
+          <Icon name={metric.iconName} className="size-5" style={{ color: colors.accent }} />
+        </span>
+        <div className="flex min-w-0 flex-col gap-1">
+          <span className="text-[15px] font-bold text-(--color-primary-blue-dark)">{metric.title}</span>
+          <span className="text-[13px] font-semibold" style={{ color: colors.accent }}>
+            {unmeasured ? t('speaking.result.notMeasured') : metric.rating}
+          </span>
+        </div>
+        <span
+          aria-hidden={unmeasured || undefined}
+          className="ml-auto text-[15px] font-extrabold"
+          style={{ color: colors.accent }}
+        >
+          {unmeasured ? '—' : metric.score}
         </span>
       </div>
-      <span className="ml-auto text-[15px] font-extrabold" style={{ color: colors.accent }}>
-        {metric.score}
-      </span>
     </div>
-  </div>
-);
+  );
+};
 
 export const ConversationResultView = ({
   feedback,
@@ -80,6 +93,7 @@ export const ConversationResultView = ({
   chips,
   accentColor,
   fallbackReason,
+  taskKind,
   onPracticeAgain,
   onBack,
 }: ConversationResultViewProps) => {
@@ -117,6 +131,24 @@ export const ConversationResultView = ({
       {fallbackReason && (
         <p className="rounded-2xl bg-(--color-accent-amber)/10 px-4 py-2 text-center text-[13px] font-medium text-(--color-accent-amber-text)">
           {fallbackReason}
+        </p>
+      )}
+
+      {/* The answer was about something else: say so before the score, so a
+          fluent off-topic answer cannot read as a good one. */}
+      {feedback.taskFit === 'offTask' && (
+        <div className="flex flex-col gap-1 rounded-2xl border border-(--color-cs-red)/25 bg-(--color-cs-red)/8 px-4 py-3 text-center">
+          <p className="text-[14px] font-bold text-(--color-cs-red)">{t('speaking.result.offTask.title')}</p>
+          <p className="text-[13px] font-medium text-(--color-text-secondary)">
+            {t(taskKind === 'picture' ? 'speaking.result.offTask.picture' : 'speaking.result.offTask.topic', {
+              max: OFF_TASK_SCORE_CAP,
+            })}
+          </p>
+        </div>
+      )}
+      {feedback.taskFit === 'unchecked' && taskKind === 'picture' && (
+        <p className="rounded-2xl bg-(--color-accent-amber)/10 px-4 py-2 text-center text-[13px] font-medium text-(--color-accent-amber-text)">
+          {t('speaking.result.pictureUnchecked')}
         </p>
       )}
 

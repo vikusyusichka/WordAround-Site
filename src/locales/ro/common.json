@@ -563,7 +563,8 @@
           "hints": "Indicii",
           "translations": "Traduceri",
           "synonyms": "Sinonime"
-        }
+        },
+        "relevanceHint": "Arată dacă textul tău folosește cuvintele-cheie ale temei. Sub 60 limitează și scorul total – folosește cuvinte din titlul temei."
       },
       "grammar": {
         "sectionTitle": "Probleme de gramatică",
@@ -1649,7 +1650,14 @@
       "corrections": "Corecturi",
       "transcript": "Transcriere",
       "practiceAgain": "Exersează din nou",
-      "back": "Înapoi la Vorbire"
+      "back": "Înapoi la Vorbire",
+      "offTask": {
+        "title": "Nu răspunde sarcinii",
+        "topic": "Răspunsul tău este despre altceva, așa că scorul este cel mult {{max}}%. Data viitoare, vorbește despre tema primită.",
+        "picture": "Descrierea ta nu se potrivește cu fotografia, așa că scorul este cel mult {{max}}%. Data viitoare, descrie ce vezi în imagine."
+      },
+      "pictureUnchecked": "A fost evaluată doar limba. Nu s-a verificat dacă descrierea se potrivește cu fotografia.",
+      "notMeasured": "Nemăsurat (necesită audio)"
     },
     "free": {
       "title": "Vorbire liberă",

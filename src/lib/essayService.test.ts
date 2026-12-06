@@ -66,6 +66,15 @@ describe('generateSuggestedTask', () => {
     expect(out.detectedLevel).toBe('C1');
     expect(vi.mocked(generateJSON).mock.calls[0][0].prompt).toContain('CEFR level is C1');
   });
+
+  /* QA: a Spanish A1 task asked a beginner for at least 90 words. */
+  it('asks for the level’s own length and keeps it, whatever the AI answers', async () => {
+    vi.mocked(generateJSON).mockResolvedValueOnce({ ...rawTopic('X'), wordLimitMin: 90, wordLimitMax: 150 });
+    const out = await generateSuggestedTask(english, [], 'A1');
+    expect(out.wordLimitMin).toBe(30);
+    expect(out.wordLimitMax).toBe(60);
+    expect(vi.mocked(generateJSON).mock.calls[0][0].prompt).toContain('"wordLimitMin" to 30');
+  });
 });
 
 describe('generateCustomTopicTask', () => {

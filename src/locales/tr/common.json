@@ -555,7 +555,8 @@
           "hints": "İpuçları",
           "translations": "Çeviriler",
           "synonyms": "Eş anlamlılar"
-        }
+        },
+        "relevanceHint": "Metninin konunun anahtar kelimelerini kullanıp kullanmadığını gösterir. 60’ın altında toplam puanı da sınırlar – konu başlığındaki kelimeleri kullan."
       },
       "grammar": {
         "sectionTitle": "Dil bilgisi sorunları",
@@ -1622,7 +1623,14 @@
       "corrections": "Düzeltmeler",
       "transcript": "Deşifre",
       "practiceAgain": "Tekrar pratik yap",
-      "back": "Konuşma'ya dön"
+      "back": "Konuşma'ya dön",
+      "offTask": {
+        "title": "Görevle ilgili değil",
+        "topic": "Cevabın başka bir konuyla ilgili, bu yüzden puan en fazla %{{max}}. Bir dahaki sefere verilen konu hakkında konuş.",
+        "picture": "Açıklaman fotoğrafla uyuşmuyor, bu yüzden puan en fazla %{{max}}. Bir dahaki sefere resimde gördüklerini anlat."
+      },
+      "pictureUnchecked": "Yalnızca dil puanlandı. Açıklamanın fotoğrafla uyuşup uyuşmadığı kontrol edilmedi.",
+      "notMeasured": "Ölçülmedi (ses gerekli)"
     },
     "free": {
       "title": "Serbest konuşma",

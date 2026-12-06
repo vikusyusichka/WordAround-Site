@@ -555,7 +555,8 @@
           "hints": "Indices",
           "translations": "Traductions",
           "synonyms": "Synonymes"
-        }
+        },
+        "relevanceHint": "Indique si votre texte utilise les mots clés du sujet. En dessous de 60, la note totale est aussi plafonnée : utilisez des mots du titre du sujet."
       },
       "grammar": {
         "sectionTitle": "Problèmes de grammaire",
@@ -1622,7 +1623,14 @@
       "corrections": "Corrections",
       "transcript": "Transcription",
       "practiceAgain": "Refaire l'exercice",
-      "back": "Retour à l'Expression orale"
+      "back": "Retour à l'Expression orale",
+      "offTask": {
+        "title": "Hors sujet",
+        "topic": "Votre réponse parle d’autre chose, la note est donc limitée à {{max}} %. La prochaine fois, parlez du sujet donné.",
+        "picture": "Votre description ne correspond pas à la photo, la note est donc limitée à {{max}} %. La prochaine fois, décrivez ce que vous voyez sur l’image."
+      },
+      "pictureUnchecked": "Seule la langue a été notée. La correspondance entre la description et la photo n’a pas été vérifiée.",
+      "notMeasured": "Non mesurée (audio requis)"
     },
     "free": {
       "title": "Expression libre",

@@ -33,7 +33,26 @@ describe('fetchRandomImage', () => {
       imageURL: 'https://images.unsplash.com/photo-1',
       authorName: 'Ada Lovelace',
       authorURL: 'https://unsplash.com/@ada',
+      description: null,
     });
+  });
+
+  /* The feedback can only tell a description of another photo when it knows
+     what this one shows. */
+  it('keeps what the photo shows when the Worker says', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        ok({
+          id: 'x',
+          imageURL: 'https://i/1',
+          altDescription: ' snow covered mountain under blue sky ',
+          description: 'Morning in the Alps',
+        }),
+      ),
+    );
+    const image = await fetchRandomImage();
+    expect(image.description).toBe('snow covered mountain under blue sky. Morning in the Alps');
   });
 
   it('defaults a missing author to Unknown + the Unsplash home URL', async () => {

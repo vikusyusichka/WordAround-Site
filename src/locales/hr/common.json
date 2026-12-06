@@ -560,7 +560,8 @@
           "hints": "Pomoći",
           "translations": "Prijevodi",
           "synonyms": "Sinonimi"
-        }
+        },
+        "relevanceHint": "Pokazuje koristi li vaš tekst ključne riječi teme. Ispod 60 ograničava i ukupnu ocjenu – koristite riječi iz naslova teme."
       },
       "grammar": {
         "sectionTitle": "Gramatičke pogreške",
@@ -1646,7 +1647,14 @@
       "corrections": "Ispravci",
       "transcript": "Transkript",
       "practiceAgain": "Vježbaj ponovno",
-      "back": "Natrag na govor"
+      "back": "Natrag na govor",
+      "offTask": {
+        "title": "Nije prema zadatku",
+        "topic": "Vaš odgovor govori o nečem drugom, pa je ocjena najviše {{max}} %. Sljedeći put govorite o zadanoj temi.",
+        "picture": "Vaš opis ne odgovara fotografiji, pa je ocjena najviše {{max}} %. Sljedeći put opišite ono što vidite na slici."
+      },
+      "pictureUnchecked": "Ocijenjen je samo jezik. Odgovara li opis fotografiji, nije provjereno.",
+      "notMeasured": "Nije izmjereno (potreban zvuk)"
     },
     "free": {
       "title": "Slobodan govor",

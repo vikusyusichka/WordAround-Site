@@ -7,6 +7,7 @@ import {
   buildSuggestedTopicPrompt,
 } from '@/lib/essayPrompts';
 import {
+  ESSAY_WORD_LIMITS,
   sanitizeHint,
   sanitizeTask,
   type EssayDifficulty,
@@ -14,6 +15,15 @@ import {
   type GeneratedEssayTask,
   type GrammarLanguage,
 } from '@/lib/essayTypes';
+
+/** The topic is for the level the learner picked, whatever the AI answers —
+    its level and its length (ESSAY_WORD_LIMITS). */
+const forLevel = (task: GeneratedEssayTask, level: EssayDifficulty): GeneratedEssayTask => ({
+  ...task,
+  detectedLevel: level,
+  wordLimitMin: ESSAY_WORD_LIMITS[level].min,
+  wordLimitMax: ESSAY_WORD_LIMITS[level].max,
+});
 
 /** Generate an AI-suggested topic. Retries once if the returned title is in
     the avoid list (matches iOS generateSuggestedTaskAvoidingDuplicates). */
@@ -29,7 +39,7 @@ export const generateSuggestedTask = async (
       { prompt, task: 'essay_generation' },
       signal,
     );
-    return { ...sanitizeTask(raw), detectedLevel: level };
+    return forLevel(sanitizeTask(raw), level);
   };
 
   const first = await attempt(avoidTitles);
@@ -54,8 +64,7 @@ export const generateCustomTopicTask = async (
     { prompt, task: 'essay_generation' },
     signal,
   );
-  /* The topic is for the level the learner picked, whatever the AI answers. */
-  return { ...sanitizeTask(raw), detectedLevel: level };
+  return forLevel(sanitizeTask(raw), level);
 };
 
 /** iOS-verbatim fallback used when the AI returns a duplicate of a previous

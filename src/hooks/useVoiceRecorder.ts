@@ -8,8 +8,20 @@ import {
   startAudioRecording,
   type AudioRecorder,
   type AudioRecorderError,
+  type AudioRecorderErrorCode,
   type AudioRecording,
 } from '@/lib/audioRecorder';
+
+/* What to tell the learner, by what went wrong. "Could not start recording"
+   alone left them guessing between the site, the browser and the computer. */
+export const RECORDER_MESSAGES: Record<AudioRecorderErrorCode, string> = {
+  permission: 'Microphone access is required to record yourself. Allow it in the browser and try again.',
+  'no-microphone':
+    'No microphone was found. Connect one, or check that this browser may use it, then try again.',
+  busy: 'The microphone could not be opened. Close other apps that may be using it and try again.',
+  unsupported: 'Recording is not supported in this browser.',
+  failed: 'Could not start recording.',
+};
 
 export const useVoiceRecorder = () => {
   const [isRecording, setIsRecording] = useState(false);
@@ -38,13 +50,7 @@ export const useVoiceRecorder = () => {
       setIsRecording(true);
     } catch (e) {
       const err = e as AudioRecorderError;
-      setError(
-        err.code === 'permission'
-          ? 'Microphone access is required to record yourself.'
-          : err.code === 'unsupported'
-            ? 'Recording is not supported in this browser.'
-            : 'Could not start recording.',
-      );
+      setError(RECORDER_MESSAGES[err.code] ?? RECORDER_MESSAGES.failed);
     }
   }, [revoke]);
 

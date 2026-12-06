@@ -555,7 +555,8 @@
           "hints": "Suggerimenti",
           "translations": "Traduzioni",
           "synonyms": "Sinonimi"
-        }
+        },
+        "relevanceHint": "Indica se il tuo testo usa le parole chiave dell’argomento. Sotto 60 limita anche il punteggio totale: usa parole del titolo dell’argomento."
       },
       "grammar": {
         "sectionTitle": "Problemi di grammatica",
@@ -1622,7 +1623,14 @@
       "corrections": "Correzioni",
       "transcript": "Trascrizione",
       "practiceAgain": "Esercitati di nuovo",
-      "back": "Torna a Parlato"
+      "back": "Torna a Parlato",
+      "offTask": {
+        "title": "Fuori tema",
+        "topic": "La tua risposta parla d’altro, quindi il punteggio è al massimo {{max}}%. La prossima volta parla dell’argomento assegnato.",
+        "picture": "La tua descrizione non corrisponde alla foto, quindi il punteggio è al massimo {{max}}%. La prossima volta descrivi ciò che vedi nell’immagine."
+      },
+      "pictureUnchecked": "È stata valutata solo la lingua. Non è stato verificato se la descrizione corrisponde alla foto.",
+      "notMeasured": "Non misurata (serve l’audio)"
     },
     "free": {
       "title": "Parlato libero",

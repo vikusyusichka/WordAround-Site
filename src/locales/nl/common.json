@@ -555,7 +555,8 @@
           "hints": "Hints",
           "translations": "Vertalingen",
           "synonyms": "Synoniemen"
-        }
+        },
+        "relevanceHint": "Laat zien of je tekst de kernwoorden van het onderwerp gebruikt. Onder de 60 begrenst dit ook de totaalscore — gebruik woorden uit de titel van het onderwerp."
       },
       "grammar": {
         "sectionTitle": "Grammaticapunten",
@@ -1622,7 +1623,14 @@
       "corrections": "Correcties",
       "transcript": "Transcriptie",
       "practiceAgain": "Opnieuw oefenen",
-      "back": "Terug naar Spreken"
+      "back": "Terug naar Spreken",
+      "offTask": {
+        "title": "Niet over de opdracht",
+        "topic": "Je antwoord gaat over iets anders, dus de score is maximaal {{max}}%. Praat de volgende keer over het gegeven onderwerp.",
+        "picture": "Je beschrijving past niet bij de foto, dus de score is maximaal {{max}}%. Beschrijf de volgende keer wat je op de foto ziet."
+      },
+      "pictureUnchecked": "Alleen je taalgebruik is beoordeeld. Of de beschrijving bij de foto past, is niet gecontroleerd.",
+      "notMeasured": "Niet gemeten (audio nodig)"
     },
     "free": {
       "title": "Vrij spreken",
