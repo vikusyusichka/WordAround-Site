@@ -1,8 +1,10 @@
 # Describe Picture: send what the photo shows
 
-> **Status 2026-12-06: the site is ready, the Worker is not changed yet.** Until it is, Describe
-> Picture feedback judges only the language and says so on the result ("Whether your description
-> matches the photo was not checked").
+> **Status 2026-12-06: live.** Worker version `72cee9fb`, source `63dc9a3` on the iOS repo's
+> `feature/home-screen-update` (the live version before it, `8201d0df`, was `44f13cf`). Checked live: `random-image` now carries
+> `altDescription`, and the site's `fetchRandomImage()` turns it into the photo description the
+> feedback gets. Rollback if ever needed: `wrangler rollback 8201d0df` from the Worker folder.
+> If a photo comes without any description, the result still says the match was not checked.
 
 **Problem (QA round 7).** The feedback AI never sees the photo: the Worker's prompt proxy takes
 text only, and `/api/describe-picture/random-image` returns just `id`, `imageURL`, `authorName`,
