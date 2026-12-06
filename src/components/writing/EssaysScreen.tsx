@@ -321,6 +321,7 @@ export const EssaysScreen = () => {
           {state.score && (
             <EssayFeedbackSection
               score={state.score}
+              taskCheck={state.taskCheck}
               issues={state.grammarIssues}
               wordCount={state.wordCount}
               usedHints={state.hintsUsedCount}

@@ -556,7 +556,11 @@
           "translations": "Oversættelser",
           "synonyms": "Synonymer"
         },
-        "relevanceHint": "Viser, om din tekst bruger emnets nøgleord. Under 60 begrænser det også den samlede score – brug ord fra emnets titel."
+        "relevanceHint": "Viser, om din tekst bruger emnets nøgleord. Under 60 begrænser det også den samlede score – brug ord fra emnets titel.",
+        "missingPoints": "Din stil mangler en del af opgaven:",
+        "allPoints": "Din stil opfylder alle dele af opgaven.",
+        "pointsUnchecked": "Opgavens dele kunne ikke kontrolleres denne gang.",
+        "pointsUncheckedLimit": "Dagens gratis AI-handlinger er brugt, så opgavens dele blev ikke kontrolleret."
       },
       "grammar": {
         "sectionTitle": "Grammatikproblemer",

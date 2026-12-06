@@ -325,6 +325,29 @@ describe('RECORD_TRANSLATION / RECORD_SYNONYM', () => {
     expect(after.score!.independence).toBeLessThan(before);
   });
 
+  it('a re-score keeps the task points of the check: a missing part still counts', () => {
+    const taskCheck = {
+      status: 'checked' as const,
+      points: [
+        { point: 'Describe a rainy day', covered: true },
+        { point: 'Give your opinion', covered: false },
+      ],
+    };
+    const withScore = run(
+      init(),
+      { type: 'GENERATION_SUCCESS', task: task({ title: 'Rainy weather' }) },
+      { type: 'SET_ESSAY_TEXT', text: Array.from({ length: 40 }, () => 'rainy weather').join(' ') },
+      { type: 'CHECK_SUCCESS', issues: [], score: dummyScore, taskCheck },
+    );
+    expect(withScore.taskCheck).toEqual(taskCheck);
+    const after = essayReducer(withScore, { type: 'RECORD_SYNONYM' });
+    expect(after.score!.relevance).toBe(50);
+    expect(after.taskCheck).toEqual(taskCheck);
+
+    const edited = essayReducer(after, { type: 'SET_ESSAY_TEXT', text: 'new text' });
+    expect(edited.taskCheck).toBeNull();
+  });
+
   it('RECORD_SYNONYM does NOT re-score when no score exists', () => {
     const s = essayReducer(init(), { type: 'RECORD_SYNONYM' });
     expect(s.score).toBeNull();

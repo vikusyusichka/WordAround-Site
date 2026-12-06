@@ -5,6 +5,7 @@
    No I/O; all inputs are explicit. The `grammarIssues` come from
    `grammarCheck.ts` (LanguageTool); `usedHints/Translations/Synonyms` come
    from the essay session state. */
+import type { EssayTaskPoint } from '@/lib/essayTaskCheck';
 import type {
   EssayCEFRLevel,
   EssayDifficulty,
@@ -24,6 +25,9 @@ export interface EssayScoringInput {
   usedTranslations: number;
   usedSynonyms: number;
   difficulty: EssayDifficulty;
+  /** The AI's list of what the task asks for and whether the essay does it
+      (essayTaskCheck.ts). Absent when it was not checked. */
+  taskPoints?: EssayTaskPoint[];
 }
 
 /* Per-difficulty knobs (verbatim from iOS EssayDifficulty extension). */
@@ -126,12 +130,22 @@ const KNOWN_TOPICS: Array<{ contains: string; profile: TopicProfile }> = [
   },
 ];
 
-/** Returns the topic profile whose keyword group matches `topic` (case-insensitive
-    substring). Falls back to a profile built from the topic's own long words. */
+/** `word` is `key` or its plural: day/days, city/cities, trip/trips. */
+const isKeyWord = (word: string, key: string): boolean =>
+  word === key ||
+  word === `${key}s` ||
+  word === `${key}es` ||
+  (key.endsWith('y') && word === `${key.slice(0, -1)}ies`);
+
+/** Returns the topic profile whose keyword is a word of `topic`. Falls back to
+    a profile built from the topic's own long words. iOS matched any part of
+    the title, so "Smartphones in everyday life" became the daily-routine
+    topic (every-DAY) and an essay fully on smartphones got relevance 26,
+    total 58; "electricity", "personality" and "today" did the same. */
 export const topicProfileFor = (topic: string): TopicProfile => {
-  const lower = topic.toLowerCase();
+  const words = normalizedWords(topic);
   for (const entry of KNOWN_TOPICS) {
-    if (lower.includes(entry.contains)) return entry.profile;
+    if (words.some((w) => isKeyWord(w, entry.contains))) return entry.profile;
   }
   const fallback = normalizedWords(topic).filter((w) => w.length > 3);
   return {
@@ -319,6 +333,18 @@ const calculateRelevanceScore = (words: string[], topic: string): number => {
   return clamp(score);
 };
 
+/** An essay that leaves out part of its task is at most "Very good", however
+    clean its language: 95/100 for an essay without the opinion the task asked
+    for read as a finished job (QA). */
+export const MISSING_POINT_TOTAL_CAP = 84;
+
+/** Share of the task's points the essay does, 0–100. With no points to go by
+    it takes nothing away. */
+const calculateTaskCoverage = (points: EssayTaskPoint[] | undefined): number => {
+  if (!points || points.length === 0) return 100;
+  return clamp((points.filter((p) => p.covered).length / points.length) * 100);
+};
+
 const calculateIndependenceScore = (
   usedHints: number,
   usedTranslations: number,
@@ -371,7 +397,12 @@ export const scoreEssay = (input: EssayScoringInput): EssayScore => {
   const vocabulary = calculateVocabularyScore(input.grammarIssues, words);
   const length = calculateLengthScore(wordCount, input.wordLimitMin, input.wordLimitMax);
   const complexity = calculateComplexityScore(input.text, words, input.difficulty);
-  const relevance = calculateRelevanceScore(words, input.topic);
+  /* Relevance is the lower of "uses the topic's words" and "does every part
+     of the task". The level estimate keeps the topic part only: a missing
+     opinion says nothing about the learner's English, and the lower total
+     already moves the level. */
+  const topicRelevance = calculateRelevanceScore(words, input.topic);
+  const relevance = Math.min(topicRelevance, calculateTaskCoverage(input.taskPoints));
   const independence = calculateIndependenceScore(
     input.usedHints,
     input.usedTranslations,
@@ -395,6 +426,7 @@ export const scoreEssay = (input: EssayScoringInput): EssayScore => {
   if (relevance < 25) total = Math.min(total, 42);
   else if (relevance < 45) total = Math.min(total, 58);
   else if (relevance < RELEVANCE_CAP_BELOW) total = Math.min(total, 72);
+  if (input.taskPoints?.some((p) => !p.covered)) total = Math.min(total, MISSING_POINT_TOTAL_CAP);
 
   total = clamp(total);
 
@@ -406,7 +438,7 @@ export const scoreEssay = (input: EssayScoringInput): EssayScore => {
     complexity,
     relevance,
     independence,
-    cefrLevel: estimateCEFR(total, complexity, grammar, relevance),
+    cefrLevel: estimateCEFR(total, complexity, grammar, topicRelevance),
     qualityLabel: estimateQualityLabel(total),
   };
 };

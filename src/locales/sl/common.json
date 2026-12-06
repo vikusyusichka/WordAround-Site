@@ -566,7 +566,11 @@
           "translations": "Prevodi",
           "synonyms": "Sopomenke"
         },
-        "relevanceHint": "Pokaže, ali besedilo uporablja ključne besede teme. Pod 60 omeji tudi skupno oceno – uporabite besede iz naslova teme."
+        "relevanceHint": "Pokaže, ali besedilo uporablja ključne besede teme. Pod 60 omeji tudi skupno oceno – uporabite besede iz naslova teme.",
+        "missingPoints": "V vašem eseju manjka del naloge:",
+        "allPoints": "Esej izpolni vse točke naloge.",
+        "pointsUnchecked": "Točk naloge tokrat ni bilo mogoče preveriti.",
+        "pointsUncheckedLimit": "Brezplačna dejanja z UI za danes so porabljena, zato točke naloge niso bile preverjene."
       },
       "grammar": {
         "sectionTitle": "Slovnične napake",

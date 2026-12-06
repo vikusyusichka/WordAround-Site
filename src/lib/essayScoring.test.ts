@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import type { GrammarIssue } from './essayTypes';
-import { normalizedWords, sameWordFamily, scoreEssay, topicProfileFor } from './essayScoring';
+import {
+  MISSING_POINT_TOTAL_CAP,
+  normalizedWords,
+  sameWordFamily,
+  scoreEssay,
+  topicProfileFor,
+} from './essayScoring';
 
 const noIssues: GrammarIssue[] = [];
 
@@ -36,6 +42,14 @@ describe('topicProfileFor', () => {
   it('matches known topic by substring', () => {
     const p = topicProfileFor('My favorite season');
     expect(p.requiredKeywords.has('season')).toBe(true);
+  });
+
+  it('matches whole words and plurals, not parts of other words', () => {
+    expect(topicProfileFor('Rainy days').requiredKeywords.has('morning')).toBe(true);
+    expect(topicProfileFor('Two cities').requiredKeywords.has('street')).toBe(true);
+    for (const title of ['Smartphones in everyday life', 'Electricity at home', 'Your personality']) {
+      expect(topicProfileFor(title).supportingKeywords.size).toBe(0);
+    }
   });
 
   it('falls back to title long-word set for unknown topics', () => {
@@ -114,6 +128,48 @@ describe('scoreEssay', () => {
     expect(sameWordFamily('word', 'work')).toBe(false);
     expect(sameWordFamily('park', 'parents')).toBe(false);
     expect(sameWordFamily('car', 'cars')).toBe(false);
+  });
+
+  /* QA round 8: the same essay with and without the opinion the task asked
+     for both scored 95/100, relevance 100. */
+  describe('task points', () => {
+    const topic = 'Smartphones in everyday life';
+    const text = [
+      'Smartphones are a big part of everyday life today. Almost everyone has one, and people use them from morning to night.',
+      '',
+      'One advantage of smartphones is that they help us stay in contact with family and friends. We can send messages, make video calls and share photos in a few seconds, even when our relatives live in another country.',
+      '',
+      'One disadvantage is that smartphones can take too much of our time. Many people check their phones all the time, and they sleep less because they look at the screen late at night.',
+    ].join('\n');
+    const points = (...covered: boolean[]) =>
+      covered.map((c, i) => ({ point: `Point ${i + 1}`, covered: c }));
+    const plain = scoreEssay(baseInput({ text, topic }));
+
+    it('an essay that does every part scores as before', () => {
+      expect(plain.total).toBeGreaterThan(MISSING_POINT_TOTAL_CAP);
+      expect(scoreEssay(baseInput({ text, topic, taskPoints: points(true, true, true) }))).toEqual(plain);
+      expect(scoreEssay(baseInput({ text, topic, taskPoints: [] }))).toEqual(plain);
+    });
+
+    it('one part left out lowers relevance and keeps the total below Excellent', () => {
+      const s = scoreEssay(baseInput({ text, topic, taskPoints: points(true, true, false) }));
+      expect(s.relevance).toBe(67);
+      expect(s.total).toBeLessThanOrEqual(MISSING_POINT_TOTAL_CAP);
+      expect(s.qualityLabel).not.toBe('Excellent');
+    });
+
+    it('most of the task left out caps the total, but the level is not called A1 for it', () => {
+      const s = scoreEssay(baseInput({ text, topic, taskPoints: points(true, false, false) }));
+      expect(s.relevance).toBe(33);
+      expect(s.total).toBeLessThanOrEqual(58);
+      expect(s.cefrLevel).toBe('A2');
+    });
+
+    it('an off-topic essay stays off topic whatever the points say', () => {
+      const parks = 'City parks are green and quiet. Children play there and old people walk.';
+      const s = scoreEssay(baseInput({ text: parks, topic, taskPoints: points(true) }));
+      expect(s.relevance).toBe(0);
+    });
   });
 
   it('off-topic essay triggers the relevance floor', () => {

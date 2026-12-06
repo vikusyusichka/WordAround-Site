@@ -16,6 +16,8 @@ const fakes = vi.hoisted(() => ({
   generateCustomTopicTask: vi.fn(),
   generateHint: vi.fn(),
   checkGrammar: vi.fn(),
+  checkTaskPoints: vi.fn(),
+  allowance: true,
   translate: vi.fn(),
   findSynonyms: vi.fn(),
   recordPractice: vi.fn(),
@@ -30,6 +32,7 @@ const fakes = vi.hoisted(() => ({
 vi.mock('@/stores/premiumStore', () => ({
   isPremiumAccount: () => fakes.premium,
   allowAI: () => true,
+  hasAIAllowance: () => fakes.allowance,
   countAI: fakes.countAI,
 }));
 /* The "N left" line reads the real store; its own tests cover it. */
@@ -41,6 +44,10 @@ vi.mock('@/lib/essayService', () => ({
   generateHint: fakes.generateHint,
 }));
 vi.mock('@/lib/grammarCheck', () => ({ checkGrammar: fakes.checkGrammar }));
+vi.mock('@/lib/essayTaskCheck', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/essayTaskCheck')>()),
+  checkTaskPoints: fakes.checkTaskPoints,
+}));
 vi.mock('@/lib/essayAssistance', () => ({
   translate: fakes.translate,
   findSynonyms: fakes.findSynonyms,
@@ -96,7 +103,9 @@ const tile = (name: RegExp) => screen.getByRole('button', { name });
 beforeEach(() => {
   vi.clearAllMocks();
   fakes.premium = true;
+  fakes.allowance = true;
   fakes.sets = [set];
+  fakes.checkTaskPoints.mockResolvedValue([{ point: 'Write about the topic', covered: true }]);
   fakes.generateSuggestedTask.mockResolvedValue(makeTask('Rainy days'));
   fakes.generateCustomTopicTask.mockResolvedValue(makeTask('My garden', 'A2'));
   fakes.generateHint.mockResolvedValue({ id: 'h1', text: 'Describe the sounds.', category: 'content' });
@@ -344,6 +353,52 @@ describe('EssaysScreen — every button', () => {
     );
   });
 
+  it('Check also asks which parts of the task the essay does, and names a missing one', async () => {
+    const user = userEvent.setup();
+    fakes.checkTaskPoints.mockResolvedValue([
+      { point: 'Describe the rain', covered: true },
+      { point: 'Give your own opinion', covered: false },
+    ]);
+    renderScreen();
+    await screen.findByText('Rainy days');
+
+    fireEvent.change(editor(), { target: { value: 'It rains a lot on rainy days here' } });
+    await user.click(screen.getByRole('button', { name: /Check my essay/ }));
+    expect(await screen.findByText('Your essay leaves out part of the task:')).toBeInTheDocument();
+    expect(screen.getByText('Give your own opinion')).toBeInTheDocument();
+    expect(fakes.checkTaskPoints).toHaveBeenCalledWith(
+      expect.objectContaining({
+        topicTitle: 'Rainy days',
+        task: 'Write about Rainy days.',
+        essayText: 'It rains a lot on rainy days here',
+        level: 'B1',
+      }),
+      expect.anything(),
+    );
+    expect(fakes.countAI).toHaveBeenLastCalledWith('ai');
+
+    /* The same essay checked again does not ask (or count) a second time. */
+    fakes.countAI.mockClear();
+    await user.click(screen.getByRole('button', { name: /Check my essay/ }));
+    await screen.findByText('Give your own opinion');
+    expect(fakes.checkTaskPoints).toHaveBeenCalledTimes(1);
+    expect(fakes.countAI).not.toHaveBeenCalled();
+  });
+
+  it('when the task check fails, the essay is still scored and the card says so', async () => {
+    const user = userEvent.setup();
+    fakes.checkTaskPoints.mockRejectedValue(new Error('down'));
+    renderScreen();
+    await screen.findByText('Rainy days');
+    fakes.countAI.mockClear(); // the topic made on open
+
+    fireEvent.change(editor(), { target: { value: 'It rains a lot today' } });
+    await user.click(screen.getByRole('button', { name: /Check my essay/ }));
+    expect(await screen.findByText('Essay score')).toBeInTheDocument();
+    expect(screen.getByText('The parts of the task couldn’t be checked this time.')).toBeInTheDocument();
+    expect(fakes.countAI).not.toHaveBeenCalled();
+  });
+
   it('when topic generation fails, the button tries again', async () => {
     const user = userEvent.setup();
     fakes.generateSuggestedTask.mockRejectedValueOnce(new Error('Network down'));
@@ -366,5 +421,22 @@ describe('EssaysScreen — free plan', () => {
     await user.click(generate);
     expect(await screen.findByText('Rainy days')).toBeInTheDocument();
     expect(fakes.countAI).toHaveBeenCalledExactlyOnceWith('ai');
+  });
+
+  it('with no AI actions left, Check still scores the essay without the task check', async () => {
+    fakes.premium = false;
+    const user = userEvent.setup();
+    renderScreen();
+    await user.click(await screen.findByRole('button', { name: /Generate topic/ }));
+    await screen.findByText('Rainy days');
+    fakes.allowance = false;
+    fakes.countAI.mockClear();
+
+    fireEvent.change(editor(), { target: { value: 'It rains a lot today' } });
+    await user.click(screen.getByRole('button', { name: /Check my essay/ }));
+    expect(await screen.findByText('Essay score')).toBeInTheDocument();
+    expect(screen.getByText(/free AI actions are used up, so the parts of the task/)).toBeInTheDocument();
+    expect(fakes.checkTaskPoints).not.toHaveBeenCalled();
+    expect(fakes.countAI).not.toHaveBeenCalled();
   });
 });

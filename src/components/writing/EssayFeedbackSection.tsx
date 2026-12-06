@@ -5,10 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { EssayScoreCard } from './EssayScoreCard';
 import { GrammarIssueCard } from './GrammarIssueCard';
 import type { MistakeSaveState } from '@/hooks/useSaveMistake';
+import type { EssayTaskCheck } from '@/lib/essayTaskCheck';
 import type { EssayScore, GrammarIssue } from '@/lib/essayTypes';
 
 interface EssayFeedbackSectionProps {
   score: EssayScore;
+  taskCheck?: EssayTaskCheck | null;
   issues: GrammarIssue[];
   wordCount: number;
   usedHints: number;
@@ -20,6 +22,7 @@ interface EssayFeedbackSectionProps {
 
 export const EssayFeedbackSection = ({
   score,
+  taskCheck,
   issues,
   wordCount,
   usedHints,
@@ -33,6 +36,7 @@ export const EssayFeedbackSection = ({
     <div className="flex flex-col gap-4">
       <EssayScoreCard
         score={score}
+        taskCheck={taskCheck}
         wordCount={wordCount}
         issues={issues}
         usedHints={usedHints}

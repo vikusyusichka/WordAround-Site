@@ -561,7 +561,11 @@
           "translations": "Prijevodi",
           "synonyms": "Sinonimi"
         },
-        "relevanceHint": "Pokazuje koristi li vaš tekst ključne riječi teme. Ispod 60 ograničava i ukupnu ocjenu – koristite riječi iz naslova teme."
+        "relevanceHint": "Pokazuje koristi li vaš tekst ključne riječi teme. Ispod 60 ograničava i ukupnu ocjenu – koristite riječi iz naslova teme.",
+        "missingPoints": "U vašem eseju nedostaje dio zadatka:",
+        "allPoints": "Esej ispunjava sve točke zadatka.",
+        "pointsUnchecked": "Točke zadatka ovaj put nije bilo moguće provjeriti.",
+        "pointsUncheckedLimit": "Besplatne AI radnje za danas su potrošene, pa točke zadatka nisu provjerene."
       },
       "grammar": {
         "sectionTitle": "Gramatičke pogreške",

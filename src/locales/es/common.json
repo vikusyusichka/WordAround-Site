@@ -556,7 +556,11 @@
           "translations": "Traducciones",
           "synonyms": "Sinónimos"
         },
-        "relevanceHint": "Indica si tu texto usa las palabras clave del tema. Si está por debajo de 60, también limita la puntuación total: usa palabras del título del tema."
+        "relevanceHint": "Indica si tu texto usa las palabras clave del tema. Si está por debajo de 60, también limita la puntuación total: usa palabras del título del tema.",
+        "missingPoints": "A tu redacción le falta parte de la tarea:",
+        "allPoints": "Tu redacción cumple todas las partes de la tarea.",
+        "pointsUnchecked": "Esta vez no se han podido comprobar las partes de la tarea.",
+        "pointsUncheckedLimit": "Las acciones de IA gratuitas de hoy se han agotado, así que no se han comprobado las partes de la tarea."
       },
       "grammar": {
         "sectionTitle": "Problemas de gramática",

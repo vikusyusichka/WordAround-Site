@@ -556,7 +556,11 @@
           "translations": "Tõlked",
           "synonyms": "Sünonüümid"
         },
-        "relevanceHint": "Näitab, kas su tekst kasutab teema märksõnu. Alla 60 piirab see ka koondtulemust – kasuta teema pealkirja sõnu."
+        "relevanceHint": "Näitab, kas su tekst kasutab teema märksõnu. Alla 60 piirab see ka koondtulemust – kasuta teema pealkirja sõnu.",
+        "missingPoints": "Sinu esseest puudub osa ülesandest:",
+        "allPoints": "Sinu essee täidab ülesande kõik punktid.",
+        "pointsUnchecked": "Ülesande punkte ei õnnestunud seekord kontrollida.",
+        "pointsUncheckedLimit": "Tänased tasuta tehisaru toimingud on otsas, seega ülesande punkte ei kontrollitud."
       },
       "grammar": {
         "sectionTitle": "Grammatikaprobleemid",

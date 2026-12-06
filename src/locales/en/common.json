@@ -574,7 +574,11 @@
           "translations": "Translations",
           "synonyms": "Synonyms"
         },
-        "relevanceHint": "Shows whether your essay uses the key words of the topic. Below 60 it also caps the total score — use words from the topic title."
+        "relevanceHint": "Shows whether your essay uses the key words of the topic. Below 60 it also caps the total score — use words from the topic title.",
+        "missingPoints": "Your essay leaves out part of the task:",
+        "allPoints": "Your essay does every part of the task.",
+        "pointsUnchecked": "The parts of the task couldn’t be checked this time.",
+        "pointsUncheckedLimit": "Today’s free AI actions are used up, so the parts of the task weren’t checked."
       },
       "grammar": {
         "sectionTitle": "Grammar issues",
@@ -2825,7 +2829,7 @@
       "premium": "Premium is on: the AI works for you without limits."
     },
     "perk": {
-      "ai": "Generated texts, essay topics and hints, AI quizzes and speaking feedback with no daily limit",
+      "ai": "Generated texts, essay topics, hints and task checks, AI quizzes and speaking feedback with no daily limit",
       "conversation": "AI conversations, debates and new stories as often as you like",
       "transcription": "Transcripts of your own audio and video, longer than 3 minutes too"
     },
@@ -2853,7 +2857,7 @@
         "tooLong": "This file is too long for the free plan"
       },
       "body": {
-        "ai": "The free plan has 5 AI actions a day: essay topics and hints, generated texts, AI quizzes and speaking feedback.",
+        "ai": "The free plan has 5 AI actions a day: essay topics, hints and task checks, generated texts, AI quizzes and speaking feedback.",
         "conversation": "The free plan has one AI conversation or debate a day.",
         "story": "The free plan has one new story a day. Stories you have already started go on as usual.",
         "transcription": "The free plan transcribes one audio or video file a week.",

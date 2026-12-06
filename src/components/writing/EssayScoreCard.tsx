@@ -5,6 +5,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { RELEVANCE_CAP_BELOW } from '@/lib/essayScoring';
+import { missingPoints, type EssayTaskCheck } from '@/lib/essayTaskCheck';
 import type { EssayQualityLabel, EssayScore, GrammarIssue } from '@/lib/essayTypes';
 
 interface EssayScoreCardProps {
@@ -14,6 +15,8 @@ interface EssayScoreCardProps {
   usedHints: number;
   usedTranslations: number;
   usedSynonyms: number;
+  /** Which parts of the task the essay does; null before a check. */
+  taskCheck?: EssayTaskCheck | null;
 }
 
 const QUALITY_KEY: Record<EssayQualityLabel, string> = {
@@ -53,6 +56,58 @@ const ScoreRow = ({ labelKey, value }: { labelKey: string; value: number }) => {
   );
 };
 
+const NOTE_CLASS = '-mt-1 text-[12px] font-medium text-(--color-text-secondary) md:text-[13px]';
+
+/** Under Relevance: what the task asked for that the essay leaves out, or a
+    word on why Relevance is low, or that the parts were not checked. */
+const RelevanceNote = ({
+  relevance,
+  taskCheck,
+}: {
+  relevance: number;
+  taskCheck: EssayTaskCheck | null | undefined;
+}) => {
+  const { t } = useTranslation();
+  const missing = missingPoints(taskCheck);
+
+  if (missing.length > 0) {
+    return (
+      <div className="-mt-1 flex flex-col gap-1" data-testid="essay-missing-points">
+        <span className="text-[12px] font-bold text-(--color-accent-coral-text) md:text-[13px]">
+          {t('writing.essays.score.missingPoints')}
+        </span>
+        <ul className="flex list-disc flex-col gap-0.5 pl-5 text-[12px] font-medium text-(--color-primary-blue-dark) md:text-[13px]">
+          {missing.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {/* Below 60 relevance also caps the total (essayScoring); without a
+          word on it a low total with perfect grammar looked arbitrary (QA). */}
+      {relevance < RELEVANCE_CAP_BELOW && (
+        <p className={NOTE_CLASS}>{t('writing.essays.score.relevanceHint')}</p>
+      )}
+      {taskCheck?.status === 'checked' && taskCheck.points.length > 0 && (
+        <p className={NOTE_CLASS}>{t('writing.essays.score.allPoints')}</p>
+      )}
+      {taskCheck?.status === 'unchecked' && (
+        <p className={NOTE_CLASS}>
+          {t(
+            taskCheck.reason === 'limit'
+              ? 'writing.essays.score.pointsUncheckedLimit'
+              : 'writing.essays.score.pointsUnchecked',
+          )}
+        </p>
+      )}
+    </>
+  );
+};
+
 const Stat = ({ label, value }: { label: string; value: number }) => (
   <div className="flex h-[66px] flex-col items-center justify-center gap-0.5 rounded-2xl bg-(--color-primary-blue)/6">
     <span className="text-[17px] font-bold text-(--color-primary-blue-dark)">{value}</span>
@@ -67,6 +122,7 @@ export const EssayScoreCard = ({
   usedHints,
   usedTranslations,
   usedSynonyms,
+  taskCheck,
 }: EssayScoreCardProps) => {
   const { t } = useTranslation();
   const tint = TINT[score.qualityLabel];
@@ -102,13 +158,7 @@ export const EssayScoreCard = ({
         <ScoreRow labelKey="writing.essays.score.category.length" value={score.length} />
         <ScoreRow labelKey="writing.essays.score.category.complexity" value={score.complexity} />
         <ScoreRow labelKey="writing.essays.score.category.relevance" value={score.relevance} />
-        {/* Below 60 relevance also caps the total (essayScoring); without a
-            word on it a low total with perfect grammar looked arbitrary (QA). */}
-        {score.relevance < RELEVANCE_CAP_BELOW && (
-          <p className="-mt-1 text-[12px] font-medium text-(--color-text-secondary) md:text-[13px]">
-            {t('writing.essays.score.relevanceHint')}
-          </p>
-        )}
+        <RelevanceNote relevance={score.relevance} taskCheck={taskCheck} />
         <ScoreRow labelKey="writing.essays.score.category.independence" value={score.independence} />
       </div>
 

@@ -556,7 +556,11 @@
           "translations": "Vertalingen",
           "synonyms": "Synoniemen"
         },
-        "relevanceHint": "Laat zien of je tekst de kernwoorden van het onderwerp gebruikt. Onder de 60 begrenst dit ook de totaalscore — gebruik woorden uit de titel van het onderwerp."
+        "relevanceHint": "Laat zien of je tekst de kernwoorden van het onderwerp gebruikt. Onder de 60 begrenst dit ook de totaalscore — gebruik woorden uit de titel van het onderwerp.",
+        "missingPoints": "Je essay mist een deel van de opdracht:",
+        "allPoints": "Je essay behandelt alle onderdelen van de opdracht.",
+        "pointsUnchecked": "De onderdelen van de opdracht konden deze keer niet worden gecontroleerd.",
+        "pointsUncheckedLimit": "De gratis AI-acties van vandaag zijn op, dus de onderdelen van de opdracht zijn niet gecontroleerd."
       },
       "grammar": {
         "sectionTitle": "Grammaticapunten",

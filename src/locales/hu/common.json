@@ -556,7 +556,11 @@
           "translations": "Fordítások",
           "synonyms": "Szinonimák"
         },
-        "relevanceHint": "Megmutatja, hogy a szöveged használja-e a téma kulcsszavait. 60 alatt az összpontszámot is korlátozza – használj szavakat a téma címéből."
+        "relevanceHint": "Megmutatja, hogy a szöveged használja-e a téma kulcsszavait. 60 alatt az összpontszámot is korlátozza – használj szavakat a téma címéből.",
+        "missingPoints": "Az esszédből hiányzik a feladat egy része:",
+        "allPoints": "Az esszéd a feladat minden pontját teljesíti.",
+        "pointsUnchecked": "A feladat pontjait most nem sikerült ellenőrizni.",
+        "pointsUncheckedLimit": "A mai ingyenes MI-műveletek elfogytak, ezért a feladat pontjait nem ellenőriztük."
       },
       "grammar": {
         "sectionTitle": "Nyelvtani hibák",

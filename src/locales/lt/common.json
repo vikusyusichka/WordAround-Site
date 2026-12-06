@@ -561,7 +561,11 @@
           "translations": "Vertimai",
           "synonyms": "Sinonimai"
         },
-        "relevanceHint": "Rodo, ar jūsų tekste vartojami temos raktažodžiai. Jei mažiau nei 60, ribojamas ir bendras įvertinimas – vartokite žodžius iš temos pavadinimo."
+        "relevanceHint": "Rodo, ar jūsų tekste vartojami temos raktažodžiai. Jei mažiau nei 60, ribojamas ir bendras įvertinimas – vartokite žodžius iš temos pavadinimo.",
+        "missingPoints": "Jūsų rašinyje trūksta dalies užduoties:",
+        "allPoints": "Rašinys atlieka visus užduoties punktus.",
+        "pointsUnchecked": "Šį kartą užduoties punktų patikrinti nepavyko.",
+        "pointsUncheckedLimit": "Šiandienos nemokami DI veiksmai išnaudoti, todėl užduoties punktai nebuvo patikrinti."
       },
       "grammar": {
         "sectionTitle": "Gramatikos problemos",

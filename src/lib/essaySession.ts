@@ -2,6 +2,7 @@
    hook. Web port of EssayPracticeViewModel.swift covering topic generation
    (4C1) + AI hints + local scoring based on LanguageTool grammar issues (4C2). */
 import { scoreEssay } from '@/lib/essayScoring';
+import type { EssayTaskCheck } from '@/lib/essayTaskCheck';
 import {
   DEFAULT_DIFFICULTY,
   DEFAULT_LANGUAGE,
@@ -45,6 +46,8 @@ export interface EssayState {
   /* 4C2 — grammar check + score */
   grammarIssues: GrammarIssue[];
   score: EssayScore | null;
+  /** Which parts of the task the essay does (AI), from the same check. */
+  taskCheck: EssayTaskCheck | null;
   isChecking: boolean;
   checkError: string | null;
 
@@ -83,7 +86,13 @@ export type EssayAction =
   | { type: 'HINT_SUCCESS'; hint: EssayGeneratedHint }
   | { type: 'HINT_FAIL'; error: string }
   | { type: 'CHECK_START' }
-  | { type: 'CHECK_SUCCESS'; issues: GrammarIssue[]; score: EssayScore; recordedWordCount?: number }
+  | {
+      type: 'CHECK_SUCCESS';
+      issues: GrammarIssue[];
+      score: EssayScore;
+      taskCheck?: EssayTaskCheck | null;
+      recordedWordCount?: number;
+    }
   | { type: 'CHECK_FAIL'; error: string }
   | { type: 'CLEAR_FEEDBACK' }
   /* 4C3 */
@@ -112,6 +121,7 @@ export const initialEssayState = (): EssayState => ({
 
   grammarIssues: [],
   score: null,
+  taskCheck: null,
   isChecking: false,
   checkError: null,
 
@@ -123,9 +133,13 @@ export const initialEssayState = (): EssayState => ({
 
 /** Wipe every feedback-related field. Called on essay text change, new topic,
     or explicit reset — old score is stale as soon as the input changes. */
-const clearedFeedback = (): Pick<EssayState, 'grammarIssues' | 'score' | 'checkError'> => ({
+const clearedFeedback = (): Pick<
+  EssayState,
+  'grammarIssues' | 'score' | 'taskCheck' | 'checkError'
+> => ({
   grammarIssues: [],
   score: null,
+  taskCheck: null,
   checkError: null,
 });
 
@@ -159,6 +173,7 @@ const rescore = (s: EssayState, overrides: Partial<Pick<EssayState,
     usedTranslations: overrides.usedTranslations ?? s.usedTranslations,
     usedSynonyms: overrides.usedSynonyms ?? s.usedSynonyms,
     difficulty: s.selectedDifficulty,
+    taskPoints: s.taskCheck?.status === 'checked' ? s.taskCheck.points : undefined,
   });
 };
 
@@ -275,6 +290,7 @@ export const essayReducer = (s: EssayState, action: EssayAction): EssayState => 
         checkError: null,
         grammarIssues: action.issues,
         score: action.score,
+        taskCheck: action.taskCheck ?? null,
         lastRecordedWordCount: action.recordedWordCount ?? s.lastRecordedWordCount,
       };
 

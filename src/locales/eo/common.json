@@ -556,7 +556,11 @@
           "translations": "Tradukoj",
           "synonyms": "Sinonimoj"
         },
-        "relevanceHint": "Montras, ĉu via teksto uzas la ŝlosilvortojn de la temo. Sub 60 ĝi ankaŭ limigas la tutan poentaron – uzu vortojn el la titolo de la temo."
+        "relevanceHint": "Montras, ĉu via teksto uzas la ŝlosilvortojn de la temo. Sub 60 ĝi ankaŭ limigas la tutan poentaron – uzu vortojn el la titolo de la temo.",
+        "missingPoints": "Al via eseo mankas parto de la tasko:",
+        "allPoints": "Via eseo plenumas ĉiujn partojn de la tasko.",
+        "pointsUnchecked": "Ĉi-foje ne eblis kontroli la partojn de la tasko.",
+        "pointsUncheckedLimit": "La hodiaŭaj senpagaj AI-agoj elĉerpiĝis, do la partoj de la tasko ne estis kontrolitaj."
       },
       "grammar": {
         "sectionTitle": "Gramatikaj problemoj",

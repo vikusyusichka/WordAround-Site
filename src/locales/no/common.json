@@ -556,7 +556,11 @@
           "translations": "Oversettelser",
           "synonyms": "Synonymer"
         },
-        "relevanceHint": "Viser om teksten bruker nøkkelordene i emnet. Under 60 begrenser det også den samlede poengsummen – bruk ord fra emnetittelen."
+        "relevanceHint": "Viser om teksten bruker nøkkelordene i emnet. Under 60 begrenser det også den samlede poengsummen – bruk ord fra emnetittelen.",
+        "missingPoints": "Teksten din mangler en del av oppgaven:",
+        "allPoints": "Teksten din svarer på alle delene av oppgaven.",
+        "pointsUnchecked": "Oppgavens deler kunne ikke sjekkes denne gangen.",
+        "pointsUncheckedLimit": "Dagens gratis AI-handlinger er brukt opp, så oppgavens deler ble ikke sjekket."
       },
       "grammar": {
         "sectionTitle": "Grammatikkproblemer",

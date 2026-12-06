@@ -564,7 +564,11 @@
           "translations": "Traduceri",
           "synonyms": "Sinonime"
         },
-        "relevanceHint": "Arată dacă textul tău folosește cuvintele-cheie ale temei. Sub 60 limitează și scorul total – folosește cuvinte din titlul temei."
+        "relevanceHint": "Arată dacă textul tău folosește cuvintele-cheie ale temei. Sub 60 limitează și scorul total – folosește cuvinte din titlul temei.",
+        "missingPoints": "Din eseul tău lipsește o parte a sarcinii:",
+        "allPoints": "Eseul tău îndeplinește toate punctele sarcinii.",
+        "pointsUnchecked": "De data aceasta, punctele sarcinii nu au putut fi verificate.",
+        "pointsUncheckedLimit": "Acțiunile AI gratuite de azi s-au terminat, așa că punctele sarcinii nu au fost verificate."
       },
       "grammar": {
         "sectionTitle": "Probleme de gramatică",

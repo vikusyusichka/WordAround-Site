@@ -588,7 +588,11 @@
           "translations": "Tłumaczenia",
           "synonyms": "Synonimy"
         },
-        "relevanceHint": "Pokazuje, czy tekst zawiera słowa kluczowe tematu. Poniżej 60 ogranicza też wynik ogólny — używaj słów z tytułu tematu."
+        "relevanceHint": "Pokazuje, czy tekst zawiera słowa kluczowe tematu. Poniżej 60 ogranicza też wynik ogólny — używaj słów z tytułu tematu.",
+        "missingPoints": "W wypracowaniu brakuje części zadania:",
+        "allPoints": "Wypracowanie realizuje wszystkie punkty zadania.",
+        "pointsUnchecked": "Tym razem nie udało się sprawdzić punktów zadania.",
+        "pointsUncheckedLimit": "Darmowe działania AI na dziś się skończyły, więc punkty zadania nie zostały sprawdzone."
       },
       "grammar": {
         "sectionTitle": "Uwagi gramatyczne",
@@ -2946,7 +2950,7 @@
       "premium": "Premium jest włączone: AI pracuje dla Ciebie bez limitów."
     },
     "perk": {
-      "ai": "Teksty od AI, tematy i podpowiedzi do wypracowań, quizy AI i ocena mówienia bez dziennego limitu",
+      "ai": "Teksty od AI, tematy, podpowiedzi i sprawdzanie punktów zadania w wypracowaniach, quizy AI i ocena mówienia bez dziennego limitu",
       "conversation": "Rozmowy z AI, debaty i nowe opowieści, ile tylko chcesz",
       "transcription": "Transkrypcje własnych nagrań audio i wideo, także dłuższych niż 3 minuty"
     },
@@ -2974,7 +2978,7 @@
         "tooLong": "Ten plik jest za długi dla planu darmowego"
       },
       "body": {
-        "ai": "Plan darmowy daje 5 działań AI dziennie: tematy i podpowiedzi do wypracowań, teksty od AI, quizy AI i ocenę mówienia.",
+        "ai": "Plan darmowy daje 5 działań AI dziennie: tematy, podpowiedzi i sprawdzanie punktów zadania w wypracowaniach, teksty od AI, quizy AI i ocenę mówienia.",
         "conversation": "Plan darmowy daje jedną rozmowę lub debatę z AI dziennie.",
         "story": "Plan darmowy daje jedną nową opowieść dziennie. Rozpoczęte opowieści toczą się dalej jak zwykle.",
         "transcription": "Plan darmowy pozwala przepisać jeden plik audio lub wideo w tygodniu.",

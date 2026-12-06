@@ -15,8 +15,18 @@ import {
   initialEssayState,
   type EssayAction,
 } from '@/lib/essaySession';
-import { HINTS_LIMIT, type EssayTopicMode } from '@/lib/essayTypes';
-import { allowAI, countAI } from '@/stores/premiumStore';
+import { checkTaskPoints, type EssayTaskCheck, type TaskCheckArgs } from '@/lib/essayTaskCheck';
+import { HINTS_LIMIT, type EssayTopicMode, type GeneratedEssayTask } from '@/lib/essayTypes';
+import { allowAI, countAI, hasAIAllowance } from '@/stores/premiumStore';
+
+interface CachedTaskCheck {
+  task: GeneratedEssayTask;
+  key: string;
+  check: EssayTaskCheck;
+}
+
+const taskCheckKey = (args: TaskCheckArgs): string =>
+  `${args.language.id}|${args.level}|${args.essayText}`;
 
 export const useEssaySession = () => {
   const { t } = useTranslation();
@@ -26,6 +36,9 @@ export const useEssaySession = () => {
   const topicControllerRef = useRef<AbortController | null>(null);
   const hintControllerRef = useRef<AbortController | null>(null);
   const checkControllerRef = useRef<AbortController | null>(null);
+  /** The last task-points answer, so checking the same essay again (after a
+      failed grammar check, say) does not spend another AI action. */
+  const taskCheckCacheRef = useRef<CachedTaskCheck | null>(null);
 
   /* Cancel every in-flight request on unmount. */
   useEffect(
@@ -128,9 +141,40 @@ export const useEssaySession = () => {
     const controller = new AbortController();
     checkControllerRef.current = controller;
 
+    const task = state.task;
+    const taskArgs: TaskCheckArgs = {
+      language: state.selectedLanguage,
+      level: state.selectedDifficulty,
+      topicTitle: task.title,
+      task: task.task,
+      essayText: state.essayText,
+    };
+    /* Never throws: without the AI's answer the essay is scored on the
+       device alone, as before, and the card says the points went unchecked.
+       It uses one free AI action, but never opens the Premium prompt — the
+       check itself stays free. */
+    const runTaskCheck = async (): Promise<EssayTaskCheck> => {
+      const key = taskCheckKey(taskArgs);
+      const cached = taskCheckCacheRef.current;
+      if (cached && cached.task === task && cached.key === key) return cached.check;
+      if (!hasAIAllowance('ai')) return { status: 'unchecked', reason: 'limit' };
+      try {
+        const points = await checkTaskPoints(taskArgs, controller.signal);
+        countAI('ai');
+        const check: EssayTaskCheck = { status: 'checked', points };
+        taskCheckCacheRef.current = { task, key, check };
+        return check;
+      } catch {
+        return { status: 'unchecked', reason: 'failed' };
+      }
+    };
+
     dispatch({ type: 'CHECK_START' });
     try {
-      const issues = await checkGrammar(state.essayText, state.selectedLanguage, controller.signal);
+      const [issues, taskCheck] = await Promise.all([
+        checkGrammar(state.essayText, state.selectedLanguage, controller.signal),
+        runTaskCheck(),
+      ]);
       if (checkControllerRef.current !== controller) return;
       const score = scoreEssay({
         text: state.essayText,
@@ -142,6 +186,7 @@ export const useEssaySession = () => {
         usedTranslations: state.usedTranslations,
         usedSynonyms: state.usedSynonyms,
         difficulty: state.selectedDifficulty,
+        taskPoints: taskCheck.status === 'checked' ? taskCheck.points : undefined,
       });
       /* Count only words not already counted by an earlier check of this
          essay towards today's writing goal (iOS recordWritingPracticeStats). */
@@ -150,6 +195,7 @@ export const useEssaySession = () => {
         type: 'CHECK_SUCCESS',
         issues,
         score,
+        taskCheck,
         recordedWordCount: delta > 0 ? state.wordCount : undefined,
       });
       if (delta > 0) recordPractice({ skill: 'writing', value: delta, sourceModeID: 'essays' });

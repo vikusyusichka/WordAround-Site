@@ -556,7 +556,11 @@
           "translations": "Traductions",
           "synonyms": "Synonymes"
         },
-        "relevanceHint": "Indique si votre texte utilise les mots clés du sujet. En dessous de 60, la note totale est aussi plafonnée : utilisez des mots du titre du sujet."
+        "relevanceHint": "Indique si votre texte utilise les mots clés du sujet. En dessous de 60, la note totale est aussi plafonnée : utilisez des mots du titre du sujet.",
+        "missingPoints": "Il manque une partie de la consigne dans votre rédaction :",
+        "allPoints": "Votre rédaction traite toutes les parties de la consigne.",
+        "pointsUnchecked": "Les parties de la consigne n’ont pas pu être vérifiées cette fois-ci.",
+        "pointsUncheckedLimit": "Les actions IA gratuites du jour sont épuisées : les parties de la consigne n’ont donc pas été vérifiées."
       },
       "grammar": {
         "sectionTitle": "Problèmes de grammaire",

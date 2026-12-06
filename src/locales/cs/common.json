@@ -565,7 +565,11 @@
           "translations": "Překlady",
           "synonyms": "Synonyma"
         },
-        "relevanceHint": "Ukazuje, zda text používá klíčová slova tématu. Pod 60 omezuje i celkové hodnocení – použijte slova z názvu tématu."
+        "relevanceHint": "Ukazuje, zda text používá klíčová slova tématu. Pod 60 omezuje i celkové hodnocení – použijte slova z názvu tématu.",
+        "missingPoints": "Ve vaší eseji chybí část zadání:",
+        "allPoints": "Esej splňuje všechny body zadání.",
+        "pointsUnchecked": "Body zadání se tentokrát nepodařilo zkontrolovat.",
+        "pointsUncheckedLimit": "Bezplatné akce AI na dnešek jsou vyčerpané, proto body zadání nebyly zkontrolovány."
       },
       "grammar": {
         "sectionTitle": "Gramatické chyby",

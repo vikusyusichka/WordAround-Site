@@ -556,7 +556,11 @@
           "translations": "Traduzioni",
           "synonyms": "Sinonimi"
         },
-        "relevanceHint": "Indica se il tuo testo usa le parole chiave dell’argomento. Sotto 60 limita anche il punteggio totale: usa parole del titolo dell’argomento."
+        "relevanceHint": "Indica se il tuo testo usa le parole chiave dell’argomento. Sotto 60 limita anche il punteggio totale: usa parole del titolo dell’argomento.",
+        "missingPoints": "Al tuo tema manca una parte della consegna:",
+        "allPoints": "Il tuo tema svolge tutte le parti della consegna.",
+        "pointsUnchecked": "Questa volta non è stato possibile controllare le parti della consegna.",
+        "pointsUncheckedLimit": "Le azioni IA gratuite di oggi sono esaurite, quindi le parti della consegna non sono state controllate."
       },
       "grammar": {
         "sectionTitle": "Problemi di grammatica",

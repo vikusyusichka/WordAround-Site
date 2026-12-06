@@ -225,6 +225,49 @@ describe('EssayScoreCard', () => {
       expect(screen.getAllByText(label).length).toBeGreaterThanOrEqual(1);
     }
   });
+
+  const card = (taskCheck: Parameters<typeof EssayScoreCard>[0]['taskCheck']) =>
+    render(
+      <EssayScoreCard
+        score={goodScore}
+        wordCount={108}
+        issues={[]}
+        usedHints={0}
+        usedTranslations={0}
+        usedSynonyms={0}
+        taskCheck={taskCheck}
+      />,
+    );
+
+  it('names the parts of the task the essay leaves out', () => {
+    card({
+      status: 'checked',
+      points: [
+        { point: 'Describe one advantage', covered: true },
+        { point: 'Give your own opinion', covered: false },
+      ],
+    });
+    expect(screen.getByText('Your essay leaves out part of the task:')).toBeInTheDocument();
+    expect(screen.getByRole('listitem')).toHaveTextContent('Give your own opinion');
+    expect(screen.queryByText('Describe one advantage')).not.toBeInTheDocument();
+  });
+
+  it('says when every part is done, or why the parts were not checked', () => {
+    const { unmount } = card({ status: 'checked', points: [{ point: 'Describe a day', covered: true }] });
+    expect(screen.getByText('Your essay does every part of the task.')).toBeInTheDocument();
+    unmount();
+
+    card({ status: 'unchecked', reason: 'limit' });
+    expect(screen.getByText(/free AI actions are used up/)).toBeInTheDocument();
+  });
+
+  it('says nothing about task parts before a check or when the task has none', () => {
+    const { unmount } = card(null);
+    expect(screen.queryByText(/part of the task|parts of the task/)).not.toBeInTheDocument();
+    unmount();
+    card({ status: 'checked', points: [] });
+    expect(screen.queryByText(/part of the task|parts of the task/)).not.toBeInTheDocument();
+  });
 });
 
 describe('GrammarIssueCard', () => {

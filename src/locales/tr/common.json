@@ -556,7 +556,11 @@
           "translations": "Çeviriler",
           "synonyms": "Eş anlamlılar"
         },
-        "relevanceHint": "Metninin konunun anahtar kelimelerini kullanıp kullanmadığını gösterir. 60’ın altında toplam puanı da sınırlar – konu başlığındaki kelimeleri kullan."
+        "relevanceHint": "Metninin konunun anahtar kelimelerini kullanıp kullanmadığını gösterir. 60’ın altında toplam puanı da sınırlar – konu başlığındaki kelimeleri kullan.",
+        "missingPoints": "Kompozisyonunda görevin bir kısmı eksik:",
+        "allPoints": "Kompozisyonun görevin tüm maddelerini karşılıyor.",
+        "pointsUnchecked": "Görevin maddeleri bu sefer kontrol edilemedi.",
+        "pointsUncheckedLimit": "Bugünkü ücretsiz yapay zekâ işlemlerin bitti, bu yüzden görevin maddeleri kontrol edilmedi."
       },
       "grammar": {
         "sectionTitle": "Dil bilgisi sorunları",

@@ -556,7 +556,11 @@
           "translations": "Översättningar",
           "synonyms": "Synonymer"
         },
-        "relevanceHint": "Visar om texten använder ämnets nyckelord. Under 60 begränsas också totalpoängen – använd ord från ämnets rubrik."
+        "relevanceHint": "Visar om texten använder ämnets nyckelord. Under 60 begränsas också totalpoängen – använd ord från ämnets rubrik.",
+        "missingPoints": "Din uppsats saknar en del av uppgiften:",
+        "allPoints": "Din uppsats tar upp alla delar av uppgiften.",
+        "pointsUnchecked": "Uppgiftens delar kunde inte kontrolleras den här gången.",
+        "pointsUncheckedLimit": "Dagens gratis AI-åtgärder är slut, så uppgiftens delar kontrollerades inte."
       },
       "grammar": {
         "sectionTitle": "Grammatikproblem",

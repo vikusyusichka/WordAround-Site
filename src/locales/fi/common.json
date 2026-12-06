@@ -556,7 +556,11 @@
           "translations": "Käännökset",
           "synonyms": "Synonyymit"
         },
-        "relevanceHint": "Kertoo, käyttääkö tekstisi aiheen avainsanoja. Alle 60 rajoittaa myös kokonaispisteitä – käytä aiheen otsikon sanoja."
+        "relevanceHint": "Kertoo, käyttääkö tekstisi aiheen avainsanoja. Alle 60 rajoittaa myös kokonaispisteitä – käytä aiheen otsikon sanoja.",
+        "missingPoints": "Esseestäsi puuttuu osa tehtävästä:",
+        "allPoints": "Esseesi tekee tehtävän kaikki osat.",
+        "pointsUnchecked": "Tehtävän osia ei tällä kertaa voitu tarkistaa.",
+        "pointsUncheckedLimit": "Tämän päivän ilmaiset tekoälytoiminnot on käytetty, joten tehtävän osia ei tarkistettu."
       },
       "grammar": {
         "sectionTitle": "Kielioppiongelmat",

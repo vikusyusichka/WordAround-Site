@@ -578,7 +578,11 @@
           "translations": "Übersetzungen",
           "synonyms": "Synonyme"
         },
-        "relevanceHint": "Zeigt, ob dein Text die Schlüsselwörter des Themas enthält. Liegt der Wert unter 60, wird auch die Gesamtpunktzahl begrenzt – verwende Wörter aus dem Thementitel."
+        "relevanceHint": "Zeigt, ob dein Text die Schlüsselwörter des Themas enthält. Liegt der Wert unter 60, wird auch die Gesamtpunktzahl begrenzt – verwende Wörter aus dem Thementitel.",
+        "missingPoints": "In deinem Aufsatz fehlt ein Teil der Aufgabe:",
+        "allPoints": "Dein Aufsatz erfüllt alle Teile der Aufgabe.",
+        "pointsUnchecked": "Die Teile der Aufgabe konnten diesmal nicht geprüft werden.",
+        "pointsUncheckedLimit": "Die kostenlosen KI-Aktionen für heute sind aufgebraucht, daher wurden die Teile der Aufgabe nicht geprüft."
       },
       "grammar": {
         "sectionTitle": "Grammatikhinweise",
@@ -2829,7 +2833,7 @@
       "premium": "Premium ist an: Die KI arbeitet ohne Grenzen für dich."
     },
     "perk": {
-      "ai": "KI-Texte, Aufsatzthemen und Tipps, KI-Quizze und Feedback zum Sprechen ohne Tageslimit",
+      "ai": "KI-Texte, Aufsatzthemen, Tipps und Prüfung der Aufgabenteile, KI-Quizze und Feedback zum Sprechen ohne Tageslimit",
       "conversation": "KI-Gespräche, Debatten und neue Geschichten, so oft du willst",
       "transcription": "Transkripte deiner eigenen Audios und Videos, auch länger als 3 Minuten"
     },
@@ -2857,7 +2861,7 @@
         "tooLong": "Diese Datei ist zu lang für den kostenlosen Plan"
       },
       "body": {
-        "ai": "Der kostenlose Plan hat 5 KI-Aktionen pro Tag: Aufsatzthemen und Tipps, KI-Texte, KI-Quizze und Feedback zum Sprechen.",
+        "ai": "Der kostenlose Plan hat 5 KI-Aktionen pro Tag: Aufsatzthemen, Tipps und Prüfung der Aufgabenteile, KI-Texte, KI-Quizze und Feedback zum Sprechen.",
         "conversation": "Der kostenlose Plan hat ein KI-Gespräch oder eine Debatte pro Tag.",
         "story": "Der kostenlose Plan hat eine neue Geschichte pro Tag. Begonnene Geschichten gehen wie gewohnt weiter.",
         "transcription": "Der kostenlose Plan transkribiert eine Audio- oder Videodatei pro Woche.",

@@ -556,7 +556,11 @@
           "translations": "Traduccions",
           "synonyms": "Sinònims"
         },
-        "relevanceHint": "Indica si el teu text fa servir les paraules clau del tema. Per sota de 60, també limita la puntuació total: fes servir paraules del títol del tema."
+        "relevanceHint": "Indica si el teu text fa servir les paraules clau del tema. Per sota de 60, també limita la puntuació total: fes servir paraules del títol del tema.",
+        "missingPoints": "A la teva redacció li falta part de la tasca:",
+        "allPoints": "La teva redacció compleix totes les parts de la tasca.",
+        "pointsUnchecked": "Aquesta vegada no s’han pogut comprovar les parts de la tasca.",
+        "pointsUncheckedLimit": "Les accions d’IA gratuïtes d’avui s’han esgotat, així que no s’han comprovat les parts de la tasca."
       },
       "grammar": {
         "sectionTitle": "Problemes de gramàtica",
