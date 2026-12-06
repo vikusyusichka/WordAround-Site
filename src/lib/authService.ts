@@ -21,6 +21,7 @@ import {
   updateProfile,
   verifyPasswordResetCode,
   type ActionCodeSettings,
+  type User,
   type UserCredential,
 } from 'firebase/auth';
 
@@ -37,6 +38,40 @@ const appUrl = (path: string): string => `${window.location.origin}${path}`;
 /* `url` is the continue-URL: where the user lands once the code is applied. */
 const verificationSettings = (): ActionCodeSettings => ({ url: appUrl('/home') });
 const resetSettings = (): ActionCodeSettings => ({ url: appUrl('/auth/sign-in') });
+
+/* Firebase refuses to send anything whose continue-URL is on a host missing
+   from the console's authorized domains (127.0.0.1, a LAN IP, a preview
+   URL…). The continue-URL is only a convenience, so send the email without
+   it rather than fail: the link still works, it just lands on Firebase's own
+   page instead of back in the app. */
+const CONTINUE_URL_REJECTED_CODES = new Set([
+  'auth/unauthorized-continue-uri',
+  'auth/invalid-continue-uri',
+  'auth/unauthorized-domain',
+]);
+
+const errorCode = (error: unknown): string | undefined =>
+  typeof error === 'object' && error !== null && 'code' in error && typeof error.code === 'string'
+    ? error.code
+    : undefined;
+
+export const withContinueUrlFallback = async (
+  send: (settings?: ActionCodeSettings) => Promise<void>,
+  settings: ActionCodeSettings,
+): Promise<void> => {
+  try {
+    await send(settings);
+  } catch (error) {
+    if (!CONTINUE_URL_REJECTED_CODES.has(errorCode(error) ?? '')) throw error;
+    await send();
+  }
+};
+
+const sendVerification = (user: User): Promise<void> =>
+  withContinueUrlFallback(
+    (settings) => sendEmailVerification(user, settings),
+    verificationSettings(),
+  );
 
 /* Synthetic errors matching the FirebaseError shape ({ code }) so authErrors
    can map them — iOS shows "No active account found" for the first. */
@@ -57,7 +92,7 @@ export const signUp = async (
 ): Promise<UserCredential> => {
   const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
   await updateProfile(credential.user, { displayName: name.trim() });
-  await sendEmailVerification(credential.user, verificationSettings());
+  await sendVerification(credential.user);
   return credential;
 };
 
@@ -91,12 +126,15 @@ export const signInWithGoogle = async (): Promise<UserCredential | null> => {
 };
 
 export const sendPasswordReset = (email: string): Promise<void> =>
-  sendPasswordResetEmail(auth, email.trim(), resetSettings());
+  withContinueUrlFallback(
+    (settings) => sendPasswordResetEmail(auth, email.trim(), settings),
+    resetSettings(),
+  );
 
 export const resendVerification = async (): Promise<void> => {
   const user = auth.currentUser;
   if (!user) throw noCurrentUserError();
-  await sendEmailVerification(user, verificationSettings());
+  await sendVerification(user);
 };
 
 export const reloadUser = async (): Promise<void> => {
