@@ -3,7 +3,9 @@
    per day in localStorage: a new day means the choice is made again, which is
    the point of a daily goal.
 
-   Deliberately device-local, like the practice log it feeds. */
+   Kept in this browser, one per signed-in account, like the practice log it
+   feeds. */
+import { accountKey } from '@/lib/accountScope';
 import type { DailyPracticeSkill } from '@/lib/dailyPracticeStats';
 import { startOfLocalDay } from '@/lib/localDay';
 
@@ -36,7 +38,7 @@ const isSkill = (value: unknown): value is DailyPracticeSkill =>
 /** Today's chosen goal, or null when none was set today. */
 export const readTodayGoal = (now: Date = new Date()): DailyGoal | null => {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(accountKey(STORAGE_KEY));
     if (!raw) return null;
     const parsed = JSON.parse(raw) as unknown;
     if (!parsed || typeof parsed !== 'object') return null;
@@ -55,7 +57,7 @@ export const readTodayGoal = (now: Date = new Date()): DailyGoal | null => {
 export const setTodayGoal = (goal: DailyGoal, now: Date = new Date()): void => {
   try {
     const stored: StoredGoal = { ...goal, date: startOfDay(now) };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+    localStorage.setItem(accountKey(STORAGE_KEY), JSON.stringify(stored));
   } catch {
     /* storage full/unavailable — the goal is a convenience, never a blocker */
   }
@@ -63,7 +65,7 @@ export const setTodayGoal = (goal: DailyGoal, now: Date = new Date()): void => {
 
 export const clearTodayGoal = (): void => {
   try {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(accountKey(STORAGE_KEY));
   } catch {
     /* ignore */
   }

@@ -1,7 +1,9 @@
 /* Recently-opened / recently-edited note recommendations — web port of the
-   iOS GrammarReviewRecommendation UserDefaults store. Kept in localStorage
-   (device-local, like iOS); entries convert to synthetic review items that
-   feed the queue when no manual items are due. */
+   iOS GrammarReviewRecommendation UserDefaults store. Kept in localStorage,
+   one list per signed-in account (a browser can be shared — see
+   accountScope); entries convert to synthetic review items that feed the
+   queue when no manual items are due. */
+import { accountKey } from '@/lib/accountScope';
 import { makeReviewItem, reviewItemIdForNote } from '@/lib/grammarReview';
 import type { GrammarReviewItem } from '@/lib/models';
 
@@ -18,7 +20,7 @@ export interface GrammarRecommendation {
 
 const read = (key: string): GrammarRecommendation[] => {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = localStorage.getItem(accountKey(key));
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
@@ -40,7 +42,7 @@ const upsert = (key: string, entry: GrammarRecommendation) => {
     (e) => !(e.topicId === entry.topicId && e.noteId === entry.noteId),
   );
   try {
-    localStorage.setItem(key, JSON.stringify([entry, ...rest].slice(0, CAP)));
+    localStorage.setItem(accountKey(key), JSON.stringify([entry, ...rest].slice(0, CAP)));
   } catch {
     /* storage full/unavailable — recommendations are best-effort */
   }
@@ -59,7 +61,7 @@ export const forgetNote = (topicId: string, noteId: string) => {
       (e) => !(e.topicId === topicId && e.noteId === noteId),
     );
     try {
-      localStorage.setItem(key, JSON.stringify(filtered));
+      localStorage.setItem(accountKey(key), JSON.stringify(filtered));
     } catch {
       /* best-effort */
     }

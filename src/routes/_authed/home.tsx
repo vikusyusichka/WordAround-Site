@@ -12,6 +12,7 @@ import { SkillProgressGrid } from '@/components/home/SkillProgressGrid';
 import { StatCard } from '@/components/home/StatCard';
 import { progressScopeFor, useCardProgress } from '@/hooks/useCardProgress';
 import { useStreak } from '@/hooks/useDailyProgress';
+import { useGrammarTopicsQuery } from '@/hooks/useGrammarTopics';
 import { useSetsQuery } from '@/hooks/useSets';
 import { progressCounts } from '@/lib/cardProgress';
 import { recentlyOpenedNotes } from '@/lib/grammarRecommendations';
@@ -41,7 +42,14 @@ function HomeDashboard() {
 
   const lastId = lastOpenedSetId();
   const continueSet = sets?.find((s) => s.id === lastId) ?? sets?.[0];
-  const lastNote = recentlyOpenedNotes()[0] ?? null;
+  /* The last note is remembered in this browser, so it is only offered once
+     this account's own topics have loaded and the note's topic is one of them
+     — never a title from storage that the account cannot open (QA: after a
+     switch of account the student saw the teacher's note). */
+  const { data: topics } = useGrammarTopicsQuery();
+  const remembered = recentlyOpenedNotes()[0] ?? null;
+  const lastNote =
+    remembered && topics?.some((topic) => topic.id === remembered.topicId) ? remembered : null;
 
   /* Two cards side by side only when there are two — a lone half-width card
      in an empty row reads as something failed to load. */

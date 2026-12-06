@@ -11,7 +11,9 @@ import { PageHeader } from '@/components/shell/PageHeader';
 import { ReadingLanguagePicker } from '@/components/reading/ReadingLanguagePicker';
 import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { useSaveReadingItem } from '@/hooks/useReadingItems';
+import { useKeyboardInset } from '@/hooks/useKeyboardInset';
 import { useLeaveGuard } from '@/hooks/useLeaveGuard';
+import { Icon } from '@/components/primitives/Icon';
 import { useReadingLanguage } from '@/hooks/useReadingLanguage';
 import { useUid } from '@/hooks/useUid';
 import { saveModeLanguage } from '@/lib/readingLanguagePrefs';
@@ -81,6 +83,9 @@ const suggestTitle = (content: string): string => {
    accent-fill selected pills). Reading's accent is the app's primary blue. */
 const sectionTitle = 'text-[15px] font-bold text-(--color-primary-blue-dark)';
 
+/** Shortest text worth building questions from (iOS parity). */
+const MIN_WORDS = 20;
+
 const pill = (selected: boolean) =>
   `h-11 rounded-[18px] border px-4 text-[14px] font-bold transition-all focus-visible:outline-none ${
     selected
@@ -118,6 +123,10 @@ function AddTextScreen() {
   const [questionTypes, setQuestionTypes] = useState<ReadingQuestionType[]>(DEFAULT_QUESTION_TYPES);
   const [assistance, setAssistance] = useState<ReadingAssistanceOptions>(DEFAULT_ASSISTANCE);
   const [validation, setValidation] = useState<'empty' | 'tooShort' | null>(null);
+  const [showMore, setShowMore] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia?.('(min-width: 768px)').matches === true,
+  );
+  const keyboardInset = useKeyboardInset();
 
   const wordCount = useMemo(() => readingWordCount(content), [content]);
   const detected = useMemo(
@@ -250,7 +259,7 @@ function AddTextScreen() {
       setValidation('empty');
       return;
     }
-    if (wordCount < 20) {
+    if (wordCount < MIN_WORDS) {
       setValidation('tooShort');
       return;
     }
@@ -474,12 +483,22 @@ function AddTextScreen() {
           value={content}
           onChange={(e) => handleContentChange(e.target.value)}
           placeholder={t('reading.addText.pastePlaceholder')}
+          aria-describedby={wordCount < MIN_WORDS ? 'add-text-min-words' : undefined}
           rows={8}
           className="w-full resize-y rounded-2xl border border-(--color-auth-field-border) bg-(--color-surface) px-4 py-3 text-[15px] font-medium leading-relaxed text-(--color-primary-blue-dark) outline-none focus-visible:border-(--color-home-brand)"
         />
 
-        {/* Stats chips */}
+        {/* Stats chips — with the minimum up front while the text is short,
+            rather than only as an error after pressing Save (QA). */}
         <div className="flex flex-wrap gap-1.5">
+          {wordCount < MIN_WORDS && (
+            <span
+              id="add-text-min-words"
+              className="rounded-full bg-(--reading-accent-soft) px-2.5 py-1 text-[12px] font-bold text-(--reading-accent-text)"
+            >
+              {t('reading.addText.minWords', { min: MIN_WORDS, left: MIN_WORDS - wordCount })}
+            </span>
+          )}
           <span className="rounded-full bg-(--color-goal-bg) px-2.5 py-1 text-[12px] font-bold text-(--color-text-secondary)">
             {t('reading.addText.stats.words', { count: wordCount })}
           </span>
@@ -507,125 +526,163 @@ function AddTextScreen() {
           />
         </label>
 
-        {/* Difficulty */}
-        <div className="flex flex-col gap-1.5">
-          <span className={sectionTitle}>{t('reading.addText.difficulty')}</span>
-          <div className="flex gap-1.5">
+        {/* The rest has good defaults, so on a phone it starts folded away:
+            the form is text → title → save, not a long scroll past settings
+            to reach the buttons (QA). Open from tablet width up. */}
+        <button
+          type="button"
+          onClick={() => setShowMore((v) => !v)}
+          aria-expanded={showMore}
+          aria-controls="add-text-more-options"
+          className="flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl border border-(--color-auth-field-border) bg-(--color-surface) px-4 py-2.5 text-left"
+        >
+          <span className="flex min-w-0 flex-col">
+            <span className="text-[15px] font-bold text-(--color-primary-blue-dark)">
+              {t('reading.addText.moreOptions')}
+            </span>
+            <span className="text-[13px] font-medium text-(--color-text-secondary)">
+              {t('reading.addText.moreOptionsHint')}
+            </span>
+          </span>
+          <Icon
+            name="chevron.down"
+            className={`size-5 shrink-0 text-(--color-primary-blue) transition-transform ${showMore ? 'rotate-180' : ''}`}
+          />
+        </button>
+
+        {showMore && (
+          <div id="add-text-more-options" className="flex flex-col gap-5">
+            {/* Difficulty */}
+            <div className="flex flex-col gap-1.5">
+              <span className={sectionTitle}>{t('reading.addText.difficulty')}</span>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setDifficultyMode('autoDetect')}
+                  className={pill(difficultyMode === 'autoDetect')}
+                >
+                  {t('reading.addText.autoDetect')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDifficultyMode('manual')}
+                  className={pill(difficultyMode === 'manual')}
+                >
+                  {t('reading.addText.manual')}
+                </button>
+              </div>
+              {difficultyMode === 'manual' && (
+                <div className="mt-1 flex flex-wrap gap-1.5">
+                  {READING_MANUAL_LEVELS.map((level) => (
+                    <button
+                      key={level}
+                      type="button"
+                      onClick={() => setManualLevel(level)}
+                      className={pill(manualLevel === level)}
+                    >
+                      {level}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Reading focus */}
+            <div className="flex flex-col gap-1.5">
+              <span className={sectionTitle}>{t('reading.addText.focus')}</span>
+              <div className="flex flex-wrap gap-1.5">
+                {READING_FOCUSES.map((f) => (
+                  <button key={f} type="button" onClick={() => setFocus(f)} className={pill(focus === f)}>
+                    {t(`reading.focus.${f}`)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Question types */}
+            <div className="flex flex-col gap-1.5">
+              <span className={sectionTitle}>{t('reading.addText.questionTypes')}</span>
+              <div className="flex flex-wrap gap-1.5">
+                {READING_QUESTION_TYPES.map((qt) => (
+                  <button
+                    key={qt}
+                    type="button"
+                    onClick={() => toggleQuestionType(qt)}
+                    className={pill(questionTypes.includes(qt))}
+                  >
+                    {t(`reading.questionType.${qt}`)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Assistance */}
+            <div className="flex flex-col gap-1.5">
+              <span className={sectionTitle}>{t('reading.addText.assistance')}</span>
+              <div className="flex flex-col gap-2">
+                {READING_ASSISTANCE_KEYS.map((key) => (
+                  <label
+                    key={key}
+                    className="flex cursor-pointer items-center justify-between rounded-2xl border border-(--color-auth-field-border) bg-(--color-surface) px-4 py-3"
+                  >
+                    <span className="text-[14px] font-semibold text-(--color-primary-blue-dark)">
+                      {t(`reading.assistance.${key}`)}
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={assistance[key]}
+                      onChange={(e) =>
+                        setAssistance((prev) => ({ ...prev, [key]: e.target.checked }))
+                      }
+                      className="size-5 accent-(--color-primary-blue)"
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* On a phone the two buttons stay pinned to the bottom of the screen
+            — above the on-screen keyboard while typing — so saving never means
+            scrolling to the end of the form. From tablet width up they sit at
+            the end of the form as before. (They used to shrink to ~24 px on a
+            phone: `flex-1` in a column overrode their height — QA.) */}
+        <div
+          className="sticky z-20 flex flex-col gap-2 rounded-3xl border border-(--color-auth-field-border) bg-(--color-surface)/95 p-2 shadow-[0_8px_24px_rgba(0,0,0,0.08)] backdrop-blur md:static md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none"
+          style={{ bottom: `calc(${keyboardInset}px + max(12px, env(safe-area-inset-bottom)))` }}
+        >
+          {validation && (
+            <p role="alert" className="px-2 pt-1 text-[14px] font-semibold text-(--color-cs-red) md:px-0 md:pt-0">
+              {t(`reading.addText.validation.${validation}`)}
+            </p>
+          )}
+
+          <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={() => setDifficultyMode('autoDetect')}
-              className={pill(difficultyMode === 'autoDetect')}
+              onClick={() => handleSave(false)}
+              disabled={saveItem.isPending}
+              className="h-12 rounded-2xl border border-(--color-primary-blue)/35 bg-(--color-surface) text-[15px] font-semibold text-(--color-primary-blue) transition-colors hover:bg-(--color-primary-blue)/5 disabled:opacity-60"
             >
-              {t('reading.addText.autoDetect')}
+              {t('reading.addText.save')}
             </button>
             <button
               type="button"
-              onClick={() => setDifficultyMode('manual')}
-              className={pill(difficultyMode === 'manual')}
+              onClick={() => handleSave(true)}
+              disabled={saveItem.isPending}
+              className="h-12 rounded-2xl bg-(--color-primary-blue-solid) text-[15px] font-semibold text-white shadow-[0_8px_14px_color-mix(in_srgb,var(--color-primary-blue-solid)_22%,transparent)] transition-transform hover:brightness-105 active:scale-[0.98] disabled:opacity-60"
             >
-              {t('reading.addText.manual')}
+              {saveItem.isPending ? t('reading.addText.saving') : t('reading.addText.saveAndStart')}
             </button>
           </div>
-          {difficultyMode === 'manual' && (
-            <div className="mt-1 flex flex-wrap gap-1.5">
-              {READING_MANUAL_LEVELS.map((level) => (
-                <button
-                  key={level}
-                  type="button"
-                  onClick={() => setManualLevel(level)}
-                  className={pill(manualLevel === level)}
-                >
-                  {level}
-                </button>
-              ))}
-            </div>
+
+          {saveItem.isError && (
+            <p role="alert" className="px-2 pb-1 text-[14px] font-semibold text-(--color-cs-red) md:px-0 md:pb-0">
+              {t('reading.addText.saveError')}
+            </p>
           )}
         </div>
-
-        {/* Reading focus */}
-        <div className="flex flex-col gap-1.5">
-          <span className={sectionTitle}>{t('reading.addText.focus')}</span>
-          <div className="flex flex-wrap gap-1.5">
-            {READING_FOCUSES.map((f) => (
-              <button key={f} type="button" onClick={() => setFocus(f)} className={pill(focus === f)}>
-                {t(`reading.focus.${f}`)}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Question types */}
-        <div className="flex flex-col gap-1.5">
-          <span className={sectionTitle}>{t('reading.addText.questionTypes')}</span>
-          <div className="flex flex-wrap gap-1.5">
-            {READING_QUESTION_TYPES.map((qt) => (
-              <button
-                key={qt}
-                type="button"
-                onClick={() => toggleQuestionType(qt)}
-                className={pill(questionTypes.includes(qt))}
-              >
-                {t(`reading.questionType.${qt}`)}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Assistance */}
-        <div className="flex flex-col gap-1.5">
-          <span className={sectionTitle}>{t('reading.addText.assistance')}</span>
-          <div className="flex flex-col gap-2">
-            {READING_ASSISTANCE_KEYS.map((key) => (
-              <label
-                key={key}
-                className="flex cursor-pointer items-center justify-between rounded-2xl border border-(--color-auth-field-border) bg-(--color-surface) px-4 py-3"
-              >
-                <span className="text-[14px] font-semibold text-(--color-primary-blue-dark)">
-                  {t(`reading.assistance.${key}`)}
-                </span>
-                <input
-                  type="checkbox"
-                  checked={assistance[key]}
-                  onChange={(e) =>
-                    setAssistance((prev) => ({ ...prev, [key]: e.target.checked }))
-                  }
-                  className="size-5 accent-(--color-primary-blue)"
-                />
-              </label>
-            ))}
-          </div>
-        </div>
-
-        {validation && (
-          <p role="alert" className="text-[14px] font-semibold text-(--color-cs-red)">
-            {t(`reading.addText.validation.${validation}`)}
-          </p>
-        )}
-
-        <div className="flex flex-col gap-2 md:flex-row">
-          <button
-            type="button"
-            onClick={() => handleSave(false)}
-            disabled={saveItem.isPending}
-            className="h-12 flex-1 rounded-2xl border border-(--color-primary-blue)/35 bg-(--color-surface) text-[15px] font-semibold text-(--color-primary-blue) transition-colors hover:bg-(--color-primary-blue)/5 disabled:opacity-60"
-          >
-            {t('reading.addText.save')}
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSave(true)}
-            disabled={saveItem.isPending}
-            className="h-12 flex-1 rounded-2xl bg-(--color-primary-blue-solid) text-[15px] font-semibold text-white shadow-[0_8px_14px_color-mix(in_srgb,var(--color-primary-blue-solid)_22%,transparent)] transition-transform hover:brightness-105 active:scale-[0.98] disabled:opacity-60"
-          >
-            {saveItem.isPending ? t('reading.addText.saving') : t('reading.addText.saveAndStart')}
-          </button>
-        </div>
-
-        {saveItem.isError && (
-          <p role="alert" className="text-[14px] font-semibold text-(--color-cs-red)">
-            {t('reading.addText.saveError')}
-          </p>
-        )}
       </div>
       <LeaveGuardDialog blocker={guard.blocker} />
     </ReadingModePage>

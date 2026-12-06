@@ -8,7 +8,10 @@
 
    Entries are stamped with the start of the local day, so today's total resets
    at midnight on its own and older entries stay on disk. Storage is
-   localStorage (the web equivalent of the iOS JSON file). */
+   localStorage (the web equivalent of the iOS JSON file), one log per
+   signed-in account: a shared browser must not show one person's minutes on
+   another person's Home (QA — see accountScope). */
+import { accountKey } from '@/lib/accountScope';
 import { addLocalDays, startOfLocalDay } from '@/lib/localDay';
 
 export type DailyPracticeSkill = 'speaking' | 'listening' | 'reading' | 'writing';
@@ -37,7 +40,7 @@ export const startOfDay = (at: Date = new Date()): number => startOfLocalDay(at)
 
 const readAll = (): DailyPracticeEntry[] => {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(accountKey(STORAGE_KEY));
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? (parsed as DailyPracticeEntry[]) : [];
   } catch {
@@ -47,7 +50,7 @@ const readAll = (): DailyPracticeEntry[] => {
 
 const writeAll = (entries: DailyPracticeEntry[]): void => {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    localStorage.setItem(accountKey(STORAGE_KEY), JSON.stringify(entries));
   } catch {
     /* private mode / quota — stats are a nicety, never break a session */
   }
@@ -173,7 +176,7 @@ export const currentStreak = (now: Date = new Date()): number => {
 /** Test seam / "reset my stats". */
 export const clearPracticeStats = (): void => {
   try {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(accountKey(STORAGE_KEY));
   } catch {
     /* nothing to unwind */
   }

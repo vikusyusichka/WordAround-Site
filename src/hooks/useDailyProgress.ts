@@ -10,13 +10,17 @@ import {
   type DailyProgress,
 } from '@/lib/dailyPracticeStats';
 import { goalOverrideFor } from '@/lib/dailyGoal';
+import { useUid } from '@/hooks/useUid';
 import type { HomeSetPreviewItem } from '@/lib/homeTypes';
 
 export const useDailyProgress = (skill: DailyPracticeSkill): DailyProgress => {
+  /* Re-read when the account changes: each account has its own log. */
+  const uid = useUid();
   /* The learner's own target for today wins over the built-in goal. */
   const read = useCallback(
     () => dailyProgress(skill, new Date(), goalOverrideFor(skill)),
-    [skill],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- uid picks the storage key
+    [skill, uid],
   );
   const [progress, setProgress] = useState<DailyProgress>(read);
 
@@ -46,6 +50,7 @@ export const withDailyProgress = (
 
 /** Consecutive practice days, refreshed on focus like the progress cards. */
 export const useStreak = (): number => {
+  const uid = useUid();
   const [streak, setStreak] = useState<number>(() => currentStreak());
 
   useEffect(() => {
@@ -53,7 +58,7 @@ export const useStreak = (): number => {
     refresh();
     window.addEventListener('focus', refresh);
     return () => window.removeEventListener('focus', refresh);
-  }, []);
+  }, [uid]);
 
   return streak;
 };

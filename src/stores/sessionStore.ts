@@ -10,7 +10,9 @@ import {
   type User,
 } from 'firebase/auth';
 
+import { activeAccount, setActiveAccount } from '@/lib/accountScope';
 import { auth } from '@/lib/firebase';
+import { queryClient } from '@/lib/queryClient';
 import { authErrorKey } from '@/lib/authErrors';
 import { forgetReturnTo } from '@/lib/returnTo';
 
@@ -67,6 +69,15 @@ export const useSessionStore = create<SessionStoreState>((set, get) => ({
   refreshAuthState: async () => {
     const next = await deriveState(auth.currentUser);
     const user = auth.currentUser;
+    /* A different account (or none): forget everything read for the last one
+       before anything renders for the new one, so a shared browser never shows
+       one person's notes or numbers to the next (QA). Set before `set` below —
+       the screens that re-render read their storage keys from it. */
+    const uid = next.kind === 'authenticated' ? next.user.uid : null;
+    if (uid !== activeAccount()) {
+      if (activeAccount() !== null) queryClient.clear();
+      setActiveAccount(uid);
+    }
     set({
       state: next,
       currentEmail:

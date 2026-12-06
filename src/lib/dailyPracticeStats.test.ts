@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { accountKey } from '@/lib/accountScope';
 import {
   clearPracticeStats,
   currentStreak,
@@ -53,9 +54,9 @@ describe('recordPractice', () => {
   it('ignores entries stamped on other days when totalling today', () => {
     recordPractice({ skill: 'speaking', value: 300 });
     // Backdate the stored entry by two days.
-    const raw = JSON.parse(localStorage.getItem('wa.dailyPracticeStats') ?? '[]');
+    const raw = JSON.parse(localStorage.getItem(accountKey('wa.dailyPracticeStats')) ?? '[]');
     raw[0].date = startOfDay() - 2 * 24 * 60 * 60 * 1000;
-    localStorage.setItem('wa.dailyPracticeStats', JSON.stringify(raw));
+    localStorage.setItem(accountKey('wa.dailyPracticeStats'), JSON.stringify(raw));
 
     expect(totalToday('speaking')).toBe(0);
     expect(fetchAllEntries()).toHaveLength(1); // history is kept, not deleted
@@ -145,7 +146,7 @@ const seedPracticeDays = (daysAgo: number[]) => {
       value: 60,
     };
   });
-  localStorage.setItem('wa.dailyPracticeStats', JSON.stringify(entries));
+  localStorage.setItem(accountKey('wa.dailyPracticeStats'), JSON.stringify(entries));
 };
 
 describe('currentStreak', () => {
