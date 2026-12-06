@@ -123,7 +123,7 @@
     "cancel": "Cancel",
     "edit": "Edit folder",
     "delete": "Delete folder",
-    "deleteConfirm": "Delete \"{{title}}\"? This can't be undone.",
+    "deleteConfirm": "Delete \"{{title}}\"? Its sets are not deleted — they stay in Sets, without a folder. This can't be undone.",
     "backToFolders": "Back to folders",
     "notFoundTitle": "Folder not found",
     "notFoundBody": "This folder may have been deleted.",
@@ -163,7 +163,9 @@
     "saving": "Saving…",
     "cancel": "Cancel",
     "saveError": "Couldn't save. Please try again.",
-    "deleteTitle": "Delete set?"
+    "deleteTitle": "Delete set?",
+    "cardsUnit": "cards",
+    "cardsUnit_one": "card"
   },
   "createSet": {
     "title": "New set",
@@ -639,7 +641,9 @@
         "emptyTitle": "No words in this set",
         "emptySubtitle": "Add cards to this set first.",
         "remove": "Remove {{word}}"
-      }
+      },
+      "newTopicConfirmTitle": "Start a new topic?",
+      "newTopicConfirmBody": "What you have written for this topic will be cleared."
     },
     "grammar": {
       "subtitle": "Organize grammar by topic with clear, structured notes.",
@@ -1054,7 +1058,9 @@
         "tip": "Quick notes are for the idea you would otherwise forget in ten minutes.",
         "validation": "Add a title or some text first.",
         "save": "Save quick note",
-        "saving": "Saving…"
+        "saving": "Saving…",
+        "noTopicsHint": "You have no topics yet. Name one here and the note goes into it.",
+        "topicRequired": "Give the new topic a name."
       },
       "settings": {
         "title": "Notes settings",
@@ -1541,7 +1547,9 @@
       "questionsTitle": "Questions",
       "answerFirst": "Answer at least one question before checking.",
       "checkAnswers": "Check answers",
-      "finish": "Finish practice"
+      "finish": "Finish practice",
+      "play": "Play",
+      "pause": "Pause"
     },
     "result": {
       "title": "Practice Complete",

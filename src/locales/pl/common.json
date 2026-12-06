@@ -123,7 +123,7 @@
     "cancel": "Anuluj",
     "edit": "Edytuj folder",
     "delete": "Usuń folder",
-    "deleteConfirm": "Usunąć „{{title}}”? Tej operacji nie można cofnąć.",
+    "deleteConfirm": "Usunąć „{{title}}”? Zestawy z niego nie zostaną usunięte – zostaną w sekcji „Zestawy”, tylko bez folderu. Tej operacji nie można cofnąć.",
     "backToFolders": "Powrót do folderów",
     "notFoundTitle": "Nie znaleziono folderu",
     "notFoundBody": "Ten folder mógł zostać usunięty.",
@@ -169,7 +169,12 @@
     "deleteTitle": "Usunąć zestaw?",
     "cardCount_few": "{{count}} fiszki",
     "cardCount_many": "{{count}} fiszek",
-    "cardCount_other": "{{count}} fiszek"
+    "cardCount_other": "{{count}} fiszek",
+    "cardsUnit": "fiszek",
+    "cardsUnit_one": "fiszka",
+    "cardsUnit_few": "fiszki",
+    "cardsUnit_many": "fiszek",
+    "cardsUnit_other": "fiszek"
   },
   "createSet": {
     "title": "Nowy zestaw",
@@ -654,7 +659,9 @@
         "emptyTitle": "Brak słów w tym zestawie",
         "emptySubtitle": "Najpierw dodaj karty do zestawu.",
         "remove": "Usuń {{word}}"
-      }
+      },
+      "newTopicConfirmTitle": "Zacząć nowy temat?",
+      "newTopicConfirmBody": "To, co napisano do tego tematu, zostanie usunięte."
     },
     "grammar": {
       "subtitle": "Porządkuj gramatykę tematami dzięki jasnym, uporządkowanym notatkom.",
@@ -1107,7 +1114,9 @@
         "tip": "Szybkie notatki są na myśl, którą inaczej zapomniałbyś za dziesięć minut.",
         "validation": "Najpierw dodaj tytuł lub trochę tekstu.",
         "save": "Zapisz szybką notatkę",
-        "saving": "Zapisywanie…"
+        "saving": "Zapisywanie…",
+        "noTopicsHint": "Nie masz jeszcze tematów. Nazwij tu pierwszy, a notatka do niego trafi.",
+        "topicRequired": "Nadaj nowemu tematowi nazwę."
       },
       "settings": {
         "title": "Ustawienia notatek",
@@ -1612,7 +1621,9 @@
       "questionsTitle": "Pytania",
       "answerFirst": "Odpowiedz na co najmniej jedno pytanie przed sprawdzeniem.",
       "checkAnswers": "Sprawdź odpowiedzi",
-      "finish": "Zakończ ćwiczenie"
+      "finish": "Zakończ ćwiczenie",
+      "play": "Odtwórz",
+      "pause": "Pauza"
     },
     "result": {
       "title": "Ćwiczenie ukończone",

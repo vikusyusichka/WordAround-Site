@@ -120,7 +120,7 @@
     "cancel": "Annuller",
     "edit": "Rediger mappe",
     "delete": "Slet mappe",
-    "deleteConfirm": "Slet ”{{title}}”? Det kan ikke fortrydes.",
+    "deleteConfirm": "Slet ”{{title}}”? Sættene i den slettes ikke – de bliver under Sæt, bare uden mappe. Det kan ikke fortrydes.",
     "backToFolders": "Tilbage til mapper",
     "notFoundTitle": "Mappen blev ikke fundet",
     "notFoundBody": "Mappen er muligvis blevet slettet.",
@@ -160,7 +160,9 @@
     "saving": "Gemmer…",
     "cancel": "Annuller",
     "saveError": "Kunne ikke gemme. Prøv igen.",
-    "deleteTitle": "Slet sættet?"
+    "deleteTitle": "Slet sættet?",
+    "cardsUnit": "kort",
+    "cardsUnit_one": "kort"
   },
   "createSet": {
     "title": "Nyt sæt",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "Den gemmes som en fejlnote med rettelsen ”{{correction}}”.",
       "autoSaveConfirmTitle": "Gem disse fejl i dine noter?",
       "autoSaveConfirmBody_one": "Tjekket fandt {{count}} fejl. Gemmer du den, bliver den til en note, der vender tilbage til repetition.",
-      "autoSaveConfirmBody_other": "Tjekket fandt {{count}} fejl. Gemmer du dem, bliver de til noter, der vender tilbage til repetition."
+      "autoSaveConfirmBody_other": "Tjekket fandt {{count}} fejl. Gemmer du dem, bliver de til noter, der vender tilbage til repetition.",
+      "newTopicConfirmTitle": "Start et nyt emne?",
+      "newTopicConfirmBody": "Det, du har skrevet til dette emne, bliver slettet."
     },
     "grammar": {
       "subtitle": "Organisér grammatikken efter emne med klare, strukturerede noter.",
@@ -993,7 +997,9 @@
         "tip": "Hurtige noter er til den idé, du ellers glemmer om ti minutter.",
         "validation": "Tilføj først en titel eller noget tekst.",
         "save": "Gem hurtig note",
-        "saving": "Gemmer…"
+        "saving": "Gemmer…",
+        "noTopicsHint": "Du har ingen emner endnu. Giv et navn her, så kommer noten i det.",
+        "topicRequired": "Giv det nye emne et navn."
       },
       "settings": {
         "title": "Noteindstillinger",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Spørgsmål",
       "answerFirst": "Besvar mindst ét spørgsmål, før du tjekker.",
       "checkAnswers": "Tjek svarene",
-      "finish": "Afslut træningen"
+      "finish": "Afslut træningen",
+      "play": "Afspil",
+      "pause": "Pause"
     },
     "result": {
       "title": "Træningen er færdig",

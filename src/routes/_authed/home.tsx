@@ -110,9 +110,11 @@ function ContinueLearningCard({ set }: { set: FlashcardSet }) {
   const { statuses } = useCardProgress(set.id, progressScopeFor(set));
   const mastered = progressCounts(set.cards, statuses).mastered;
   const preview = mapSetToPreview(set, t('sets.cardCount', { count: set.cards.length }), mastered);
+  /* The card prints the unit as given; the mapper's is the English fallback. */
+  const item = { ...preview, unit: t('sets.cardsUnit', { count: preview.totalValue }) };
   return (
     <ProgressCard
-      item={preview}
+      item={item}
       layout="action"
       title={t('home.continueLearning')}
       subtitle={preview.title}

@@ -96,6 +96,16 @@ describe('useActivityTracker', () => {
     expect(savedByArea()).toEqual({ cards: 60, speaking: 30 });
   });
 
+  it('saves the time so far on opening My stats, so it is there to read', () => {
+    const { rerender } = renderHook(() => useActivityTracker());
+    useFor(45_000);
+    expect(store.saveActivityTime).not.toHaveBeenCalled();
+    route.pathname = '/stats';
+    rerender();
+    expect(store.saveActivityTime).toHaveBeenCalledTimes(1);
+    expect(savedByArea()).toEqual({ cards: 45 });
+  });
+
   it('does nothing signed out', () => {
     session.uid = null;
     const { unmount } = renderHook(() => useActivityTracker());

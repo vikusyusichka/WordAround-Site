@@ -10,7 +10,7 @@ const TanStackRouterDevtools =
   import.meta.env.PROD
     ? () => null
     : lazy(() =>
-        import('@tanstack/router-devtools').then((mod) => ({
+        import('@tanstack/react-router-devtools').then((mod) => ({
           default: mod.TanStackRouterDevtools,
         })),
       );

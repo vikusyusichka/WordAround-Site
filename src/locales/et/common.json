@@ -120,7 +120,7 @@
     "cancel": "Loobu",
     "edit": "Muuda kausta",
     "delete": "Kustuta kaust",
-    "deleteConfirm": "Kas kustutada „{{title}}”? Seda ei saa tagasi võtta.",
+    "deleteConfirm": "Kas kustutada „{{title}}”? Selle komplekte ei kustutata – need jäävad jaotisse „Komplektid“, lihtsalt ilma kaustata. Seda ei saa tagasi võtta.",
     "backToFolders": "Tagasi kaustade juurde",
     "notFoundTitle": "Kausta ei leitud",
     "notFoundBody": "See kaust võib olla kustutatud.",
@@ -160,7 +160,9 @@
     "saving": "Salvestamine…",
     "cancel": "Loobu",
     "saveError": "Salvestamine ebaõnnestus. Proovi uuesti.",
-    "deleteTitle": "Kas kustutada komplekt?"
+    "deleteTitle": "Kas kustutada komplekt?",
+    "cardsUnit": "kaarti",
+    "cardsUnit_one": "kaart"
   },
   "createSet": {
     "title": "Uus komplekt",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "See salvestatakse veamärkmena parandusega „{{correction}}”.",
       "autoSaveConfirmTitle": "Kas salvestada need vead oma märkmetesse?",
       "autoSaveConfirmBody_one": "See kontroll leidis {{count}} vea. Salvestamisel saab sellest märge, mis tuleb kordamiseks tagasi.",
-      "autoSaveConfirmBody_other": "See kontroll leidis {{count}} viga. Salvestamisel saavad neist märkmed, mis tulevad kordamiseks tagasi."
+      "autoSaveConfirmBody_other": "See kontroll leidis {{count}} viga. Salvestamisel saavad neist märkmed, mis tulevad kordamiseks tagasi.",
+      "newTopicConfirmTitle": "Kas alustada uut teemat?",
+      "newTopicConfirmBody": "Selle teema jaoks kirjutatu kustutatakse."
     },
     "grammar": {
       "subtitle": "Korralda grammatika teemade kaupa selgeteks, struktureeritud märkmeteks.",
@@ -993,7 +997,9 @@
         "tip": "Kiirmärkmed on selle mõtte jaoks, mille muidu kümne minutiga unustaksid.",
         "validation": "Lisa kõigepealt pealkiri või natuke teksti.",
         "save": "Salvesta kiirmärge",
-        "saving": "Salvestamine…"
+        "saving": "Salvestamine…",
+        "noTopicsHint": "Sul pole veel teemasid. Anna siin ühele nimi ja märge läheb sinna.",
+        "topicRequired": "Anna uuele teemale nimi."
       },
       "settings": {
         "title": "Märkmete seaded",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Küsimused",
       "answerFirst": "Enne kontrollimist vasta vähemalt ühele küsimusele.",
       "checkAnswers": "Kontrolli vastuseid",
-      "finish": "Lõpeta harjutus"
+      "finish": "Lõpeta harjutus",
+      "play": "Esita",
+      "pause": "Paus"
     },
     "result": {
       "title": "Harjutus tehtud",

@@ -120,7 +120,7 @@
     "cancel": "Anulează",
     "edit": "Editează folderul",
     "delete": "Șterge folderul",
-    "deleteConfirm": "Ștergi „{{title}}”? Acțiunea nu poate fi anulată.",
+    "deleteConfirm": "Ștergi „{{title}}”? Seturile din el nu se șterg – rămân în „Seturi”, doar fără folder. Acțiunea nu poate fi anulată.",
     "backToFolders": "Înapoi la foldere",
     "notFoundTitle": "Folderul nu a fost găsit",
     "notFoundBody": "Este posibil ca acest folder să fi fost șters.",
@@ -162,7 +162,10 @@
     "cancel": "Anulează",
     "saveError": "Salvarea nu a reușit. Încearcă din nou.",
     "deleteTitle": "Ștergi setul?",
-    "cardCount_few": "{{count}} cartonașe"
+    "cardCount_few": "{{count}} cartonașe",
+    "cardsUnit": "de cartonașe",
+    "cardsUnit_one": "cartonaș",
+    "cardsUnit_few": "cartonașe"
   },
   "createSet": {
     "title": "Set nou",
@@ -605,7 +608,9 @@
       "autoSaveConfirmTitle": "Salvezi aceste greșeli în notițele tale?",
       "autoSaveConfirmBody_one": "Această verificare a găsit {{count}} greșeală. Dacă o salvezi, devine o notiță care revine la recapitulare.",
       "autoSaveConfirmBody_other": "Această verificare a găsit {{count}} de greșeli. Dacă le salvezi, devin notițe care revin la recapitulare.",
-      "autoSaveConfirmBody_few": "Această verificare a găsit {{count}} greșeli. Dacă le salvezi, devin notițe care revin la recapitulare."
+      "autoSaveConfirmBody_few": "Această verificare a găsit {{count}} greșeli. Dacă le salvezi, devin notițe care revin la recapitulare.",
+      "newTopicConfirmTitle": "Treci la alt subiect?",
+      "newTopicConfirmBody": "Ce ai scris pentru acest subiect se va șterge."
     },
     "grammar": {
       "subtitle": "Organizează gramatica pe teme, cu notițe clare și structurate.",
@@ -1012,7 +1017,9 @@
         "tip": "Notițele rapide sunt pentru ideea pe care altfel ai uita-o în zece minute.",
         "validation": "Adaugă mai întâi un titlu sau ceva text.",
         "save": "Salvează notița rapidă",
-        "saving": "Se salvează…"
+        "saving": "Se salvează…",
+        "noTopicsHint": "Încă nu ai teme. Numește aici una și notița va merge în ea.",
+        "topicRequired": "Dă un nume noii teme."
       },
       "settings": {
         "title": "Setări pentru notițe",
@@ -1477,7 +1484,9 @@
       "questionsTitle": "Întrebări",
       "answerFirst": "Răspunde la cel puțin o întrebare înainte de verificare.",
       "checkAnswers": "Verifică răspunsurile",
-      "finish": "Termină exercițiul"
+      "finish": "Termină exercițiul",
+      "play": "Redă",
+      "pause": "Pauză"
     },
     "result": {
       "title": "Exersare încheiată",

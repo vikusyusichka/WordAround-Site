@@ -120,7 +120,7 @@
     "cancel": "Cancelar",
     "edit": "Editar pasta",
     "delete": "Eliminar pasta",
-    "deleteConfirm": "Eliminar \"{{title}}\"? Não é possível anular.",
+    "deleteConfirm": "Eliminar \"{{title}}\"? Os conjuntos dela não são excluídos: ficam em “Conjuntos”, sem pasta. Não é possível anular.",
     "backToFolders": "Voltar às pastas",
     "notFoundTitle": "Pasta não encontrada",
     "notFoundBody": "Esta pasta pode ter sido eliminada.",
@@ -160,7 +160,9 @@
     "saving": "A guardar…",
     "cancel": "Cancelar",
     "saveError": "Não foi possível guardar. Tente novamente.",
-    "deleteTitle": "Eliminar o conjunto?"
+    "deleteTitle": "Eliminar o conjunto?",
+    "cardsUnit": "cartões",
+    "cardsUnit_one": "cartão"
   },
   "createSet": {
     "title": "Novo conjunto",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "Será guardado como nota de erro com a correção “{{correction}}”.",
       "autoSaveConfirmTitle": "Guardar estes erros nas suas notas?",
       "autoSaveConfirmBody_one": "Esta verificação encontrou {{count}} erro. Ao guardá-lo, torna-se uma nota que volta para revisão.",
-      "autoSaveConfirmBody_other": "Esta verificação encontrou {{count}} erros. Ao guardá-los, tornam-se notas que voltam para revisão."
+      "autoSaveConfirmBody_other": "Esta verificação encontrou {{count}} erros. Ao guardá-los, tornam-se notas que voltam para revisão.",
+      "newTopicConfirmTitle": "Começar um novo tema?",
+      "newTopicConfirmBody": "O que você escreveu para este tema será apagado."
     },
     "grammar": {
       "subtitle": "Organize a gramática por tema com notas claras e estruturadas.",
@@ -993,7 +997,9 @@
         "tip": "As notas rápidas são para aquela ideia que de outro modo esqueceria em dez minutos.",
         "validation": "Adicione primeiro um título ou algum texto.",
         "save": "Guardar nota rápida",
-        "saving": "A guardar…"
+        "saving": "A guardar…",
+        "noTopicsHint": "Você ainda não tem temas. Dê um nome a um aqui e a nota vai para ele.",
+        "topicRequired": "Dê um nome ao novo tema."
       },
       "settings": {
         "title": "Definições das notas",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Perguntas",
       "answerFirst": "Responda a pelo menos uma pergunta antes de verificar.",
       "checkAnswers": "Verificar respostas",
-      "finish": "Terminar a prática"
+      "finish": "Terminar a prática",
+      "play": "Reproduzir",
+      "pause": "Pausar"
     },
     "result": {
       "title": "Prática concluída",

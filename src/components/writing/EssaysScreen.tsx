@@ -110,6 +110,14 @@ export const EssaysScreen = () => {
     }
   }, [autoSaveMistakes, askBeforeSaving, state.grammarIssues, saveIssue]);
 
+  /* A new topic clears the essay. With words already written that needs a
+     yes first (QA: "New topic" wiped 37 words without a word of warning). */
+  const [pendingNewTopic, setPendingNewTopic] = useState<(() => void) | null>(null);
+  const replaceTopic = (run: () => void) => {
+    if (state.essayText.trim()) setPendingNewTopic(() => run);
+    else run();
+  };
+
   const busy = state.isGenerating;
   const hintsLeft = Math.max(HINTS_LIMIT[state.selectedDifficulty] - state.hintsUsedCount, 0);
 
@@ -144,7 +152,7 @@ export const EssaysScreen = () => {
             if (mode === state.topicMode) return;
             dispatch({ type: 'SET_TOPIC_MODE', mode });
             /* iOS selectTopicMode: back on Suggested, a new task is made. */
-            if (mode === 'suggested') void generateTopic('suggested');
+            if (mode === 'suggested') replaceTopic(() => void generateTopic('suggested'));
           }}
         />
 
@@ -152,7 +160,7 @@ export const EssaysScreen = () => {
           <EssayCustomTopicInput
             value={state.customTopicText}
             onChange={(text) => dispatch({ type: 'SET_CUSTOM_TOPIC', text })}
-            onGenerate={() => void generateTopic()}
+            onGenerate={() => replaceTopic(() => void generateTopic())}
             isGenerating={busy}
           />
         )}
@@ -160,7 +168,7 @@ export const EssaysScreen = () => {
         {state.task ? (
           <EssayTopicCard
             task={state.task}
-            onRefresh={() => void generateTopic()}
+            onRefresh={() => replaceTopic(() => void generateTopic())}
             isRefreshing={busy}
             errorMessage={state.generationError}
           />
@@ -335,6 +343,19 @@ export const EssaysScreen = () => {
             setPendingAutoSave(null);
           }}
           onCancel={() => setPendingAutoSave(null)}
+        />
+      )}
+
+      {pendingNewTopic && (
+        <ConfirmDialog
+          title={t('writing.essays.newTopicConfirmTitle')}
+          body={t('writing.essays.newTopicConfirmBody')}
+          confirmLabel={t('writing.essays.suggested.regenerate')}
+          onConfirm={() => {
+            pendingNewTopic();
+            setPendingNewTopic(null);
+          }}
+          onCancel={() => setPendingNewTopic(null)}
         />
       )}
 

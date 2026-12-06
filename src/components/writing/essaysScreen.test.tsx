@@ -117,6 +117,30 @@ describe('EssaysScreen — every button', () => {
     expect(await screen.findByText('City life')).toBeInTheDocument();
   });
 
+  it('asks before a new topic clears what was written, and keeps it on Cancel', async () => {
+    const user = userEvent.setup();
+    renderScreen();
+    await screen.findByText('Rainy days');
+    fireEvent.change(editor(), { target: { value: 'It rained all day long.' } });
+
+    await user.click(screen.getByRole('button', { name: 'New topic' }));
+    const dialog = screen.getByRole('alertdialog', { name: 'Start a new topic?' });
+    expect(fakes.generateSuggestedTask).toHaveBeenCalledTimes(1);
+    await user.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    expect(editor()).toHaveValue('It rained all day long.');
+    expect(fakes.generateSuggestedTask).toHaveBeenCalledTimes(1);
+
+    fakes.generateSuggestedTask.mockResolvedValueOnce(makeTask('City life'));
+    await user.click(screen.getByRole('button', { name: 'New topic' }));
+    await user.click(
+      within(screen.getByRole('alertdialog', { name: 'Start a new topic?' })).getByRole('button', {
+        name: 'New topic',
+      }),
+    );
+    expect(await screen.findByText('City life')).toBeInTheDocument();
+    expect(editor()).toHaveValue('');
+  });
+
   it('My topic: type a topic, generate, then back on Suggested a new task is made', async () => {
     const user = userEvent.setup();
     renderScreen();

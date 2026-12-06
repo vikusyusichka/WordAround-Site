@@ -85,6 +85,30 @@ describe('parseImportedCards', () => {
     expect(parseImportedCards(text, withSeparators({ card: 'custom' }))).toEqual([]);
   });
 
+  it('reads spreadsheet quoting in Comma and Tab mode', () => {
+    /* As Excel saves a CSV: quotes around a cell that holds a comma, a quote
+       (doubled) or a line break; plain cells left bare. */
+    const csv = 'snow,"nieve, f."\n"say ""hi""","decir ""hola"""\nrain,lluvia\n"two\nlines",dos líneas';
+    expect(parseImportedCards(csv, withSeparators({ term: 'comma' }))).toEqual([
+      { term: 'snow', definition: 'nieve, f.' },
+      { term: 'say "hi"', definition: 'decir "hola"' },
+      { term: 'rain', definition: 'lluvia' },
+      { term: 'two\nlines', definition: 'dos líneas' },
+    ]);
+    expect(parseImportedCards('gato\t"cat"\r\n"dog"\tperro', defaultSeparators())).toEqual([
+      { term: 'gato', definition: 'cat' },
+      { term: 'dog', definition: 'perro' },
+    ]);
+  });
+
+  it('keeps a quote that is not around a whole cell, and custom separators literal', () => {
+    expect(parseImportedCards('tv,5" screen', withSeparators({ term: 'comma' }))).toEqual([
+      { term: 'tv', definition: '5" screen' },
+    ]);
+    const custom = withSeparators({ term: 'custom', termCustom: '=' });
+    expect(parseImportedCards('gato="cat"', custom)).toEqual([{ term: 'gato', definition: '"cat"' }]);
+  });
+
   it('returns nothing for empty input', () => {
     expect(parseImportedCards('', defaultSeparators())).toEqual([]);
     expect(parseImportedCards('   \n  ', defaultSeparators())).toEqual([]);

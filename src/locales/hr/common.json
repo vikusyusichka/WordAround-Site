@@ -120,7 +120,7 @@
     "cancel": "Odustani",
     "edit": "Uredi mapu",
     "delete": "Izbriši mapu",
-    "deleteConfirm": "Izbrisati „{{title}}”? Ovo se ne može poništiti.",
+    "deleteConfirm": "Izbrisati „{{title}}”? Setovi u njoj ne brišu se – ostaju u odjeljku Setovi, samo bez mape. Ovo se ne može poništiti.",
     "backToFolders": "Natrag na mape",
     "notFoundTitle": "Mapa nije pronađena",
     "notFoundBody": "Ova je mapa možda izbrisana.",
@@ -162,7 +162,10 @@
     "cancel": "Odustani",
     "saveError": "Spremanje nije uspjelo. Pokušajte ponovno.",
     "deleteTitle": "Izbrisati set?",
-    "cardCount_few": "{{count}} kartice"
+    "cardCount_few": "{{count}} kartice",
+    "cardsUnit": "kartica",
+    "cardsUnit_one": "kartica",
+    "cardsUnit_few": "kartice"
   },
   "createSet": {
     "title": "Novi set",
@@ -602,7 +605,9 @@
       "autoSaveConfirmTitle": "Spremiti ove pogreške u svoje bilješke?",
       "autoSaveConfirmBody_one": "Ova je provjera pronašla {{count}} pogrešku. Spremanjem postaje bilješka koja se vraća na ponavljanje.",
       "autoSaveConfirmBody_other": "Ova je provjera pronašla {{count}} pogrešaka. Spremanjem postaju bilješke koje se vraćaju na ponavljanje.",
-      "autoSaveConfirmBody_few": "Ova je provjera pronašla {{count}} pogreške. Spremanjem postaju bilješke koje se vraćaju na ponavljanje."
+      "autoSaveConfirmBody_few": "Ova je provjera pronašla {{count}} pogreške. Spremanjem postaju bilješke koje se vraćaju na ponavljanje.",
+      "newTopicConfirmTitle": "Započeti novu temu?",
+      "newTopicConfirmBody": "Ono što ste napisali za ovu temu bit će izbrisano."
     },
     "grammar": {
       "subtitle": "Posložite gramatiku po temama u jasne, strukturirane bilješke.",
@@ -1009,7 +1014,9 @@
         "tip": "Brze su bilješke za ideju koju biste inače zaboravili za deset minuta.",
         "validation": "Najprije dodajte naslov ili nešto teksta.",
         "save": "Spremi brzu bilješku",
-        "saving": "Spremamo…"
+        "saving": "Spremamo…",
+        "noTopicsHint": "Još nemate tema. Ovdje nazovite prvu i bilješka će ići u nju.",
+        "topicRequired": "Dajte novoj temi naziv."
       },
       "settings": {
         "title": "Postavke bilježaka",
@@ -1474,7 +1481,9 @@
       "questionsTitle": "Pitanja",
       "answerFirst": "Prije provjere odgovorite barem na jedno pitanje.",
       "checkAnswers": "Provjeri odgovore",
-      "finish": "Završi vježbu"
+      "finish": "Završi vježbu",
+      "play": "Reproduciraj",
+      "pause": "Pauza"
     },
     "result": {
       "title": "Vježba je gotova",

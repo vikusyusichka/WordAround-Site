@@ -120,7 +120,7 @@
     "cancel": "Zrušiť",
     "edit": "Upraviť priečinok",
     "delete": "Vymazať priečinok",
-    "deleteConfirm": "Vymazať „{{title}}“? Túto akciu nemožno vrátiť späť.",
+    "deleteConfirm": "Vymazať „{{title}}“? Sady v ňom sa neodstránia – zostanú v časti Sady, len bez priečinka. Túto akciu nemožno vrátiť späť.",
     "backToFolders": "Späť na priečinky",
     "notFoundTitle": "Priečinok sa nenašiel",
     "notFoundBody": "Tento priečinok mohol byť vymazaný.",
@@ -164,7 +164,11 @@
     "saveError": "Nepodarilo sa uložiť. Skúste to prosím znova.",
     "deleteTitle": "Zmazať sadu?",
     "cardCount_few": "{{count}} kartičky",
-    "cardCount_other": "{{count}} kartičiek"
+    "cardCount_other": "{{count}} kartičiek",
+    "cardsUnit": "kartičiek",
+    "cardsUnit_one": "kartička",
+    "cardsUnit_few": "kartičky",
+    "cardsUnit_other": "kartičiek"
   },
   "createSet": {
     "title": "Nová sada",
@@ -605,7 +609,9 @@
       "autoSaveConfirmTitle": "Uložiť tieto chyby do vašich poznámok?",
       "autoSaveConfirmBody_one": "Táto kontrola našla {{count}} chybu. Uložením z nej vznikne poznámka, ktorá sa vráti na opakovanie.",
       "autoSaveConfirmBody_other": "Táto kontrola našla {{count}} chýb. Uložením z nich vzniknú poznámky, ktoré sa vrátia na opakovanie.",
-      "autoSaveConfirmBody_few": "Táto kontrola našla {{count}} chyby. Uložením z nich vzniknú poznámky, ktoré sa vrátia na opakovanie."
+      "autoSaveConfirmBody_few": "Táto kontrola našla {{count}} chyby. Uložením z nich vzniknú poznámky, ktoré sa vrátia na opakovanie.",
+      "newTopicConfirmTitle": "Začať novú tému?",
+      "newTopicConfirmBody": "Čo ste k tejto téme napísali, sa vymaže."
     },
     "grammar": {
       "subtitle": "Usporiadajte gramatiku podľa tém do prehľadných štruktúrovaných poznámok.",
@@ -1012,7 +1018,9 @@
         "tip": "Rýchle poznámky sú pre nápad, ktorý by ste inak o desať minút zabudli.",
         "validation": "Najprv pridajte názov alebo nejaký text.",
         "save": "Uložiť rýchlu poznámku",
-        "saving": "Ukladáme…"
+        "saving": "Ukladáme…",
+        "noTopicsHint": "Zatiaľ nemáte žiadne témy. Pomenujte tu prvú a poznámka sa do nej uloží.",
+        "topicRequired": "Pomenujte novú tému."
       },
       "settings": {
         "title": "Nastavenia poznámok",
@@ -1477,7 +1485,9 @@
       "questionsTitle": "Otázky",
       "answerFirst": "Pred kontrolou odpovedzte aspoň na jednu otázku.",
       "checkAnswers": "Skontrolovať odpovede",
-      "finish": "Dokončiť cvičenie"
+      "finish": "Dokončiť cvičenie",
+      "play": "Prehrať",
+      "pause": "Pozastaviť"
     },
     "result": {
       "title": "Precvičovanie dokončené",

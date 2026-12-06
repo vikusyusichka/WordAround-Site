@@ -120,7 +120,7 @@
     "cancel": "Cancelar",
     "edit": "Editar cartafol",
     "delete": "Eliminar cartafol",
-    "deleteConfirm": "Eliminar \"{{title}}\"? Isto non se pode desfacer.",
+    "deleteConfirm": "Eliminar \"{{title}}\"? Os seus conxuntos non se eliminan: quedan en «Conxuntos», sen cartafol. Isto non se pode desfacer.",
     "backToFolders": "Volver aos cartafoles",
     "notFoundTitle": "Cartafol non atopado",
     "notFoundBody": "Pode que este cartafol fose eliminado.",
@@ -160,7 +160,9 @@
     "saving": "Gardando…",
     "cancel": "Cancelar",
     "saveError": "Non se puido gardar. Téntao de novo.",
-    "deleteTitle": "Queres eliminar o conxunto?"
+    "deleteTitle": "Queres eliminar o conxunto?",
+    "cardsUnit": "tarxetas",
+    "cardsUnit_one": "tarxeta"
   },
   "createSet": {
     "title": "Novo conxunto",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "Gardarase como nota de erro coa corrección “{{correction}}”.",
       "autoSaveConfirmTitle": "Gardar estes erros nas túas notas?",
       "autoSaveConfirmBody_one": "Esta revisión atopou {{count}} erro. Ao gardalo convértese nunha nota que volve para repasar.",
-      "autoSaveConfirmBody_other": "Esta revisión atopou {{count}} erros. Ao gardalos convértense en notas que volven para repasar."
+      "autoSaveConfirmBody_other": "Esta revisión atopou {{count}} erros. Ao gardalos convértense en notas que volven para repasar.",
+      "newTopicConfirmTitle": "Comezar un tema novo?",
+      "newTopicConfirmBody": "Borrarase o que escribiches para este tema."
     },
     "grammar": {
       "subtitle": "Organiza a gramática por temas con notas claras e estruturadas.",
@@ -993,7 +997,9 @@
         "tip": "As notas rápidas son para esa idea que se non esquecerías en dez minutos.",
         "validation": "Engade primeiro un título ou algo de texto.",
         "save": "Gardar a nota rápida",
-        "saving": "Gardando…"
+        "saving": "Gardando…",
+        "noTopicsHint": "Aínda non tes temas. Ponlle nome a un aquí e a nota irá nel.",
+        "topicRequired": "Ponlle un nome ao tema novo."
       },
       "settings": {
         "title": "Axustes das notas",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Preguntas",
       "answerFirst": "Responde polo menos unha pregunta antes de comprobar.",
       "checkAnswers": "Comprobar as respostas",
-      "finish": "Rematar a práctica"
+      "finish": "Rematar a práctica",
+      "play": "Reproducir",
+      "pause": "Pausa"
     },
     "result": {
       "title": "Práctica completada",

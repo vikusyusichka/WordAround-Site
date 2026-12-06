@@ -44,6 +44,7 @@ import { useSaveMistake } from '@/hooks/useSaveMistake';
 import { MISTAKES_TOPIC_ID } from '@/lib/grammarTopicService';
 import { noteMatchesQuery, normalizeSearchText, searchSnippet } from '@/lib/grammarSearch';
 import { reviewItemForNote } from '@/lib/grammarFilters';
+import { SET_COLOR_HEX } from '@/lib/setColors';
 import { useGrammarSettings } from '@/stores/grammarSettingsStore';
 import type { GrammarNoteTopic } from '@/lib/models';
 
@@ -407,6 +408,17 @@ function GrammarHome() {
         topics={topics ?? []}
         isSaving={quickNote.isPending}
         error={quickNote.isError ? t('writing.grammar.editor.saveError') : null}
+        /* A first note can make its own topic: with none yet, the sheet had
+           nothing to pick and its save button just stayed off (QA). The look
+           matches a topic made from the form with nothing changed. */
+        onCreateTopic={(title) =>
+          createTopic.mutateAsync({
+            title,
+            description: '',
+            icon: 'book.pages.fill',
+            colorHex: SET_COLOR_HEX.blue,
+          })
+        }
         onSave={(draft, topic, openEditor) =>
           quickNote.mutate(
             { draft, topic },

@@ -120,7 +120,7 @@
     "cancel": "Atcelt",
     "edit": "Rediģēt mapi",
     "delete": "Dzēst mapi",
-    "deleteConfirm": "Dzēst “{{title}}”? To nevarēs atsaukt.",
+    "deleteConfirm": "Dzēst “{{title}}”? Tās komplekti netiek dzēsti – tie paliek sadaļā “Komplekti”, tikai bez mapes. To nevarēs atsaukt.",
     "backToFolders": "Atpakaļ uz mapēm",
     "notFoundTitle": "Mape netika atrasta",
     "notFoundBody": "Šī mape, iespējams, ir dzēsta.",
@@ -162,7 +162,10 @@
     "cancel": "Atcelt",
     "saveError": "Neizdevās saglabāt. Mēģiniet vēlreiz.",
     "deleteTitle": "Vai dzēst kopu?",
-    "cardCount_zero": "{{count}} kartīšu"
+    "cardCount_zero": "{{count}} kartīšu",
+    "cardsUnit": "kartītes",
+    "cardsUnit_one": "kartīte",
+    "cardsUnit_zero": "kartīšu"
   },
   "createSet": {
     "title": "Jauns komplekts",
@@ -602,7 +605,9 @@
       "autoSaveConfirmTitle": "Saglabāt šīs kļūdas savās piezīmēs?",
       "autoSaveConfirmBody_one": "Šī pārbaude atrada {{count}} kļūdu. Saglabājot tā kļūst par piezīmi, kas atgriežas atkārtošanai.",
       "autoSaveConfirmBody_other": "Šī pārbaude atrada {{count}} kļūdas. Saglabājot tās kļūst par piezīmēm, kas atgriežas atkārtošanai.",
-      "autoSaveConfirmBody_zero": "Šī pārbaude atrada {{count}} kļūdu. Saglabājot tās kļūst par piezīmēm, kas atgriežas atkārtošanai."
+      "autoSaveConfirmBody_zero": "Šī pārbaude atrada {{count}} kļūdu. Saglabājot tās kļūst par piezīmēm, kas atgriežas atkārtošanai.",
+      "newTopicConfirmTitle": "Sākt jaunu tēmu?",
+      "newTopicConfirmBody": "Šai tēmai uzrakstītais tiks izdzēsts."
     },
     "grammar": {
       "subtitle": "Sakārtojiet gramatiku pa tēmām skaidrās, strukturētās piezīmēs.",
@@ -1009,7 +1014,9 @@
         "tip": "Ātrās piezīmes ir tai idejai, ko citādi aizmirstu pēc desmit minūtēm.",
         "validation": "Vispirms pievienojiet nosaukumu vai nedaudz teksta.",
         "save": "Saglabāt ātro piezīmi",
-        "saving": "Saglabā…"
+        "saving": "Saglabā…",
+        "noTopicsHint": "Jums vēl nav tēmu. Nosauciet šeit pirmo, un piezīme nonāks tajā.",
+        "topicRequired": "Piešķiriet jaunajai tēmai nosaukumu."
       },
       "settings": {
         "title": "Piezīmju iestatījumi",
@@ -1474,7 +1481,9 @@
       "questionsTitle": "Jautājumi",
       "answerFirst": "Pirms pārbaudes atbildiet vismaz uz vienu jautājumu.",
       "checkAnswers": "Pārbaudīt atbildes",
-      "finish": "Pabeigt praksi"
+      "finish": "Pabeigt praksi",
+      "play": "Atskaņot",
+      "pause": "Pauze"
     },
     "result": {
       "title": "Prakse pabeigta",

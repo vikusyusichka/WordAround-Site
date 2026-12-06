@@ -120,7 +120,7 @@
     "cancel": "Annuleren",
     "edit": "Map bewerken",
     "delete": "Map verwijderen",
-    "deleteConfirm": "\"{{title}}\" verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "deleteConfirm": "\"{{title}}\" verwijderen? De sets erin worden niet verwijderd – ze blijven bij Sets, alleen zonder map. Dit kan niet ongedaan worden gemaakt.",
     "backToFolders": "Terug naar mappen",
     "notFoundTitle": "Map niet gevonden",
     "notFoundBody": "Deze map is mogelijk verwijderd.",
@@ -160,7 +160,9 @@
     "saving": "Bezig met opslaan…",
     "cancel": "Annuleren",
     "saveError": "Opslaan is mislukt. Probeer het opnieuw.",
-    "deleteTitle": "Set verwijderen?"
+    "deleteTitle": "Set verwijderen?",
+    "cardsUnit": "kaarten",
+    "cardsUnit_one": "kaart"
   },
   "createSet": {
     "title": "Nieuwe set",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "Hij wordt opgeslagen als foutnotitie met de correctie “{{correction}}”.",
       "autoSaveConfirmTitle": "Deze fouten opslaan in je notities?",
       "autoSaveConfirmBody_one": "Deze controle vond {{count}} fout. Door hem op te slaan wordt het een notitie die terugkomt om te herhalen.",
-      "autoSaveConfirmBody_other": "Deze controle vond {{count}} fouten. Door ze op te slaan worden het notities die terugkomen om te herhalen."
+      "autoSaveConfirmBody_other": "Deze controle vond {{count}} fouten. Door ze op te slaan worden het notities die terugkomen om te herhalen.",
+      "newTopicConfirmTitle": "Nieuw onderwerp beginnen?",
+      "newTopicConfirmBody": "Wat je voor dit onderwerp hebt geschreven, wordt gewist."
     },
     "grammar": {
       "subtitle": "Orden grammatica per onderwerp met heldere, gestructureerde notities.",
@@ -993,7 +997,9 @@
         "tip": "Snelle notities zijn voor het idee dat je anders binnen tien minuten vergeet.",
         "validation": "Voeg eerst een titel of wat tekst toe.",
         "save": "Snelle notitie opslaan",
-        "saving": "Bezig met opslaan…"
+        "saving": "Bezig met opslaan…",
+        "noTopicsHint": "Je hebt nog geen onderwerpen. Geef er hier een een naam en de notitie komt erin.",
+        "topicRequired": "Geef het nieuwe onderwerp een naam."
       },
       "settings": {
         "title": "Notitie-instellingen",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Vragen",
       "answerFirst": "Beantwoord minstens één vraag voordat je controleert.",
       "checkAnswers": "Antwoorden controleren",
-      "finish": "Oefening afronden"
+      "finish": "Oefening afronden",
+      "play": "Afspelen",
+      "pause": "Pauzeren"
     },
     "result": {
       "title": "Oefening voltooid",

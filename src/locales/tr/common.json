@@ -120,7 +120,7 @@
     "cancel": "Vazgeç",
     "edit": "Klasörü düzenle",
     "delete": "Klasörü sil",
-    "deleteConfirm": "„{{title}}” silinsin mi? Bu işlem geri alınamaz.",
+    "deleteConfirm": "„{{title}}” silinsin mi? İçindeki setler silinmez; Setler bölümünde klasörsüz olarak kalır. Bu işlem geri alınamaz.",
     "backToFolders": "Klasörlere dön",
     "notFoundTitle": "Klasör bulunamadı",
     "notFoundBody": "Bu klasör silinmiş olabilir.",
@@ -160,7 +160,9 @@
     "saving": "Kaydediliyor…",
     "cancel": "Vazgeç",
     "saveError": "Kaydedilemedi. Lütfen tekrar dene.",
-    "deleteTitle": "Set silinsin mi?"
+    "deleteTitle": "Set silinsin mi?",
+    "cardsUnit": "kart",
+    "cardsUnit_one": "kart"
   },
   "createSet": {
     "title": "Yeni set",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "„{{correction}}” düzeltmesiyle hata notu olarak kaydedilecek.",
       "autoSaveConfirmTitle": "Bu hatalar notlarına kaydedilsin mi?",
       "autoSaveConfirmBody_one": "Bu kontrol {{count}} hata buldu. Kaydedersen tekrar için geri gelen bir nota dönüşür.",
-      "autoSaveConfirmBody_other": "Bu kontrol {{count}} hata buldu. Kaydedersen tekrar için geri gelen notlara dönüşür."
+      "autoSaveConfirmBody_other": "Bu kontrol {{count}} hata buldu. Kaydedersen tekrar için geri gelen notlara dönüşür.",
+      "newTopicConfirmTitle": "Yeni konuya geçilsin mi?",
+      "newTopicConfirmBody": "Bu konu için yazdıkların silinecek."
     },
     "grammar": {
       "subtitle": "Dil bilgisini konulara göre, net ve düzenli notlarla topla.",
@@ -993,7 +997,9 @@
         "tip": "Hızlı notlar, yoksa on dakika içinde unutacağın fikir içindir.",
         "validation": "Önce bir başlık veya biraz metin ekle.",
         "save": "Hızlı notu kaydet",
-        "saving": "Kaydediliyor…"
+        "saving": "Kaydediliyor…",
+        "noTopicsHint": "Henüz konun yok. Burada birine ad ver, not oraya girsin.",
+        "topicRequired": "Yeni konuya bir ad ver."
       },
       "settings": {
         "title": "Not ayarları",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Sorular",
       "answerFirst": "Kontrol etmeden önce en az bir soruyu cevapla.",
       "checkAnswers": "Cevapları kontrol et",
-      "finish": "Pratiği bitir"
+      "finish": "Pratiği bitir",
+      "play": "Oynat",
+      "pause": "Duraklat"
     },
     "result": {
       "title": "Pratik tamamlandı",

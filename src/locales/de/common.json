@@ -123,7 +123,7 @@
     "cancel": "Abbrechen",
     "edit": "Ordner bearbeiten",
     "delete": "Ordner löschen",
-    "deleteConfirm": "„{{title}}“ löschen? Das lässt sich nicht rückgängig machen.",
+    "deleteConfirm": "„{{title}}“ löschen? Die Sets darin werden nicht gelöscht – sie bleiben unter „Sets“, nur ohne Ordner. Das lässt sich nicht rückgängig machen.",
     "backToFolders": "Zurück zu den Ordnern",
     "notFoundTitle": "Ordner nicht gefunden",
     "notFoundBody": "Dieser Ordner wurde möglicherweise gelöscht.",
@@ -165,7 +165,10 @@
     "cancel": "Abbrechen",
     "saveError": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
     "deleteTitle": "Set löschen?",
-    "cardCount_other": "{{count}} Karten"
+    "cardCount_other": "{{count}} Karten",
+    "cardsUnit": "Karten",
+    "cardsUnit_one": "Karte",
+    "cardsUnit_other": "Karten"
   },
   "createSet": {
     "title": "Neues Set",
@@ -642,7 +645,9 @@
         "emptyTitle": "Keine Wörter in diesem Set",
         "emptySubtitle": "Füge zuerst Karten zu diesem Set hinzu.",
         "remove": "{{word}} entfernen"
-      }
+      },
+      "newTopicConfirmTitle": "Neues Thema beginnen?",
+      "newTopicConfirmBody": "Was du zu diesem Thema geschrieben hast, wird gelöscht."
     },
     "grammar": {
       "subtitle": "Ordne Grammatik nach Themen mit klaren, strukturierten Notizen.",
@@ -1057,7 +1062,9 @@
         "tip": "Schnellnotizen sind für den Gedanken, den du sonst in zehn Minuten vergisst.",
         "validation": "Füge zuerst einen Titel oder etwas Text hinzu.",
         "save": "Schnellnotiz speichern",
-        "saving": "Wird gespeichert…"
+        "saving": "Wird gespeichert…",
+        "noTopicsHint": "Du hast noch keine Themen. Gib hier einem einen Namen, und die Notiz kommt hinein.",
+        "topicRequired": "Gib dem neuen Thema einen Namen."
       },
       "settings": {
         "title": "Notizeinstellungen",
@@ -1544,7 +1551,9 @@
       "questionsTitle": "Fragen",
       "answerFirst": "Beantworte mindestens eine Frage, bevor du prüfst.",
       "checkAnswers": "Antworten prüfen",
-      "finish": "Übung beenden"
+      "finish": "Übung beenden",
+      "play": "Abspielen",
+      "pause": "Pause"
     },
     "result": {
       "title": "Übung abgeschlossen",

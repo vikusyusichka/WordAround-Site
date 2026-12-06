@@ -54,6 +54,58 @@ const toCard = (row: string, termSeparator: string): ParsedCard | null => {
   return { term, definition };
 };
 
+/* Spreadsheets (Excel, Google Sheets, Numbers) wrap a cell in double quotes
+   when it holds the separator, a quote or a line break, and double any quote
+   inside: "nieve, f." or "say ""hi""". Read that way, a quoted cell is one
+   cell, with its quotes taken off — before, they stayed in the translation
+   (QA). Fields come back untrimmed; the caller trims. */
+const splitQuotedRows = (text: string, fieldSeparator: string, rowSeparator: string): string[][] => {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = '';
+  let i = 0;
+  while (i < text.length) {
+    /* A quote opens a quoted cell only at the start of one (spaces allowed). */
+    if (text[i] === '"' && field.trim() === '') {
+      field = '';
+      i += 1;
+      while (i < text.length) {
+        if (text[i] === '"') {
+          if (text[i + 1] === '"') {
+            field += '"';
+            i += 2;
+            continue;
+          }
+          i += 1;
+          break;
+        }
+        field += text[i];
+        i += 1;
+      }
+      continue;
+    }
+    if (text.startsWith(fieldSeparator, i)) {
+      row.push(field);
+      field = '';
+      i += fieldSeparator.length;
+      continue;
+    }
+    if (text.startsWith(rowSeparator, i)) {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+      i += rowSeparator.length;
+      continue;
+    }
+    field += text[i];
+    i += 1;
+  }
+  row.push(field);
+  rows.push(row);
+  return rows;
+};
+
 /** Parsed cards for the given text, or [] when either separator is unusable. */
 export const parseImportedCards = (text: string, separators: ImportSeparators): ParsedCard[] => {
   const termSeparator = resolveTermSeparator(separators);
@@ -62,8 +114,21 @@ export const parseImportedCards = (text: string, separators: ImportSeparators): 
 
   /* Pasted text from Windows apps carries CRLF; normalise so a newline
      separator matches and so no term ends up with a stray \r. */
-  return text
-    .replace(/\r\n/g, '\n')
+  const normalized = text.replace(/\r\n/g, '\n');
+
+  /* Comma and Tab are what spreadsheets export, so they follow the
+     spreadsheet quoting rules. A separator of one's own is taken literally. */
+  if (separators.term !== 'custom') {
+    return splitQuotedRows(normalized, termSeparator, cardSeparator)
+      .map(([first = '', ...rest]) => {
+        const term = first.trim();
+        /* Everything after the first cell is the definition, as before. */
+        return term ? { term, definition: rest.join(termSeparator).trim() } : null;
+      })
+      .filter((card): card is ParsedCard => card !== null);
+  }
+
+  return normalized
     .split(cardSeparator)
     .map((row) => toCard(row, termSeparator))
     .filter((card): card is ParsedCard => card !== null);

@@ -295,10 +295,13 @@ function ListenFromTextSession() {
                 <button
                   type="button"
                   onClick={togglePlayback}
+                  aria-label={
+                    playback === 'playing' ? t('listening.session.pause') : t('listening.session.play')
+                  }
                   className="grid size-14 place-items-center rounded-full bg-(--color-accent-steel) text-white shadow-[0_8px_14px_rgba(51,148,209,0.35)]"
                 >
                   {playback === 'playing' ? (
-                    <span className="text-[18px] font-bold">❚❚</span>
+                    <span aria-hidden className="text-[18px] font-bold">❚❚</span>
                   ) : (
                     <Icon name="play.fill" className="size-[20px]" />
                   )}

@@ -120,7 +120,7 @@
     "cancel": "Peruuta",
     "edit": "Muokkaa kansiota",
     "delete": "Poista kansio",
-    "deleteConfirm": "Poistetaanko ”{{title}}”? Tätä ei voi kumota.",
+    "deleteConfirm": "Poistetaanko ”{{title}}”? Sen setit eivät poistu – ne jäävät kohtaan Setit, vain ilman kansiota. Tätä ei voi kumota.",
     "backToFolders": "Takaisin kansioihin",
     "notFoundTitle": "Kansiota ei löytynyt",
     "notFoundBody": "Tämä kansio on saatettu poistaa.",
@@ -160,7 +160,9 @@
     "saving": "Tallennetaan…",
     "cancel": "Peruuta",
     "saveError": "Tallennus ei onnistunut. Yritä uudelleen.",
-    "deleteTitle": "Poistetaanko setti?"
+    "deleteTitle": "Poistetaanko setti?",
+    "cardsUnit": "korttia",
+    "cardsUnit_one": "kortti"
   },
   "createSet": {
     "title": "Uusi setti",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "Se tallennetaan virhemuistiinpanona korjauksella ”{{correction}}”.",
       "autoSaveConfirmTitle": "Tallennetaanko nämä virheet muistiinpanoihisi?",
       "autoSaveConfirmBody_one": "Tarkistus löysi {{count}} virheen. Kun tallennat sen, siitä tulee muistiinpano, joka palaa kertaukseen.",
-      "autoSaveConfirmBody_other": "Tarkistus löysi {{count}} virhettä. Kun tallennat ne, niistä tulee muistiinpanoja, jotka palaavat kertaukseen."
+      "autoSaveConfirmBody_other": "Tarkistus löysi {{count}} virhettä. Kun tallennat ne, niistä tulee muistiinpanoja, jotka palaavat kertaukseen.",
+      "newTopicConfirmTitle": "Aloitetaanko uusi aihe?",
+      "newTopicConfirmBody": "Tähän aiheeseen kirjoittamasi teksti poistetaan."
     },
     "grammar": {
       "subtitle": "Järjestä kielioppi aiheittain selkeiksi, jäsennellyiksi muistiinpanoiksi.",
@@ -993,7 +997,9 @@
         "tip": "Pikamuistiinpanot ovat sitä ideaa varten, jonka muuten unohtaisit kymmenessä minuutissa.",
         "validation": "Lisää ensin otsikko tai vähän tekstiä.",
         "save": "Tallenna pikamuistiinpano",
-        "saving": "Tallennetaan…"
+        "saving": "Tallennetaan…",
+        "noTopicsHint": "Sinulla ei ole vielä aiheita. Nimeä yksi tässä, niin muistiinpano menee siihen.",
+        "topicRequired": "Anna uudelle aiheelle nimi."
       },
       "settings": {
         "title": "Muistiinpanojen asetukset",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Kysymykset",
       "answerFirst": "Vastaa vähintään yhteen kysymykseen ennen tarkistusta.",
       "checkAnswers": "Tarkista vastaukset",
-      "finish": "Lopeta harjoitus"
+      "finish": "Lopeta harjoitus",
+      "play": "Toista",
+      "pause": "Tauko"
     },
     "result": {
       "title": "Harjoitus valmis",

@@ -120,7 +120,7 @@
     "cancel": "Mégse",
     "edit": "Mappa szerkesztése",
     "delete": "Mappa törlése",
-    "deleteConfirm": "Törlöd ezt: „{{title}}”? Ez nem vonható vissza.",
+    "deleteConfirm": "Törlöd ezt: „{{title}}”? A benne lévő csomagok nem törlődnek – a Csomagok között maradnak, mappa nélkül. Ez nem vonható vissza.",
     "backToFolders": "Vissza a mappákhoz",
     "notFoundTitle": "A mappa nem található",
     "notFoundBody": "Lehet, hogy ezt a mappát törölték.",
@@ -160,7 +160,9 @@
     "saving": "Mentés…",
     "cancel": "Mégse",
     "saveError": "A mentés nem sikerült. Próbáld újra.",
-    "deleteTitle": "Törlöd a szettet?"
+    "deleteTitle": "Törlöd a szettet?",
+    "cardsUnit": "kártya",
+    "cardsUnit_one": "kártya"
   },
   "createSet": {
     "title": "Új csomag",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "Hibajegyzetként mentjük a következő javítással: „{{correction}}”.",
       "autoSaveConfirmTitle": "Mented ezeket a hibákat a jegyzeteid közé?",
       "autoSaveConfirmBody_one": "Ez az ellenőrzés {{count}} hibát talált. Ha mented, jegyzet lesz belőle, amely visszatér ismétlésre.",
-      "autoSaveConfirmBody_other": "Ez az ellenőrzés {{count}} hibát talált. Ha mented őket, jegyzetek lesznek belőlük, amelyek visszatérnek ismétlésre."
+      "autoSaveConfirmBody_other": "Ez az ellenőrzés {{count}} hibát talált. Ha mented őket, jegyzetek lesznek belőlük, amelyek visszatérnek ismétlésre.",
+      "newTopicConfirmTitle": "Új témát kezdesz?",
+      "newTopicConfirmBody": "Amit ehhez a témához írtál, törlődik."
     },
     "grammar": {
       "subtitle": "Rendezd a nyelvtant témák szerint, világos, tagolt jegyzetekbe.",
@@ -993,7 +997,9 @@
         "tip": "A gyors jegyzet arra az ötletre való, amit különben tíz perc múlva elfelejtenél.",
         "validation": "Előbb adj hozzá címet vagy valamennyi szöveget.",
         "save": "Gyors jegyzet mentése",
-        "saving": "Mentés…"
+        "saving": "Mentés…",
+        "noTopicsHint": "Még nincs témád. Itt adj nevet egynek, és a jegyzet abba kerül.",
+        "topicRequired": "Adj nevet az új témának."
       },
       "settings": {
         "title": "Jegyzetbeállítások",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Kérdések",
       "answerFirst": "Az ellenőrzés előtt válaszolj legalább egy kérdésre.",
       "checkAnswers": "Válaszok ellenőrzése",
-      "finish": "Gyakorlat befejezése"
+      "finish": "Gyakorlat befejezése",
+      "play": "Lejátszás",
+      "pause": "Szünet"
     },
     "result": {
       "title": "Gyakorlás kész",

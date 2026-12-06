@@ -1,5 +1,6 @@
 /* Search field above the topics / notes list — web port of GrammarSearchBar.
    Controlled, with a clear button once there is something to clear. */
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MagnifyingGlass, X } from '@phosphor-icons/react';
 
@@ -13,6 +14,7 @@ interface GrammarSearchBarProps {
 
 export const GrammarSearchBar = ({ value, placeholder, onChange, maxLength }: GrammarSearchBarProps) => {
   const { t } = useTranslation();
+  const inputRef = useRef<HTMLInputElement>(null);
 
   return (
     <div className="relative flex w-full max-w-[520px] items-center">
@@ -22,6 +24,7 @@ export const GrammarSearchBar = ({ value, placeholder, onChange, maxLength }: Gr
         className="pointer-events-none absolute left-4 text-(--color-muted-text)"
       />
       <input
+        ref={inputRef}
         type="search"
         value={value}
         maxLength={maxLength}
@@ -33,7 +36,12 @@ export const GrammarSearchBar = ({ value, placeholder, onChange, maxLength }: Gr
       {value.length > 0 && (
         <button
           type="button"
-          onClick={() => onChange('')}
+          onClick={() => {
+            onChange('');
+            /* The button disappears with the text, which would drop focus on
+               the page; back in the field, the next search can be typed at once. */
+            inputRef.current?.focus();
+          }}
           aria-label={t('writing.grammar.search.clear')}
           className="absolute right-3 grid size-7 place-items-center rounded-full text-(--color-muted-text) hover:bg-(--color-hover-wash) focus-visible:outline-none"
         >

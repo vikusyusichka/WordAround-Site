@@ -120,7 +120,7 @@
     "cancel": "Avbryt",
     "edit": "Redigera mapp",
     "delete": "Ta bort mapp",
-    "deleteConfirm": "Ta bort ”{{title}}”? Det går inte att ångra.",
+    "deleteConfirm": "Ta bort ”{{title}}”? Seten i den raderas inte – de stannar under Set, bara utan mapp. Det går inte att ångra.",
     "backToFolders": "Tillbaka till mappar",
     "notFoundTitle": "Mappen hittades inte",
     "notFoundBody": "Mappen kan ha tagits bort.",
@@ -160,7 +160,9 @@
     "saving": "Sparar…",
     "cancel": "Avbryt",
     "saveError": "Det gick inte att spara. Försök igen.",
-    "deleteTitle": "Radera setet?"
+    "deleteTitle": "Radera setet?",
+    "cardsUnit": "kort",
+    "cardsUnit_one": "kort"
   },
   "createSet": {
     "title": "Nytt set",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "Det sparas som en felanteckning med rättelsen ”{{correction}}”.",
       "autoSaveConfirmTitle": "Spara de här felen i dina anteckningar?",
       "autoSaveConfirmBody_one": "Kontrollen hittade {{count}} fel. Sparar du det blir det en anteckning som återkommer för repetition.",
-      "autoSaveConfirmBody_other": "Kontrollen hittade {{count}} fel. Sparar du dem blir de anteckningar som återkommer för repetition."
+      "autoSaveConfirmBody_other": "Kontrollen hittade {{count}} fel. Sparar du dem blir de anteckningar som återkommer för repetition.",
+      "newTopicConfirmTitle": "Börja på ett nytt ämne?",
+      "newTopicConfirmBody": "Det du har skrivit till det här ämnet raderas."
     },
     "grammar": {
       "subtitle": "Ordna grammatiken efter ämne med tydliga, strukturerade anteckningar.",
@@ -993,7 +997,9 @@
         "tip": "Snabbanteckningar är till för idén du annars glömmer om tio minuter.",
         "validation": "Lägg till en titel eller lite text först.",
         "save": "Spara snabbanteckning",
-        "saving": "Sparar…"
+        "saving": "Sparar…",
+        "noTopicsHint": "Du har inga ämnen än. Ge ett ett namn här så hamnar anteckningen i det.",
+        "topicRequired": "Ge det nya ämnet ett namn."
       },
       "settings": {
         "title": "Anteckningsinställningar",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Frågor",
       "answerFirst": "Svara på minst en fråga innan du kontrollerar.",
       "checkAnswers": "Kontrollera svaren",
-      "finish": "Avsluta övningen"
+      "finish": "Avsluta övningen",
+      "play": "Spela upp",
+      "pause": "Pausa"
     },
     "result": {
       "title": "Övningen är klar",

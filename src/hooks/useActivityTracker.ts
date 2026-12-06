@@ -24,6 +24,9 @@ import { areaForPath, type ActivityArea } from '@/lib/activity/model';
 
 export const SAVE_EVERY_MS = 2 * 60_000;
 
+/** My stats — the page that shows the saved time. */
+const isStatsPath = (pathname: string): boolean => /^\/stats(\/|$)/.test(pathname);
+
 const INPUT_EVENTS = ['pointerdown', 'keydown', 'wheel', 'scroll', 'touchstart', 'mousemove'] as const;
 
 /** Audio, video or read-aloud speech playing: listening counts without input. */
@@ -44,11 +47,17 @@ export const useActivityTracker = (): void => {
   const areaRef = useRef<ActivityArea>(areaForPath(pathname));
   /** Books the time so far to the current area; set while tracking. */
   const tickNowRef = useRef<(() => void) | null>(null);
+  /** Writes what is booked so far to the account; set while tracking. */
+  const saveNowRef = useRef<(() => void) | null>(null);
 
   /* Moving to another page: what was spent so far belongs to the page left. */
   useEffect(() => {
     tickNowRef.current?.();
     areaRef.current = areaForPath(pathname);
+    /* The stats page reads the saved totals. Waiting up to two minutes for
+       the next save showed the exercises just done next to a time of 0 s
+       (QA), so the time so far is saved on the way in. */
+    if (isStatsPath(pathname)) saveNowRef.current?.();
   }, [pathname]);
 
   useEffect(() => {
@@ -99,6 +108,10 @@ export const useActivityTracker = (): void => {
     tickNowRef.current = () => {
       state = tick(state, reading());
     };
+    saveNowRef.current = () => {
+      state = tick(state, reading());
+      save();
+    };
     state = tick(state, reading());
 
     const interval = window.setInterval(() => {
@@ -120,6 +133,7 @@ export const useActivityTracker = (): void => {
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pagehide', onPageHide);
       tickNowRef.current = null;
+      saveNowRef.current = null;
       /* Signing out or leaving: save what is left. */
       state = pause(state, reading());
       save();

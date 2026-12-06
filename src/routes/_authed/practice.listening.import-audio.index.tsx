@@ -568,10 +568,11 @@ function ImportAudioScreen() {
                 <button
                   type="button"
                   onClick={togglePlay}
+                  aria-label={isPlaying ? t('listening.session.pause') : t('listening.session.play')}
                   className="grid size-14 place-items-center rounded-full bg-(--color-accent-purple) text-white shadow-[0_8px_14px_rgba(140,102,235,0.35)]"
                 >
                   {isPlaying ? (
-                    <span className="text-[18px] font-bold">❚❚</span>
+                    <span aria-hidden className="text-[18px] font-bold">❚❚</span>
                   ) : (
                     <Icon name="play.fill" className="size-[20px]" />
                   )}

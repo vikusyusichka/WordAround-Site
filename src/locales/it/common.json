@@ -120,7 +120,7 @@
     "cancel": "Annulla",
     "edit": "Modifica cartella",
     "delete": "Elimina cartella",
-    "deleteConfirm": "Eliminare \"{{title}}\"? L'azione non è reversibile.",
+    "deleteConfirm": "Eliminare \"{{title}}\"? I suoi set non vengono eliminati: restano in «Set», senza cartella. L'azione non è reversibile.",
     "backToFolders": "Torna alle cartelle",
     "notFoundTitle": "Cartella non trovata",
     "notFoundBody": "Questa cartella potrebbe essere stata eliminata.",
@@ -160,7 +160,9 @@
     "saving": "Salvataggio…",
     "cancel": "Annulla",
     "saveError": "Impossibile salvare. Riprova.",
-    "deleteTitle": "Eliminare il set?"
+    "deleteTitle": "Eliminare il set?",
+    "cardsUnit": "carte",
+    "cardsUnit_one": "carta"
   },
   "createSet": {
     "title": "Nuovo set",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "Verrà salvato come nota di errore con la correzione “{{correction}}”.",
       "autoSaveConfirmTitle": "Salvare questi errori nelle tue note?",
       "autoSaveConfirmBody_one": "Questo controllo ha trovato {{count}} errore. Salvandolo diventa una nota che torna per il ripasso.",
-      "autoSaveConfirmBody_other": "Questo controllo ha trovato {{count}} errori. Salvandoli diventano note che tornano per il ripasso."
+      "autoSaveConfirmBody_other": "Questo controllo ha trovato {{count}} errori. Salvandoli diventano note che tornano per il ripasso.",
+      "newTopicConfirmTitle": "Iniziare un nuovo argomento?",
+      "newTopicConfirmBody": "Quello che hai scritto per questo argomento verrà cancellato."
     },
     "grammar": {
       "subtitle": "Organizza la grammatica per argomento con note chiare e strutturate.",
@@ -993,7 +997,9 @@
         "tip": "Le note rapide servono per l'idea che altrimenti dimenticheresti in dieci minuti.",
         "validation": "Aggiungi prima un titolo o del testo.",
         "save": "Salva la nota rapida",
-        "saving": "Salvataggio…"
+        "saving": "Salvataggio…",
+        "noTopicsHint": "Non hai ancora argomenti. Danne un nome qui e la nota ci finirà dentro.",
+        "topicRequired": "Dai un nome al nuovo argomento."
       },
       "settings": {
         "title": "Impostazioni delle note",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Domande",
       "answerFirst": "Rispondi ad almeno una domanda prima di controllare.",
       "checkAnswers": "Controlla le risposte",
-      "finish": "Termina la pratica"
+      "finish": "Termina la pratica",
+      "play": "Riproduci",
+      "pause": "Pausa"
     },
     "result": {
       "title": "Pratica completata",

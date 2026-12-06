@@ -120,7 +120,7 @@
     "cancel": "Atšaukti",
     "edit": "Redaguoti aplanką",
     "delete": "Ištrinti aplanką",
-    "deleteConfirm": "Ištrinti „{{title}}“? Šio veiksmo anuliuoti negalėsite.",
+    "deleteConfirm": "Ištrinti „{{title}}“? Jo rinkiniai neištrinami – jie lieka skiltyje „Rinkiniai“, tik be aplanko. Šio veiksmo anuliuoti negalėsite.",
     "backToFolders": "Atgal į aplankus",
     "notFoundTitle": "Aplankas nerastas",
     "notFoundBody": "Šis aplankas galbūt ištrintas.",
@@ -162,7 +162,10 @@
     "cancel": "Atšaukti",
     "saveError": "Nepavyko įrašyti. Bandykite dar kartą.",
     "deleteTitle": "Ištrinti rinkinį?",
-    "cardCount_few": "{{count}} kortelės"
+    "cardCount_few": "{{count}} kortelės",
+    "cardsUnit": "kortelių",
+    "cardsUnit_one": "kortelė",
+    "cardsUnit_few": "kortelės"
   },
   "createSet": {
     "title": "Naujas rinkinys",
@@ -602,7 +605,9 @@
       "autoSaveConfirmTitle": "Įrašyti šias klaidas į savo užrašus?",
       "autoSaveConfirmBody_one": "Šis patikrinimas rado {{count}} klaidą. Ją įrašius ji tampa užrašu, kuris grįžta pakartojimui.",
       "autoSaveConfirmBody_other": "Šis patikrinimas rado {{count}} klaidų. Jas įrašius jos tampa užrašais, kurie grįžta pakartojimui.",
-      "autoSaveConfirmBody_few": "Šis patikrinimas rado {{count}} klaidas. Jas įrašius jos tampa užrašais, kurie grįžta pakartojimui."
+      "autoSaveConfirmBody_few": "Šis patikrinimas rado {{count}} klaidas. Jas įrašius jos tampa užrašais, kurie grįžta pakartojimui.",
+      "newTopicConfirmTitle": "Pradėti naują temą?",
+      "newTopicConfirmBody": "Tai, ką parašėte šia tema, bus ištrinta."
     },
     "grammar": {
       "subtitle": "Sudėliokite gramatiką pagal temas į aiškius, struktūruotus užrašus.",
@@ -1009,7 +1014,9 @@
         "tip": "Greiti užrašai skirti tai minčiai, kurią kitaip pamirštumėte po dešimties minučių.",
         "validation": "Pirmiausia pridėkite pavadinimą arba šiek tiek teksto.",
         "save": "Įrašyti greitą užrašą",
-        "saving": "Įrašoma…"
+        "saving": "Įrašoma…",
+        "noTopicsHint": "Dar neturite temų. Pavadinkite pirmąją čia ir užrašas pateks į ją.",
+        "topicRequired": "Suteikite naujai temai pavadinimą."
       },
       "settings": {
         "title": "Užrašų nustatymai",
@@ -1474,7 +1481,9 @@
       "questionsTitle": "Klausimai",
       "answerFirst": "Prieš tikrinant atsakykite bent į vieną klausimą.",
       "checkAnswers": "Tikrinti atsakymus",
-      "finish": "Baigti praktiką"
+      "finish": "Baigti praktiką",
+      "play": "Leisti",
+      "pause": "Pristabdyti"
     },
     "result": {
       "title": "Praktika baigta",

@@ -120,7 +120,7 @@
     "cancel": "Avbryt",
     "edit": "Rediger mappe",
     "delete": "Slett mappe",
-    "deleteConfirm": "Slette «{{title}}»? Dette kan ikke angres.",
+    "deleteConfirm": "Slette «{{title}}»? Settene i den slettes ikke – de blir værende under Sett, bare uten mappe. Dette kan ikke angres.",
     "backToFolders": "Tilbake til mapper",
     "notFoundTitle": "Fant ikke mappen",
     "notFoundBody": "Denne mappen kan ha blitt slettet.",
@@ -160,7 +160,9 @@
     "saving": "Lagrer…",
     "cancel": "Avbryt",
     "saveError": "Kunne ikke lagre. Prøv igjen.",
-    "deleteTitle": "Slette settet?"
+    "deleteTitle": "Slette settet?",
+    "cardsUnit": "kort",
+    "cardsUnit_one": "kort"
   },
   "createSet": {
     "title": "Nytt sett",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "Den lagres som et feilnotat med rettelsen «{{correction}}».",
       "autoSaveConfirmTitle": "Lagre disse feilene i notatene dine?",
       "autoSaveConfirmBody_one": "Denne sjekken fant {{count}} feil. Lagrer du den, blir den et notat som kommer tilbake til repetisjon.",
-      "autoSaveConfirmBody_other": "Denne sjekken fant {{count}} feil. Lagrer du dem, blir de notater som kommer tilbake til repetisjon."
+      "autoSaveConfirmBody_other": "Denne sjekken fant {{count}} feil. Lagrer du dem, blir de notater som kommer tilbake til repetisjon.",
+      "newTopicConfirmTitle": "Starte et nytt tema?",
+      "newTopicConfirmBody": "Det du har skrevet til dette temaet, blir slettet."
     },
     "grammar": {
       "subtitle": "Ordne grammatikken etter tema med tydelige, strukturerte notater.",
@@ -993,7 +997,9 @@
         "tip": "Raske notater er til idéen du ellers glemmer om ti minutter.",
         "validation": "Legg til en tittel eller litt tekst først.",
         "save": "Lagre rask notat",
-        "saving": "Lagrer…"
+        "saving": "Lagrer…",
+        "noTopicsHint": "Du har ingen temaer ennå. Gi ett et navn her, så havner notatet i det.",
+        "topicRequired": "Gi det nye temaet et navn."
       },
       "settings": {
         "title": "Notatinnstillinger",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Spørsmål",
       "answerFirst": "Svar på minst ett spørsmål før du sjekker.",
       "checkAnswers": "Sjekk svarene",
-      "finish": "Fullfør øvingen"
+      "finish": "Fullfør øvingen",
+      "play": "Spill av",
+      "pause": "Pause"
     },
     "result": {
       "title": "Øvingen er ferdig",

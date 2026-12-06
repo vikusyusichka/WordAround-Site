@@ -120,7 +120,7 @@
     "cancel": "Cancel·la",
     "edit": "Edita la carpeta",
     "delete": "Elimina la carpeta",
-    "deleteConfirm": "Vols eliminar \"{{title}}\"? No es pot desfer.",
+    "deleteConfirm": "Vols eliminar \"{{title}}\"? Els seus conjunts no s’eliminen: es queden a «Conjunts», sense carpeta. No es pot desfer.",
     "backToFolders": "Torna a les carpetes",
     "notFoundTitle": "Carpeta no trobada",
     "notFoundBody": "Pot ser que aquesta carpeta s'hagi eliminat.",
@@ -160,7 +160,9 @@
     "saving": "Desant…",
     "cancel": "Cancel·la",
     "saveError": "No s'ha pogut desar. Torna-ho a provar.",
-    "deleteTitle": "Vols eliminar el conjunt?"
+    "deleteTitle": "Vols eliminar el conjunt?",
+    "cardsUnit": "targetes",
+    "cardsUnit_one": "targeta"
   },
   "createSet": {
     "title": "Conjunt nou",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "Es desarà com a nota d'error amb la correcció “{{correction}}”.",
       "autoSaveConfirmTitle": "Vols desar aquests errors a les teves notes?",
       "autoSaveConfirmBody_one": "Aquesta revisió ha trobat {{count}} error. En desar-lo es converteix en una nota que torna per repassar.",
-      "autoSaveConfirmBody_other": "Aquesta revisió ha trobat {{count}} errors. En desar-los es converteixen en notes que tornen per repassar."
+      "autoSaveConfirmBody_other": "Aquesta revisió ha trobat {{count}} errors. En desar-los es converteixen en notes que tornen per repassar.",
+      "newTopicConfirmTitle": "Vols començar un tema nou?",
+      "newTopicConfirmBody": "S’esborrarà el que has escrit per a aquest tema."
     },
     "grammar": {
       "subtitle": "Organitza la gramàtica per temes amb notes clares i estructurades.",
@@ -993,7 +997,9 @@
         "tip": "Les notes ràpides són per a aquella idea que si no oblidaries d'aquí a deu minuts.",
         "validation": "Afegeix primer un títol o una mica de text.",
         "save": "Desa la nota ràpida",
-        "saving": "Desant…"
+        "saving": "Desant…",
+        "noTopicsHint": "Encara no tens cap tema. Posa-li nom aquí i la nota hi anirà.",
+        "topicRequired": "Posa un nom al tema nou."
       },
       "settings": {
         "title": "Configuració de les notes",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Preguntes",
       "answerFirst": "Respon com a mínim una pregunta abans de comprovar.",
       "checkAnswers": "Comprova les respostes",
-      "finish": "Acaba la pràctica"
+      "finish": "Acaba la pràctica",
+      "play": "Reprodueix",
+      "pause": "Pausa"
     },
     "result": {
       "title": "Pràctica completada",

@@ -120,7 +120,7 @@
     "cancel": "Nuligi",
     "edit": "Redakti la dosierujon",
     "delete": "Forigi la dosierujon",
-    "deleteConfirm": "Ĉu forigi \"{{title}}\"? Tio ne estas malfarebla.",
+    "deleteConfirm": "Ĉu forigi \"{{title}}\"? Ĝiaj aroj ne estas forigitaj — ili restas en «Aroj», sen dosierujo. Tio ne estas malfarebla.",
     "backToFolders": "Reen al la dosierujoj",
     "notFoundTitle": "Dosierujo ne trovita",
     "notFoundBody": "Eble ĉi tiu dosierujo estis forigita.",
@@ -160,7 +160,9 @@
     "saving": "Konservante…",
     "cancel": "Nuligi",
     "saveError": "Ne eblis konservi. Bonvolu provi denove.",
-    "deleteTitle": "Ĉu forigi la aron?"
+    "deleteTitle": "Ĉu forigi la aron?",
+    "cardsUnit": "kartoj",
+    "cardsUnit_one": "karto"
   },
   "createSet": {
     "title": "Nova aro",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "Ĝi estos konservita kiel eraro-noto kun la korekto “{{correction}}”.",
       "autoSaveConfirmTitle": "Ĉu konservi ĉi tiujn erarojn en viaj notoj?",
       "autoSaveConfirmBody_one": "Ĉi tiu kontrolo trovis {{count}} eraron. Konservi ĝin faras el ĝi noton kiu revenas por revizio.",
-      "autoSaveConfirmBody_other": "Ĉi tiu kontrolo trovis {{count}} erarojn. Konservi ilin faras el ili notojn kiuj revenas por revizio."
+      "autoSaveConfirmBody_other": "Ĉi tiu kontrolo trovis {{count}} erarojn. Konservi ilin faras el ili notojn kiuj revenas por revizio.",
+      "newTopicConfirmTitle": "Ĉu komenci novan temon?",
+      "newTopicConfirmBody": "Kion vi skribis por ĉi tiu temo, estos forviŝita."
     },
     "grammar": {
       "subtitle": "Ordigu la gramatikon laŭ temoj per klaraj, strukturitaj notoj.",
@@ -993,7 +997,9 @@
         "tip": "Rapidaj notoj estas por la ideo kiun vi alie forgesus post dek minutoj.",
         "validation": "Unue aldonu titolon aŭ iom da teksto.",
         "save": "Konservi la rapidan noton",
-        "saving": "Konservante…"
+        "saving": "Konservante…",
+        "noTopicsHint": "Vi ankoraŭ ne havas temojn. Nomu unu ĉi tie, kaj la noto iros en ĝin.",
+        "topicRequired": "Donu nomon al la nova temo."
       },
       "settings": {
         "title": "Agordoj de la notoj",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Demandoj",
       "answerFirst": "Respondu almenaŭ unu demandon antaŭ ol kontroli.",
       "checkAnswers": "Kontroli la respondojn",
-      "finish": "Fini la ekzercon"
+      "finish": "Fini la ekzercon",
+      "play": "Ludi",
+      "pause": "Paŭzi"
     },
     "result": {
       "title": "Ekzercado finita",

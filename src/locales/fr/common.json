@@ -120,7 +120,7 @@
     "cancel": "Annuler",
     "edit": "Modifier le dossier",
     "delete": "Supprimer le dossier",
-    "deleteConfirm": "Supprimer « {{title}} » ? Cette action est irréversible.",
+    "deleteConfirm": "Supprimer « {{title}} » ? Ses listes ne sont pas supprimées : elles restent dans « Listes », sans dossier. Cette action est irréversible.",
     "backToFolders": "Retour aux dossiers",
     "notFoundTitle": "Dossier introuvable",
     "notFoundBody": "Ce dossier a peut-être été supprimé.",
@@ -160,7 +160,9 @@
     "saving": "Enregistrement…",
     "cancel": "Annuler",
     "saveError": "Enregistrement impossible. Veuillez réessayer.",
-    "deleteTitle": "Supprimer la liste ?"
+    "deleteTitle": "Supprimer la liste ?",
+    "cardsUnit": "cartes",
+    "cardsUnit_one": "carte"
   },
   "createSet": {
     "title": "Nouvelle liste",
@@ -596,7 +598,9 @@
       "saveMistakeConfirmBody": "Elle sera enregistrée comme note d'erreur avec la correction « {{correction}} ».",
       "autoSaveConfirmTitle": "Enregistrer ces erreurs dans vos notes ?",
       "autoSaveConfirmBody_one": "Cette vérification a trouvé {{count}} erreur. L'enregistrer la transforme en note qui revient en révision.",
-      "autoSaveConfirmBody_other": "Cette vérification a trouvé {{count}} erreurs. Les enregistrer les transforme en notes qui reviennent en révision."
+      "autoSaveConfirmBody_other": "Cette vérification a trouvé {{count}} erreurs. Les enregistrer les transforme en notes qui reviennent en révision.",
+      "newTopicConfirmTitle": "Passer à un nouveau sujet ?",
+      "newTopicConfirmBody": "Ce que vous avez écrit pour ce sujet sera effacé."
     },
     "grammar": {
       "subtitle": "Organisez la grammaire par thème avec des notes claires et structurées.",
@@ -993,7 +997,9 @@
         "tip": "Les notes express, c'est pour l'idée que vous auriez oubliée dans dix minutes.",
         "validation": "Ajoutez d'abord un titre ou du texte.",
         "save": "Enregistrer la note express",
-        "saving": "Enregistrement…"
+        "saving": "Enregistrement…",
+        "noTopicsHint": "Vous n’avez pas encore de thème. Nommez-en un ici et la note y sera rangée.",
+        "topicRequired": "Donnez un nom au nouveau thème."
       },
       "settings": {
         "title": "Réglages des notes",
@@ -1451,7 +1457,9 @@
       "questionsTitle": "Questions",
       "answerFirst": "Répondez à au moins une question avant de vérifier.",
       "checkAnswers": "Vérifier les réponses",
-      "finish": "Terminer l'exercice"
+      "finish": "Terminer l'exercice",
+      "play": "Lecture",
+      "pause": "Pause"
     },
     "result": {
       "title": "Pratique terminée",
