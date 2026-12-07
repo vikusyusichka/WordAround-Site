@@ -18,6 +18,7 @@ vi.mock('@/lib/activity/activityStore', () => store);
 import { useStudySession } from './useStudySession';
 import { useSetTest } from './useSetTest';
 import { cardProgressKey } from './useCardProgress';
+import type { Assignment } from '@/lib/assignments/model';
 import type { CardStatuses } from '@/lib/cardProgress';
 import type { FlashcardSet } from '@/lib/models';
 
@@ -97,5 +98,29 @@ describe('activity logging', () => {
       total: 3,
       percent: 33,
     });
+    expect(store.logActivity.mock.calls[0][0]).not.toHaveProperty('assignmentId');
+  });
+
+  /* QA: one test closed two assignments on the same set. */
+  it('a set test started from homework is logged for that homework', () => {
+    const homework: Assignment = {
+      id: 'hw1',
+      classId: 'c1',
+      type: 'set',
+      targetId: 's1',
+      title: 'Animals',
+      sets: [{ id: 's1', title: 'Animals' }],
+      mode: 'setTest',
+      count: 1,
+      minPercent: null,
+      minQuestions: null,
+      dueAt: Date.now() + 86_400_000,
+      createdAt: 0,
+      note: '',
+    };
+    const { result } = renderHook(() => useSetTest(set, Date.now, homework));
+    act(() => result.current.start());
+    act(() => result.current.submit());
+    expect(store.logActivity.mock.calls[0][0]).toMatchObject({ kind: 'setTest', refId: 's1', assignmentId: 'hw1' });
   });
 });

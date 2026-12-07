@@ -238,6 +238,63 @@ export const assignmentProgress = (
   };
 };
 
+/** The exercise is on this work's set or test, done the way asked, after it
+    was given. */
+const accepts = (a: Assignment, e: ActivityEvent): boolean =>
+  e.refId !== undefined && assignmentRefIds(a).includes(e.refId) && e.startedAt >= a.createdAt && rightKind(a, e);
+
+/** Which exercises go towards which piece of work. One attempt is one piece
+    of homework (QA: one test closed two assignments on the same set):
+    - started from an assignment, it belongs to that one alone (and to none
+      here when that one is in another class or gone);
+    - otherwise it goes to the soonest-due work that accepts it and still
+      needs it, else the first that would count it, so a spare attempt still
+      shows as a best result.
+    An attempt that counts for nothing (too few questions, too low a score)
+    is shown with every piece it was meant for, and closes none. */
+export const allocateEvents = (
+  assignments: Assignment[],
+  events: ActivityEvent[],
+): Map<string, ActivityEvent[]> => {
+  const out = new Map(assignments.map((a) => [a.id, [] as ActivityEvent[]]));
+  const byId = new Map(assignments.map((a) => [a.id, a]));
+  const order = [...assignments].sort((x, y) => x.dueAt - y.dueAt || x.createdAt - y.createdAt);
+  /* Times counted so far, by assignment and set. */
+  const counted = new Map<string, number>();
+  const key = (a: Assignment, refId: string) => `${a.id}|${refId}`;
+  const give = (a: Assignment, e: ActivityEvent) => {
+    out.get(a.id)!.push(e);
+    if (countsFor(a, e)) counted.set(key(a, e.refId!), (counted.get(key(a, e.refId!)) ?? 0) + 1);
+  };
+
+  for (const e of [...events].sort((x, y) => x.startedAt - y.startedAt)) {
+    if (e.assignmentId) {
+      const own = byId.get(e.assignmentId);
+      if (own && accepts(own, e)) give(own, e);
+      continue;
+    }
+    const takers = order.filter((a) => accepts(a, e));
+    const counting = takers.filter((a) => countsFor(a, e));
+    if (counting.length === 0) {
+      for (const a of takers) out.get(a.id)!.push(e);
+      continue;
+    }
+    const needy = counting.find((a) => (counted.get(key(a, e.refId!)) ?? 0) < a.count);
+    give(needy ?? counting[0]!, e);
+  }
+  return out;
+};
+
+/** Every piece of work's progress, each attempt counted for one only. */
+export const progressByAssignment = (
+  assignments: Assignment[],
+  events: ActivityEvent[],
+  now: number = Date.now(),
+): Map<string, AssignmentProgress> => {
+  const shares = allocateEvents(assignments, events);
+  return new Map(assignments.map((a) => [a.id, assignmentProgress(a, shares.get(a.id) ?? [], now)]));
+};
+
 export const isFinished = (status: AssignmentStatus): boolean => status === 'done' || status === 'late';
 
 export interface AssignmentTally {
@@ -257,8 +314,9 @@ export const assignmentTally = (
 ): AssignmentTally => {
   let done = 0;
   let overdue = 0;
+  const progress = progressByAssignment(assignments, events, now);
   for (const a of assignments) {
-    const { status } = assignmentProgress(a, events, now);
+    const { status } = progress.get(a.id)!;
     if (isFinished(status)) done += 1;
     else if (status === 'overdue') overdue += 1;
   }

@@ -13,7 +13,7 @@ import { SetTestScreen } from '@/components/setTest/SetTestScreen';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { useClassAssignments } from '@/hooks/useAssignments';
 import { useSetTest } from '@/hooks/useSetTest';
-import { requiredQuestions, type Assignment, type HomeworkSearch } from '@/lib/assignments/model';
+import type { Assignment, HomeworkSearch } from '@/lib/assignments/model';
 import { useStudySet } from '@/hooks/useStudySet';
 import type { FlashcardSet } from '@/lib/models';
 import { themeForHex } from '@/lib/setColors';
@@ -91,7 +91,7 @@ function SetTestSession({
   onExit: () => void;
   homework?: { assignment: Assignment; onBack: () => void };
 }) {
-  const test = useSetTest(set, Date.now, homework ? requiredQuestions(homework.assignment, set.id) : null);
+  const test = useSetTest(set, Date.now, homework?.assignment ?? null);
   return (
     <SetTestScreen set={set} theme={themeForHex(set.colorHex)} test={test} onExit={onExit} homework={homework} />
   );

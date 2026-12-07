@@ -14,7 +14,7 @@ import { PageHeader } from '@/components/shell/PageHeader';
 import { useClassAssignments, useStudentsEvents } from '@/hooks/useAssignments';
 import { useClassMembers } from '@/hooks/useClasses';
 import type { ActivityRange } from '@/lib/activity/summary';
-import { assignmentProgress, isFinished, sortForStudent } from '@/lib/assignments/model';
+import { isFinished, progressByAssignment, sortForStudent } from '@/lib/assignments/model';
 import type { ClassInfo, ClassMember } from '@/lib/classes/model';
 
 const retryButton =
@@ -114,7 +114,10 @@ const StudentWork = ({ classId, member }: { classId: string; member: ClassMember
   const now = Date.now();
   const items =
     assignments.data && events
-      ? sortForStudent(assignments.data.map((a) => ({ assignment: a, progress: assignmentProgress(a, events, now) })))
+      ? (() => {
+          const progress = progressByAssignment(assignments.data, events, now);
+          return sortForStudent(assignments.data.map((a) => ({ assignment: a, progress: progress.get(a.id)! })));
+        })()
       : null;
   const done = items?.filter((i) => isFinished(i.progress.status)).length ?? 0;
 

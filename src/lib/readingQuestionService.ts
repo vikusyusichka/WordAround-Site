@@ -1,7 +1,12 @@
 /* Local comprehension-question generator — web port of
    ReadingQuestionService.swift. 100% offline heuristics (no AI): builds up to
    maxQuestions from the text's sentences in the iOS order, dedup by prompt,
-   only enabled types. All prompts/caps/thresholds are iOS-verbatim. */
+   only enabled types. Prompts, caps and thresholds follow iOS, except where QA
+   found the questions wrong: a false statement is now the sentence negated
+   (readingNegation) instead of a word swapped for "never", and the wrong
+   options for "which word appears in this sentence" come from other
+   sentences only. */
+import { negateEnglish } from '@/lib/readingNegation';
 import { readingSentences } from '@/lib/readingTextAnalyzer';
 import { DEFAULT_QUESTION_TYPES } from '@/lib/readingTypes';
 import type { ReadingFocus, ReadingQuestionType } from '@/lib/models';
@@ -129,10 +134,9 @@ const makeTrueFalse = (sentence: string, preferTrue: boolean): ReadingQuestion |
     );
   }
 
-  const target = words.find((w) => w.length >= 5);
-  if (!target) return null;
-  const falseSentence = replaceFirstCaseInsensitive(sentence, target, 'never');
-  if (falseSentence === sentence) return null;
+  /* No false statement rather than a broken one (QA: "We never fresh apples"). */
+  const falseSentence = negateEnglish(sentence);
+  if (!falseSentence || falseSentence === sentence) return null;
   return question(
     'trueFalse', `True or false: "${falseSentence}"`, ['True', 'False'], 'False',
     'This modified statement does not match the original text.', sentence,
@@ -169,10 +173,14 @@ const makeVocabulary = (sentence: string, allContent: string): ReadingQuestion |
   const target = candidates.reduce((a, b) => (b.length > a.length ? b : a));
   const displayTarget = capitalize(target);
 
+  /* The wrong options are words of the text that are NOT in this sentence:
+     taking them from anywhere made "Local" wrong for a sentence with
+     "local" in it (QA). */
+  const inSentence = new Set(sentence.toLowerCase().split(/[^\p{L}]+/u));
   const options = [displayTarget];
   options.push(
-    ...meaningfulWords(allContent)
-      .filter((w) => w.toLowerCase() !== target.toLowerCase() && w.length >= 5)
+    ...[...new Set(meaningfulWords(allContent))]
+      .filter((w) => !inSentence.has(w) && w.length >= 5)
       .slice(0, 3)
       .map(capitalize),
   );
@@ -254,10 +262,16 @@ export const generateReadingQuestions = (input: GenerateQuestionsInput): Reading
     append(makeComprehension(input.title, input.preview, sentences, input.focus));
   }
   if (enabled.has('trueFalse')) {
-    sentences.slice(0, 4).forEach((sentence, index) => {
-      if (questions.length >= maxQuestions) return;
-      append(makeTrueFalse(sentence, index % 2 === 0));
-    });
+    /* True, false, true, false… A sentence that can't be made false is
+       skipped, and the next one gets the false statement instead. */
+    let wantTrue = true;
+    for (const sentence of sentences.slice(0, 4)) {
+      if (questions.length >= maxQuestions) break;
+      const q = makeTrueFalse(sentence, wantTrue);
+      if (!q) continue;
+      append(q);
+      wantTrue = !wantTrue;
+    }
   }
   if (enabled.has('vocabulary')) {
     for (const sentence of sentences.slice(0, 3)) {

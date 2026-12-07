@@ -16,8 +16,8 @@ import { ACTIVITY_QUERY_ROOT, fetchActivityEventsForRefs } from '@/lib/activity/
 import type { ActivityEvent } from '@/lib/activity/model';
 import { createAssignment, deleteAssignment, fetchAssignments } from '@/lib/assignments/assignmentService';
 import {
-  assignmentProgress,
   assignmentRefIds,
+  progressByAssignment,
   sortForStudent,
   type Assignment,
   type AssignmentMode,
@@ -58,8 +58,10 @@ const useRefEvents = (uid: string | null, refIds: string[], enabled: boolean) =>
     enabled: enabled && !!uid && refIds.length > 0,
   });
 
-const withProgress = (assignments: Assignment[], events: ActivityEvent[], now: number) =>
-  sortForStudent(assignments.map((assignment) => ({ assignment, progress: assignmentProgress(assignment, events, now) })));
+const withProgress = (assignments: Assignment[], events: ActivityEvent[], now: number) => {
+  const progress = progressByAssignment(assignments, events, now);
+  return sortForStudent(assignments.map((assignment) => ({ assignment, progress: progress.get(assignment.id)! })));
+};
 
 /** The signed-in student's work in one class, unfinished first. */
 export const useMyClassAssignments = (classId: string) => {

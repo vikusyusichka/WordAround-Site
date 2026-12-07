@@ -8,6 +8,7 @@ import {
   assignmentProgress,
   assignmentTally,
   countsFor,
+  progressByAssignment,
   endOfDay,
   sortForStudent,
   sortForTeacher,
@@ -153,6 +154,43 @@ describe('progress', () => {
     const a: Assignment = { ...base, type: 'customTest', targetId: 't1', sets: [], count: 1, minPercent: 60 };
     expect(assignmentProgress(a, [ev('customTest', 't1', T0 + 1, 50)]).done).toBe(0);
     expect(assignmentProgress(a, [ev('customTest', 't1', T0 + 1, 60)]).status).toBe('done');
+  });
+});
+
+/* QA: one test taken from assignment A closed assignment B on the same set too. */
+describe('one attempt, one piece of work', () => {
+  const a: Assignment = { ...base, id: 'A', mode: 'setTest', count: 1 };
+  const b: Assignment = { ...base, id: 'B', mode: 'setTest', count: 1, dueAt: T0 + 6 * DAY };
+  const tagged = (id: string, at: number): ActivityEvent => ({ ...ev('setTest', 'set1', at, 100, 3), assignmentId: id });
+
+  it('counts a test started from one assignment for that one only', () => {
+    const p = progressByAssignment([a, b], [tagged('A', T0 + 1)], T0 + DAY);
+    expect(p.get('A')).toMatchObject({ done: 1, status: 'done' });
+    expect(p.get('B')).toMatchObject({ done: 0, status: 'open', bestPercent: null });
+  });
+
+  it('gives a test from the set itself to the soonest work that still needs it', () => {
+    const one = progressByAssignment([b, a], [ev('setTest', 'set1', T0 + 1, 100, 3)], T0 + DAY);
+    expect([one.get('A')!.done, one.get('B')!.done]).toEqual([1, 0]);
+    const two = progressByAssignment(
+      [a, b],
+      [tagged('A', T0 + 1), ev('setTest', 'set1', T0 + 2, 100, 3)],
+      T0 + DAY,
+    );
+    expect([two.get('A')!.done, two.get('B')!.done]).toEqual([1, 1]);
+  });
+
+  it('lets a test for work in another class count for nothing here', () => {
+    const p = progressByAssignment([a, b], [tagged('elsewhere', T0 + 1)], T0 + DAY);
+    expect([p.get('A')!.done, p.get('B')!.done]).toEqual([0, 0]);
+  });
+
+  it('shows a test that counts for nothing with each, closing none', () => {
+    const strict = { ...a, minPercent: 90 };
+    const strictB = { ...b, minPercent: 90 };
+    const p = progressByAssignment([strict, strictB], [ev('setTest', 'set1', T0 + 1, 50, 3)], T0 + DAY);
+    expect(p.get('A')).toMatchObject({ done: 0, bestPercent: 50 });
+    expect(p.get('B')).toMatchObject({ done: 0, bestPercent: 50 });
   });
 });
 

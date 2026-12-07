@@ -17,8 +17,13 @@ import { ProgressBar } from '@/components/assignments/StudentAssignmentCard';
 import { SurfaceCard } from '@/components/primitives/SurfaceCard';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
 import { useClassAssignments, useDeleteAssignment, useStudentsEvents } from '@/hooks/useAssignments';
-import type { ActivityEvent } from '@/lib/activity/model';
-import { assignmentProgress, isFinished, sortForTeacher, type Assignment } from '@/lib/assignments/model';
+import {
+  isFinished,
+  progressByAssignment,
+  sortForTeacher,
+  type Assignment,
+  type AssignmentProgress,
+} from '@/lib/assignments/model';
 import { sortMembers, type ClassMember } from '@/lib/classes/model';
 
 interface TeacherAssignmentsProps {
@@ -31,6 +36,15 @@ export const TeacherAssignments = ({ classId, members }: TeacherAssignmentsProps
   const navigate = useNavigate();
   const assignments = useClassAssignments(classId);
   const eventsByStudent = useStudentsEvents(members, assignments.data);
+  /* Each student's progress on all the work at once: one attempt counts for
+     one assignment, so two on the same set aren't both closed by it (QA). */
+  const now = Date.now();
+  const progressByStudent = new Map<string, Map<string, AssignmentProgress> | null | undefined>(
+    [...eventsByStudent].map(([uid, events]) => [
+      uid,
+      !events ? events : assignments.data ? progressByAssignment(assignments.data, events, now) : undefined,
+    ]),
+  );
   const deleteAssignment = useDeleteAssignment(classId);
   const [pendingDelete, setPendingDelete] = useState<Assignment | null>(null);
 
@@ -75,7 +89,7 @@ export const TeacherAssignments = ({ classId, members }: TeacherAssignmentsProps
               classId={classId}
               assignment={a}
               members={members}
-              eventsByStudent={eventsByStudent}
+              progressByStudent={progressByStudent}
               onDelete={() => setPendingDelete(a)}
             />
           ))}
@@ -105,25 +119,24 @@ const AssignmentRow = ({
   classId,
   assignment: a,
   members,
-  eventsByStudent,
+  progressByStudent,
   onDelete,
 }: {
   classId: string;
   assignment: Assignment;
   members: ClassMember[] | undefined;
-  eventsByStudent: Map<string, ActivityEvent[] | null | undefined>;
+  progressByStudent: Map<string, Map<string, AssignmentProgress> | null | undefined>;
   onDelete: () => void;
 }) => {
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage ?? i18n.language;
   const [open, setOpen] = useState(false);
   const Icon = TYPE_ICONS[a.type];
-  const now = Date.now();
   /* progress: undefined while loading, null when the student's practice
      can't be read (their consent is gone). */
   const roster = sortMembers(members ?? [], locale).map((m) => {
-    const events = eventsByStudent.get(m.uid);
-    return { member: m, progress: events ? assignmentProgress(a, events, now) : events };
+    const all = progressByStudent.get(m.uid);
+    return { member: m, progress: all ? all.get(a.id) : all };
   });
   const known = roster.every((r) => r.progress !== undefined);
   const finished = roster.filter((r) => r.progress && isFinished(r.progress.status)).length;

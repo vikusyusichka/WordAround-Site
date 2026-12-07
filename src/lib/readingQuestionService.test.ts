@@ -38,13 +38,13 @@ describe('generateReadingQuestions', () => {
     expect(q.prompt).toBe('Which option best summarizes "The Lighthouse"?');
   });
 
-  it('trueFalse alternates True (even) / False with "never" substitution (odd)', () => {
+  it('trueFalse alternates True / False, the false one the sentence negated', () => {
     const qs = generateReadingQuestions(input(['trueFalse']));
     const truths = qs.filter((q) => q.correctAnswer === 'True');
     const falses = qs.filter((q) => q.correctAnswer === 'False');
     expect(truths.length).toBeGreaterThan(0);
     expect(falses.length).toBeGreaterThan(0);
-    expect(falses[0].prompt).toContain('never');
+    expect(falses[0].prompt).toBe('True or false: "Marta never climbed the spiral staircase carrying her small lantern upstairs."');
     expect(qs.every((q) => q.options.join() === 'True,False')).toBe(true);
   });
 
@@ -61,6 +61,37 @@ describe('generateReadingQuestions', () => {
     const qs = generateReadingQuestions(input(['vocabulary']));
     expect(qs.length).toBeGreaterThan(0);
     expect(qs[0].correctAnswer[0]).toBe(qs[0].correctAnswer[0].toUpperCase());
+  });
+
+  /* QA: the text below gave "We never fresh apples…" and marked Local wrong
+     for a sentence with "local" in it. */
+  describe('the market text from QA', () => {
+    const market = input([], {
+      content:
+        'This morning I walked to the local market with my sister. ' +
+        'We bought fresh apples, warm bread and some cheese. ' +
+        'On our way home we stopped by the library to return our books.',
+    });
+
+    it('offers as wrong only words that are not in the sentence', () => {
+      for (let run = 0; run < 20; run++) {
+        const [q] = generateReadingQuestions({ ...market, enabledTypes: ['vocabulary'] });
+        expect(q!.correctAnswer).toBe('Morning');
+        const sentence = q!.sourceSentence!.toLowerCase();
+        const wrong = q!.options.filter((o) => o !== q!.correctAnswer);
+        expect(wrong.length).toBeGreaterThan(0);
+        for (const option of wrong) expect(sentence).not.toMatch(new RegExp(`\\b${option.toLowerCase()}\\b`));
+      }
+    });
+
+    it('writes false statements as proper sentences', () => {
+      const qs = generateReadingQuestions({ ...market, enabledTypes: ['trueFalse'] });
+      expect(qs.map((q) => [q.correctAnswer, q.prompt])).toEqual([
+        ['True', 'True or false: "This morning I walked to the local market with my sister."'],
+        ['False', 'True or false: "We did not buy fresh apples, warm bread and some cheese."'],
+        ['True', 'True or false: "On our way home we stopped by the library to return our books."'],
+      ]);
+    });
   });
 
   it('orderReconstruction requires ≥3 sentences and numbers the correct order', () => {

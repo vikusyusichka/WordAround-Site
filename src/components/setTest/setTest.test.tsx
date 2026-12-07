@@ -38,7 +38,7 @@ import type { SetTestSettings } from '@/lib/setTestSession';
 import { saveSetTestSettings } from '@/lib/setTestStorage';
 import { themeForColor } from '@/lib/setColors';
 import type { Flashcard, FlashcardSet } from '@/lib/models';
-import { requiredQuestions, type Assignment } from '@/lib/assignments/model';
+import type { Assignment } from '@/lib/assignments/model';
 
 const cards: Flashcard[] = [
   { id: 'a', word: 'cat', translation: 'кіт', example: '' },
@@ -64,7 +64,7 @@ const makeSet = (over: Partial<FlashcardSet> = {}): FlashcardSet => ({
 });
 
 const Harness = ({ set, homework }: { set: FlashcardSet; homework?: { assignment: Assignment; onBack: () => void } }) => {
-  const test = useSetTest(set, Date.now, homework ? requiredQuestions(homework.assignment, set.id) : null);
+  const test = useSetTest(set, Date.now, homework?.assignment ?? null);
   return (
     <SetTestScreen set={set} theme={themeForColor('blue')} test={test} onExit={() => nav.leave()} homework={homework} />
   );

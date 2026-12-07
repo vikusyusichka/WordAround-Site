@@ -7,6 +7,7 @@
 import { useCallback, useMemo, useState } from 'react';
 
 import { logActivity } from '@/lib/activity/activityStore';
+import { requiredQuestions, type Assignment } from '@/lib/assignments/model';
 import { promptLang } from '@/lib/memorizeSession';
 import type { FlashcardSet } from '@/lib/models';
 import {
@@ -53,14 +54,18 @@ export interface SetTestRun {
   speakPrompt: (question: SetTestQuestion) => void;
 }
 
-/** `minQuestions`: homework that counts only with this many questions — the
-    test starts with at least that many, whatever count was used last (QA: a
-    count of 1 carried over and one question of 20 counted as the homework). */
+/** `homework`: the assignment the test was started from. The test starts
+    with at least the questions it needs, whatever count was used last (QA: a
+    count of 1 carried over and one question of 20 counted as the homework),
+    and the attempt is logged for that assignment alone (QA: one test closed
+    two assignments on the same set). */
 export const useSetTest = (
   set: FlashcardSet,
   now: () => number = Date.now,
-  minQuestions: number | null = null,
+  homework: Assignment | null = null,
 ): SetTestRun => {
+  const minQuestions = homework ? requiredQuestions(homework, set.id) : null;
+  const assignmentId = homework?.id;
   const cards = set.cards;
   const [draft, setDraft] = useState<SetTestSettings>(loadSetTestSettings);
   const [phase, setPhase] = useState<SetTestPhase>('setup');
@@ -112,8 +117,9 @@ export const useSetTest = (
       correct: graded.correct,
       total: graded.total,
       percent: graded.percent,
+      ...(assignmentId ? { assignmentId } : {}),
     });
-  }, [questions, answers, now, startedAt, set.id, set.title]);
+  }, [questions, answers, now, startedAt, set.id, set.title, assignmentId]);
 
   const retake = useCallback(() => begin(settings), [begin, settings]);
 

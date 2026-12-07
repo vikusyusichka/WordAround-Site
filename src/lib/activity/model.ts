@@ -132,6 +132,8 @@ export interface ActivityEvent extends ActivityResult {
   refId?: string;
   /** Its title at the time, so the list reads without looking it up. */
   title?: string;
+  /** The homework it was started from: it then counts for that one only. */
+  assignmentId?: string;
   startedAt: number;
   durationSec: number;
   /** Local day it began on, YYYY-MM-DD: the day lists and totals use. */
@@ -145,6 +147,7 @@ export interface NewActivityEvent extends ActivityResult {
   mode?: string;
   refId?: string;
   title?: string;
+  assignmentId?: string;
   /** When it began. Without it the duration is counted back from now. */
   startedAt?: number;
   durationSec?: number;
@@ -216,6 +219,7 @@ export const buildActivityEvent = (
   };
   if (input.mode) event.mode = input.mode;
   if (input.refId) event.refId = input.refId;
+  if (input.assignmentId) event.assignmentId = input.assignmentId;
   const title = input.title?.trim();
   if (title) event.title = title.slice(0, MAX_TITLE);
   const numbers: (keyof ActivityResult)[] = ['correct', 'total', 'percent', 'band', 'points', 'words', 'items'];
@@ -250,6 +254,7 @@ export const activityEventFrom = (id: string, raw: unknown): ActivityEvent | nul
   };
   if (typeof r.mode === 'string' && r.mode) event.mode = r.mode;
   if (typeof r.refId === 'string' && r.refId) event.refId = r.refId;
+  if (typeof r.assignmentId === 'string' && r.assignmentId) event.assignmentId = r.assignmentId;
   if (typeof r.title === 'string' && r.title) event.title = r.title;
   for (const key of ['correct', 'total', 'percent', 'band', 'points', 'words', 'items'] as const) {
     const value = finiteOrUndefined(r[key]);
