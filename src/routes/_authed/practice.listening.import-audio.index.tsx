@@ -15,6 +15,7 @@ import { Icon } from '@/components/primitives/Icon';
 import { LanguagePicker } from '@/components/practice/LanguagePicker';
 import { SetupSection } from '@/components/practice/SetupSection';
 import { OptionPill, OptionPillGroup } from '@/components/practice/OptionPill';
+import { FoldOnPhone } from '@/components/practice/FoldOnPhone';
 import { StartButton } from '@/components/practice/StartButton';
 import { ListeningQuestionList } from '@/components/listening/ListeningQuestionList';
 import { ListeningResultView } from '@/components/listening/ListeningResultView';
@@ -372,7 +373,7 @@ function ImportAudioScreen() {
                     type="button"
                     onClick={() => void clearFile()}
                     aria-label={t('listening.importAudio.clearFile')}
-                    className="grid size-8 shrink-0 place-items-center rounded-full text-(--color-cs-text-muted) hover:bg-(--color-chip-bg)"
+                    className="grid size-11 shrink-0 place-items-center rounded-full text-(--color-cs-text-muted) hover:bg-(--color-chip-bg)"
                   >
                     ✕
                   </button>
@@ -444,7 +445,7 @@ function ImportAudioScreen() {
                 />
               </label>
               {addQuestions && (
-                <>
+                <FoldOnPhone label={t('listening.fromText.questionSettings')}>
                   <span className={`mt-1 ${subLabel}`} style={{ color: ACCENT_DARK }}>
                     {t('listening.fromText.questionCount')}
                   </span>
@@ -471,7 +472,7 @@ function ImportAudioScreen() {
                       </div>
                     ))}
                   </div>
-                </>
+                </FoldOnPhone>
               )}
             </SetupSection>
 
@@ -485,6 +486,7 @@ function ImportAudioScreen() {
               accent={ACCENT}
               accentDark={ACCENT_DARK}
               disabled={!media}
+              sticky={!!media}
               allowance={addQuestions ? 'transcription' : undefined}
               onClick={() => void startProcessing()}
             />

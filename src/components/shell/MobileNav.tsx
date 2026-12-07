@@ -45,12 +45,12 @@ export const MobileNav = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-black/5 bg-(--color-app-bg)/90 px-3 backdrop-blur-md">
+      <header className="flex h-15 items-center justify-between gap-1.5 border-b border-black/5 bg-(--color-app-bg)/90 px-2.5 backdrop-blur-md">
         <button
           type="button"
           onClick={openDrawer}
           aria-label={t('nav.menu')}
-          className="grid size-10 shrink-0 place-items-center rounded-xl text-(--color-primary-blue-dark) hover:bg-(--color-hover-wash) focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
+          className="grid size-11 shrink-0 place-items-center rounded-xl text-(--color-primary-blue-dark) hover:bg-(--color-hover-wash) focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
         >
           <List size={22} weight="bold" />
         </button>
@@ -68,10 +68,10 @@ export const MobileNav = () => {
         <Link
           to="/profile"
           aria-label={t('nav.profile')}
-          className="grid size-9 shrink-0 place-items-center rounded-full shadow-[0_2px_6px_rgba(0,0,0,0.08)] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
+          className="grid size-11 shrink-0 place-items-center rounded-full shadow-[0_2px_6px_rgba(0,0,0,0.08)] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
         >
           <ProfileAvatar
-            size={36}
+            size={44}
             ringWidth={2}
             color={avatarColor}
             initials={initialsFrom(currentName, currentEmail)}

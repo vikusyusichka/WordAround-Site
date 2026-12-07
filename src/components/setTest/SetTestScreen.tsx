@@ -128,7 +128,7 @@ export const SetTestScreen = ({ set, theme, test, onExit }: SetTestScreenProps) 
         {test.phase === 'taking' && (
           /* Stays in view while scrolling through the questions. */
           <div
-            className="sticky top-0 z-10 -mx-4 mt-3 flex items-center gap-3 px-4 py-2 sm:-mx-6 sm:px-6"
+            className="sticky top-[var(--app-bar-h,0px)] z-10 -mx-4 mt-3 flex items-center gap-3 px-4 py-2 sm:-mx-6 sm:px-6"
             style={{ background: theme.screenBackground }}
           >
             <span

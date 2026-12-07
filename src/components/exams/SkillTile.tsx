@@ -1,6 +1,11 @@
 /* One skill on an exam page — the same tile in both views: the skill's
    colour and icon, its format in the variant on view, how many of this
-   view's items are done, the last score, and Continue. */
+   view's items are done, the last score, and Continue.
+
+   With nothing to practise for the skill there is no Continue — it led to an
+   empty page (QA) — just a line saying so. On a phone the tile is compact:
+   Continue is the arrow beside the skill's name rather than a button row of
+   its own. */
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
@@ -35,6 +40,8 @@ export const SkillTile = ({ skill, variant, progress, last, lastLabel, empty, on
         format.questions > 0 ? t('exams.items', { count: format.questions }) : t('exams.tasks', { count: format.tasks }),
       ]
     : [];
+  const noMaterial = !empty && progress.total === 0;
+  const canContinue = !empty && !noMaterial;
 
   return (
     <article className={`${CARD} flex flex-col gap-4`} style={skillThemeVars(skill)}>
@@ -48,10 +55,22 @@ export const SkillTile = ({ skill, variant, progress, last, lastLabel, empty, on
             <span className="text-[13px] font-semibold text-(--color-muted-text)">{facts.join(' · ')}</span>
           )}
         </div>
+        {canContinue && (
+          <button
+            type="button"
+            onClick={onContinue}
+            aria-label={`${t('exams.page.continue')}: ${t(config.labelKey)}`}
+            className="ml-auto grid size-11 shrink-0 place-items-center rounded-full bg-(--skill-accent-soft) text-(--skill-accent-text) active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none sm:hidden"
+          >
+            <Icon name="arrow.right" className="size-5" />
+          </button>
+        )}
       </header>
 
       {empty ? (
         <p className="text-[14px] font-semibold text-(--color-muted-text)">{t('exams.page.noTestsYet')}</p>
+      ) : noMaterial ? (
+        <p className="text-[14px] font-semibold text-(--color-muted-text)">{t('exams.page.noMaterial')}</p>
       ) : (
         <div className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-3 text-[13px] font-semibold text-(--color-muted-text)">
@@ -65,10 +84,11 @@ export const SkillTile = ({ skill, variant, progress, last, lastLabel, empty, on
         </div>
       )}
 
+      {(empty || canContinue) && (
       <button
         type="button"
         onClick={empty ? empty.onCreate : onContinue}
-        className="mt-auto inline-flex h-11 items-center justify-center gap-2 self-start rounded-full bg-(--skill-accent-soft) px-6 text-[14px] font-bold text-(--skill-accent-text) transition-[transform,filter] hover:brightness-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:ring-offset-2 focus-visible:outline-none"
+        className={`mt-auto h-11 ${empty ? 'inline-flex' : 'hidden sm:inline-flex'} items-center justify-center gap-2 self-start rounded-full bg-(--skill-accent-soft) px-6 text-[14px] font-bold text-(--skill-accent-text) transition-[transform,filter] hover:brightness-95 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:ring-offset-2 focus-visible:outline-none`}
       >
         {empty ? (
           <>
@@ -82,6 +102,7 @@ export const SkillTile = ({ skill, variant, progress, last, lastLabel, empty, on
           </>
         )}
       </button>
+      )}
     </article>
   );
 };

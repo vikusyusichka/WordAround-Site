@@ -17,6 +17,9 @@ interface StartButtonProps {
   /** The free allowance this start spends; shows what is left under the
       button on the free plan. */
   allowance?: AllowanceKind;
+  /** On a phone, pin it to the bottom of the screen — for a long setup whose
+      start would otherwise be a long scroll away (QA: video import). */
+  sticky?: boolean;
   onClick: () => void;
 }
 
@@ -29,6 +32,7 @@ export const StartButton = ({
   accent,
   disabled,
   allowance,
+  sticky = false,
   onClick,
 }: StartButtonProps) => {
   const a = accent ?? 'var(--color-primary-blue)';
@@ -51,11 +55,18 @@ export const StartButton = ({
     </button>
   );
 
-  if (!allowance) return button;
-  return (
+  const content = allowance ? (
     <div className="flex w-full max-w-(--size-setup-max) flex-col gap-2.5">
       {button}
       <AllowanceHint kind={allowance} />
+    </div>
+  ) : (
+    button
+  );
+  if (!sticky) return content;
+  return (
+    <div className="z-20 max-md:sticky max-md:bottom-[max(12px,env(safe-area-inset-bottom))] max-md:rounded-3xl max-md:border max-md:border-(--color-auth-field-border) max-md:bg-(--color-surface)/95 max-md:p-2 max-md:shadow-[0_8px_24px_rgba(0,0,0,0.08)] max-md:backdrop-blur">
+      {content}
     </div>
   );
 };

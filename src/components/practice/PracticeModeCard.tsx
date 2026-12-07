@@ -3,7 +3,10 @@
    WritingMenuCardView / ReadingModeCardView / ListeningModeCardView /
    SpeakingModeCardView separately but with *identical* geometry, so one
    component against the --*-mode-* tokens is the faithful port.
-   `disabled` dims the card, drops the arrow and disables the click. */
+   `disabled` dims the card, drops the arrow and disables the click.
+
+   On a phone it is a compact row — icon, words, arrow — instead of a tall
+   tile: six tiles of ~160 px put the last modes a long scroll down (QA). */
 import { StatBlobShape } from '@/components/home/blobs';
 import { Icon } from '@/components/primitives/Icon';
 import { tint } from '@/lib/colorMix';
@@ -31,14 +34,14 @@ export const PracticeModeCard = ({
 }: PracticeModeCardProps) => {
   const inner = (
     <div
-      className={`relative flex h-full w-full flex-col overflow-hidden rounded-(--radius-mode-card) border border-(--color-surface-border) bg-(--color-surface-card) p-(--spacing-mode-card-pad) text-left shadow-[0_4px_10px_var(--shadow-color-fc)] min-h-(--size-mode-card-min-h) ${
+      className={`relative flex h-full w-full flex-row items-center gap-3.5 overflow-hidden max-sm:px-4 max-sm:py-3.5 sm:flex-col sm:items-stretch sm:gap-0 rounded-(--radius-mode-card) border border-(--color-surface-border) bg-(--color-surface-card) p-(--spacing-mode-card-pad) text-left shadow-[0_4px_10px_var(--shadow-color-fc)] sm:min-h-(--size-mode-card-min-h) ${
         disabled ? 'opacity-60' : ''
       }`}
     >
       {/* Bottom-right blob, pushed out past the corner and clipped (iOS
           ZStack(.bottomTrailing) + offset x/y). */}
       <div
-        className="pointer-events-none absolute h-(--size-mode-blob-h) w-(--size-mode-blob-w)"
+        className="pointer-events-none absolute h-(--size-mode-blob-h) w-(--size-mode-blob-w) max-sm:hidden"
         style={{
           bottom: 'calc(var(--spacing-mode-blob-y) * -1)',
           right: 'calc(var(--spacing-mode-blob-x) * -1)',
@@ -58,7 +61,7 @@ export const PracticeModeCard = ({
         />
       </div>
 
-      <div className="mt-auto flex flex-col gap-1 pt-2.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-1 sm:mt-auto sm:flex-none sm:pt-2.5">
         <span className="text-(length:--text-mode-title) font-bold leading-tight text-(--color-primary-blue-dark)">
           {title}
         </span>
@@ -76,7 +79,7 @@ export const PracticeModeCard = ({
       </div>
 
       {!disabled && (
-        <div className="mt-2.5 flex justify-end">
+        <div className="flex shrink-0 justify-end sm:mt-2.5">
           <div
             className="grid size-(--size-mode-arrow-circle) place-items-center rounded-full"
             style={{ background: tint(accentColor, 12.2) }}

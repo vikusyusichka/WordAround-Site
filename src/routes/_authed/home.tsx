@@ -78,7 +78,7 @@ function HomeDashboard() {
             streak on a computer. The goal card sets the square (it can grow
             past it if its words need more room); the streak stretches to
             match, so the pair always lines up. */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-5">
+        <div className="grid grid-cols-2 gap-3 max-lg:order-2 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-5">
           <DailyGoalCard
             className="aspect-square sm:aspect-auto"
             onChange={() => setGoalVersion((v) => v + 1)}
@@ -86,18 +86,22 @@ function HomeDashboard() {
           <StatCard item={{ ...STREAK_CARD, value: String(streak) }} />
         </div>
 
-        <SkillProgressGrid key={goalVersion} />
+        <SkillProgressGrid key={goalVersion} className="max-lg:order-3" />
 
         {/* Only this row depends on Firestore — the goal, the streak and the
             four progress cards read local data and stay up whatever the network
-            is doing. So the two states live here rather than over the page. */}
+            is doing. So the two states live here rather than over the page.
+
+            On a phone it comes straight after the teacher's work, above the
+            big goal and progress cards: picking up where you left off is the
+            likeliest thing to do, and it should not need a scroll (QA). */}
         {isLoading ? (
           <div
             aria-hidden
-            className="h-[116px] animate-pulse rounded-3xl bg-(--color-surface)/70"
+            className="h-[116px] animate-pulse rounded-3xl bg-(--color-surface)/70 max-lg:order-1"
           />
         ) : isError ? (
-          <div className="flex flex-col items-start gap-3 rounded-3xl border border-(--color-surface)/80 bg-(--color-surface)/70 px-6 py-6">
+          <div className="flex flex-col items-start gap-3 rounded-3xl border border-(--color-surface)/80 bg-(--color-surface)/70 px-6 py-6 max-lg:order-1">
             <p role="alert" className="text-[15px] font-medium text-(--color-cs-red)">
               {t('home.loadError')}
             </p>
@@ -111,7 +115,7 @@ function HomeDashboard() {
           </div>
         ) : (
           (continueSet || lastNote) && (
-            <div className={`grid gap-4 lg:gap-5 ${pickUpColumns}`}>
+            <div className={`grid gap-4 max-lg:order-1 lg:gap-5 ${pickUpColumns}`}>
               {continueSet && <ContinueLearningCard set={continueSet} />}
               {lastNote && <LastNoteCard note={lastNote} />}
             </div>

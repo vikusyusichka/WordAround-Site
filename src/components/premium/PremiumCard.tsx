@@ -3,7 +3,11 @@
 
    Shows what Premium adds, what the free plan has used today (this week for
    transcriptions), and the switch. Once there is payment, the switch becomes
-   the checkout and "Turn off" becomes "Manage subscription". */
+   the checkout and "Turn off" becomes "Manage subscription".
+
+   Read top to bottom: the plan, how much of today's AI is left, the button.
+   What Premium adds and the four counters come after, folded away on a
+   phone — the button used to sit ~900 px down the profile there (QA). */
 import { useEffect, useRef } from 'react';
 import { useRouterState } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
 import { SurfaceCard } from '@/components/primitives/SurfaceCard';
 import { PREMIUM_ACCENT, PREMIUM_ACCENT_TEXT } from '@/components/premium/PremiumLimitDialog';
+import { FoldOnPhone } from '@/components/practice/FoldOnPhone';
 import { usePremium } from '@/hooks/usePremium';
 import { ALLOWANCE_KINDS, FREE_ALLOWANCE, usedCount } from '@/lib/premium/allowance';
 
@@ -32,6 +37,8 @@ export const PremiumCard = () => {
   }, [hash]);
 
   const now = Date.now();
+  const aiUsed = usedCount(usage, 'ai', now);
+  const aiLimit = FREE_ALLOWANCE.ai.limit;
 
   return (
     <section ref={cardRef} id="premium" aria-labelledby="premium-title" className="scroll-mt-6">
@@ -74,55 +81,14 @@ export const PremiumCard = () => {
             {isPremium ? t('premium.body.premium') : t('premium.body.free')}
           </p>
 
-          {/* What Premium adds */}
-          <ul className="flex flex-col gap-2.5">
-            {PERKS.map((perk) => (
-              <li key={perk.key} className="flex items-start gap-2.5">
-                <Icon
-                  name={perk.icon}
-                  aria-hidden
-                  className="mt-0.5 size-4 shrink-0"
-                  style={{ color: PREMIUM_ACCENT_TEXT }}
-                />
-                <span className="text-[14px] leading-[1.4] font-semibold text-(--color-primary-blue-dark)">
-                  {t(`premium.perk.${perk.key}`)}
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          {/* Used today / this week */}
-          <div className="flex flex-col gap-1">
-            <span className="text-[12px] font-bold tracking-[0.06em] text-(--color-text-secondary) uppercase">
-              {t('premium.usage.title')}
-            </span>
-            <dl className="flex flex-col">
-              {ALLOWANCE_KINDS.map((kind) => {
-                const used = usedCount(usage, kind, now);
-                const { limit } = FREE_ALLOWANCE[kind];
-                const isUsedUp = !isPremium && used >= limit;
-                return (
-                  <div
-                    key={kind}
-                    className="flex items-center justify-between gap-3 border-b border-(--color-surface-border) py-2 last:border-b-0"
-                  >
-                    <dt className="text-[14px] font-semibold text-(--color-primary-blue-dark)">
-                      {t(`premium.usage.${kind}`)}
-                    </dt>
-                    <dd
-                      className={`shrink-0 text-[14px] font-bold tabular-nums ${
-                        isUsedUp ? 'text-(--color-profile-danger)' : 'text-(--color-text-secondary)'
-                      }`}
-                    >
-                      {isPremium
-                        ? t('premium.usage.unlimited', { used })
-                        : t('premium.usage.count', { used: Math.min(used, limit), limit })}
-                    </dd>
-                  </div>
-                );
-              })}
-            </dl>
-          </div>
+          {!isPremium && (
+            <p className="-mt-2 text-[14px] font-semibold text-(--color-primary-blue-dark)">
+              {t('premium.usage.ai')}:{' '}
+              <span className={`font-bold tabular-nums ${aiUsed >= aiLimit ? 'text-(--color-profile-danger)' : ''}`}>
+                {t('premium.usage.count', { used: Math.min(aiUsed, aiLimit), limit: aiLimit })}
+              </span>
+            </p>
+          )}
 
           {/* The one button */}
           <button
@@ -139,6 +105,59 @@ export const PremiumCard = () => {
             <Icon name="crown.fill" className="size-4" />
             {isPremium ? t('premium.button.off') : t('premium.button.on')}
           </button>
+
+          <FoldOnPhone label={t('premium.details')} gapClassName="gap-5">
+            {/* What Premium adds */}
+            <ul className="flex flex-col gap-2.5">
+              {PERKS.map((perk) => (
+                <li key={perk.key} className="flex items-start gap-2.5">
+                  <Icon
+                    name={perk.icon}
+                    aria-hidden
+                    className="mt-0.5 size-4 shrink-0"
+                    style={{ color: PREMIUM_ACCENT_TEXT }}
+                  />
+                  <span className="text-[14px] leading-[1.4] font-semibold text-(--color-primary-blue-dark)">
+                    {t(`premium.perk.${perk.key}`)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Used today / this week */}
+            <div className="flex flex-col gap-1">
+              <span className="text-[12px] font-bold tracking-[0.06em] text-(--color-text-secondary) uppercase">
+                {t('premium.usage.title')}
+              </span>
+              <dl className="flex flex-col">
+                {ALLOWANCE_KINDS.map((kind) => {
+                  const used = usedCount(usage, kind, now);
+                  const { limit } = FREE_ALLOWANCE[kind];
+                  const isUsedUp = !isPremium && used >= limit;
+                  return (
+                    <div
+                      key={kind}
+                      className="flex items-center justify-between gap-3 border-b border-(--color-surface-border) py-2 last:border-b-0"
+                    >
+                      <dt className="text-[14px] font-semibold text-(--color-primary-blue-dark)">
+                        {t(`premium.usage.${kind}`)}
+                      </dt>
+                      <dd
+                        className={`shrink-0 text-[14px] font-bold tabular-nums ${
+                          isUsedUp ? 'text-(--color-profile-danger)' : 'text-(--color-text-secondary)'
+                        }`}
+                      >
+                        {isPremium
+                          ? t('premium.usage.unlimited', { used })
+                          : t('premium.usage.count', { used: Math.min(used, limit), limit })}
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </div>
+          </FoldOnPhone>
+
 
           <div className="flex flex-col gap-1.5">
             <p className="text-[12px] leading-[1.45] font-medium text-(--color-text-secondary)">

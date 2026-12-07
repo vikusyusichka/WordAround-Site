@@ -14,6 +14,7 @@ import { PageHeader } from '@/components/shell/PageHeader';
 import { LanguagePicker } from '@/components/practice/LanguagePicker';
 import { SetupSection } from '@/components/practice/SetupSection';
 import { OptionPill, OptionPillGroup } from '@/components/practice/OptionPill';
+import { FoldOnPhone } from '@/components/practice/FoldOnPhone';
 import { StartButton } from '@/components/practice/StartButton';
 import { Icon } from '@/components/primitives/Icon';
 import { ListeningQuestionList } from '@/components/listening/ListeningQuestionList';
@@ -302,7 +303,7 @@ function ImportVideoScreen() {
                       setMedia(null);
                     }}
                     aria-label={t('listening.importAudio.clearFile')}
-                    className="grid size-8 shrink-0 place-items-center rounded-full text-(--color-cs-text-muted) hover:bg-(--color-chip-bg)"
+                    className="grid size-11 shrink-0 place-items-center rounded-full text-(--color-cs-text-muted) hover:bg-(--color-chip-bg)"
                   >
                     ✕
                   </button>
@@ -372,7 +373,7 @@ function ImportVideoScreen() {
                 />
               </label>
               {addQuestions && (
-                <>
+                <FoldOnPhone label={t('listening.fromText.questionSettings')}>
                   <span className={`mt-1 ${subLabel}`} style={{ color: ACCENT_DARK }}>
                     {t('listening.fromText.questionCount')}
                   </span>
@@ -399,7 +400,7 @@ function ImportVideoScreen() {
                       </div>
                     ))}
                   </div>
-                </>
+                </FoldOnPhone>
               )}
             </SetupSection>
 
@@ -409,6 +410,7 @@ function ImportVideoScreen() {
               accent={ACCENT}
               accentDark={ACCENT_DARK}
               disabled={!media}
+              sticky={!!media}
               allowance="transcription"
               onClick={() => void startProcessing()}
             />

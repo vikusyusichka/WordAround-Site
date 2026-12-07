@@ -21,7 +21,9 @@ export interface SpeakingMenuItemDef {
   enabled: boolean;
 }
 
-/* iOS SpeakingMode.allModes + AppColors. */
+/* iOS SpeakingMode.allModes + AppColors. The two short drills (repeat a
+   phrase, pronunciation) come straight after the conversation, not last: on a
+   phone they were a long scroll down (QA). */
 export const SPEAKING_MENU_ITEMS: SpeakingMenuItemDef[] = [
   {
     id: 'ai-conversation',
@@ -30,6 +32,24 @@ export const SPEAKING_MENU_ITEMS: SpeakingMenuItemDef[] = [
     iconSystemName: 'bubble.left.and.bubble.right.fill',
     accentColor: 'var(--color-primary-blue)',
     blobColor: 'var(--color-mode-blob-blue)',
+    enabled: true,
+  },
+  {
+    id: 'shadowing',
+    titleKey: 'speaking.menu.shadowing.title',
+    subtitleKey: 'speaking.menu.shadowing.subtitle',
+    iconSystemName: 'headphones',
+    accentColor: 'var(--color-accent-indigo)',
+    blobColor: 'var(--color-mode-blob-mauve)',
+    enabled: true,
+  },
+  {
+    id: 'pronunciation',
+    titleKey: 'speaking.menu.pronunciation.title',
+    subtitleKey: 'speaking.menu.pronunciation.subtitle',
+    iconSystemName: 'waveform',
+    accentColor: 'var(--color-accent-turquoise)',
+    blobColor: 'var(--color-mode-blob-cyan)',
     enabled: true,
   },
   {
@@ -57,24 +77,6 @@ export const SPEAKING_MENU_ITEMS: SpeakingMenuItemDef[] = [
     iconSystemName: 'person.2.fill',
     accentColor: 'var(--color-accent-rose)',
     blobColor: 'var(--color-mode-blob-pink)',
-    enabled: true,
-  },
-  {
-    id: 'shadowing',
-    titleKey: 'speaking.menu.shadowing.title',
-    subtitleKey: 'speaking.menu.shadowing.subtitle',
-    iconSystemName: 'headphones',
-    accentColor: 'var(--color-accent-indigo)',
-    blobColor: 'var(--color-mode-blob-mauve)',
-    enabled: true,
-  },
-  {
-    id: 'pronunciation',
-    titleKey: 'speaking.menu.pronunciation.title',
-    subtitleKey: 'speaking.menu.pronunciation.subtitle',
-    iconSystemName: 'waveform',
-    accentColor: 'var(--color-accent-turquoise)',
-    blobColor: 'var(--color-mode-blob-cyan)',
     enabled: true,
   },
 ];

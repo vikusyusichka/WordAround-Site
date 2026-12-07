@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Heart, PencilSimple, SpeakerHigh, Trash } from '@phosphor-icons/react';
 
 import { Icon } from '@/components/primitives/Icon';
+import { MoreMenu, type MoreMenuItem } from '@/components/primitives/MoreMenu';
 import { speakSequence } from '@/lib/speech';
 import type { Flashcard } from '@/lib/models';
 import type { SetTheme } from '@/lib/setColors';
@@ -35,14 +36,26 @@ export const CardListRow = ({
 }: CardListRowProps) => {
   const { t } = useTranslation();
 
+  /* 44 px on a phone, where they are tapped; the tighter 36 px once there
+     is a pointer and room. */
   const iconButton =
-    'grid size-9 shrink-0 place-items-center rounded-full hover:bg-(--color-hover-wash) focus-visible:outline-none';
+    'grid size-11 shrink-0 place-items-center rounded-full hover:bg-(--color-hover-wash) focus-visible:outline-none md:size-9';
+
+  /* On a phone, editing and deleting go behind "⋯": four buttons left the
+     word and its translation a sliver, cut to a few letters (QA), and Delete
+     sat one slip away from Speak. */
+  const menuItems: MoreMenuItem[] = [
+    ...(onEdit ? [{ label: t('study.editCard'), icon: PencilSimple, onSelect: onEdit }] : []),
+    ...(onDelete
+      ? [{ label: t('study.deleteCard'), icon: Trash, onSelect: onDelete, destructive: true }]
+      : []),
+  ];
 
   return (
     <div className="flex flex-col">
-      <div className="flex items-center gap-3 px-4 py-3.5">
+      <div className="flex items-center gap-2 py-3 pr-1.5 pl-3.5 sm:gap-3 md:px-4 md:py-3.5">
         <span
-          className="w-5 shrink-0 text-center text-[13px] font-semibold"
+          className="hidden w-5 shrink-0 text-center text-[13px] font-semibold sm:block"
           style={{ color: theme.mutedTextColor }}
         >
           {index + 1}
@@ -54,12 +67,12 @@ export const CardListRow = ({
           <img
             src={card.imageURL}
             alt=""
-            className="size-11 shrink-0 rounded-xl object-cover"
+            className="size-10 shrink-0 rounded-xl object-cover md:size-11"
           />
         ) : (
           <span
             aria-hidden
-            className="grid size-11 shrink-0 place-items-center rounded-xl"
+            className="grid size-10 shrink-0 place-items-center rounded-xl md:size-11"
             style={{
               background: `linear-gradient(135deg, ${theme.fieldBackground}, ${theme.softAccent})`,
             }}
@@ -73,14 +86,16 @@ export const CardListRow = ({
         )}
 
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          {/* Wrap on a phone rather than cut a short word to "ga…"; one
+              line with an ellipsis once the row is wide. */}
           <span
-            className="truncate text-[16px] font-bold"
+            className="text-[16px] leading-snug font-bold break-words md:truncate"
             style={{ color: theme.titleColor }}
           >
             {card.word}
           </span>
           <span
-            className="truncate text-[15px] font-medium"
+            className="text-[15px] leading-snug font-medium break-words md:truncate"
             style={{ color: theme.mutedTextColor }}
           >
             {card.translation}
@@ -113,12 +128,20 @@ export const CardListRow = ({
           >
             <SpeakerHigh size={16} weight="bold" />
           </button>
+          {menuItems.length > 0 && (
+            <MoreMenu
+              label={t('study.cardActions', { word: card.word })}
+              items={menuItems}
+              color={theme.mutedTextColor}
+              className="md:hidden"
+            />
+          )}
           {onEdit && (
             <button
               type="button"
               onClick={onEdit}
               aria-label={t('study.editCard')}
-              className={iconButton}
+              className={`${iconButton} max-md:hidden`}
               style={{ color: theme.mutedTextColor }}
             >
               <PencilSimple size={16} weight="bold" />
@@ -129,7 +152,7 @@ export const CardListRow = ({
               type="button"
               onClick={onDelete}
               aria-label={t('study.deleteCard')}
-              className={`${iconButton} text-(--color-cs-red) hover:bg-(--color-cs-soft-red)`}
+              className={`${iconButton} text-(--color-cs-red) hover:bg-(--color-cs-soft-red) max-md:hidden`}
             >
               <Trash size={16} weight="bold" />
             </button>

@@ -62,8 +62,8 @@ const SKILLS: SkillConfig[] = [
   },
 ];
 
-export const SkillProgressGrid = () => (
-  <div className="grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-4">
+export const SkillProgressGrid = ({ className = '' }: { className?: string }) => (
+  <div className={`grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-4 ${className}`}>
     {SKILLS.map((config) => (
       <SkillProgressCard key={config.skill} config={config} />
     ))}

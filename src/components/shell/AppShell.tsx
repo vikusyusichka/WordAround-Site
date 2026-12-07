@@ -34,7 +34,10 @@ export const AppShell = ({ children }: AppShellProps) => {
   const showFab = showsCreateFab(pathname) && !isDrawerOpen;
 
   return (
-    <div className="relative flex min-h-dvh bg-(--color-app-bg)">
+    /* --app-bar-h: how tall the phone's sticky top bar is, so a page's own
+       sticky strip (the Discover search) can sit just under it. 0 on a
+       computer and outside the app shell. */
+    <div className="relative flex min-h-dvh bg-(--color-app-bg) [--app-bar-h:3.75rem] lg:[--app-bar-h:0px]">
       <HomeIconGradientDefs />
       {/* Ambient decoration — sits behind everything, in the gutters. */}
       <div className="pointer-events-none absolute inset-0 opacity-70">
@@ -51,7 +54,10 @@ export const AppShell = ({ children }: AppShellProps) => {
       {/* Main column */}
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         <OfflineBanner />
-        <div className="lg:hidden">
+        {/* The wrapper is what sticks: `sticky` on the header inside it had
+            only the wrapper's own height to move in, so the bar scrolled away
+            with the page. */}
+        <div className="sticky top-0 z-30 lg:hidden">
           <MobileNav />
         </div>
         <main className={`flex-1 ${showFab ? 'pb-24 lg:pb-0' : ''}`}>{children}</main>

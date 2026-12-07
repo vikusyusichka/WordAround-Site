@@ -38,7 +38,11 @@ export const FromTeacherCard = () => {
           {t('assignments.allClasses')}
         </Link>
       </div>
-      <ul className="grid gap-3 xl:grid-cols-2">
+      {/* On a phone only the nearest piece of work (the list is unfinished
+          first, soonest due first), so it sits above the fold instead of a
+          stack of cards pushing everything else down; "All classes" has the
+          rest. */}
+      <ul className="grid gap-3 xl:grid-cols-2 max-lg:[&>li:nth-child(n+2)]:hidden">
         {shown.slice(0, MAX_SHOWN).map(({ assignment, progress, className }) => (
           <StudentAssignmentCard
             key={`${assignment.classId}/${assignment.id}`}

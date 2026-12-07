@@ -401,7 +401,8 @@
     "roundProgress": "Прогрес раунду",
     "restartConfirmTitle": "Почати набір заново?",
     "restartConfirmBody": "Усі картки повернуться в «Залишилось», а позначки «Вивчені» й «Опановані» цього набору зникнуть.",
-    "restartConfirmAction": "Почати заново"
+    "restartConfirmAction": "Почати заново",
+    "cardActions": "Ще для «{{word}}»"
   },
   "writing": {
     "today": {
@@ -534,7 +535,8 @@
           "valid": "У межах норми."
         },
         "reset": "Очистити",
-        "title": "Ваше есе"
+        "title": "Ваше есе",
+        "taskLabel": "Завдання"
       },
       "error": {
         "emptyCustomTopic": "Спершу введіть тему.",
@@ -1272,7 +1274,8 @@
           "empty": "У файлі не знайдено тексту.",
           "unreadable": "Не вдалося прочитати файл."
         }
-      }
+      },
+      "addMenu": "Додати"
     }
   },
   "reading": {
@@ -1631,7 +1634,8 @@
       },
       "voiceSettings": "Налаштування голосу",
       "questions": "Запитання",
-      "textInput": "Текст"
+      "textInput": "Текст",
+      "questionSettings": "Кількість і типи запитань"
     },
     "session": {
       "replay": "Прослухати ще",
@@ -2360,7 +2364,8 @@
       "kind": {
         "full": "Повний тест",
         "sample": "Приклад завдання"
-      }
+      },
+      "noMaterial": "Для цієї частини ще немає матеріалів."
     }
   },
   "memorize": {
@@ -2757,7 +2762,8 @@
       "alreadyTitle": "Ви вже в цьому класі",
       "alreadyBody": "Ви приєдналися до «{{name}}» раніше.",
       "open": "Відкрити клас"
-    }
+    },
+    "moreActions": "Інші дії з класом"
   },
   "assignments": {
     "title": "Завдання",
@@ -2842,7 +2848,9 @@
       "saveError": "Не вдалося зберегти завдання. Перевірте з'єднання й спробуйте ще раз.",
       "assign": "Задати",
       "assigning": "Задаємо…"
-    }
+    },
+    "allDone": "Тут усе виконано — чудова робота.",
+    "finishedGroup": "Виконані ({{n}})"
   },
   "share": {
     "button": "Поділитися",
@@ -2920,7 +2928,7 @@
   "discover": {
     "title": "Огляд",
     "subtitle": "Набори, теки й тести, якими люди діляться публічно",
-    "searchPlaceholder": "Пошук за назвою",
+    "searchPlaceholder": "Пошук публічних матеріалів за назвою",
     "tabs": {
       "sets": "Набори",
       "folders": "Теки",
@@ -2934,7 +2942,9 @@
     "questionCount_one": "{{count}} запитання",
     "questionCount_few": "{{count}} запитання",
     "questionCount_many": "{{count}} запитань",
-    "questionCount_other": "{{count}} запитань"
+    "questionCount_other": "{{count}} запитань",
+    "ownHint": "Шукаєте власні набори?",
+    "ownLink": "Перейти до своїх наборів"
   },
   "author": {
     "title": "Автор",
@@ -3005,6 +3015,7 @@
     },
     "locked": {
       "back": "Назад до говоріння"
-    }
+    },
+    "details": "Що дає Преміум і скільки використано"
   }
 }

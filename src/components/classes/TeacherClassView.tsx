@@ -10,6 +10,7 @@ import { TeacherAssignments } from '@/components/assignments/TeacherAssignments'
 import { ClassFormDialog } from '@/components/classes/ClassFormDialog';
 import { ClassRoster, type StudentStats } from '@/components/classes/ClassRoster';
 import { InviteCard } from '@/components/classes/InviteCard';
+import { MoreMenu } from '@/components/primitives/MoreMenu';
 import { BackLink } from '@/components/shell/BackLink';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
 import { PageHeader } from '@/components/shell/PageHeader';
@@ -89,21 +90,28 @@ export const TeacherClassView = ({ cls, range, onRangeChange }: TeacherClassView
               <PencilSimple size={18} weight="bold" aria-hidden />
               {t('classes.edit')}
             </button>
-            <button
-              type="button"
-              onClick={() => setConfirmingDelete(true)}
-              disabled={!otherClassIds}
-              className={`${headerButton} text-(--color-cs-red)`}
-            >
-              <Trash size={18} weight="bold" aria-hidden />
-              {t('classes.delete')}
-            </button>
+            {/* Deleting the class is rare and cannot be undone, so it sits
+                behind "⋯" rather than beside Edit (QA). */}
+            <MoreMenu
+              label={t('classes.moreActions')}
+              align="start"
+              items={
+                otherClassIds
+                  ? [{ label: t('classes.delete'), icon: Trash, destructive: true, onSelect: () => setConfirmingDelete(true) }]
+                  : []
+              }
+            />
           </>
         }
       />
 
       <div className="flex flex-col gap-6">
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+          {/* Work first on a phone, where the columns stack: setting work is
+              the everyday task, the invite a one-off (QA). */}
+          <div className="lg:order-1">
+            <TeacherAssignments classId={cls.id} members={members.data} />
+          </div>
           <div className="lg:order-2">
             <InviteCard
               classTitle={cls.name}
@@ -112,9 +120,6 @@ export const TeacherClassView = ({ cls, range, onRangeChange }: TeacherClassView
               replaceFailed={replaceCode.isError}
               onReplaceCode={() => replaceCode.mutate(cls)}
             />
-          </div>
-          <div className="lg:order-1">
-            <TeacherAssignments classId={cls.id} members={members.data} />
           </div>
         </div>
         <ClassRoster

@@ -392,7 +392,8 @@
     "roundProgress": "Round progress",
     "restartConfirmTitle": "Restart this set?",
     "restartConfirmBody": "Every card goes back to Remaining, and the Studied and Mastered marks of this set are cleared.",
-    "restartConfirmAction": "Restart"
+    "restartConfirmAction": "Restart",
+    "cardActions": "More for “{{word}}”"
   },
   "writing": {
     "today": {
@@ -520,7 +521,8 @@
           "valid": "Within range."
         },
         "reset": "Reset",
-        "title": "Your essay"
+        "title": "Your essay",
+        "taskLabel": "Task"
       },
       "error": {
         "emptyCustomTopic": "Type a topic first.",
@@ -1208,7 +1210,8 @@
           "empty": "No text was found in that file.",
           "unreadable": "Couldn't read that file."
         }
-      }
+      },
+      "addMenu": "Add"
     }
   },
   "reading": {
@@ -1557,7 +1560,8 @@
       },
       "voiceSettings": "Voice Settings",
       "questions": "Questions",
-      "textInput": "Text Input"
+      "textInput": "Text Input",
+      "questionSettings": "Number and types of questions"
     },
     "session": {
       "replay": "Replay",
@@ -2272,7 +2276,8 @@
       "kind": {
         "full": "Full test",
         "sample": "Sample task"
-      }
+      },
+      "noMaterial": "No practice material for this part yet."
     }
   },
   "memorize": {
@@ -2648,7 +2653,8 @@
       "alreadyTitle": "You're already in this class",
       "alreadyBody": "You joined “{{name}}” earlier.",
       "open": "Open the class"
-    }
+    },
+    "moreActions": "More class actions"
   },
   "assignments": {
     "title": "Assignments",
@@ -2727,7 +2733,9 @@
       "saveError": "Couldn't save the assignment. Check your connection and try again.",
       "assign": "Assign",
       "assigning": "Assigning…"
-    }
+    },
+    "allDone": "Nothing left to do here — well done.",
+    "finishedGroup": "Finished ({{n}})"
   },
   "share": {
     "button": "Share",
@@ -2802,7 +2810,7 @@
   "discover": {
     "title": "Discover",
     "subtitle": "Sets, folders and tests people share publicly",
-    "searchPlaceholder": "Search by title",
+    "searchPlaceholder": "Search public materials by title",
     "tabs": {
       "sets": "Sets",
       "folders": "Folders",
@@ -2813,7 +2821,9 @@
     "noResults": "Nothing found for “{{query}}”.",
     "empty": "Nothing has been shared publicly here yet.",
     "questionCount": "{{count}} questions",
-    "questionCount_one": "{{count}} question"
+    "questionCount_one": "{{count}} question",
+    "ownHint": "Looking for your own sets?",
+    "ownLink": "Go to your sets"
   },
   "author": {
     "title": "Author",
@@ -2884,6 +2894,7 @@
     },
     "locked": {
       "back": "Back to Speaking"
-    }
+    },
+    "details": "What Premium adds and what you’ve used"
   }
 }

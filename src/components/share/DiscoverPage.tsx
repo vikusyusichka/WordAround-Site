@@ -3,6 +3,7 @@
    What is searched and which kind is shown live in the URL, so a search can
    be sent as a link and survives going back. */
 import { useEffect, useState } from 'react';
+import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { GrammarSearchBar } from '@/components/grammar/GrammarSearchBar';
@@ -11,6 +12,7 @@ import { SharedItemGrid } from '@/components/share/SharedItemGrid';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { useDiscover } from '@/hooks/useDiscover';
+import { useUid } from '@/hooks/useUid';
 import { DISCOVER_QUERY_MAX, type DiscoverKind } from '@/lib/discoverService';
 
 /** How long typing has to pause before the search runs. */
@@ -26,6 +28,7 @@ export const DiscoverPage = ({ query, kind, onChange }: DiscoverPageProps) => {
   const { t } = useTranslation();
   const [draft, setDraft] = useState(query);
   const results = useDiscover(kind, query);
+  const uid = useUid();
 
   /* The URL follows the field after a pause, not on every key. */
   useEffect(() => {
@@ -40,7 +43,11 @@ export const DiscoverPage = ({ query, kind, onChange }: DiscoverPageProps) => {
     <ContentContainer fluid>
       <PageHeader title={t('discover.title')} subtitle={t('discover.subtitle')} />
 
-      <div className="mb-6 flex flex-col gap-4">
+      {/* Stays in reach while scrolling the results, just under the top bar
+          (QA: on a phone the field scrolled away after the first few cards).
+          On a phone its background runs to the screen edges so cards slide
+          under it cleanly. */}
+      <div className="sticky top-[var(--app-bar-h,0px)] z-20 mb-6 flex flex-col gap-3 bg-(--color-app-bg)/95 py-3 backdrop-blur-md max-lg:shadow-[0_0_0_100vmax_color-mix(in_srgb,var(--color-app-bg)_95%,transparent)] max-lg:[clip-path:inset(0_-100vmax)]">
         <GrammarSearchBar
           value={draft}
           placeholder={t('discover.searchPlaceholder')}
@@ -57,6 +64,20 @@ export const DiscoverPage = ({ query, kind, onChange }: DiscoverPageProps) => {
           onChange={(next) => onChange({ query: draft, kind: next })}
         />
       </div>
+
+      {/* Discover only searches what people share; someone looking for
+          their own set by name is in the wrong place, so say where to go. */}
+      {uid && (
+        <p className="-mt-3 mb-5 text-[14px] font-medium text-(--color-text-secondary)">
+          {t('discover.ownHint')}{' '}
+          <Link
+            to="/sets"
+            className="font-bold text-(--color-primary-blue) hover:underline focus-visible:underline focus-visible:outline-none"
+          >
+            {t('discover.ownLink')}
+          </Link>
+        </p>
+      )}
 
       <div aria-live="polite" aria-busy={results.isFetching}>
         {results.isError && !items ? (

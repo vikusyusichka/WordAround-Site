@@ -3,7 +3,7 @@
    white editor, a validation line with an info icon, and the action row
    (passed as footer). Controlled — reads text/count/validation from props,
    dispatches SET_ESSAY_TEXT through onChange. */
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
@@ -40,6 +40,7 @@ export const EssayEditor = ({
 }: EssayEditorProps) => {
   const { t } = useTranslation();
   const tint = TINT[validation];
+  const [showTask, setShowTask] = useState(false);
 
   let hint: string | null = null;
   if (validation === 'belowMinimum') {
@@ -52,6 +53,10 @@ export const EssayEditor = ({
 
   return (
     <section className="flex flex-col gap-3 rounded-3xl bg-(--color-surface)/72 p-[18px] shadow-[0_9px_16px_rgba(0,0,0,0.04)] md:gap-3.5 md:p-[22px]">
+      {/* On a phone the header follows you down the editor, with the task one
+          tap away: the topic card is far above once you are writing, and
+          checking the word count or the question meant scrolling back (QA). */}
+      <div className="z-10 flex flex-col gap-2 max-md:sticky max-md:top-[calc(var(--app-bar-h,0px)+8px)] max-md:-mx-2 max-md:rounded-2xl max-md:bg-(--color-surface)/95 max-md:px-3 max-md:py-2.5 max-md:shadow-[0_6px_16px_rgba(0,0,0,0.07)] max-md:backdrop-blur">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-[17px] font-bold text-(--color-primary-blue-dark) md:text-[20px]">
           {t('writing.essays.editor.title')}
@@ -65,6 +70,23 @@ export const EssayEditor = ({
             max: task.wordLimitMax,
           })}
         </span>
+      </div>
+      <button
+        type="button"
+        onClick={() => setShowTask((v) => !v)}
+        aria-expanded={showTask}
+        className="flex min-h-11 items-center gap-2 text-left text-[14px] font-semibold text-(--color-primary-blue) md:hidden"
+      >
+        <span className="min-w-0 flex-1 truncate">
+          {t('writing.essays.editor.taskLabel')}: {task.title}
+        </span>
+        <Icon name="chevron.down" className={`size-4 shrink-0 transition-transform ${showTask ? 'rotate-180' : ''}`} />
+      </button>
+      {showTask && (
+        <p className="max-h-[40vh] overflow-y-auto text-[14px] leading-snug font-medium text-(--color-primary-blue-dark) md:hidden">
+          {task.task}
+        </p>
+      )}
       </div>
 
       {children}

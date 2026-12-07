@@ -131,7 +131,7 @@ const TakeTest = ({ test }: { test: CustomTest }) => {
   return (
     <ContentContainer fluid>
       {/* Header: test title, progress through sections, the clock. */}
-      <div className="sticky top-0 z-10 -mx-4 mb-5 flex flex-wrap items-center gap-3 border-b border-(--color-surface-border) bg-(--color-app-bg)/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+      <div className="sticky top-[var(--app-bar-h,0px)] z-10 -mx-4 mb-5 flex flex-wrap items-center gap-3 border-b border-(--color-surface-border) bg-(--color-app-bg)/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-[17px] font-bold text-(--color-primary-blue-dark)">{test.title}</span>
           <span className="text-[13px] font-semibold text-(--color-muted-text)">

@@ -4,7 +4,12 @@
    only the longest day carries its value, the rest show theirs on hover or
    keyboard focus (each column is a button the size of its whole slot, so an
    empty day can be pointed at too). The same numbers are in the day list
-   below the chart, so nothing hides behind the tooltip. */
+   below the chart, so nothing hides behind the tooltip.
+
+   Tapping a column selects it, and the selected day — today until another is
+   picked — is written out under the chart. On a phone the hover tooltip
+   vanished as soon as the finger lifted and a 10 px column was hard to hit
+   again (QA); a line of text stays put. The tooltip is for a mouse only. */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -23,6 +28,9 @@ export const DayColumns = ({ perDay }: { perDay: DayTotal[] }) => {
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage ?? i18n.language;
   const [active, setActive] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
+  const shownIndex = selected ?? perDay.length - 1;
+  const shown = perDay[shownIndex];
   const max = perDay.reduce((m, d) => Math.max(m, d.activeSec), 0);
   const peak = max > 0 ? perDay.findIndex((d) => d.activeSec === max) : -1;
   /* A month has no room for a label under every column: every fifth,
@@ -41,6 +49,7 @@ export const DayColumns = ({ perDay }: { perDay: DayTotal[] }) => {
         {perDay.map((d, i) => {
           const height = max > 0 ? Math.max(d.activeSec > 0 ? 2 : 0, Math.round((d.activeSec / max) * PLOT_HEIGHT)) : 0;
           const isActive = active === i;
+          const isSelected = shownIndex === i;
           /* Keep the tooltip inside the chart at either end. */
           const align =
             i < perDay.length * 0.2 ? 'left-0' : i > perDay.length * 0.8 ? 'right-0' : 'left-1/2 -translate-x-1/2';
@@ -53,7 +62,11 @@ export const DayColumns = ({ perDay }: { perDay: DayTotal[] }) => {
                   time: formatDuration(d.activeSec, t),
                   exercises: t('stats.exercisesCount', { count: d.exercises }),
                 })}
-                onPointerEnter={() => setActive(i)}
+                aria-pressed={isSelected}
+                onClick={() => setSelected(i)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === 'mouse') setActive(i);
+                }}
                 onPointerLeave={() => setActive((v) => (v === i ? null : v))}
                 onFocus={() => setActive(i)}
                 onBlur={() => setActive((v) => (v === i ? null : v))}
@@ -70,7 +83,7 @@ export const DayColumns = ({ perDay }: { perDay: DayTotal[] }) => {
                   style={{
                     height,
                     background: 'var(--color-primary-blue)',
-                    opacity: active !== null && !isActive ? 0.55 : 1,
+                    opacity: active !== null ? (isActive ? 1 : 0.55) : selected !== null && !isSelected ? 0.55 : 1,
                   }}
                 />
               </button>
@@ -101,6 +114,14 @@ export const DayColumns = ({ perDay }: { perDay: DayTotal[] }) => {
           </span>
         ))}
       </div>
+      {shown && (
+        <p aria-live="polite" className="mt-3 text-[14px] font-semibold text-(--color-primary-blue-dark)">
+          {formatDayShort(shown.day, locale)} · {formatDuration(shown.activeSec, t)} ·{' '}
+          <span className="font-medium text-(--color-text-secondary)">
+            {t('stats.exercisesCount', { count: shown.exercises })}
+          </span>
+        </p>
+      )}
     </div>
   );
 };

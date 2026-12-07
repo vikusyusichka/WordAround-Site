@@ -523,8 +523,10 @@ function StudyScreen({ set, readOnly, onEdit }: StudyScreenProps) {
           onChange={study.selectFilter}
         />
 
+        {/* No overflow clipping: a row's "⋯" menu opens past the list's edge
+            for the last cards. Nothing inside paints to the corners. */}
         <div
-          className="overflow-hidden rounded-[22px]"
+          className="rounded-[22px]"
           style={{ background: theme.sectionBackground, boxShadow: `0 6px 12px ${theme.shadowColor}` }}
         >
           {study.listedCards.map((fc, i) => (

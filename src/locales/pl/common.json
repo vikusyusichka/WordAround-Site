@@ -401,7 +401,8 @@
     "roundProgress": "Round progress",
     "restartConfirmTitle": "Restart this set?",
     "restartConfirmBody": "Every card goes back to Remaining, and the Studied and Mastered marks of this set are cleared.",
-    "restartConfirmAction": "Restart"
+    "restartConfirmAction": "Restart",
+    "cardActions": "Więcej dla „{{word}}”"
   },
   "writing": {
     "today": {
@@ -534,7 +535,8 @@
           "valid": "W zakresie."
         },
         "reset": "Wyczyść",
-        "title": "Twoje wypracowanie"
+        "title": "Twoje wypracowanie",
+        "taskLabel": "Zadanie"
       },
       "error": {
         "emptyCustomTopic": "Najpierw wpisz temat.",
@@ -1272,7 +1274,8 @@
           "empty": "W pliku nie znaleziono tekstu.",
           "unreadable": "Nie udało się odczytać pliku."
         }
-      }
+      },
+      "addMenu": "Dodaj"
     }
   },
   "reading": {
@@ -1631,7 +1634,8 @@
       },
       "voiceSettings": "Ustawienia głosu",
       "questions": "Pytania",
-      "textInput": "Wprowadzanie tekstu"
+      "textInput": "Wprowadzanie tekstu",
+      "questionSettings": "Liczba i rodzaje pytań"
     },
     "session": {
       "replay": "Odtwórz ponownie",
@@ -2360,7 +2364,8 @@
       "kind": {
         "full": "Pełny test",
         "sample": "Przykładowe zadanie"
-      }
+      },
+      "noMaterial": "Dla tej części nie ma jeszcze materiałów."
     }
   },
   "memorize": {
@@ -2757,7 +2762,8 @@
       "alreadyTitle": "Już jesteś w tej klasie",
       "alreadyBody": "Już należysz do „{{name}}”.",
       "open": "Otwórz klasę"
-    }
+    },
+    "moreActions": "Więcej działań dla klasy"
   },
   "assignments": {
     "title": "Zadania",
@@ -2842,7 +2848,9 @@
       "saveError": "Nie udało się zapisać zadania. Sprawdź połączenie i spróbuj ponownie.",
       "assign": "Zadaj",
       "assigning": "Zadawanie…"
-    }
+    },
+    "allDone": "Wszystko zrobione — świetna robota.",
+    "finishedGroup": "Ukończone ({{n}})"
   },
   "share": {
     "button": "Udostępnij",
@@ -2920,7 +2928,7 @@
   "discover": {
     "title": "Odkrywaj",
     "subtitle": "Zestawy, foldery i testy udostępniane publicznie",
-    "searchPlaceholder": "Szukaj po tytule",
+    "searchPlaceholder": "Szukaj publicznych materiałów po tytule",
     "tabs": {
       "sets": "Zestawy",
       "folders": "Foldery",
@@ -2934,7 +2942,9 @@
     "questionCount_one": "{{count}} pytanie",
     "questionCount_few": "{{count}} pytania",
     "questionCount_many": "{{count}} pytań",
-    "questionCount_other": "{{count}} pytań"
+    "questionCount_other": "{{count}} pytań",
+    "ownHint": "Szukasz własnych zestawów?",
+    "ownLink": "Przejdź do swoich zestawów"
   },
   "author": {
     "title": "Autor",
@@ -3005,6 +3015,7 @@
     },
     "locked": {
       "back": "Wróć do mówienia"
-    }
+    },
+    "details": "Co daje Premium i ile już wykorzystano"
   }
 }

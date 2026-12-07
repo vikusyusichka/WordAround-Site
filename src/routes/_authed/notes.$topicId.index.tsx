@@ -17,7 +17,7 @@ import { GrammarNoteRow } from '@/components/grammar/GrammarNoteRow';
 import { GrammarNotesEmptyState } from '@/components/grammar/GrammarNotesEmptyState';
 import { GrammarSearchBar } from '@/components/grammar/GrammarSearchBar';
 import { NoteFilterChips } from '@/components/grammar/NoteFilterChips';
-import { QuickCaptureButtons } from '@/components/grammar/QuickCaptureButtons';
+import { QuickCaptureButtons, QuickCaptureMenu } from '@/components/grammar/QuickCaptureButtons';
 import { QuickMistakeSheet } from '@/components/grammar/QuickMistakeSheet';
 import { QuickNoteSheet } from '@/components/grammar/QuickNoteSheet';
 import { useGrammarTopicsQuery } from '@/hooks/useGrammarTopics';
@@ -70,6 +70,11 @@ function GrammarTopicDetail() {
   const [quickNoteOpen, setQuickNoteOpen] = useState(false);
   const [quickMistakeSession, setQuickMistakeSession] = useState(0);
   const [quickMistakeOpen, setQuickMistakeOpen] = useState(false);
+  /* A fresh sheet each time: the session key resets its fields. */
+  const openQuickMistake = () => {
+    setQuickMistakeSession((n) => n + 1);
+    setQuickMistakeOpen(true);
+  };
   const quickKey = `quick-${topicId}-${quickMistakeSession}`;
 
   const topic = topics?.find((tp) => tp.id === topicId);
@@ -139,21 +144,26 @@ function GrammarTopicDetail() {
                 {t('writing.grammar.review.reviewTopic', { count: dueInTopic })}
               </button>
             )}
-            <QuickCaptureButtons
+            <QuickCaptureMenu
+              className="sm:hidden"
               onQuickNote={() => setQuickNoteOpen(true)}
-              onQuickMistake={() => {
-                setQuickMistakeSession((n) => n + 1);
-                setQuickMistakeOpen(true);
-              }}
+              onQuickMistake={openQuickMistake}
+              primary={{ label: t('writing.grammar.newNote'), onSelect: () => openNote('new') }}
             />
-            <button
-              type="button"
-              onClick={() => openNote('new')}
-              className="flex h-11 items-center gap-2 rounded-2xl bg-(--color-primary-blue-solid) px-4 text-[15px] font-semibold text-white transition-transform hover:brightness-105 active:scale-[0.98] focus-visible:outline-none"
-            >
-              <Plus size={18} weight="bold" />
-              {t('writing.grammar.newNote')}
-            </button>
+            <div className="contents max-sm:hidden">
+              <QuickCaptureButtons
+                onQuickNote={() => setQuickNoteOpen(true)}
+                onQuickMistake={openQuickMistake}
+              />
+              <button
+                type="button"
+                onClick={() => openNote('new')}
+                className="flex h-11 items-center gap-2 rounded-2xl bg-(--color-primary-blue-solid) px-4 text-[15px] font-semibold text-white transition-transform hover:brightness-105 active:scale-[0.98] focus-visible:outline-none"
+              >
+                <Plus size={18} weight="bold" />
+                {t('writing.grammar.newNote')}
+              </button>
+            </div>
           </div>
         }
       />

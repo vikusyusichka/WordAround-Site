@@ -34,7 +34,8 @@ export const HomeQuickBar = ({ compact = false }: HomeQuickBarProps) => {
     void navigate({ to: '/discover', search: { q: q || undefined } });
   };
 
-  const control = compact ? 'size-9 rounded-xl' : 'size-11 rounded-2xl';
+  /* 44 px on a phone too: at 36 the icons were easy to miss with a thumb (QA). */
+  const control = compact ? 'size-11 rounded-xl' : 'size-11 rounded-2xl';
 
   return (
     <div className={`flex min-w-0 flex-1 items-center ${compact ? 'gap-1.5' : 'gap-3'}`}>
@@ -42,7 +43,7 @@ export const HomeQuickBar = ({ compact = false }: HomeQuickBarProps) => {
         <button
           type="submit"
           aria-label={t('home.search.placeholder')}
-          className="absolute left-1 grid size-8 place-items-center rounded-xl text-(--color-muted-text) transition-colors hover:bg-(--color-hover-wash) hover:text-(--color-home-brand) focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
+          className="absolute left-0.5 grid size-10 place-items-center rounded-xl text-(--color-muted-text) transition-colors hover:bg-(--color-hover-wash) hover:text-(--color-home-brand) focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
         >
           <MagnifyingGlass size={compact ? 16 : 18} weight="bold" />
         </button>
@@ -55,7 +56,7 @@ export const HomeQuickBar = ({ compact = false }: HomeQuickBarProps) => {
           placeholder={compact ? t('home.search.placeholder') : t('home.search.label')}
           aria-label={t('home.search.label')}
           className={`w-full min-w-0 border border-(--color-surface-border) bg-(--color-surface-card) pr-3 pl-10 font-medium text-(--color-primary-blue-dark) shadow-[0_2px_8px_rgba(0,0,0,0.04)] outline-none placeholder:text-(--color-muted-text) focus-visible:border-(--color-home-brand) [&::-webkit-search-cancel-button]:hidden ${
-            compact ? 'h-9 rounded-xl text-[15px]' : 'h-11 rounded-2xl text-[15px]'
+            compact ? 'h-11 rounded-xl text-[16px]' : 'h-11 rounded-2xl text-[15px]'
           }`}
         />
       </form>
