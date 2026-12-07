@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   mutate: vi.fn(),
   sets: [] as unknown[],
   shared: new Map<string, unknown>(),
+  classAssignments: [] as unknown[],
 }));
 
 vi.mock('@tanstack/react-router', () => ({
@@ -30,6 +31,7 @@ vi.mock('@tanstack/react-router', () => ({
       {children}
     </a>
   ),
+  useNavigate: () => vi.fn(),
 }));
 vi.mock('@/hooks/useSets', () => ({ useSetsQuery: () => ({ data: mocks.sets, isLoading: false, isError: false }) }));
 vi.mock('@/hooks/useFolders', () => ({ useFoldersQuery: () => ({ data: [], isLoading: false, isError: false }) }));
@@ -38,6 +40,9 @@ vi.mock('@/hooks/useSharedSets', () => ({ useMySharedSets: () => ({ data: mocks.
 vi.mock('@/hooks/useSharedFolders', () => ({ useMySharedFolders: () => ({ data: new Map() }) }));
 vi.mock('@/hooks/useAssignments', () => ({
   useCreateAssignment: () => ({ mutate: mocks.mutate, isPending: false, isError: false }),
+  useClassAssignments: () => ({ data: mocks.classAssignments, isError: false, refetch: vi.fn() }),
+  useDeleteAssignment: () => ({ mutate: vi.fn(), isPending: false, isError: false }),
+  useStudentsEvents: () => new Map(),
 }));
 
 import '@/lib/i18n';
@@ -47,6 +52,7 @@ import type { FlashcardSet } from '@/lib/models';
 
 import { AssignmentForm } from './AssignmentForm';
 import { StudentAssignmentCard } from './StudentAssignmentCard';
+import { TeacherAssignments } from './TeacherAssignments';
 
 const set = (id: string, title: string): FlashcardSet => ({
   id,
@@ -188,5 +194,36 @@ describe('the student’s card', () => {
     expect(screen.getByText('Test · 1 time · every card · at least 100%')).toBeInTheDocument();
     expect(screen.getByText('Best: 100% · 1 of 20 cards checked')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Start/ })).toHaveAttribute('href', '/sets/s1/test?class=c1&assignment=a1');
+  });
+});
+
+describe('the teacher’s list', () => {
+  it('shows the start of each note while closed, so two on the same set read apart', async () => {
+    const base: Assignment = {
+      id: 'a1',
+      classId: 'c1',
+      type: 'set',
+      targetId: 's1',
+      title: 'Irregular verbs',
+      sets: [{ id: 's1', title: 'Irregular verbs' }],
+      mode: 'any',
+      count: 1,
+      minPercent: null,
+      minQuestions: null,
+      dueAt: Date.now() + 86_400_000,
+      createdAt: 0,
+      note: 'Week 1:\nthe first ten verbs',
+    };
+    mocks.classAssignments = [base, { ...base, id: 'a2', createdAt: 1, note: 'Week 2: revision' }];
+    render(<TeacherAssignments classId="c1" members={[]} />);
+
+    const previews = screen.getAllByTestId('assignment-note-preview');
+    expect(previews.map((p) => p.textContent).sort()).toEqual(['Week 1: the first ten verbs', 'Week 2: revision']);
+
+    /* Opened, the note shows in full instead. */
+    const first = previews.find((p) => p.textContent?.startsWith('Week 1'))!;
+    await userEvent.click(first.closest('button')!);
+    expect(screen.getAllByTestId('assignment-note-preview')).toHaveLength(1);
+    expect(screen.getByText(/the first ten verbs/)).toBeInTheDocument();
   });
 });

@@ -30,6 +30,7 @@ import {
   type ActivityDay,
   type ActivityEvent,
   type NewActivityEvent,
+  withoutReplaced,
 } from './model';
 
 /** Query keys start with this, so one invalidation refreshes every view. */
@@ -101,21 +102,48 @@ export const registerActivityFlush = (flush: () => Promise<void>): (() => void) 
 /** Save the time so far now; resolves once it is written (or given up). */
 export const flushActivityTime = (): Promise<void> => flushTime?.() ?? Promise.resolve();
 
+/** What logActivity wrote: enough for a later record to replace it. */
+export interface LoggedActivity {
+  id: string;
+  startedAt: number;
+  durationSec: number;
+  words?: number;
+}
+
 /** Record one finished exercise for whoever is signed in. Fire-and-forget:
-    call it where the exercise ends and carry on. */
-export const logActivity = (input: NewActivityEvent): void => {
+    call it where the exercise ends and carry on.
+
+    With `replacing`, the record takes the place of that earlier one (an
+    essay checked again): same start, so it lists where the first one did,
+    and the day's totals count it once. Returns null when nobody is signed
+    in. */
+export const logActivity = (
+  input: NewActivityEvent,
+  replacing?: LoggedActivity | null,
+): LoggedActivity | null => {
   const uid = auth.currentUser?.uid;
-  if (!uid) return;
-  const event = buildActivityEvent(input, newId());
+  if (!uid) return null;
+  const event = buildActivityEvent(
+    replacing
+      ? {
+          ...input,
+          replaces: replacing.id,
+          startedAt: replacing.startedAt,
+          durationSec: input.durationSec ?? replacing.durationSec,
+        }
+      : input,
+    newId(),
+  );
   const { id, ...data } = event;
+  const wordsAdded = (event.words ?? 0) - (replacing?.words ?? 0);
   const batch = writeBatch(db);
   batch.set(doc(activityEventsCollection(uid), id), data);
   batch.set(
     activityDayDoc(uid, event.day),
     {
       day: event.day,
-      exercises: increment(1),
-      ...(event.words ? { words: increment(event.words) } : {}),
+      ...(replacing ? {} : { exercises: increment(1) }),
+      ...(wordsAdded !== 0 ? { words: increment(wordsAdded) } : {}),
       updatedAt: Date.now(),
     },
     { merge: true },
@@ -128,6 +156,7 @@ export const logActivity = (input: NewActivityEvent): void => {
   /* The time in the app is saved with it (useActivityTracker), so a teacher
      looking right after a test does not see it next to 0 s (QA). */
   window.dispatchEvent(new Event(EXERCISE_LOGGED_EVENT));
+  return { id, startedAt: event.startedAt, durationSec: event.durationSec, words: event.words };
 };
 
 /** Fired once an exercise is logged; the time tracker saves on it. */
@@ -166,11 +195,13 @@ export const fetchActivityEventsForRefs = async (
   const snaps = await Promise.all(
     chunks.map((ids) => getDocs(query(activityEventsCollection(uid), where('refId', 'in', ids)))),
   );
-  return snaps.flatMap((snap) =>
-    snap.docs.flatMap((d) => {
-      const event = activityEventFrom(d.id, d.data());
-      return event ? [event] : [];
-    }),
+  return withoutReplaced(
+    snaps.flatMap((snap) =>
+      snap.docs.flatMap((d) => {
+        const event = activityEventFrom(d.id, d.data());
+        return event ? [event] : [];
+      }),
+    ),
   );
 };
 
@@ -189,8 +220,10 @@ export const fetchActivityEvents = async (
       limit(MAX_EVENTS),
     ),
   );
-  return snap.docs.flatMap((d) => {
-    const event = activityEventFrom(d.id, d.data());
-    return event ? [event] : [];
-  });
+  return withoutReplaced(
+    snap.docs.flatMap((d) => {
+      const event = activityEventFrom(d.id, d.data());
+      return event ? [event] : [];
+    }),
+  );
 };

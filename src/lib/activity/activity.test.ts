@@ -19,6 +19,7 @@ import {
   buildActivityEvent,
   dayKey,
   lastDays,
+  withoutReplaced,
 } from './model';
 
 const T0 = new Date(2026, 11, 3, 10, 0, 0).getTime();
@@ -153,6 +154,17 @@ describe('activity records', () => {
     const { id, ...stored } = e;
     expect(activityEventFrom(id, stored)).toEqual(e);
     expect(activityEventFrom('x', { kind: 'nope' })).toBeNull();
+  });
+
+  it('a record that replaces an earlier one hides it, also down a chain', () => {
+    const first = buildActivityEvent({ kind: 'essay', percent: 84, words: 120 }, 'a', T0);
+    const second = buildActivityEvent({ kind: 'essay', percent: 90, words: 140, replaces: 'a' }, 'b', T0 + 1);
+    const third = buildActivityEvent({ kind: 'essay', percent: 96, words: 150, replaces: 'b' }, 'c', T0 + 2);
+    const other = buildActivityEvent({ kind: 'reading', percent: 70 }, 'd', T0);
+    const { id, ...stored } = third;
+    expect(activityEventFrom(id, stored)?.replaces).toBe('b');
+    expect(withoutReplaced([first, other, second, third]).map((e) => e.id)).toEqual(['d', 'c']);
+    expect(withoutReplaced([first, other]).map((e) => e.id)).toEqual(['a', 'd']);
   });
 
   it('reads a day, ignoring unknown areas', () => {

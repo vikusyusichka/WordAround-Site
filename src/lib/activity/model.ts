@@ -134,6 +134,10 @@ export interface ActivityEvent extends ActivityResult {
   title?: string;
   /** The homework it was started from: it then counts for that one only. */
   assignmentId?: string;
+  /** An earlier record of the same exercise that this one takes the place
+      of (an essay checked again after edits). Records can only be added,
+      never changed, so the newer one wins when the log is read. */
+  replaces?: string;
   startedAt: number;
   durationSec: number;
   /** Local day it began on, YYYY-MM-DD: the day lists and totals use. */
@@ -148,6 +152,7 @@ export interface NewActivityEvent extends ActivityResult {
   refId?: string;
   title?: string;
   assignmentId?: string;
+  replaces?: string;
   /** When it began. Without it the duration is counted back from now. */
   startedAt?: number;
   durationSec?: number;
@@ -220,6 +225,7 @@ export const buildActivityEvent = (
   if (input.mode) event.mode = input.mode;
   if (input.refId) event.refId = input.refId;
   if (input.assignmentId) event.assignmentId = input.assignmentId;
+  if (input.replaces) event.replaces = input.replaces;
   const title = input.title?.trim();
   if (title) event.title = title.slice(0, MAX_TITLE);
   const numbers: (keyof ActivityResult)[] = ['correct', 'total', 'percent', 'band', 'points', 'words', 'items'];
@@ -255,6 +261,7 @@ export const activityEventFrom = (id: string, raw: unknown): ActivityEvent | nul
   if (typeof r.mode === 'string' && r.mode) event.mode = r.mode;
   if (typeof r.refId === 'string' && r.refId) event.refId = r.refId;
   if (typeof r.assignmentId === 'string' && r.assignmentId) event.assignmentId = r.assignmentId;
+  if (typeof r.replaces === 'string' && r.replaces) event.replaces = r.replaces;
   if (typeof r.title === 'string' && r.title) event.title = r.title;
   for (const key of ['correct', 'total', 'percent', 'band', 'points', 'words', 'items'] as const) {
     const value = finiteOrUndefined(r[key]);
@@ -262,6 +269,13 @@ export const activityEventFrom = (id: string, raw: unknown): ActivityEvent | nul
   }
   if (typeof r.passed === 'boolean') event.passed = r.passed;
   return event;
+};
+
+/** The log as it reads: a record another one replaced is left out, so an
+    essay checked three times is one exercise with its latest result. */
+export const withoutReplaced = (events: ActivityEvent[]): ActivityEvent[] => {
+  const replaced = new Set(events.flatMap((e) => (e.replaces ? [e.replaces] : [])));
+  return replaced.size === 0 ? events : events.filter((e) => !replaced.has(e.id));
 };
 
 /** A day as stored. Missing fields read as nothing done. */

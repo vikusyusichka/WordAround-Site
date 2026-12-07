@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useReducer, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { logActivity } from '@/lib/activity/activityStore';
+import { logActivity, type LoggedActivity } from '@/lib/activity/activityStore';
 import { recordPractice } from '@/lib/dailyPracticeStats';
 import { checkGrammar } from '@/lib/grammarCheck';
 import * as essayService from '@/lib/essayService';
@@ -25,14 +25,22 @@ interface CachedTaskCheck {
   check: EssayTaskCheck;
 }
 
+interface LoggedEssay {
+  task: GeneratedEssayTask;
+  /** Null if the save was skipped (signed out): the next check adds one. */
+  record: LoggedActivity | null;
+  percent: number;
+  words: number;
+}
+
 const taskCheckKey = (args: TaskCheckArgs): string =>
   `${args.language.id}|${args.level}|${args.essayText}`;
 
 export const useEssaySession = () => {
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(essayReducer, undefined, initialEssayState);
-  /** The task whose essay is already in the activity log. */
-  const loggedTaskRef = useRef<unknown>(null);
+  /** The task whose essay is already in the activity log, and its record. */
+  const loggedRef = useRef<LoggedEssay | null>(null);
   const topicControllerRef = useRef<AbortController | null>(null);
   const hintControllerRef = useRef<AbortController | null>(null);
   const checkControllerRef = useRef<AbortController | null>(null);
@@ -200,15 +208,22 @@ export const useEssaySession = () => {
       });
       if (delta > 0) recordPractice({ skill: 'writing', value: delta, sourceModeID: 'essays' });
       /* One essay is one exercise: checking it again after edits doesn't
-         count it twice. */
-      if (loggedTaskRef.current !== state.task) {
-        loggedTaskRef.current = state.task;
-        logActivity({
-          kind: 'essay',
-          title: state.task.title,
+         count it twice, but the log shows the latest score (QA: it kept 84
+         after a re-check gave 96). */
+      const logged = loggedRef.current?.task === task ? loggedRef.current : null;
+      const unchanged =
+        logged !== null && logged.percent === score.total && logged.words === state.wordCount;
+      if (!unchanged) {
+        const record = logActivity(
+          { kind: 'essay', title: task.title, percent: score.total, words: state.wordCount },
+          logged?.record,
+        );
+        loggedRef.current = {
+          task,
+          record: record ?? logged?.record ?? null,
           percent: score.total,
           words: state.wordCount,
-        });
+        };
       }
     } catch (e) {
       if (controller.signal.aborted) return;

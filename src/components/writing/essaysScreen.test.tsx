@@ -23,6 +23,7 @@ const fakes = vi.hoisted(() => ({
   recordPractice: vi.fn(),
   saveMistake: vi.fn(),
   countAI: vi.fn(),
+  logActivity: vi.fn(),
   premium: true,
   sets: [] as unknown[],
 }));
@@ -53,6 +54,10 @@ vi.mock('@/lib/essayAssistance', () => ({
   findSynonyms: fakes.findSynonyms,
 }));
 vi.mock('@/lib/dailyPracticeStats', () => ({ recordPractice: fakes.recordPractice }));
+vi.mock('@/lib/activity/activityStore', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/activity/activityStore')>()),
+  logActivity: fakes.logActivity,
+}));
 vi.mock('@/hooks/useSets', () => ({
   useSetsQuery: () => ({ data: fakes.sets, isLoading: false }),
 }));
@@ -383,6 +388,39 @@ describe('EssaysScreen — every button', () => {
     await screen.findByText('Give your own opinion');
     expect(fakes.checkTaskPoints).toHaveBeenCalledTimes(1);
     expect(fakes.countAI).not.toHaveBeenCalled();
+  });
+
+  it('the log keeps one record per essay, with the score of the latest check', async () => {
+    const user = userEvent.setup();
+    let records = 0;
+    fakes.logActivity.mockImplementation((input: { words?: number }) => ({
+      id: `rec-${++records}`,
+      startedAt: 1,
+      durationSec: 0,
+      words: input.words,
+    }));
+    renderScreen();
+    await screen.findByText('Rainy days');
+    const check = () => user.click(screen.getByRole('button', { name: /Check my essay/ }));
+
+    fireEvent.change(editor(), { target: { value: 'It rains a lot today' } });
+    await check();
+    await screen.findByText('Essay score');
+    expect(fakes.logActivity).toHaveBeenCalledOnce();
+    expect(fakes.logActivity.mock.calls[0][0]).toMatchObject({ kind: 'essay', title: 'Rainy days', words: 5 });
+    expect(fakes.logActivity.mock.calls[0][1]).toBeUndefined();
+
+    /* Nothing changed: nothing new to log. */
+    await check();
+    await screen.findByText('Essay score');
+    expect(fakes.logActivity).toHaveBeenCalledOnce();
+
+    /* Edited and checked again: a record that replaces the first. */
+    fireEvent.change(editor(), { target: { value: 'It rains a lot today and I like the sound' } });
+    await check();
+    await waitFor(() => expect(fakes.logActivity).toHaveBeenCalledTimes(2));
+    expect(fakes.logActivity.mock.calls[1][0]).toMatchObject({ kind: 'essay', words: 10 });
+    expect(fakes.logActivity.mock.calls[1][1]).toMatchObject({ id: 'rec-1', words: 5 });
   });
 
   it('when the task check fails, the essay is still scored and the card says so', async () => {

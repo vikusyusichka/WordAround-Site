@@ -158,6 +158,16 @@ const AssignmentRow = ({
           <span className="text-[16px] leading-snug font-bold break-words text-(--color-primary-blue-dark)">
             {a.title || t('assignments.untitled')}
           </span>
+          {/* Closed, the note's start tells apart two pieces of work on the
+              same set (QA: only opening them did). Open, it shows in full. */}
+          {a.note && !open && (
+            <span
+              data-testid="assignment-note-preview"
+              className="line-clamp-1 max-w-full text-[13px] font-medium break-words text-(--color-text-secondary) italic"
+            >
+              {a.note.replace(/\s+/g, ' ')}
+            </span>
+          )}
           <span className="text-[13px] font-medium text-(--color-text-secondary)">
             {whatToDo(a, t)} · {dueLabel(a.dueAt, locale, t)}
           </span>
