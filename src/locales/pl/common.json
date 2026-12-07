@@ -2480,7 +2480,11 @@
       "needsTwo": "Zestaw musi mieć co najmniej dwie różne odpowiedzi",
       "start": "Rozpocznij test",
       "noCardsTitle": "Na razie nie ma czego sprawdzać",
-      "noCards": "Dodaj fiszki ze słowem i tłumaczeniem, aby utworzyć test."
+      "noCards": "Dodaj fiszki ze słowem i tłumaczeniem, aby utworzyć test.",
+      "homeworkMin_one": "Praca domowa: co najmniej {{count}} pytanie",
+      "homeworkMin_few": "Praca domowa: co najmniej {{count}} pytania",
+      "homeworkMin_many": "Praca domowa: co najmniej {{count}} pytań",
+      "homeworkMin_other": "Praca domowa: co najmniej {{count}} pytania"
     },
     "results": {
       "excellent": "Świetnie!",
@@ -2497,6 +2501,16 @@
       "yourAnswer": "Twoja odpowiedź",
       "correctAnswer": "Poprawna odpowiedź",
       "noAnswer": "brak odpowiedzi"
+    },
+    "homework": {
+      "counted": "Praca domowa zaliczona",
+      "notCounted": "Praca domowa niezaliczona",
+      "needsScore": "Potrzeba co najmniej {{percent}}%.",
+      "needsQuestions_one": "Test musi mieć co najmniej {{count}} pytanie.",
+      "needsQuestions_few": "Test musi mieć co najmniej {{count}} pytania.",
+      "needsQuestions_many": "Test musi mieć co najmniej {{count}} pytań.",
+      "needsQuestions_other": "Test musi mieć co najmniej {{count}} pytania.",
+      "back": "Wróć do zadania"
     }
   },
   "stats": {
@@ -2847,10 +2861,28 @@
       "dueInPast": "Wybierz dzisiejszy albo późniejszy dzień.",
       "saveError": "Nie udało się zapisać zadania. Sprawdź połączenie i spróbuj ponownie.",
       "assign": "Zadaj",
-      "assigning": "Zadawanie…"
+      "assigning": "Zadawanie…",
+      "minQuestions": "Minimum pytań",
+      "allCards": "Wszystkie karty",
+      "allCardsOf": "Wszystkie ({{n}})",
+      "minQuestionsHint": "Test z mniejszą liczbą pytań się nie liczy. Uczniowie zaczynają co najmniej od tylu."
     },
     "allDone": "Wszystko zrobione — świetna robota.",
-    "finishedGroup": "Ukończone ({{n}})"
+    "finishedGroup": "Ukończone ({{n}})",
+    "minQuestions_one": "co najmniej {{count}} pytanie",
+    "minQuestions_few": "co najmniej {{count}} pytania",
+    "minQuestions_many": "co najmniej {{count}} pytań",
+    "minQuestions_other": "co najmniej {{count}} pytania",
+    "everyCard": "wszystkie karty",
+    "checkedOf_one": "sprawdzono {{done}} z {{count}} karty",
+    "checkedOf_few": "sprawdzono {{done}} z {{count}} kart",
+    "checkedOf_many": "sprawdzono {{done}} z {{count}} kart",
+    "checkedOf_other": "sprawdzono {{done}} z {{count}} karty",
+    "questionsAnswered_one": "{{count}} pytanie",
+    "questionsAnswered_few": "{{count}} pytania",
+    "questionsAnswered_many": "{{count}} pytań",
+    "questionsAnswered_other": "{{count}} pytania",
+    "best": "Najlepszy wynik: {{result}}"
   },
   "share": {
     "button": "Udostępnij",

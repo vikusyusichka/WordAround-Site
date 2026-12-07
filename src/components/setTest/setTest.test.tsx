@@ -38,6 +38,7 @@ import type { SetTestSettings } from '@/lib/setTestSession';
 import { saveSetTestSettings } from '@/lib/setTestStorage';
 import { themeForColor } from '@/lib/setColors';
 import type { Flashcard, FlashcardSet } from '@/lib/models';
+import { requiredQuestions, type Assignment } from '@/lib/assignments/model';
 
 const cards: Flashcard[] = [
   { id: 'a', word: 'cat', translation: 'кіт', example: '' },
@@ -62,9 +63,28 @@ const makeSet = (over: Partial<FlashcardSet> = {}): FlashcardSet => ({
   ...over,
 });
 
-const Harness = ({ set }: { set: FlashcardSet }) => {
-  const test = useSetTest(set);
-  return <SetTestScreen set={set} theme={themeForColor('blue')} test={test} onExit={() => nav.leave()} />;
+const Harness = ({ set, homework }: { set: FlashcardSet; homework?: { assignment: Assignment; onBack: () => void } }) => {
+  const test = useSetTest(set, Date.now, homework ? requiredQuestions(homework.assignment, set.id) : null);
+  return (
+    <SetTestScreen set={set} theme={themeForColor('blue')} test={test} onExit={() => nav.leave()} homework={homework} />
+  );
+};
+
+/* Homework: a test of every card, all right. */
+const homework: Assignment = {
+  id: 'a1',
+  classId: 'c1',
+  type: 'set',
+  targetId: 's1',
+  title: 'Animals',
+  sets: [{ id: 's1', title: 'Animals', cards: 4 }],
+  mode: 'setTest',
+  count: 1,
+  minPercent: 100,
+  minQuestions: 50,
+  dueAt: Date.now() + 86_400_000,
+  createdAt: 0,
+  note: '',
 };
 
 const renderTest = (settings: SetTestSettings, set = makeSet()) => {
@@ -213,6 +233,38 @@ describe('Test from a set', () => {
     expect(screen.getByRole('switch', { name: 'True or false' })).toBeDisabled();
     expect(screen.getByRole('switch', { name: 'Written' })).toBeChecked();
     expect(screen.getAllByText('Needs at least two different answers in the set')).toHaveLength(2);
+  });
+
+  /* QA: the count of 1 used last time carried over, one question of 20
+     counted as the homework, and the result said nothing about it. */
+  describe('from homework', () => {
+    const takeTest = async (onBack: () => void, wrong = 0) => {
+      const user = userEvent.setup();
+      saveSetTestSettings({ count: 1, direction: 'wordToTranslation', types: ['written'] });
+      render(<Harness set={makeSet()} homework={{ assignment: homework, onBack }} />);
+      expect(screen.getByRole('spinbutton', { name: 'Questions' })).toHaveValue(4);
+      expect(screen.getByRole('button', { name: 'Fewer questions' })).toBeDisabled();
+      expect(screen.getByText('For the homework: at least 4 questions')).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: 'Start test' }));
+      for (const [i, q] of questions().entries()) {
+        await user.type(within(q).getByRole('textbox'), i < wrong ? 'nope' : (translationOf.get(promptIn(q)) ?? ''));
+      }
+      await user.click(screen.getByRole('button', { name: 'Submit test' }));
+      return user;
+    };
+
+    it('starts with every card, and says the homework counted', async () => {
+      const onBack = vi.fn();
+      const user = await takeTest(onBack);
+      expect(screen.getByRole('status')).toHaveTextContent('Homework counted');
+      await user.click(screen.getByRole('button', { name: 'Back to the assignment' }));
+      expect(onBack).toHaveBeenCalledTimes(1);
+    });
+
+    it('says why a test did not count', async () => {
+      await takeTest(vi.fn(), 1);
+      expect(screen.getByRole('status')).toHaveTextContent('Homework not countedIt needs at least 100%.');
+    });
   });
 
   it('a set without full cards has nothing to test', () => {

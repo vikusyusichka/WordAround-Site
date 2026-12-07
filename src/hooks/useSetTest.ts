@@ -35,6 +35,8 @@ export interface SetTestRun {
   allowedTypes: SetTestQuestionType[];
   /** The most questions this set can give. 0: nothing to test. */
   maxCount: number;
+  /** The fewest questions allowed: more than 1 when homework asks for them. */
+  minCount: number;
   questions: SetTestQuestion[];
   answers: SetTestAnswers;
   result: SetTestResult | null;
@@ -51,7 +53,14 @@ export interface SetTestRun {
   speakPrompt: (question: SetTestQuestion) => void;
 }
 
-export const useSetTest = (set: FlashcardSet, now: () => number = Date.now): SetTestRun => {
+/** `minQuestions`: homework that counts only with this many questions — the
+    test starts with at least that many, whatever count was used last (QA: a
+    count of 1 carried over and one question of 20 counted as the homework). */
+export const useSetTest = (
+  set: FlashcardSet,
+  now: () => number = Date.now,
+  minQuestions: number | null = null,
+): SetTestRun => {
   const cards = set.cards;
   const [draft, setDraft] = useState<SetTestSettings>(loadSetTestSettings);
   const [phase, setPhase] = useState<SetTestPhase>('setup');
@@ -61,9 +70,13 @@ export const useSetTest = (set: FlashcardSet, now: () => number = Date.now): Set
   const [startedAt, setStartedAt] = useState(0);
   const [durationMs, setDurationMs] = useState(0);
 
-  const settings = useMemo(() => effectiveSettings(draft, cards), [draft, cards]);
-  const allowedTypes = useMemo(() => availableTypes(cards, draft.direction), [cards, draft.direction]);
   const maxCount = Math.min(testableCards(cards).length, MAX_SET_TEST_QUESTIONS);
+  const minCount = Math.min(Math.max(1, minQuestions ?? 1), Math.max(1, maxCount));
+  const settings = useMemo(() => {
+    const fitted = effectiveSettings(draft, cards);
+    return fitted.count < minCount && maxCount > 0 ? { ...fitted, count: minCount } : fitted;
+  }, [draft, cards, minCount, maxCount]);
+  const allowedTypes = useMemo(() => availableTypes(cards, draft.direction), [cards, draft.direction]);
 
   const begin = useCallback(
     (fitted: SetTestSettings) => {
@@ -116,6 +129,7 @@ export const useSetTest = (set: FlashcardSet, now: () => number = Date.now): Set
     settings,
     allowedTypes,
     maxCount,
+    minCount,
     questions,
     answers,
     result,

@@ -5,7 +5,14 @@ import { Link, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { CaretDown, Plus, Trash } from '@phosphor-icons/react';
 
-import { STATUS_STYLE, TYPE_ICONS, dueLabel, statusLabel, whatToDo } from '@/components/assignments/assignmentText';
+import {
+  STATUS_STYLE,
+  TYPE_ICONS,
+  bestResultLine,
+  dueLabel,
+  statusLabel,
+  whatToDo,
+} from '@/components/assignments/assignmentText';
 import { ProgressBar } from '@/components/assignments/StudentAssignmentCard';
 import { SurfaceCard } from '@/components/primitives/SurfaceCard';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
@@ -194,7 +201,11 @@ const AssignmentRow = ({
                         className={`rounded-full px-2.5 py-1 text-[12px] font-bold ${STATUS_STYLE[progress.status]}`}
                       >
                         {statusLabel(progress.status, t)}
-                        {progress.bestPercent !== null && a.minPercent !== null && ` · ${progress.bestPercent}%`}
+                        {/* The score, and for a set test how many of the cards it
+                            checked — "Done · 100%" alone hid a one-question test. */}
+                        {(a.minPercent !== null || progress.bestQuestions !== null) &&
+                          progress.bestPercent !== null &&
+                          ` · ${bestResultLine(progress, t)}`}
                       </span>
                     </>
                   ) : (

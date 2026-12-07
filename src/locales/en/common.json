@@ -2387,7 +2387,9 @@
       "needsTwo": "Needs at least two different answers in the set",
       "start": "Start test",
       "noCardsTitle": "Nothing to test yet",
-      "noCards": "Add cards with both a word and a translation to make a test."
+      "noCards": "Add cards with both a word and a translation to make a test.",
+      "homeworkMin_one": "For the homework: at least {{count}} question",
+      "homeworkMin_other": "For the homework: at least {{count}} questions"
     },
     "results": {
       "excellent": "Excellent!",
@@ -2404,6 +2406,14 @@
       "yourAnswer": "Your answer",
       "correctAnswer": "Correct answer",
       "noAnswer": "no answer"
+    },
+    "homework": {
+      "counted": "Homework counted",
+      "notCounted": "Homework not counted",
+      "needsScore": "It needs at least {{percent}}%.",
+      "needsQuestions_one": "It needs a test of at least {{count}} question.",
+      "needsQuestions_other": "It needs a test of at least {{count}} questions.",
+      "back": "Back to the assignment"
     }
   },
   "stats": {
@@ -2732,10 +2742,22 @@
       "dueInPast": "Pick today or a later day.",
       "saveError": "Couldn't save the assignment. Check your connection and try again.",
       "assign": "Assign",
-      "assigning": "Assigning…"
+      "assigning": "Assigning…",
+      "minQuestions": "Minimum questions",
+      "allCards": "All cards",
+      "allCardsOf": "All ({{n}})",
+      "minQuestionsHint": "A test with fewer questions doesn't count. Students start with at least this many."
     },
     "allDone": "Nothing left to do here — well done.",
-    "finishedGroup": "Finished ({{n}})"
+    "finishedGroup": "Finished ({{n}})",
+    "minQuestions_one": "at least {{count}} question",
+    "minQuestions_other": "at least {{count}} questions",
+    "everyCard": "every card",
+    "checkedOf_one": "{{done}} of {{count}} card checked",
+    "checkedOf_other": "{{done}} of {{count}} cards checked",
+    "questionsAnswered_one": "{{count}} question",
+    "questionsAnswered_other": "{{count}} questions",
+    "best": "Best: {{result}}"
   },
   "share": {
     "button": "Share",

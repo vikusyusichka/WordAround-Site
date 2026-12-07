@@ -7,7 +7,10 @@
    type="date">, so callers store it unchanged.
 
    Keyboard: arrows move a day / a week, Page Up / Page Down a month, Enter
-   picks, Escape closes. */
+   picks, Escape closes.
+
+   `min`: days before it are shown but cannot be picked — a due date in the
+   past used to be pickable and only refused after pressing Assign (QA). */
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -20,6 +23,8 @@ interface DatePickerProps {
   /** Accessible name when no visible <label> points at the field. */
   label?: string;
   id?: string;
+  /** Earliest day that can be picked, ISO; none when absent. */
+  min?: string;
 }
 
 const NAV_BUTTON =
@@ -27,7 +32,7 @@ const NAV_BUTTON =
 
 const capitalise = (text: string) => text.charAt(0).toLocaleUpperCase() + text.slice(1);
 
-export const DatePicker = ({ value, onChange, label, id }: DatePickerProps) => {
+export const DatePicker = ({ value, onChange, label, id, min }: DatePickerProps) => {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const today = todayIso();
@@ -74,7 +79,9 @@ export const DatePicker = ({ value, onChange, label, id }: DatePickerProps) => {
     setOpen(false);
     if (refocus) triggerRef.current?.focus();
   };
+  const tooEarly = (iso: string) => !!min && iso !== '' && iso < min;
   const pick = (iso: string) => {
+    if (tooEarly(iso)) return;
     onChange(iso);
     close(true);
   };
@@ -195,6 +202,7 @@ export const DatePicker = ({ value, onChange, label, id }: DatePickerProps) => {
                 {days.slice(week * 7, week * 7 + 7).map((d) => {
                   const isSelected = d.iso === selected;
                   const isToday = d.iso === today;
+                  const isDisabled = tooEarly(d.iso);
                   return (
                     <span key={d.iso} role="gridcell" aria-selected={isSelected}>
                       <button
@@ -203,10 +211,13 @@ export const DatePicker = ({ value, onChange, label, id }: DatePickerProps) => {
                         tabIndex={d.iso === focused ? 0 : -1}
                         aria-label={display(d.iso)}
                         aria-current={isToday ? 'date' : undefined}
+                        aria-disabled={isDisabled || undefined}
                         onClick={() => pick(d.iso)}
                         onFocus={() => setFocused(d.iso)}
                         className={`grid size-10 place-items-center rounded-full text-[14px] font-semibold tabular-nums transition-colors focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none ${
-                          isSelected
+                          isDisabled
+                            ? 'cursor-not-allowed text-(--color-muted-text) line-through opacity-35'
+                            : isSelected
                             ? 'bg-(--color-primary-blue-solid) text-white shadow-[0_4px_12px_var(--shadow-color-fc)]'
                             : isToday
                               ? 'text-(--color-primary-blue) ring-1 ring-(--color-primary-blue) ring-inset hover:bg-(--color-hover-wash)'

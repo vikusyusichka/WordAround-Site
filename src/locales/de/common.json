@@ -2391,7 +2391,9 @@
       "needsTwo": "Das Set braucht mindestens zwei verschiedene Antworten",
       "start": "Test starten",
       "noCardsTitle": "Noch nichts zu testen",
-      "noCards": "Füge Karten mit Wort und Übersetzung hinzu, um einen Test zu erstellen."
+      "noCards": "Füge Karten mit Wort und Übersetzung hinzu, um einen Test zu erstellen.",
+      "homeworkMin_one": "Für die Hausaufgabe: mindestens {{count}} Frage",
+      "homeworkMin_other": "Für die Hausaufgabe: mindestens {{count}} Fragen"
     },
     "results": {
       "excellent": "Ausgezeichnet!",
@@ -2408,6 +2410,14 @@
       "yourAnswer": "Deine Antwort",
       "correctAnswer": "Richtige Antwort",
       "noAnswer": "keine Antwort"
+    },
+    "homework": {
+      "counted": "Hausaufgabe zählt",
+      "notCounted": "Hausaufgabe zählt nicht",
+      "needsScore": "Nötig sind mindestens {{percent}} %.",
+      "needsQuestions_one": "Der Test braucht mindestens {{count}} Frage.",
+      "needsQuestions_other": "Der Test braucht mindestens {{count}} Fragen.",
+      "back": "Zurück zur Aufgabe"
     }
   },
   "stats": {
@@ -2736,10 +2746,22 @@
       "dueInPast": "Wähle heute oder einen späteren Tag.",
       "saveError": "Die Aufgabe konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",
       "assign": "Aufgeben",
-      "assigning": "Wird aufgegeben…"
+      "assigning": "Wird aufgegeben…",
+      "minQuestions": "Mindestanzahl an Fragen",
+      "allCards": "Alle Karten",
+      "allCardsOf": "Alle ({{n}})",
+      "minQuestionsHint": "Ein Test mit weniger Fragen zählt nicht. Schüler beginnen mit mindestens so vielen."
     },
     "allDone": "Hier ist alles erledigt – gute Arbeit.",
-    "finishedGroup": "Erledigt ({{n}})"
+    "finishedGroup": "Erledigt ({{n}})",
+    "minQuestions_one": "mindestens {{count}} Frage",
+    "minQuestions_other": "mindestens {{count}} Fragen",
+    "everyCard": "alle Karten",
+    "checkedOf_one": "{{done}} von {{count}} Karte geprüft",
+    "checkedOf_other": "{{done}} von {{count}} Karten geprüft",
+    "questionsAnswered_one": "{{count}} Frage",
+    "questionsAnswered_other": "{{count}} Fragen",
+    "best": "Bestes Ergebnis: {{result}}"
   },
   "share": {
     "button": "Teilen",

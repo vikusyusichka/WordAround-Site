@@ -3,19 +3,26 @@
    the mark and a review of each answer.
 
    Enter in a written answer moves on to the next question rather than
-   handing the test in: only the button at the bottom does that. */
+   handing the test in: only the button at the bottom does that.
+
+   Started from homework, the test starts with at least the questions the
+   teacher asked for, and the result says whether this attempt counted (QA:
+   it said nothing, and one question of 20 counted). */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { useBlocker } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowClockwise,
+  ArrowLeft,
   Check,
+  CheckCircle,
   Exam,
   GearSix,
   Minus,
   Plus,
   SpeakerHigh,
+  WarningCircle,
   X,
 } from '@phosphor-icons/react';
 
@@ -28,6 +35,7 @@ import {
 } from '@/components/memorize/SessionParts';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
 import type { SetTestRun } from '@/hooks/useSetTest';
+import { countsFor, requiredQuestions, type Assignment } from '@/lib/assignments/model';
 import { tint } from '@/lib/colorMix';
 import type { FlashcardSet } from '@/lib/models';
 import type { SetTheme } from '@/lib/setColors';
@@ -44,6 +52,8 @@ interface SetTestScreenProps {
   theme: SetTheme;
   test: SetTestRun;
   onExit: () => void;
+  /** The homework this test was started from, and the way back to it. */
+  homework?: { assignment: Assignment; onBack: () => void };
 }
 
 const questionId = (index: number) => `set-test-q-${index}`;
@@ -64,7 +74,7 @@ const formatDuration = (ms: number): string => {
   return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 };
 
-export const SetTestScreen = ({ set, theme, test, onExit }: SetTestScreenProps) => {
+export const SetTestScreen = ({ set, theme, test, onExit, homework }: SetTestScreenProps) => {
   const { t } = useTranslation();
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -155,7 +165,7 @@ export const SetTestScreen = ({ set, theme, test, onExit }: SetTestScreenProps) 
           {test.phase === 'setup' && <SetupView test={test} theme={theme} onExit={onExit} />}
           {test.phase === 'taking' && <TakingView test={test} theme={theme} />}
           {test.phase === 'results' && test.result && (
-            <ResultsView test={test} theme={theme} onExit={onExit} />
+            <ResultsView test={test} theme={theme} onExit={onExit} setId={set.id} homework={homework} />
           )}
         </div>
       </div>
@@ -198,7 +208,7 @@ const SetupView = ({ test, theme, onExit }: { test: SetTestRun; theme: SetTheme;
   }
 
   const setCount = (count: number) => {
-    const next = Math.min(Math.max(count, 1), maxCount);
+    const next = Math.min(Math.max(count, test.minCount), maxCount);
     setCountText(String(next));
     test.changeSettings({ ...settings, count: next });
   };
@@ -259,13 +269,13 @@ const SetupView = ({ test, theme, onExit }: { test: SetTestRun; theme: SetTheme;
 
       <SettingsSection title={t('setTest.setup.questions')} theme={theme}>
         <div className="flex items-center gap-2.5">
-          {stepButton(t('setTest.setup.fewer'), settings.count <= 1, () => setCount(settings.count - 1), (
+          {stepButton(t('setTest.setup.fewer'), settings.count <= test.minCount, () => setCount(settings.count - 1), (
             <Minus size={18} weight="bold" />
           ))}
           <input
             type="number"
             inputMode="numeric"
-            min={1}
+            min={test.minCount}
             max={maxCount}
             value={countText}
             aria-label={t('setTest.setup.questions')}
@@ -285,6 +295,11 @@ const SetupView = ({ test, theme, onExit }: { test: SetTestRun; theme: SetTheme;
             {t('setTest.setup.max', { max: maxCount })}
           </span>
         </div>
+        {test.minCount > 1 && (
+          <p className="mt-2 text-[13px] font-semibold" style={{ color: theme.mutedTextColor }}>
+            {t('setTest.setup.homeworkMin', { count: test.minCount })}
+          </p>
+        )}
       </SettingsSection>
 
       <SettingsSection title={t('memorize.settings.answerWith')} theme={theme}>
@@ -599,7 +614,62 @@ const OptionButton = ({
 const verdictKey = (percent: number) =>
   percent >= 90 ? 'excellent' : percent >= 70 ? 'good' : percent >= 50 ? 'fair' : 'low';
 
-const ResultsView = ({ test, theme, onExit }: { test: SetTestRun; theme: SetTheme; onExit: () => void }) => {
+const HomeworkVerdict = ({
+  assignment,
+  setId,
+  percent,
+  total,
+  theme,
+}: {
+  assignment: Assignment;
+  setId: string;
+  percent: number;
+  total: number;
+  theme: SetTheme;
+}) => {
+  const { t } = useTranslation();
+  const counted = countsFor(assignment, { kind: 'setTest', refId: setId, percent, total });
+  const needed = requiredQuestions(assignment, setId);
+  const reason = counted
+    ? null
+    : assignment.minPercent !== null && percent < assignment.minPercent
+      ? t('setTest.homework.needsScore', { percent: assignment.minPercent })
+      : t('setTest.homework.needsQuestions', { count: needed ?? total });
+  const Icon = counted ? CheckCircle : WarningCircle;
+  return (
+    <p
+      role="status"
+      className={`flex w-full items-start gap-2.5 rounded-2xl px-4 py-3 text-left text-[15px] leading-snug font-semibold ${
+        counted
+          ? 'bg-[color-mix(in_srgb,var(--color-green-accent)_16%,transparent)] text-(--color-green-title)'
+          : 'bg-[color-mix(in_srgb,var(--color-cs-yellow)_26%,transparent)]'
+      }`}
+      style={counted ? undefined : { color: theme.titleColor }}
+    >
+      <Icon size={20} weight="fill" aria-hidden className="mt-px shrink-0" />
+      <span>
+        <strong className="font-bold">
+          {counted ? t('setTest.homework.counted') : t('setTest.homework.notCounted')}
+        </strong>
+        {reason && <span className="block font-medium">{reason}</span>}
+      </span>
+    </p>
+  );
+};
+
+const ResultsView = ({
+  test,
+  theme,
+  onExit,
+  setId,
+  homework,
+}: {
+  test: SetTestRun;
+  theme: SetTheme;
+  onExit: () => void;
+  setId: string;
+  homework?: SetTestScreenProps['homework'];
+}) => {
   const { t } = useTranslation();
   const [onlyMistakes, setOnlyMistakes] = useState(false);
   const result = test.result;
@@ -624,6 +694,15 @@ const ResultsView = ({ test, theme, onExit }: { test: SetTestRun; theme: SetThem
             {t('setTest.results.time', { time: formatDuration(test.durationMs) })}
           </span>
         </div>
+        {homework && (
+          <HomeworkVerdict
+            assignment={homework.assignment}
+            setId={setId}
+            percent={result.percent}
+            total={result.total}
+            theme={theme}
+          />
+        )}
         <div className="flex w-full flex-col gap-3">
           <SessionPrimaryButton theme={theme} onClick={test.retake} autoFocus>
             <ArrowClockwise size={18} weight="bold" aria-hidden />
@@ -634,9 +713,16 @@ const ResultsView = ({ test, theme, onExit }: { test: SetTestRun; theme: SetThem
               <GearSix size={18} weight="bold" aria-hidden />
               {t('setTest.results.changeSettings')}
             </SessionSecondaryButton>
-            <SessionSecondaryButton theme={theme} onClick={onExit}>
-              {t('memorize.backToSet')}
-            </SessionSecondaryButton>
+            {homework ? (
+              <SessionSecondaryButton theme={theme} onClick={homework.onBack}>
+                <ArrowLeft size={18} weight="bold" aria-hidden />
+                {t('setTest.homework.back')}
+              </SessionSecondaryButton>
+            ) : (
+              <SessionSecondaryButton theme={theme} onClick={onExit}>
+                {t('memorize.backToSet')}
+              </SessionSecondaryButton>
+            )}
           </div>
         </div>
       </SessionPanel>

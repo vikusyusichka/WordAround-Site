@@ -5,7 +5,14 @@ import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from '@phosphor-icons/react';
 
-import { STATUS_STYLE, TYPE_ICONS, dueLabel, statusLabel, whatToDo } from '@/components/assignments/assignmentText';
+import {
+  STATUS_STYLE,
+  TYPE_ICONS,
+  bestResultLine,
+  dueLabel,
+  statusLabel,
+  whatToDo,
+} from '@/components/assignments/assignmentText';
 import { isFinished, startLink, type Assignment, type AssignmentProgress } from '@/lib/assignments/model';
 
 interface StudentAssignmentCardProps {
@@ -43,6 +50,8 @@ export const StudentAssignmentCard = ({ assignment: a, progress, classLine, read
   const locale = i18n.resolvedLanguage ?? i18n.language;
   const Icon = TYPE_ICONS[a.type];
   const finished = isFinished(progress.status);
+  /* A test's best result, with how many questions it had. */
+  const best = progress.bestQuestions !== null ? bestResultLine(progress, t) : null;
 
   return (
     <li className="flex flex-col gap-3 rounded-2xl bg-(--color-surface) px-4 py-4 shadow-[0_4px_14px_rgba(20,24,40,0.05)]">
@@ -56,6 +65,11 @@ export const StudentAssignmentCard = ({ assignment: a, progress, classLine, read
           </span>
           <span className="text-[13px] font-medium text-(--color-text-secondary)">{whatToDo(a, t)}</span>
           {classLine && <span className="text-[13px] font-medium text-(--color-text-secondary)">{classLine}</span>}
+          {best && (
+            <span className="text-[13px] font-semibold text-(--color-primary-blue-dark)">
+              {t('assignments.best', { result: best })}
+            </span>
+          )}
         </span>
         {progress.status !== 'open' && (
           <span className={`shrink-0 rounded-full px-2.5 py-1 text-[12px] font-bold ${STATUS_STYLE[progress.status]}`}>

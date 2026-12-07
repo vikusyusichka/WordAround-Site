@@ -11,6 +11,7 @@ import {
 } from 'firebase/auth';
 
 import { activeAccount, setActiveAccount } from '@/lib/accountScope';
+import { flushActivityTime } from '@/lib/activity/activityStore';
 import { auth } from '@/lib/firebase';
 import { queryClient } from '@/lib/queryClient';
 import { authErrorKey } from '@/lib/authErrors';
@@ -91,6 +92,9 @@ export const useSessionStore = create<SessionStoreState>((set, get) => ({
   signOut: async () => {
     /* Signing out on purpose drops any page we were holding for after sign-in. */
     forgetReturnTo();
+    /* The time not yet saved goes out while the account can still write it —
+       but a slow network doesn't hold the sign-out up for long. */
+    await Promise.race([flushActivityTime(), new Promise((resolve) => setTimeout(resolve, 1500))]);
     await fbSignOut(auth);
     await get().refreshAuthState();
   },

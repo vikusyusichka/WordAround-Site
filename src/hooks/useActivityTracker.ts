@@ -19,7 +19,7 @@ import {
   TICK_MS,
   type ClockReading,
 } from '@/lib/activity/activityClock';
-import { EXERCISE_LOGGED_EVENT, saveActivityTime } from '@/lib/activity/activityStore';
+import { EXERCISE_LOGGED_EVENT, registerActivityFlush, saveActivityTime } from '@/lib/activity/activityStore';
 import { areaForPath, type ActivityArea } from '@/lib/activity/model';
 
 export const SAVE_EVERY_MS = 2 * 60_000;
@@ -74,12 +74,12 @@ export const useActivityTracker = (): void => {
       area: areaRef.current,
     });
 
-    const save = () => {
+    const save = (): Promise<void> => {
       lastSaveAt = Date.now();
       const [next, time] = drain(state);
       state = next;
-      if (isEmpty(time)) return;
-      void saveActivityTime(uid, time).then((saved) => {
+      if (isEmpty(time)) return Promise.resolve();
+      return saveActivityTime(uid, time).then((saved) => {
         /* Kept for the next try rather than lost. */
         if (!saved) state = restore(state, time);
       });
@@ -93,7 +93,7 @@ export const useActivityTracker = (): void => {
       if (document.visibilityState === 'hidden') {
         /* It was in front until now. */
         state = pause(state, reading(true));
-        save();
+        void save();
       } else {
         lastInputAt = Date.now();
         state = tick(state, reading());
@@ -102,14 +102,14 @@ export const useActivityTracker = (): void => {
 
     const onPageHide = () => {
       state = pause(state, reading());
-      save();
+      void save();
     };
 
     /* An exercise just finished: its time goes out with it, so the time in
        the app shown next to it (by a teacher, too) is not still 0 s. */
     const onExerciseLogged = () => {
       state = tick(state, reading());
-      save();
+      void save();
     };
 
     tickNowRef.current = () => {
@@ -117,13 +117,19 @@ export const useActivityTracker = (): void => {
     };
     saveNowRef.current = () => {
       state = tick(state, reading());
-      save();
+      void save();
     };
+    /* Signing out waits for this, so the last minutes are saved while the
+       account can still write them. */
+    const unregisterFlush = registerActivityFlush(() => {
+      state = tick(state, reading());
+      return save();
+    });
     state = tick(state, reading());
 
     const interval = window.setInterval(() => {
       state = tick(state, reading());
-      if (Date.now() - lastSaveAt >= SAVE_EVERY_MS) save();
+      if (Date.now() - lastSaveAt >= SAVE_EVERY_MS) void save();
     }, TICK_MS);
 
     for (const name of INPUT_EVENTS) {
@@ -143,9 +149,12 @@ export const useActivityTracker = (): void => {
       window.removeEventListener(EXERCISE_LOGGED_EVENT, onExerciseLogged);
       tickNowRef.current = null;
       saveNowRef.current = null;
-      /* Signing out or leaving: save what is left. */
+      unregisterFlush();
+      /* Leaving, or another account: save what is left. After signing out
+         it was flushed already, and saveActivityTime drops what an account
+         no longer signed in can't write. */
       state = pause(state, reading());
-      save();
+      void save();
     };
   }, [uid]);
 };

@@ -27,6 +27,7 @@ import type { ClassMember } from '@/lib/classes/model';
 import { setTestVisibility } from '@/lib/customTests/customTestStorage';
 import { testVisibility, type CustomTest } from '@/lib/customTests/model';
 import type { FlashcardSet, Folder } from '@/lib/models';
+import { testableCards } from '@/lib/setTestSession';
 import { applyFolderVisibility, fetchSharedFolder } from '@/lib/sharedFolderService';
 import { applySetVisibility, fetchSharedSet, isSharedCopyStale, publishSet } from '@/lib/sharedSetService';
 
@@ -141,6 +142,7 @@ export interface AssignInput {
   mode: AssignmentMode;
   count: number;
   minPercent: number | null;
+  minQuestions: number | null;
   dueAt: number;
   note: string;
 }
@@ -164,13 +166,17 @@ const shareWithClass = async (target: AssignTarget): Promise<void> => {
 
 const describe = (target: AssignTarget) => {
   if (target.type === 'set') {
-    return { targetId: target.set.id, title: target.set.title, sets: [{ id: target.set.id, title: target.set.title }] };
+    return {
+      targetId: target.set.id,
+      title: target.set.title,
+      sets: [{ id: target.set.id, title: target.set.title, cards: testableCards(target.set.cards).length }],
+    };
   }
   if (target.type === 'folder') {
     return {
       targetId: target.folder.id,
       title: target.folder.title,
-      sets: target.sets.map((s) => ({ id: s.id, title: s.title })),
+      sets: target.sets.map((s) => ({ id: s.id, title: s.title, cards: testableCards(s.cards).length })),
     };
   }
   return { targetId: target.test.id, title: target.test.title, sets: [] };

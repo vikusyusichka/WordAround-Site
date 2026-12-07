@@ -1,6 +1,7 @@
 /* Giving a class some work: one of the teacher's sets, folders or own tests,
-   how to practise it and how many times, an optional minimum score, a due
-   day and a word for the students.
+   how to practise it and how many times, an optional minimum score (and, for
+   a set test, how many questions at least), a due day and a word for the
+   students.
 
    Students have to be able to open what they're given, so something private
    is shared by link when it's assigned — never listed on Discover — and the
@@ -22,15 +23,18 @@ import { useSetsQuery } from '@/hooks/useSets';
 import {
   ASSIGNMENT_MODES,
   ASSIGNMENT_NOTE_MAX,
+  ALL_QUESTIONS,
   ASSIGNMENT_TYPES,
   MAX_ASSIGNMENT_COUNT,
   MIN_PERCENT_CHOICES,
+  MIN_QUESTION_CHOICES,
   endOfDay,
   type AssignmentMode,
   type AssignmentType,
 } from '@/lib/assignments/model';
 import { addDays, parseIso, todayIso } from '@/lib/calendar';
 import { testVisibility } from '@/lib/customTests/model';
+import { testableCards } from '@/lib/setTestSession';
 import { normalizeSearchText } from '@/lib/sharing';
 
 interface PickerItem {
@@ -66,6 +70,9 @@ export const AssignmentForm = ({
   const [mode, setMode] = useState<AssignmentMode>('any');
   const [count, setCount] = useState(3);
   const [minPercent, setMinPercent] = useState<number | null>(null);
+  /* Every card unless the teacher asks for fewer: one question of 20 used to
+     count as the whole test (QA). */
+  const [minQuestions, setMinQuestions] = useState(ALL_QUESTIONS);
   const [due, setDue] = useState(() => addDays(todayIso(), 7));
   const [note, setNote] = useState('');
   const [errorKey, setErrorKey] = useState<string | null>(null);
@@ -110,6 +117,13 @@ export const AssignmentForm = ({
   const shown = needle ? list.items.filter((i) => normalizeSearchText(i.title).includes(needle)) : list.items;
   const chosen = list.items.find((i) => i.id === targetId) ?? null;
   const asksForScore = type === 'customTest' || mode === 'setTest';
+  const asksForQuestions = type !== 'customTest' && mode === 'setTest';
+  /* A set of 8 cards can't be asked for 10 or 20 questions: only All. */
+  const chosenSet = type === 'set' ? ownSets.find((s) => s.id === targetId) : undefined;
+  const setCards = chosenSet ? testableCards(chosenSet.cards).length : null;
+  const questionChoices = MIN_QUESTION_CHOICES.filter(
+    (n) => n === ALL_QUESTIONS || setCards === null || n < setCards,
+  );
 
   const chooseType = (next: AssignmentType) => {
     setType(next);
@@ -147,6 +161,7 @@ export const AssignmentForm = ({
         mode: type === 'customTest' ? 'any' : mode,
         count,
         minPercent: asksForScore ? minPercent : null,
+        minQuestions: asksForQuestions ? (questionChoices.includes(minQuestions) ? minQuestions : ALL_QUESTIONS) : null,
         dueAt: endOfDay(due),
         note,
       },
@@ -269,10 +284,32 @@ export const AssignmentForm = ({
             </div>
           )}
 
+          {asksForQuestions && (
+            <div className="flex flex-col gap-3">
+              <h2 className={sectionTitle}>{t('assignments.form.minQuestions')}</h2>
+              <OptionPillGroup<string>
+                options={questionChoices.map((n) => ({
+                  id: String(n),
+                  label:
+                    n === ALL_QUESTIONS
+                      ? setCards !== null
+                        ? t('assignments.form.allCardsOf', { n: setCards })
+                        : t('assignments.form.allCards')
+                      : String(n),
+                }))}
+                value={String(questionChoices.includes(minQuestions) ? minQuestions : ALL_QUESTIONS)}
+                onChange={(id) => setMinQuestions(Number(id))}
+              />
+              <p className="text-[13px] leading-snug font-medium text-(--color-text-secondary)">
+                {t('assignments.form.minQuestionsHint')}
+              </p>
+            </div>
+          )}
+
           <div className="flex flex-col gap-3">
             <h2 className={sectionTitle}>{t('assignments.form.due')}</h2>
             <div className="max-w-[280px]">
-              <DatePicker value={due} onChange={setDue} label={t('assignments.form.due')} />
+              <DatePicker value={due} onChange={setDue} label={t('assignments.form.due')} min={todayIso()} />
             </div>
           </div>
 

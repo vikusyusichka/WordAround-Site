@@ -25,6 +25,14 @@ export const MAX_ASSIGNMENT_COUNT = 20;
 export const MIN_PERCENT_CHOICES: readonly number[] = [60, 70, 80, 90, 100];
 export const ASSIGNMENT_NOTE_MAX = 300;
 
+/* A set test counts only with enough questions: a student who left the
+   question count at 1 (the test remembers the last count used) answered one
+   question of 20 and had the homework marked done at 100% (QA). The teacher
+   picks the minimum; "every card" is stored as ALL_QUESTIONS and comes down
+   to the set's size. */
+export const ALL_QUESTIONS = 50;
+export const MIN_QUESTION_CHOICES: readonly number[] = [5, 10, 20, ALL_QUESTIONS];
+
 const isType = (v: unknown): v is AssignmentType => ASSIGNMENT_TYPES.includes(v as AssignmentType);
 const isMode = (v: unknown): v is AssignmentMode => ASSIGNMENT_MODES.includes(v as AssignmentMode);
 
@@ -32,6 +40,8 @@ const isMode = (v: unknown): v is AssignmentMode => ASSIGNMENT_MODES.includes(v 
 export interface AssignedSet {
   id: string;
   title: string;
+  /** Cards that can be tested, when it was assigned; unknown on older ones. */
+  cards?: number;
 }
 
 export interface Assignment {
@@ -51,6 +61,9 @@ export interface Assignment {
   count: number;
   /** Only results at least this good count, when set. */
   minPercent: number | null;
+  /** A set test counts only with at least this many questions (capped at
+      the set's cards); null for other work and for older assignments. */
+  minQuestions: number | null;
   /** The end of the due day, local to the teacher. */
   dueAt: number;
   createdAt: number;
@@ -72,14 +85,29 @@ const clampCount = (n: unknown): number =>
 const percentOrNull = (n: unknown): number | null =>
   typeof n === 'number' && Number.isFinite(n) && n > 0 && n <= 100 ? Math.round(n) : null;
 
+const questionsOrNull = (n: unknown): number | null =>
+  typeof n === 'number' && Number.isFinite(n) && n >= 1 ? Math.min(ALL_QUESTIONS, Math.round(n)) : null;
+
+const cardsOrUndefined = (n: unknown): number | undefined =>
+  typeof n === 'number' && Number.isFinite(n) && n >= 0 ? Math.round(n) : undefined;
+
+/** Only a set test asks for a number of questions. */
+const takesMinQuestions = (a: Pick<Assignment, 'type' | 'mode'>): boolean =>
+  a.type !== 'customTest' && a.mode === 'setTest';
+
 export const assignmentData = (a: NewAssignment, now: number) => ({
   type: a.type,
   targetId: a.targetId,
   title: a.title,
-  sets: a.sets.map((s) => ({ id: s.id, title: s.title })),
+  sets: a.sets.map((s) => ({
+    id: s.id,
+    title: s.title,
+    ...(cardsOrUndefined(s.cards) !== undefined ? { cards: cardsOrUndefined(s.cards) } : {}),
+  })),
   mode: a.type === 'customTest' ? 'any' : a.mode,
   count: clampCount(a.count),
   minPercent: percentOrNull(a.minPercent),
+  minQuestions: takesMinQuestions(a) ? questionsOrNull(a.minQuestions) : null,
   dueAt: a.dueAt,
   createdAt: now,
   note: a.note.trim().slice(0, ASSIGNMENT_NOTE_MAX),
@@ -95,7 +123,9 @@ export const assignmentFromFirestore = (
   const sets = Array.isArray(data.sets)
     ? data.sets.flatMap((s: unknown) => {
         const o = (s ?? {}) as Record<string, unknown>;
-        return typeof o.id === 'string' && o.id ? [{ id: o.id, title: typeof o.title === 'string' ? o.title : '' }] : [];
+        if (typeof o.id !== 'string' || !o.id) return [];
+        const cards = cardsOrUndefined(o.cards);
+        return [{ id: o.id, title: typeof o.title === 'string' ? o.title : '', ...(cards !== undefined ? { cards } : {}) }];
       })
     : [];
   return {
@@ -108,6 +138,8 @@ export const assignmentFromFirestore = (
     mode: isMode(data.mode) ? data.mode : 'any',
     count: clampCount(data.count),
     minPercent: percentOrNull(data.minPercent),
+    minQuestions:
+      data.type !== 'customTest' && data.mode === 'setTest' ? questionsOrNull(data.minQuestions) : null,
     dueAt: tsToMillis(data.dueAt),
     createdAt: tsToMillis(data.createdAt),
     note: typeof data.note === 'string' ? data.note : '',
@@ -128,7 +160,29 @@ export interface AssignmentProgress {
   status: AssignmentStatus;
   /** Best score in the counted way of practising, if it gives one. */
   bestPercent: number | null;
+  /** Questions answered in the attempt with that score (a set test), so a
+      100% on 1 question of 20 reads as what it is. */
+  bestQuestions: number | null;
+  /** Cards in that attempt's set when the work was given; null for a test
+      or an older assignment. */
+  cards: number | null;
 }
+
+/** Questions a set test on this set needs to count; null when any number does. */
+export const requiredQuestions = (a: Assignment, setId: string): number | null => {
+  if (a.minQuestions === null) return null;
+  const cards = a.sets.find((s) => s.id === setId)?.cards;
+  return cards !== undefined && cards > 0 ? Math.min(a.minQuestions, cards) : a.minQuestions;
+};
+
+/** Whether one finished exercise counts towards the assignment's tally —
+    also what the test's result screen tells the student. */
+export const countsFor = (a: Assignment, e: Pick<ActivityEvent, 'kind' | 'refId' | 'percent' | 'total'>): boolean => {
+  if (a.minPercent !== null && (e.percent === undefined || e.percent < a.minPercent)) return false;
+  if (e.kind !== 'setTest' || e.refId === undefined) return true;
+  const needed = requiredQuestions(a, e.refId);
+  return needed === null || (e.total ?? 0) >= needed;
+};
 
 /** The sets or test whose exercises count. */
 export const assignmentRefIds = (a: Pick<Assignment, 'type' | 'targetId' | 'sets'>): string[] =>
@@ -141,9 +195,6 @@ const rightKind = (a: Assignment, e: ActivityEvent): boolean => {
   return e.kind === a.mode;
 };
 
-const goodEnough = (a: Assignment, e: ActivityEvent): boolean =>
-  a.minPercent === null || (e.percent !== undefined && e.percent >= a.minPercent);
-
 export const assignmentProgress = (
   a: Assignment,
   events: ActivityEvent[],
@@ -153,7 +204,7 @@ export const assignmentProgress = (
   const since = events.filter(
     (e) => e.refId !== undefined && targets.includes(e.refId) && e.startedAt >= a.createdAt && rightKind(a, e),
   );
-  const counted = since.filter((e) => goodEnough(a, e)).sort((x, y) => x.startedAt - y.startedAt);
+  const counted = since.filter((e) => countsFor(a, e)).sort((x, y) => x.startedAt - y.startedAt);
 
   let done = 0;
   let completedAt: number | null = targets.length > 0 ? a.createdAt : null;
@@ -164,7 +215,15 @@ export const assignmentProgress = (
     completedAt = reached && completedAt !== null ? Math.max(completedAt, reached.startedAt) : null;
   }
 
-  const percents = since.flatMap((e) => (e.percent === undefined ? [] : [e.percent]));
+  /* The best attempt that counts, else the best at all — its score and its
+     questions, so a 100% on 1 question that did not count is not shown as
+     the result. */
+  const scored = (counted.length > 0 ? counted : since).filter((e) => e.percent !== undefined);
+  const best = scored.reduce<ActivityEvent | null>(
+    (top, e) =>
+      !top || e.percent! > top.percent! || (e.percent === top.percent && (e.total ?? 0) > (top.total ?? 0)) ? e : top,
+    null,
+  );
   const status: AssignmentStatus =
     completedAt !== null ? (completedAt <= a.dueAt ? 'done' : 'late') : now > a.dueAt ? 'overdue' : 'open';
 
@@ -173,7 +232,9 @@ export const assignmentProgress = (
     needed: a.count * targets.length,
     completedAt,
     status,
-    bestPercent: percents.length > 0 ? Math.max(...percents) : null,
+    bestPercent: best?.percent ?? null,
+    bestQuestions: best?.kind === 'setTest' && best.total !== undefined ? best.total : null,
+    cards: best?.kind === 'setTest' ? (a.sets.find((s) => s.id === best.refId)?.cards ?? null) : null,
   };
 };
 
@@ -222,16 +283,28 @@ export const sortForTeacher = (assignments: Assignment[], now: number = Date.now
     return px ? y.dueAt - x.dueAt : x.dueAt - y.dueAt;
   });
 
-/** Where a student starts the work. */
+/** What the set test is told about the homework it is for. */
+export interface HomeworkSearch {
+  class?: string;
+  assignment?: string;
+}
+
+/** Where a student starts the work. A set test also gets the assignment, so
+    it starts with enough questions and says at the end whether it counted. */
 export const startLink = (
-  a: Pick<Assignment, 'type' | 'targetId' | 'mode'>,
+  a: Pick<Assignment, 'type' | 'targetId' | 'mode'> & Partial<Pick<Assignment, 'id' | 'classId'>>,
 ):
-  | { to: '/sets/$id' | '/sets/$id/memorize' | '/sets/$id/test'; params: { id: string } }
+  | { to: '/sets/$id' | '/sets/$id/memorize'; params: { id: string } }
+  | { to: '/sets/$id/test'; params: { id: string }; search?: HomeworkSearch }
   | { to: '/f/$folderId'; params: { folderId: string } }
   | { to: '/t/$testId'; params: { testId: string } } => {
   if (a.type === 'customTest') return { to: '/t/$testId', params: { testId: a.targetId } };
   if (a.type === 'folder') return { to: '/f/$folderId', params: { folderId: a.targetId } };
   if (a.mode === 'memorize') return { to: '/sets/$id/memorize', params: { id: a.targetId } };
-  if (a.mode === 'setTest') return { to: '/sets/$id/test', params: { id: a.targetId } };
+  if (a.mode === 'setTest') {
+    return a.id && a.classId
+      ? { to: '/sets/$id/test', params: { id: a.targetId }, search: { class: a.classId, assignment: a.id } }
+      : { to: '/sets/$id/test', params: { id: a.targetId } };
+  }
   return { to: '/sets/$id', params: { id: a.targetId } };
 };

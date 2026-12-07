@@ -2480,7 +2480,11 @@
       "needsTwo": "Потрібно щонайменше дві різні відповіді в наборі",
       "start": "Почати тест",
       "noCardsTitle": "Поки нічого перевіряти",
-      "noCards": "Додайте картки зі словом і перекладом, щоб скласти тест."
+      "noCards": "Додайте картки зі словом і перекладом, щоб скласти тест.",
+      "homeworkMin_one": "Для домашнього: щонайменше {{count}} питання",
+      "homeworkMin_few": "Для домашнього: щонайменше {{count}} питання",
+      "homeworkMin_many": "Для домашнього: щонайменше {{count}} питань",
+      "homeworkMin_other": "Для домашнього: щонайменше {{count}} питання"
     },
     "results": {
       "excellent": "Чудово!",
@@ -2497,6 +2501,16 @@
       "yourAnswer": "Ваша відповідь",
       "correctAnswer": "Правильна відповідь",
       "noAnswer": "немає відповіді"
+    },
+    "homework": {
+      "counted": "Домашнє зараховано",
+      "notCounted": "Домашнє не зараховано",
+      "needsScore": "Потрібно щонайменше {{percent}}%.",
+      "needsQuestions_one": "Потрібен тест щонайменше з {{count}} питання.",
+      "needsQuestions_few": "Потрібен тест щонайменше з {{count}} питань.",
+      "needsQuestions_many": "Потрібен тест щонайменше з {{count}} питань.",
+      "needsQuestions_other": "Потрібен тест щонайменше з {{count}} питання.",
+      "back": "Назад до завдання"
     }
   },
   "stats": {
@@ -2847,10 +2861,28 @@
       "dueInPast": "Оберіть сьогодні або пізніший день.",
       "saveError": "Не вдалося зберегти завдання. Перевірте з'єднання й спробуйте ще раз.",
       "assign": "Задати",
-      "assigning": "Задаємо…"
+      "assigning": "Задаємо…",
+      "minQuestions": "Мінімум питань",
+      "allCards": "Усі картки",
+      "allCardsOf": "Усі ({{n}})",
+      "minQuestionsHint": "Тест із меншою кількістю питань не зараховується. Учні починають щонайменше з цієї кількості."
     },
     "allDone": "Тут усе виконано — чудова робота.",
-    "finishedGroup": "Виконані ({{n}})"
+    "finishedGroup": "Виконані ({{n}})",
+    "minQuestions_one": "щонайменше {{count}} питання",
+    "minQuestions_few": "щонайменше {{count}} питання",
+    "minQuestions_many": "щонайменше {{count}} питань",
+    "minQuestions_other": "щонайменше {{count}} питання",
+    "everyCard": "усі картки",
+    "checkedOf_one": "перевірено {{done}} з {{count}} картки",
+    "checkedOf_few": "перевірено {{done}} з {{count}} карток",
+    "checkedOf_many": "перевірено {{done}} з {{count}} карток",
+    "checkedOf_other": "перевірено {{done}} з {{count}} картки",
+    "questionsAnswered_one": "{{count}} питання",
+    "questionsAnswered_few": "{{count}} питання",
+    "questionsAnswered_many": "{{count}} питань",
+    "questionsAnswered_other": "{{count}} питання",
+    "best": "Найкраще: {{result}}"
   },
   "share": {
     "button": "Поділитися",

@@ -10,8 +10,25 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@tanstack/react-router', () => ({
-  Link: ({ children, to, params }: { children: ReactNode; to: string; params: Record<string, string> }) => (
-    <a href={Object.entries(params).reduce((path, [k, v]) => path.replace(`$${k}`, v), to)}>{children}</a>
+  Link: ({
+    children,
+    to,
+    params,
+    search,
+  }: {
+    children: ReactNode;
+    to: string;
+    params: Record<string, string>;
+    search?: Record<string, string>;
+  }) => (
+    <a
+      href={
+        Object.entries(params).reduce((path, [k, v]) => path.replace(`$${k}`, v), to) +
+        (search ? `?${new URLSearchParams(search)}` : '')
+      }
+    >
+      {children}
+    </a>
   ),
 }));
 vi.mock('@/hooks/useSets', () => ({ useSetsQuery: () => ({ data: mocks.sets, isLoading: false, isError: false }) }));
@@ -85,11 +102,28 @@ describe('giving work', () => {
 
     expect(mocks.mutate).toHaveBeenCalledTimes(1);
     const [input] = mocks.mutate.mock.calls[0]!;
-    expect(input).toMatchObject({ mode: 'setTest', count: 4, minPercent: 80, note: 'Do it twice' });
+    expect(input).toMatchObject({ mode: 'setTest', count: 4, minPercent: 80, minQuestions: 50, note: 'Do it twice' });
     expect(input.target).toMatchObject({ type: 'set', set: { id: 's1' } });
     const due = new Date(input.dueAt);
     expect(due.getHours()).toBe(23);
     expect(todayIso(due)).toBe(addDays(todayIso(), 7));
+  });
+
+  /* QA: a test of one question counted as the homework. */
+  it('asks a test for a number of questions, no more than the set has', async () => {
+    const big = set('s3', 'Animals');
+    big.cards = Array.from({ length: 12 }, (_, i) => ({ id: `c${i}`, word: `w${i}`, translation: `t${i}`, example: '' }));
+    mocks.sets = [big];
+    render(<AssignmentForm classId="c1" onDone={vi.fn()} onCancel={vi.fn()} />);
+    await userEvent.click(screen.getByRole('radio', { name: /Animals/ }));
+    expect(screen.queryByText('Minimum questions')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Test' }));
+    expect(screen.getByText('Minimum questions')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '20' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'All (12)' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '10' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Assign' }));
+    expect(mocks.mutate.mock.calls[0]![0]).toMatchObject({ mode: 'setTest', minQuestions: 10 });
   });
 });
 
@@ -104,6 +138,7 @@ describe('the student’s card', () => {
     mode: 'memorize',
     count: 3,
     minPercent: null,
+    minQuestions: null,
     dueAt: Date.now() + 86_400_000,
     createdAt: 0,
     note: 'Slowly!',
@@ -114,6 +149,8 @@ describe('the student’s card', () => {
     completedAt: null,
     status: 'open',
     bestPercent: null,
+    bestQuestions: null,
+    cards: null,
     ...over,
   });
 
@@ -136,5 +173,20 @@ describe('the student’s card', () => {
       </ul>,
     );
     expect(screen.getByText('Overdue')).toBeInTheDocument();
+  });
+
+  it('shows a test’s best result with how much of the set it checked', () => {
+    const test: Assignment = { ...assignment, mode: 'setTest', count: 1, minPercent: 100, minQuestions: 50 };
+    render(
+      <ul>
+        <StudentAssignmentCard
+          assignment={test}
+          progress={progress({ bestPercent: 100, bestQuestions: 1, cards: 20 })}
+        />
+      </ul>,
+    );
+    expect(screen.getByText('Test · 1 time · every card · at least 100%')).toBeInTheDocument();
+    expect(screen.getByText('Best: 100% · 1 of 20 cards checked')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Start/ })).toHaveAttribute('href', '/sets/s1/test?class=c1&assignment=a1');
   });
 });

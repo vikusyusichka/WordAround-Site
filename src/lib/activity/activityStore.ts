@@ -56,10 +56,14 @@ const warnOnce = (what: string, error: unknown) => {
 const refreshViews = () =>
   void queryClient.invalidateQueries({ queryKey: [ACTIVITY_QUERY_ROOT] });
 
-/** Add time spent to the day totals. Resolves false if it was not saved. */
+/** Add time spent to the day totals. Resolves false if it was not saved.
+    Time of an account no longer signed in is dropped (resolves true): the
+    save that ran after signing out was refused by the rules and showed up
+    as "permission-denied" in the console (QA). */
 export const saveActivityTime = async (uid: string, time: DrainedTime): Promise<boolean> => {
   const days = Object.entries(time);
   if (days.length === 0) return true;
+  if (auth.currentUser?.uid !== uid) return true;
   const batch = writeBatch(db);
   for (const [day, areas] of days) {
     const total = Object.values(areas).reduce((sum, s) => sum + (s ?? 0), 0);
@@ -82,6 +86,20 @@ export const saveActivityTime = async (uid: string, time: DrainedTime): Promise<
     return false;
   }
 };
+
+/* Signing out first saves the time not yet saved (useActivityTracker
+   registers how), while the account can still write it. */
+let flushTime: (() => Promise<void>) | null = null;
+
+export const registerActivityFlush = (flush: () => Promise<void>): (() => void) => {
+  flushTime = flush;
+  return () => {
+    if (flushTime === flush) flushTime = null;
+  };
+};
+
+/** Save the time so far now; resolves once it is written (or given up). */
+export const flushActivityTime = (): Promise<void> => flushTime?.() ?? Promise.resolve();
 
 /** Record one finished exercise for whoever is signed in. Fire-and-forget:
     call it where the exercise ends and carry on. */

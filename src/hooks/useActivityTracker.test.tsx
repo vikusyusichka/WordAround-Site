@@ -10,6 +10,7 @@ const session = vi.hoisted(() => ({ uid: 'u1' as string | null }));
 vi.mock('@/hooks/useUid', () => ({ useUid: () => session.uid }));
 const store = vi.hoisted(() => ({
   saveActivityTime: vi.fn().mockResolvedValue(true),
+  registerActivityFlush: vi.fn(() => () => {}),
   EXERCISE_LOGGED_EVENT: 'wa:exercise-logged',
 }));
 vi.mock('@/lib/activity/activityStore', () => store);

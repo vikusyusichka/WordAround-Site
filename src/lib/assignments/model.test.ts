@@ -7,6 +7,7 @@ import {
   assignmentFromFirestore,
   assignmentProgress,
   assignmentTally,
+  countsFor,
   endOfDay,
   sortForStudent,
   sortForTeacher,
@@ -27,13 +28,14 @@ const base: Assignment = {
   mode: 'any',
   count: 3,
   minPercent: null,
+  minQuestions: null,
   dueAt: T0 + 4 * DAY,
   createdAt: T0,
   note: '',
 };
 
 let seq = 0;
-const ev = (kind: ActivityKind, refId: string, startedAt: number, percent?: number): ActivityEvent => ({
+const ev = (kind: ActivityKind, refId: string, startedAt: number, percent?: number, total?: number): ActivityEvent => ({
   id: `e${++seq}`,
   kind,
   refId,
@@ -42,6 +44,7 @@ const ev = (kind: ActivityKind, refId: string, startedAt: number, percent?: numb
   day: '',
   createdAt: startedAt,
   ...(percent === undefined ? {} : { percent }),
+  ...(total === undefined ? {} : { total }),
 });
 
 describe('progress', () => {
@@ -105,6 +108,47 @@ describe('progress', () => {
     expect(all).toMatchObject({ done: 4, completedAt: T0 + 9, status: 'done' });
   });
 
+  /* QA: the test remembered a count of 1, and one question of a 20-card set
+     at 100% counted as the homework. */
+  describe('a set test with a minimum of questions', () => {
+    const a: Assignment = {
+      ...base,
+      mode: 'setTest',
+      count: 1,
+      minPercent: 100,
+      minQuestions: 50,
+      sets: [{ id: 'set1', title: 'Verbs', cards: 20 }],
+    };
+
+    it('does not count a test with fewer questions, however good', () => {
+      const p = assignmentProgress(a, [ev('setTest', 'set1', T0 + 1, 100, 1)], T0 + DAY);
+      expect(p).toMatchObject({ done: 0, status: 'open', bestPercent: 100, bestQuestions: 1, cards: 20 });
+    });
+
+    it('asks for every card at most, and counts a test of all of them', () => {
+      const p = assignmentProgress(a, [ev('setTest', 'set1', T0 + 1, 100, 1), ev('setTest', 'set1', T0 + 2, 100, 20)]);
+      expect(p).toMatchObject({ done: 1, status: 'done', bestPercent: 100, bestQuestions: 20 });
+    });
+
+    it('shows the best test that counted rather than a better one that did not', () => {
+      const b: Assignment = { ...a, minPercent: 80, minQuestions: 10 };
+      const p = assignmentProgress(b, [ev('setTest', 'set1', T0 + 1, 100, 2), ev('setTest', 'set1', T0 + 2, 90, 10)]);
+      expect(p).toMatchObject({ done: 1, bestPercent: 90, bestQuestions: 10 });
+    });
+
+    it('tells a single test apart, for the result screen', () => {
+      const b: Assignment = { ...a, minQuestions: 10 };
+      expect(countsFor(b, { kind: 'setTest', refId: 'set1', percent: 100, total: 9 })).toBe(false);
+      expect(countsFor(b, { kind: 'setTest', refId: 'set1', percent: 95, total: 10 })).toBe(false);
+      expect(countsFor(b, { kind: 'setTest', refId: 'set1', percent: 100, total: 10 })).toBe(true);
+    });
+
+    it('keeps the old rule for work given before it existed', () => {
+      const old: Assignment = { ...a, minQuestions: null, sets: [{ id: 'set1', title: 'Verbs' }] };
+      expect(assignmentProgress(old, [ev('setTest', 'set1', T0 + 1, 100, 1)]).done).toBe(1);
+    });
+  });
+
   it('counts an own test by taking it', () => {
     const a: Assignment = { ...base, type: 'customTest', targetId: 't1', sets: [], count: 1, minPercent: 60 };
     expect(assignmentProgress(a, [ev('customTest', 't1', T0 + 1, 50)]).done).toBe(0);
@@ -137,7 +181,7 @@ describe('documents', () => {
       { ...base, type: 'customTest', mode: 'memorize', count: 99, minPercent: 0, note: `  ${'x'.repeat(400)} ` },
       T0,
     );
-    expect(data).toMatchObject({ mode: 'any', count: 20, minPercent: null, createdAt: T0 });
+    expect(data).toMatchObject({ mode: 'any', count: 20, minPercent: null, minQuestions: null, createdAt: T0 });
     expect(data.note).toHaveLength(300);
   });
 
@@ -145,6 +189,13 @@ describe('documents', () => {
     const data = assignmentData(base, T0);
     expect(assignmentFromFirestore('c1', 'a1', data)).toEqual(base);
     expect(assignmentFromFirestore('c1', 'a2', { type: 'video', targetId: 'x' })).toBeNull();
+    const test: Assignment = { ...base, mode: 'setTest', minQuestions: 10, sets: [{ id: 'set1', title: 'Verbs', cards: 20 }] };
+    expect(assignmentFromFirestore('c1', 'a1', assignmentData(test, T0))).toEqual(test);
+  });
+
+  it('keep a minimum of questions only for a set test', () => {
+    expect(assignmentData({ ...base, mode: 'flashcards', minQuestions: 10 }, T0).minQuestions).toBeNull();
+    expect(assignmentData({ ...base, mode: 'setTest', minQuestions: 999 }, T0).minQuestions).toBe(50);
   });
 
   it('are due at the very end of the day', () => {
@@ -161,7 +212,7 @@ describe('order', () => {
   it('puts the student’s unfinished work first, soonest due first', () => {
     const open = (id: string, dueAt: number, status: 'open' | 'done') => ({
       assignment: a(id, dueAt),
-      progress: { done: 0, needed: 1, completedAt: null, status, bestPercent: null },
+      progress: { done: 0, needed: 1, completedAt: null, status, bestPercent: null, bestQuestions: null, cards: null },
     });
     const sorted = sortForStudent([open('done', T0, 'done'), open('later', T0 + 2 * DAY, 'open'), open('soon', T0 + DAY, 'open')]);
     expect(sorted.map((x) => x.assignment.id)).toEqual(['soon', 'later', 'done']);
@@ -176,7 +227,12 @@ describe('order', () => {
 describe('starting the work', () => {
   it('opens the right screen', () => {
     expect(startLink({ ...base, mode: 'memorize' })).toEqual({ to: '/sets/$id/memorize', params: { id: 'set1' } });
-    expect(startLink({ ...base, mode: 'setTest' })).toEqual({ to: '/sets/$id/test', params: { id: 'set1' } });
+    expect(startLink({ ...base, mode: 'setTest' })).toEqual({
+      to: '/sets/$id/test',
+      params: { id: 'set1' },
+      search: { class: 'c1', assignment: 'a1' },
+    });
+    expect(startLink({ type: 'set', targetId: 'set1', mode: 'setTest' })).toEqual({ to: '/sets/$id/test', params: { id: 'set1' } });
     expect(startLink({ ...base, mode: 'any' })).toEqual({ to: '/sets/$id', params: { id: 'set1' } });
     expect(startLink({ ...base, type: 'folder', targetId: 'f1' })).toEqual({ to: '/f/$folderId', params: { folderId: 'f1' } });
     expect(startLink({ ...base, type: 'customTest', targetId: 't1' })).toEqual({ to: '/t/$testId', params: { testId: 't1' } });
