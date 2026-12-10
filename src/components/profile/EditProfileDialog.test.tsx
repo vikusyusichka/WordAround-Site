@@ -168,3 +168,23 @@ describe('EditProfileDialog photo', () => {
     expect(screen.getByRole('heading', { name: 'Adjust your photo' })).toBeInTheDocument();
   });
 });
+
+/* QA: an empty name, or only spaces, quietly replaced "Anna" with nothing. */
+describe('EditProfileDialog name', () => {
+  it('won’t save a name wiped to blank or spaces, and says why', async () => {
+    const user = userEvent.setup();
+    renderDialog();
+    const field = screen.getByRole('textbox');
+
+    await user.clear(field);
+    await user.type(field, '   ');
+    expect(screen.getByRole('alert')).toHaveTextContent('Name is required');
+    expect(field).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+
+    await user.type(field, 'Ann');
+    expect(screen.queryByText('Name is required')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(mocks.updateProfile).toHaveBeenCalledWith(mocks.user, { displayName: 'Ann' });
+  });
+});

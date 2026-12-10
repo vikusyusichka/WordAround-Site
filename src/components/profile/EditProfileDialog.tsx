@@ -110,6 +110,10 @@ export const EditProfileDialog = ({
   const trimmedName = draftName.trim();
   const hasChanges =
     trimmedName !== displayName.trim() || draftColor !== avatarColor || pickedPhoto !== null;
+  /* A name is required at sign-up, so it can't be wiped here either: an empty
+     field (or only spaces) quietly saved a blank name (QA). An account that
+     never had one can still change its colour or photo. */
+  const clearsName = trimmedName.length === 0 && displayName.trim().length > 0;
 
   const handlePick = (file: File | undefined) => {
     if (!file) return;
@@ -128,7 +132,7 @@ export const EditProfileDialog = ({
 
   const handleSave = async () => {
     const user = auth.currentUser;
-    if (!user || !hasChanges || isSaving) return;
+    if (!user || !hasChanges || clearsName || isSaving) return;
 
     setIsSaving(true);
     setErrorKey(null);
@@ -307,8 +311,19 @@ export const EditProfileDialog = ({
                     placeholder={t('profile.edit.namePlaceholder')}
                     autoComplete="name"
                     maxLength={60}
+                    aria-invalid={clearsName || undefined}
+                    aria-describedby={clearsName ? 'profile-name-error' : undefined}
                     className="h-13 rounded-2xl border border-(--color-primary-blue)/10 bg-(--color-surface) px-4 text-[17px] font-medium text-(--color-primary-blue-dark) outline-none focus-visible:border-(--color-home-brand)"
                   />
+                  {clearsName && (
+                    <span
+                      id="profile-name-error"
+                      role="alert"
+                      className="px-1 text-[13px] font-semibold text-(--color-profile-danger)"
+                    >
+                      {t('errors.nameRequired')}
+                    </span>
+                  )}
                 </label>
 
                 {errorKey && (
@@ -329,7 +344,7 @@ export const EditProfileDialog = ({
                   <button
                     type="button"
                     onClick={() => void handleSave()}
-                    disabled={!hasChanges || isSaving}
+                    disabled={!hasChanges || clearsName || isSaving}
                     className="h-11 rounded-2xl bg-(--color-primary-blue-solid) px-5 text-[15px] font-semibold text-white shadow-[0_8px_14px_rgba(43,92,250,0.22)] transition-transform hover:brightness-105 active:scale-[0.98] disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
                     {isSaving ? t('profile.edit.saving') : t('common.save')}

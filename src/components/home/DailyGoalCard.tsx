@@ -75,7 +75,18 @@ export const DailyGoalCard = ({ onChange, className = '' }: DailyGoalCardProps) 
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <h2 className="text-[17px] leading-tight font-bold text-(--color-primary-blue-dark) @max-[15rem]:text-[15px] md:text-[21px]">
-            {t('home.dailyGoal.title')}
+            {/* In a square, once a skill is picked, the title asks for the
+                second step. With only "← Reading" and three buttons there, a
+                picked skill read as a chosen goal, and a reload "lost" it
+                (QA) — nothing is saved until an amount is chosen. */}
+            {pending ? (
+              <>
+                <span className="@max-[15rem]:hidden">{t('home.dailyGoal.title')}</span>
+                <span className="hidden @max-[15rem]:inline">{t('home.dailyGoal.howMuch')}</span>
+              </>
+            ) : (
+              t('home.dailyGoal.title')
+            )}
           </h2>
           <p className="text-[14px] font-medium text-(--color-text-secondary) @max-[15rem]:hidden md:text-[15px]">
             {goal ? t('home.dailyGoal.chosenBody') : t('home.dailyGoal.body')}

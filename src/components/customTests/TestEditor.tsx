@@ -2,7 +2,8 @@
    sections — reading (a text and questions) or listening (a text the site
    reads aloud, or an uploaded recording, and questions). Questions use the
    same form as grammar quizzes. Nothing is checked until Save, and then every
-   problem is listed at once instead of one at a time. */
+   problem is listed at once instead of one at a time — and each one leaves
+   the list as soon as it is fixed. */
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -55,7 +56,10 @@ export const TestEditor = ({
   const [test, setTest] = useState<CustomTest>(initial);
   const [timerOn, setTimerOn] = useState(initial.timeLimitMinutes !== null);
   const [minutes, setMinutes] = useState(String(initial.timeLimitMinutes ?? 60));
-  const [problems, setProblems] = useState<TestProblem[]>([]);
+  /* Set by a refused save. The list itself is worked out from the test as it
+     is now, so each problem goes as it is fixed — it used to keep asking for
+     a title and text already filled in until the next Save (QA). */
+  const [triedToSave, setTriedToSave] = useState(false);
   const [uploading, setUploading] = useState(0);
 
   const isDirty =
@@ -77,17 +81,21 @@ export const TestEditor = ({
       return { ...prev, sections };
     });
 
+  const parsedMinutes = Number(minutes);
+  const candidate: CustomTest = {
+    ...test,
+    title: test.title.trim(),
+    description: test.description.trim(),
+    timeLimitMinutes: timerOn ? (Number.isFinite(parsedMinutes) ? parsedMinutes : 0) : null,
+  };
+  const problems: TestProblem[] = triedToSave ? testProblems(candidate) : [];
+
   const save = () => {
-    const parsed = Number(minutes);
-    const candidate: CustomTest = {
-      ...test,
-      title: test.title.trim(),
-      description: test.description.trim(),
-      timeLimitMinutes: timerOn ? (Number.isFinite(parsed) ? parsed : 0) : null,
-    };
-    const found = testProblems(candidate);
-    setProblems(found);
-    if (found.length === 0) onSave(candidate);
+    if (testProblems(candidate).length > 0) {
+      setTriedToSave(true);
+      return;
+    }
+    onSave(candidate);
   };
 
   return (
