@@ -195,7 +195,17 @@ function NoteEditor({ topicId, topic, existing, isNew }: NoteEditorProps) {
       templateId: existing?.templateId,
     });
 
+  /* Save on a blank note says what is missing and keeps the editor open. */
+  const [blankRefused, setBlankRefused] = useState(false);
+  const titleInputRef = useRef<HTMLInputElement>(null);
+  const showBlankError = blankRefused && isBlank(state);
+
   const persist = (onDone?: () => void) => {
+    if (isBlank(state)) {
+      setBlankRefused(true);
+      titleInputRef.current?.focus();
+      return;
+    }
     const note = buildNote();
     recordEditedNote({
       topicId,
@@ -457,12 +467,24 @@ function NoteEditor({ topicId, topic, existing, isNew }: NoteEditorProps) {
         <BackLink label={topic?.title ?? t('nav.notes')} onClick={goBack} />
 
         <input
+          ref={titleInputRef}
           value={state.title}
           onChange={(e) => dispatch({ type: 'SET_TITLE', value: e.target.value })}
           placeholder={t('writing.grammar.editor.titlePlaceholder')}
           autoFocus
+          aria-invalid={showBlankError || undefined}
+          aria-describedby={showBlankError ? 'note-blank-error' : undefined}
           className="w-full rounded-2xl border border-(--color-auth-field-border) bg-(--color-surface) px-4 py-3 text-[20px] font-bold text-(--color-primary-blue-dark) outline-none focus-visible:border-(--color-home-brand)"
         />
+        {showBlankError && (
+          <p
+            id="note-blank-error"
+            role="alert"
+            className="-mt-3 text-[14px] font-semibold text-(--color-cs-red)"
+          >
+            {t('writing.grammar.quickNote.validation')}
+          </p>
+        )}
 
         <GrammarNoteTypePicker
           value={state.noteType}

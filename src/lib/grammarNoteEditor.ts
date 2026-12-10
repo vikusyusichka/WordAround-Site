@@ -103,11 +103,15 @@ export const derivePreviewText = (state: EditorState): string => {
   return clean.length > 140 ? `${clean.slice(0, 139)}…` : clean;
 };
 
+/** Nothing written: no title and no block with text, an item or a picture.
+    Spaces don't count. Save refuses a blank note — it used to store it as
+    "Untitled note" and put it in the review queue (QA). */
 export const isBlank = (state: EditorState): boolean =>
   state.title.trim().length === 0 &&
   state.blocks.every(
     (b) =>
       b.text.trim().length === 0 &&
+      (b.secondaryText ?? '').trim().length === 0 &&
       b.items.every((i) => i.trim().length === 0) &&
       !b.imageURL,
   );

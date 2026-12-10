@@ -162,6 +162,24 @@ describe('isBlank + toNote', () => {
     expect(isBlank(filled)).toBe(false);
   });
 
+  /* QA: spaces in the title and text were saved as an "Untitled note". */
+  it('spaces alone are still blank', () => {
+    const s = initialEditorState();
+    const spaced = run(
+      s,
+      { type: 'SET_TITLE', value: '   ' },
+      { type: 'UPDATE_BLOCK', id: s.blocks[1].id, patch: { text: ' \n\t ' } },
+    );
+    expect(isBlank(spaced)).toBe(true);
+  });
+
+  it('a filled second field (an example’s translation) is content', () => {
+    const s = run(initialEditorState(), { type: 'ADD_BLOCK', blockType: 'example' });
+    const example = s.blocks[s.blocks.length - 1];
+    expect(isBlank(s)).toBe(true);
+    expect(isBlank(editorReducer(s, { type: 'UPDATE_BLOCK', id: example.id, patch: { secondaryText: 'hola' } }))).toBe(false);
+  });
+
   it('toNote reindexes blocks + derives preview + defaults blank title', () => {
     const s = run(
       initialEditorState(),
