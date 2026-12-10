@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Cerca",
       "label": "Cerca set, cartelle e test pubblici"
-    }
+    },
+    "reviewSet": "Ripassa di nuovo"
   },
   "categories": {
     "speaking": "Parlato",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Questo controllo ha trovato {{count}} errore. Salvandolo diventa una nota che torna per il ripasso.",
       "autoSaveConfirmBody_other": "Questo controllo ha trovato {{count}} errori. Salvandoli diventano note che tornano per il ripasso.",
       "newTopicConfirmTitle": "Iniziare un nuovo argomento?",
-      "newTopicConfirmBody": "Quello che hai scritto per questo argomento verrà cancellato."
+      "newTopicConfirmBody": "Quello che hai scritto per questo argomento verrà cancellato.",
+      "aiCostNote": "Un nuovo argomento, un suggerimento e la correzione del tema usano un’azione IA ciascuno. «{{translate}}» e «{{synonym}}» no."
     },
     "grammar": {
       "subtitle": "Organizza la grammatica per argomento con note chiare e strutturate.",
@@ -1349,7 +1351,8 @@
         "excellent": "Eccellente",
         "balanced": "In linea",
         "fast": "Ci sei quasi",
-        "tooSlow": "Troppo lenta"
+        "tooSlow": "Troppo lenta",
+        "skimmed": "Troppo veloce per contare"
       },
       "result": {
         "average": "PPM medie",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} sforamenti del tempo"
       },
       "tryAgain": "Riprova",
-      "backToSetup": "Torna alle impostazioni"
+      "backToSetup": "Torna alle impostazioni",
+      "skimmedHint": "Nessuno riesce a leggere così in fretta. Dai tempo a ogni parte prima di andare avanti."
     },
     "story": {
       "title": "Modalità storia",

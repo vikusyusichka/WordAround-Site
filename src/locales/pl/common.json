@@ -339,7 +339,8 @@
     "search": {
       "placeholder": "Szukaj",
       "label": "Szukaj publicznych zestawów, folderów i testów"
-    }
+    },
+    "reviewSet": "Powtórz jeszcze raz"
   },
   "categories": {
     "speaking": "Mówienie",
@@ -678,7 +679,8 @@
         "remove": "Usuń {{word}}"
       },
       "newTopicConfirmTitle": "Zacząć nowy temat?",
-      "newTopicConfirmBody": "To, co napisano do tego tematu, zostanie usunięte."
+      "newTopicConfirmBody": "To, co napisano do tego tematu, zostanie usunięte.",
+      "aiCostNote": "Nowy temat, podpowiedź i sprawdzenie wypracowania zużywają po jednym działaniu AI. „{{translate}}” i „{{synonym}}” nie."
     },
     "grammar": {
       "subtitle": "Porządkuj gramatykę tematami dzięki jasnym, uporządkowanym notatkom.",
@@ -1515,7 +1517,8 @@
         "excellent": "Świetnie",
         "balanced": "Zgodnie z celem",
         "fast": "Już blisko",
-        "tooSlow": "Za wolno"
+        "tooSlow": "Za wolno",
+        "skimmed": "Za szybko, by to liczyć"
       },
       "result": {
         "average": "Średnie słów/min",
@@ -1526,7 +1529,8 @@
         "violations_many": "{{count}} przekroczeń czasu"
       },
       "tryAgain": "Spróbuj ponownie",
-      "backToSetup": "Powrót do ustawień"
+      "backToSetup": "Powrót do ustawień",
+      "skimmedHint": "Nikt nie czyta tak szybko. Daj każdej części trochę czasu, zanim przejdziesz dalej."
     },
     "story": {
       "title": "Tryb opowieści",
@@ -2365,7 +2369,8 @@
         "full": "Pełny test",
         "sample": "Przykładowe zadanie"
       },
-      "noMaterial": "Dla tej części nie ma jeszcze materiałów."
+      "noMaterial": "Dla tej części nie ma jeszcze materiałów.",
+      "practiseInApp": "Ćwicz tę umiejętność"
     }
   },
   "memorize": {
@@ -2377,7 +2382,9 @@
       "title": "Session complete!",
       "correctOf": "{{correct}} of {{total}} answers correct",
       "hardWords": "Hard words",
-      "practiceHard": "Practice hard words"
+      "practiceHard": "Practice hard words",
+      "nextStep": "Żeby zapamiętać te słowa, sprawdź się Testem jutro, a potem znowu za kilka dni.",
+      "nextStepHard": "Poćwicz teraz trudne słowa, a jutro sprawdź się Testem."
     },
     "open": "Memorize",
     "title": "Memorize",
@@ -2910,7 +2917,8 @@
     "folderTitle": "Udostępnij folder",
     "folderNote": "Udostępnienie folderu udostępnia przez link także jego prywatne zestawy, więc link do folderu otwiera je wszystkie.",
     "testTitle": "Udostępnij test",
-    "testNote": "Do rozwiązania testu potrzebne jest konto: zobaczysz imię i wynik każdej osoby."
+    "testNote": "Do rozwiązania testu potrzebne jest konto: zobaczysz imię i wynik każdej osoby.",
+    "folderSetsStillShared": "Te zestawy są nadal udostępnione osobno, więc ich linki działają: {{names}}. Aby zamknąć zestaw, otwórz go, naciśnij „Udostępnij” i wybierz „Prywatny”."
   },
   "sharedSet": {
     "pageTitle": "Udostępniony zestaw",
@@ -3029,7 +3037,7 @@
         "transcription": "Plan darmowy pozwala przepisać jeden plik audio lub wideo w tygodniu.",
         "tooLong": "Plan darmowy przepisuje pliki do 3 minut."
       },
-      "renewsTomorrow": "Darmowy limit odnowi się jutro.",
+      "renewsTomorrow": "Darmowy limit odnowi się o {{time}}, za {{left}}.",
       "renewsOn": "Darmowy limit odnowi się {{date}}.",
       "premiumLine": "Z Premium nie ma limitu.",
       "later": "Nie teraz",
@@ -3042,12 +3050,16 @@
       "story": "Pozostałe darmowe nowe opowieści na dziś: {{left}} z {{limit}}",
       "transcription": "Pozostałe darmowe transkrypcje w tym tygodniu: {{left}} z {{limit}} (pliki do {{minutes}} min)",
       "storyChapters": "Pierwszych {{chapters}} rozdziałów jest darmowych, każdy kolejny zużywa jedno działanie AI. Zostało na dziś: {{left}} z {{limit}}",
-      "renewsTomorrow": "odnowi się jutro",
+      "renewsTomorrow": "odnowi się o {{time}}, za {{left}}",
       "renewsOn": "odnowi się {{date}}"
     },
     "locked": {
       "back": "Wróć do mówienia"
     },
-    "details": "Co daje Premium i ile już wykorzystano"
+    "details": "Co daje Premium i ile już wykorzystano",
+    "duration": {
+      "hoursMinutes": "{{h}} godz. {{m}} min",
+      "minutes": "{{m}} min"
+    }
   }
 }

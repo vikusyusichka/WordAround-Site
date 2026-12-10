@@ -34,12 +34,20 @@ describe('AllowanceHint', () => {
     expect(screen.getByText('Free AI actions left today: 3 of 5')).toBeInTheDocument();
   });
 
-  it('says when a used-up allowance comes back', () => {
-    countAI('conversation');
-    render(<AllowanceHint kind="conversation" />);
-    expect(
-      screen.getByText('Free AI conversations and debates left today: 0 of 1 · renews tomorrow'),
-    ).toBeInTheDocument();
+  it('says when a used-up allowance comes back, and how long that is', () => {
+    /* 18:48 local: the allowance is back at midnight, 5 h 12 min away. The
+       clock itself is written the browser's way ("12:00 AM" in English). */
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 10, 18, 48));
+    try {
+      countAI('conversation');
+      render(<AllowanceHint kind="conversation" />);
+      expect(
+        screen.getByText(/^Free AI conversations and debates left today: 0 of 1 · renews at .+, in 5 h 12 min$/),
+      ).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('names the length limit for transcriptions', () => {

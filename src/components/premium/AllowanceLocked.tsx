@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
 import { PREMIUM_ACCENT, PREMIUM_ACCENT_TEXT } from '@/components/premium/PremiumLimitDialog';
-import { renewalDate } from '@/components/premium/renewal';
+import { renewalText } from '@/components/premium/renewal';
 import { usePremium } from '@/hooks/usePremium';
 import type { AllowanceKind } from '@/lib/premium/allowance';
 
@@ -22,7 +22,7 @@ export const AllowanceLocked = ({ kind, backLabel, onBack }: AllowanceLockedProp
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { usage } = usePremium();
-  const date = renewalDate(usage, kind, Date.now(), i18n.resolvedLanguage);
+  const renews = renewalText(usage, kind, Date.now(), i18n.resolvedLanguage, t, 'limit');
 
   return (
     <div
@@ -43,7 +43,7 @@ export const AllowanceLocked = ({ kind, backLabel, onBack }: AllowanceLockedProp
 
       <div className="flex flex-col gap-2 text-[15px] leading-[1.45] font-medium text-(--color-text-secondary)">
         <p>{t(`premium.limit.body.${kind}`)}</p>
-        <p>{date ? t('premium.limit.renewsOn', { date }) : t('premium.limit.renewsTomorrow')}</p>
+        <p>{renews}</p>
         <p className="font-bold" style={{ color: PREMIUM_ACCENT_TEXT }}>
           {t('premium.limit.premiumLine')}
         </p>

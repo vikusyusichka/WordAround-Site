@@ -333,7 +333,8 @@
     "search": {
       "placeholder": "Suchen",
       "label": "Öffentliche Sets, Ordner und Tests suchen"
-    }
+    },
+    "reviewSet": "Erneut wiederholen"
   },
   "categories": {
     "speaking": "Sprechen",
@@ -664,7 +665,8 @@
         "remove": "{{word}} entfernen"
       },
       "newTopicConfirmTitle": "Neues Thema beginnen?",
-      "newTopicConfirmBody": "Was du zu diesem Thema geschrieben hast, wird gelöscht."
+      "newTopicConfirmBody": "Was du zu diesem Thema geschrieben hast, wird gelöscht.",
+      "aiCostNote": "Ein neues Thema, ein Hinweis und die Prüfung des Aufsatzes kosten je eine KI-Aktion. „{{translate}}“ und „{{synonym}}“ nicht."
     },
     "grammar": {
       "subtitle": "Ordne Grammatik nach Themen mit klaren, strukturierten Notizen.",
@@ -1449,7 +1451,8 @@
         "excellent": "Ausgezeichnet",
         "balanced": "Im Ziel",
         "fast": "Fast geschafft",
-        "tooSlow": "Zu langsam"
+        "tooSlow": "Zu langsam",
+        "skimmed": "Zu schnell für eine Wertung"
       },
       "result": {
         "average": "Durchschnittliche WpM",
@@ -1458,7 +1461,8 @@
         "violations_other": "{{count}} Zeitüberschreitungen"
       },
       "tryAgain": "Erneut versuchen",
-      "backToSetup": "Zurück zur Einrichtung"
+      "backToSetup": "Zurück zur Einrichtung",
+      "skimmedHint": "So schnell kann niemand lesen. Nimm dir für jeden Teil Zeit, bevor du weitermachst."
     },
     "story": {
       "title": "Story-Modus",
@@ -2281,7 +2285,8 @@
         "full": "Vollständiger Test",
         "sample": "Beispielaufgabe"
       },
-      "noMaterial": "Für diesen Teil gibt es noch kein Übungsmaterial."
+      "noMaterial": "Für diesen Teil gibt es noch kein Übungsmaterial.",
+      "practiseInApp": "Diese Fertigkeit üben"
     }
   },
   "memorize": {
@@ -2337,7 +2342,9 @@
       "hardWords": "Hard words",
       "mistakes_one": "{{count}} mistake",
       "mistakes_other": "{{count}} mistakes",
-      "practiceHard": "Practice hard words"
+      "practiceHard": "Practice hard words",
+      "nextStep": "Damit die Wörter hängen bleiben, prüf dich morgen mit einem Test und in ein paar Tagen noch einmal.",
+      "nextStepHard": "Übe jetzt die schweren Wörter und prüf dich morgen mit einem Test."
     },
     "settings": {
       "title": "Memorize settings",
@@ -2789,7 +2796,8 @@
     "folderTitle": "Ordner teilen",
     "folderNote": "Wenn du einen Ordner teilst, werden auch seine privaten Sets per Link geteilt, damit der Link zum Ordner sie alle öffnet.",
     "testTitle": "Test teilen",
-    "testNote": "Zum Bearbeiten des Tests braucht man ein Konto: Du siehst Namen und Ergebnis jeder Person."
+    "testNote": "Zum Bearbeiten des Tests braucht man ein Konto: Du siehst Namen und Ergebnis jeder Person.",
+    "folderSetsStillShared": "Diese Sets sind weiterhin einzeln geteilt, ihre Links funktionieren also noch: {{names}}. Um eins zu schließen, öffne das Set, tippe auf „Teilen“ und wähle „Privat“."
   },
   "sharedSet": {
     "pageTitle": "Geteiltes Set",
@@ -2902,7 +2910,7 @@
         "transcription": "Der kostenlose Plan transkribiert eine Audio- oder Videodatei pro Woche.",
         "tooLong": "Der kostenlose Plan transkribiert Dateien bis 3 Minuten."
       },
-      "renewsTomorrow": "Das kostenlose Kontingent erneuert sich morgen.",
+      "renewsTomorrow": "Das kostenlose Kontingent erneuert sich um {{time}}, in {{left}}.",
       "renewsOn": "Das kostenlose Kontingent erneuert sich am {{date}}.",
       "premiumLine": "Mit Premium gibt es keine Grenze.",
       "later": "Nicht jetzt",
@@ -2915,12 +2923,16 @@
       "story": "Kostenlose neue Geschichten für heute übrig: {{left}} von {{limit}}",
       "transcription": "Kostenlose Transkriptionen für diese Woche übrig: {{left}} von {{limit}} (Dateien bis {{minutes}} Min.)",
       "storyChapters": "Die ersten {{chapters}} Kapitel sind kostenlos, jedes weitere kostet eine KI-Aktion. Für heute übrig: {{left}} von {{limit}}",
-      "renewsTomorrow": "erneuert sich morgen",
+      "renewsTomorrow": "erneuert sich um {{time}}, in {{left}}",
       "renewsOn": "erneuert sich am {{date}}"
     },
     "locked": {
       "back": "Zurück zum Sprechen"
     },
-    "details": "Was Premium bietet und bisherige Nutzung"
+    "details": "Was Premium bietet und bisherige Nutzung",
+    "duration": {
+      "hoursMinutes": "{{h}} Std. {{m}} Min.",
+      "minutes": "{{m}} Min."
+    }
   }
 }

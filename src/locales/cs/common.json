@@ -333,7 +333,8 @@
     "search": {
       "placeholder": "Hledat",
       "label": "Hledat veřejné sady, složky a testy"
-    }
+    },
+    "reviewSet": "Zopakovat znovu"
   },
   "categories": {
     "speaking": "Mluvení",
@@ -626,7 +627,8 @@
       "autoSaveConfirmBody_other": "Tato kontrola našla {{count}} chyb. Uložením z nich vzniknou poznámky, které se vrátí k opakování.",
       "autoSaveConfirmBody_few": "Tato kontrola našla {{count}} chyby. Uložením z nich vzniknou poznámky, které se vrátí k opakování.",
       "newTopicConfirmTitle": "Začít nové téma?",
-      "newTopicConfirmBody": "Co jste k tomuto tématu napsali, se smaže."
+      "newTopicConfirmBody": "Co jste k tomuto tématu napsali, se smaže.",
+      "aiCostNote": "Nové téma, nápověda i kontrola eseje stojí každá jednu akci AI. „{{translate}}“ a „{{synonym}}“ je nespotřebují."
     },
     "grammar": {
       "subtitle": "Uspořádejte gramatiku podle témat v přehledných strukturovaných poznámkách.",
@@ -1375,7 +1377,8 @@
         "excellent": "Výborné",
         "balanced": "V cíli",
         "fast": "Skoro tam",
-        "tooSlow": "Příliš pomalé"
+        "tooSlow": "Příliš pomalé",
+        "skimmed": "Příliš rychle na hodnocení"
       },
       "result": {
         "average": "Průměr slov/min",
@@ -1385,7 +1388,8 @@
         "violations_few": "{{count}} nedodržení času"
       },
       "tryAgain": "Zkusit znovu",
-      "backToSetup": "Zpět na nastavení"
+      "backToSetup": "Zpět na nastavení",
+      "skimmedHint": "Tak rychle nikdo číst nedokáže. Dejte každé části čas, než budete pokračovat."
     },
     "story": {
       "title": "Režim příběhu",

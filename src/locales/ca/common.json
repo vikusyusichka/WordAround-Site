@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Cerca",
       "label": "Cerca conjunts, carpetes i proves públics"
-    }
+    },
+    "reviewSet": "Torna a repassar"
   },
   "categories": {
     "speaking": "Expressió oral",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Aquesta revisió ha trobat {{count}} error. En desar-lo es converteix en una nota que torna per repassar.",
       "autoSaveConfirmBody_other": "Aquesta revisió ha trobat {{count}} errors. En desar-los es converteixen en notes que tornen per repassar.",
       "newTopicConfirmTitle": "Vols començar un tema nou?",
-      "newTopicConfirmBody": "S’esborrarà el que has escrit per a aquest tema."
+      "newTopicConfirmBody": "S’esborrarà el que has escrit per a aquest tema.",
+      "aiCostNote": "Generar un tema, una pista i la correcció de la redacció gasten una acció d’IA cadascun. «{{translate}}» i «{{synonym}}» no en gasten."
     },
     "grammar": {
       "subtitle": "Organitza la gramàtica per temes amb notes clares i estructurades.",
@@ -1349,7 +1351,8 @@
         "excellent": "Excel·lent",
         "balanced": "A l'objectiu",
         "fast": "Gairebé hi ets",
-        "tooSlow": "Massa lenta"
+        "tooSlow": "Massa lenta",
+        "skimmed": "Massa ràpid per avaluar-ho"
       },
       "result": {
         "average": "PPM mitjanes",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} incompliments de temps"
       },
       "tryAgain": "Torna-ho a provar",
-      "backToSetup": "Torna a la configuració"
+      "backToSetup": "Torna a la configuració",
+      "skimmedHint": "Ningú no pot llegir tan de pressa. Dona temps a cada part abans de continuar."
     },
     "story": {
       "title": "Mode història",

@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Buscar",
       "label": "Buscar conxuntos, cartafoles e probas públicos"
-    }
+    },
+    "reviewSet": "Repasar de novo"
   },
   "categories": {
     "speaking": "Fala",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Esta revisión atopou {{count}} erro. Ao gardalo convértese nunha nota que volve para repasar.",
       "autoSaveConfirmBody_other": "Esta revisión atopou {{count}} erros. Ao gardalos convértense en notas que volven para repasar.",
       "newTopicConfirmTitle": "Comezar un tema novo?",
-      "newTopicConfirmBody": "Borrarase o que escribiches para este tema."
+      "newTopicConfirmBody": "Borrarase o que escribiches para este tema.",
+      "aiCostNote": "Xerar un tema, unha pista e a corrección da redacción gastan unha acción de IA cada un. «{{translate}}» e «{{synonym}}» non."
     },
     "grammar": {
       "subtitle": "Organiza a gramática por temas con notas claras e estruturadas.",
@@ -1349,7 +1351,8 @@
         "excellent": "Excelente",
         "balanced": "No obxectivo",
         "fast": "Case o tes",
-        "tooSlow": "Demasiado lenta"
+        "tooSlow": "Demasiado lenta",
+        "skimmed": "Demasiado rápido para contar"
       },
       "result": {
         "average": "PPM media",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} fallos de tempo"
       },
       "tryAgain": "Téntao de novo",
-      "backToSetup": "Volver á configuración"
+      "backToSetup": "Volver á configuración",
+      "skimmedHint": "Ninguén pode ler tan rápido. Dálle tempo a cada parte antes de seguir."
     },
     "story": {
       "title": "Modo historia",

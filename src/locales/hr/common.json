@@ -330,7 +330,8 @@
     "search": {
       "placeholder": "Pretraži",
       "label": "Pretraži javne setove, mape i testove"
-    }
+    },
+    "reviewSet": "Ponovi opet"
   },
   "categories": {
     "speaking": "Govor",
@@ -622,7 +623,8 @@
       "autoSaveConfirmBody_other": "Ova je provjera pronašla {{count}} pogrešaka. Spremanjem postaju bilješke koje se vraćaju na ponavljanje.",
       "autoSaveConfirmBody_few": "Ova je provjera pronašla {{count}} pogreške. Spremanjem postaju bilješke koje se vraćaju na ponavljanje.",
       "newTopicConfirmTitle": "Započeti novu temu?",
-      "newTopicConfirmBody": "Ono što ste napisali za ovu temu bit će izbrisano."
+      "newTopicConfirmBody": "Ono što ste napisali za ovu temu bit će izbrisano.",
+      "aiCostNote": "Nova tema, savjet i provjera eseja troše po jednu AI radnju. „{{translate}}” i „{{synonym}}” ne troše."
     },
     "grammar": {
       "subtitle": "Posložite gramatiku po temama u jasne, strukturirane bilješke.",
@@ -1371,7 +1373,8 @@
         "excellent": "Izvrsno",
         "balanced": "Na cilju",
         "fast": "Skoro pa tu",
-        "tooSlow": "Presporo"
+        "tooSlow": "Presporo",
+        "skimmed": "Prebrzo za ocjenu"
       },
       "result": {
         "average": "Prosjek riječi/min",
@@ -1381,7 +1384,8 @@
         "violations_few": "{{count}} prekoračenja vremena"
       },
       "tryAgain": "Pokušaj ponovno",
-      "backToSetup": "Natrag na postavke"
+      "backToSetup": "Natrag na postavke",
+      "skimmedHint": "Nitko ne može čitati tako brzo. Dajte svakom dijelu vremena prije nego što nastavite."
     },
     "story": {
       "title": "Način priče",

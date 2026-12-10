@@ -125,10 +125,10 @@ export const EssaySetHintsModal = ({
                           />
                         )}
                         <span className="flex min-w-0 flex-1 flex-col gap-1">
-                          <span className="truncate text-[16px] font-bold text-(--color-primary-blue-dark) md:text-[17px]">
+                          <span className="text-[16px] font-bold break-words text-(--color-primary-blue-dark) md:truncate md:text-[17px]">
                             {card.word}
                           </span>
-                          <span className="truncate text-[14px] font-semibold text-(--color-primary-blue)">
+                          <span className="text-[14px] font-semibold break-words text-(--color-primary-blue) md:truncate">
                             {card.translation}
                           </span>
                           {example && (

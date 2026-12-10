@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
+import { PREMIUM_ACCENT } from '@/components/premium/PremiumLimitDialog';
 import {
   SYNONYM_LIMIT,
   TRANSLATION_LIMIT,
@@ -17,6 +18,8 @@ interface EssayToolTileProps {
   title: string;
   subtitle: string;
   enabled: boolean;
+  /** Spends a free AI action: a small crown before the title. */
+  costsAI?: boolean;
   busy?: boolean;
   onClick: () => void;
 }
@@ -26,6 +29,7 @@ export const EssayToolTile = ({
   title,
   subtitle,
   enabled,
+  costsAI = false,
   busy = false,
   onClick,
 }: EssayToolTileProps) => (
@@ -41,7 +45,17 @@ export const EssayToolTile = ({
   >
     <Icon name={icon} className={`size-[15px] md:size-[18px] ${busy ? 'animate-pulse' : ''}`} />
     <span className="flex w-full flex-col gap-0.5">
-      <span className="truncate text-[11px] font-bold md:text-[13px]">{title}</span>
+      <span className="flex items-center justify-center gap-1 text-[11px] font-bold md:text-[13px]">
+        {costsAI && (
+          <Icon
+            name="crown.fill"
+            aria-hidden
+            className="size-[9px] shrink-0 md:size-[11px]"
+            style={{ color: PREMIUM_ACCENT }}
+          />
+        )}
+        <span className="truncate">{title}</span>
+      </span>
       <span className="text-[9px] font-bold leading-tight md:text-[11px]">{subtitle}</span>
     </span>
   </button>

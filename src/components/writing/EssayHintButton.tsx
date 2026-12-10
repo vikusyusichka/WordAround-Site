@@ -8,6 +8,9 @@ import { EssayToolTile } from './EssayHelperToolbar';
 import { HINTS_LIMIT, type EssayDifficulty } from '@/lib/essayTypes';
 
 interface EssayHintButtonProps {
+  /** On the free plan a hint also spends an AI action: the tile wears the
+      crown the allowance line uses. */
+  costsAI?: boolean;
   difficulty: EssayDifficulty;
   hintsUsedCount: number;
   isRequestingHint: boolean;
@@ -15,6 +18,7 @@ interface EssayHintButtonProps {
 }
 
 export const EssayHintButton = ({
+  costsAI = false,
   difficulty,
   hintsUsedCount,
   isRequestingHint,
@@ -37,6 +41,7 @@ export const EssayHintButton = ({
       title={isRequestingHint ? t('writing.essays.hint.generating') : t('writing.essays.hint.button')}
       subtitle={subtitle}
       enabled={!noLimit && !noneLeft}
+      costsAI={costsAI}
       busy={isRequestingHint}
       onClick={onRequest}
     />

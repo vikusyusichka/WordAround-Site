@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Rechercher",
       "label": "Rechercher des listes, dossiers et tests publics"
-    }
+    },
+    "reviewSet": "Réviser à nouveau"
   },
   "categories": {
     "speaking": "Expression orale",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Cette vérification a trouvé {{count}} erreur. L'enregistrer la transforme en note qui revient en révision.",
       "autoSaveConfirmBody_other": "Cette vérification a trouvé {{count}} erreurs. Les enregistrer les transforme en notes qui reviennent en révision.",
       "newTopicConfirmTitle": "Passer à un nouveau sujet ?",
-      "newTopicConfirmBody": "Ce que vous avez écrit pour ce sujet sera effacé."
+      "newTopicConfirmBody": "Ce que vous avez écrit pour ce sujet sera effacé.",
+      "aiCostNote": "Un nouveau sujet, un indice et la correction de la rédaction utilisent chacun une action IA. « {{translate}} » et « {{synonym}} », non."
     },
     "grammar": {
       "subtitle": "Organisez la grammaire par thème avec des notes claires et structurées.",
@@ -1349,7 +1351,8 @@
         "excellent": "Excellent",
         "balanced": "Dans l'objectif",
         "fast": "Presque",
-        "tooSlow": "Trop lent"
+        "tooSlow": "Trop lent",
+        "skimmed": "Trop rapide pour compter"
       },
       "result": {
         "average": "MPM moyens",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} dépassements de temps"
       },
       "tryAgain": "Réessayer",
-      "backToSetup": "Retour aux réglages"
+      "backToSetup": "Retour aux réglages",
+      "skimmedHint": "Personne ne peut lire aussi vite. Prenez le temps de lire chaque partie avant de continuer."
     },
     "story": {
       "title": "Mode histoire",

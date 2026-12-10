@@ -333,7 +333,8 @@
     "search": {
       "placeholder": "Caută",
       "label": "Caută seturi, foldere și teste publice"
-    }
+    },
+    "reviewSet": "Recapitulează din nou"
   },
   "categories": {
     "speaking": "Vorbire",
@@ -625,7 +626,8 @@
       "autoSaveConfirmBody_other": "Această verificare a găsit {{count}} de greșeli. Dacă le salvezi, devin notițe care revin la recapitulare.",
       "autoSaveConfirmBody_few": "Această verificare a găsit {{count}} greșeli. Dacă le salvezi, devin notițe care revin la recapitulare.",
       "newTopicConfirmTitle": "Treci la alt subiect?",
-      "newTopicConfirmBody": "Ce ai scris pentru acest subiect se va șterge."
+      "newTopicConfirmBody": "Ce ai scris pentru acest subiect se va șterge.",
+      "aiCostNote": "O temă nouă, un indiciu și verificarea eseului folosesc fiecare o acțiune AI. „{{translate}}” și „{{synonym}}” nu."
     },
     "grammar": {
       "subtitle": "Organizează gramatica pe teme, cu notițe clare și structurate.",
@@ -1374,7 +1376,8 @@
         "excellent": "Excelent",
         "balanced": "La țintă",
         "fast": "Aproape",
-        "tooSlow": "Prea încet"
+        "tooSlow": "Prea încet",
+        "skimmed": "Prea repede ca să conteze"
       },
       "result": {
         "average": "Medie cuvinte/min",
@@ -1384,7 +1387,8 @@
         "violations_few": "{{count}} depășiri de timp"
       },
       "tryAgain": "Încearcă din nou",
-      "backToSetup": "Înapoi la setări"
+      "backToSetup": "Înapoi la setări",
+      "skimmedHint": "Nimeni nu poate citi atât de repede. Acordă timp fiecărei părți înainte să mergi mai departe."
     },
     "story": {
       "title": "Mod poveste",

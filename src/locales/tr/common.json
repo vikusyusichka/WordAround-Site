@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Ara",
       "label": "Herkese açık setlerde, klasörlerde ve testlerde ara"
-    }
+    },
+    "reviewSet": "Yeniden tekrar et"
   },
   "categories": {
     "speaking": "Konuşma",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Bu kontrol {{count}} hata buldu. Kaydedersen tekrar için geri gelen bir nota dönüşür.",
       "autoSaveConfirmBody_other": "Bu kontrol {{count}} hata buldu. Kaydedersen tekrar için geri gelen notlara dönüşür.",
       "newTopicConfirmTitle": "Yeni konuya geçilsin mi?",
-      "newTopicConfirmBody": "Bu konu için yazdıkların silinecek."
+      "newTopicConfirmBody": "Bu konu için yazdıkların silinecek.",
+      "aiCostNote": "Yeni konu, ipucu ve kompozisyon kontrolü birer yapay zekâ işlemi kullanır. “{{translate}}” ve “{{synonym}}” kullanmaz."
     },
     "grammar": {
       "subtitle": "Dil bilgisini konulara göre, net ve düzenli notlarla topla.",
@@ -1349,7 +1351,8 @@
         "excellent": "Mükemmel",
         "balanced": "Hedefte",
         "fast": "Az kaldı",
-        "tooSlow": "Çok yavaş"
+        "tooSlow": "Çok yavaş",
+        "skimmed": "Sayılamayacak kadar hızlı"
       },
       "result": {
         "average": "Ortalama kelime/dk",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} süre aşımı"
       },
       "tryAgain": "Tekrar dene",
-      "backToSetup": "Ayarlara dön"
+      "backToSetup": "Ayarlara dön",
+      "skimmedHint": "Kimse bu kadar hızlı okuyamaz. Devam etmeden önce her bölüme zaman ayır."
     },
     "story": {
       "title": "Hikâye modu",

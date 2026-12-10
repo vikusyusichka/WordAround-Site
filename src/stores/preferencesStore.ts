@@ -161,3 +161,13 @@ export const usePreferences = create<PreferencesState>((set) => ({
     set({ ...PREFERENCES_DEFAULTS });
   },
 }));
+
+/* A change made in another tab reaches this one: the browser fires `storage`
+   in every other tab of the site. QA: a theme changed in one tab stayed old
+   in the other until reload. (useAppliedTheme applies the new theme.) */
+const OWN_KEYS = new Set<string>(Object.values(PREFERENCE_KEYS));
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (event) => {
+    if (event.key === null || OWN_KEYS.has(event.key)) usePreferences.setState(readStored());
+  });
+}

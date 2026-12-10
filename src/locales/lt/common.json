@@ -330,7 +330,8 @@
     "search": {
       "placeholder": "Ieškoti",
       "label": "Ieškoti viešų rinkinių, aplankų ir testų"
-    }
+    },
+    "reviewSet": "Kartoti dar kartą"
   },
   "categories": {
     "speaking": "Kalbėjimas",
@@ -622,7 +623,8 @@
       "autoSaveConfirmBody_other": "Šis patikrinimas rado {{count}} klaidų. Jas įrašius jos tampa užrašais, kurie grįžta pakartojimui.",
       "autoSaveConfirmBody_few": "Šis patikrinimas rado {{count}} klaidas. Jas įrašius jos tampa užrašais, kurie grįžta pakartojimui.",
       "newTopicConfirmTitle": "Pradėti naują temą?",
-      "newTopicConfirmBody": "Tai, ką parašėte šia tema, bus ištrinta."
+      "newTopicConfirmBody": "Tai, ką parašėte šia tema, bus ištrinta.",
+      "aiCostNote": "Nauja tema, užuomina ir rašinio patikrinimas kiekvienas naudoja vieną DI veiksmą. „{{translate}}“ ir „{{synonym}}“ – ne."
     },
     "grammar": {
       "subtitle": "Sudėliokite gramatiką pagal temas į aiškius, struktūruotus užrašus.",
@@ -1371,7 +1373,8 @@
         "excellent": "Puikiai",
         "balanced": "Pasiektas tikslas",
         "fast": "Beveik",
-        "tooSlow": "Per lėtai"
+        "tooSlow": "Per lėtai",
+        "skimmed": "Per greitai, kad būtų įskaityta"
       },
       "result": {
         "average": "Vidutiniškai žodžių/min",
@@ -1381,7 +1384,8 @@
         "violations_few": "{{count}} laiko viršijimai"
       },
       "tryAgain": "Bandyti dar kartą",
-      "backToSetup": "Atgal į nustatymus"
+      "backToSetup": "Atgal į nustatymus",
+      "skimmedHint": "Taip greitai niekas negali skaityti. Skirkite laiko kiekvienai daliai prieš tęsdami."
     },
     "story": {
       "title": "Istorijos režimas",

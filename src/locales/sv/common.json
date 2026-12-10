@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Sök",
       "label": "Sök bland offentliga set, mappar och test"
-    }
+    },
+    "reviewSet": "Repetera igen"
   },
   "categories": {
     "speaking": "Tal",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Kontrollen hittade {{count}} fel. Sparar du det blir det en anteckning som återkommer för repetition.",
       "autoSaveConfirmBody_other": "Kontrollen hittade {{count}} fel. Sparar du dem blir de anteckningar som återkommer för repetition.",
       "newTopicConfirmTitle": "Börja på ett nytt ämne?",
-      "newTopicConfirmBody": "Det du har skrivit till det här ämnet raderas."
+      "newTopicConfirmBody": "Det du har skrivit till det här ämnet raderas.",
+      "aiCostNote": "Ett nytt ämne, en ledtråd och rättning av uppsatsen kostar en AI-åtgärd var. ”{{translate}}” och ”{{synonym}}” gör det inte."
     },
     "grammar": {
       "subtitle": "Ordna grammatiken efter ämne med tydliga, strukturerade anteckningar.",
@@ -1349,7 +1351,8 @@
         "excellent": "Utmärkt",
         "balanced": "På målet",
         "fast": "Nästan där",
-        "tooSlow": "För långsamt"
+        "tooSlow": "För långsamt",
+        "skimmed": "För snabbt för att räknas"
       },
       "result": {
         "average": "Snitt ord/min",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} överskridna tider"
       },
       "tryAgain": "Försök igen",
-      "backToSetup": "Tillbaka till inställningarna"
+      "backToSetup": "Tillbaka till inställningarna",
+      "skimmedHint": "Så snabbt kan ingen läsa. Ge varje del tid innan du går vidare."
     },
     "story": {
       "title": "Berättelseläge",

@@ -203,8 +203,16 @@ export const EssaysScreen = () => {
           )
         )}
 
-        {/* Topics and hints both come out of the daily AI actions. */}
-        <AllowanceHint kind="ai" />
+        {/* Topics, hints and the task check come out of the daily AI
+            actions; Translate and Synonym have only their own counts. QA
+            couldn't tell which button spends which, so it says. */}
+        <AllowanceHint
+          kind="ai"
+          note={t('writing.essays.aiCostNote', {
+            translate: t('writing.essays.helper.translate'),
+            synonym: t('writing.essays.helper.synonym'),
+          })}
+        />
       </div>
 
       {/* Writing setup — iOS configurationSection. */}
@@ -280,6 +288,7 @@ export const EssaysScreen = () => {
               }
             >
               <EssayHintButton
+                costsAI={!isPremiumAccount()}
                 difficulty={state.selectedDifficulty}
                 hintsUsedCount={state.hintsUsedCount}
                 isRequestingHint={state.isRequestingHint}

@@ -160,10 +160,16 @@ export const speedWPM = (wordsRead: number, seconds: number): number => {
   return Math.round(wordsRead / Math.max(seconds / 60, 1 / 60));
 };
 
-export type SpeedRating = 'excellent' | 'balanced' | 'fast' | 'tooSlow';
+export type SpeedRating = 'skimmed' | 'excellent' | 'balanced' | 'fast' | 'tooSlow';
+
+/** Faster than this nobody reads the text: the parts were clicked through.
+    QA saw 7320 words a minute rated "Excellent". */
+export const skimWPM = (target: SpeedTarget): number =>
+  Math.max(700, Math.round(TARGET_META[target].wpmRange[1] * 2.5));
 
 export const ratingFor = (achievedWPM: number, target: SpeedTarget): SpeedRating => {
   const [lo, hi] = TARGET_META[target].wpmRange;
+  if (achievedWPM > skimWPM(target)) return 'skimmed';
   if (achievedWPM >= hi + 40) return 'excellent';
   if (achievedWPM >= lo) return 'balanced';
   if (achievedWPM >= lo - 30) return 'fast';

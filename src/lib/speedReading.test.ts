@@ -70,6 +70,14 @@ describe('metrics', () => {
     expect(ratingFor(140, 'balanced')).toBe('tooSlow');
   });
 
+  it('a speed nobody reads at is "skimmed", not "excellent" (QA: 7320 wpm)', () => {
+    expect(ratingFor(7320, 'balanced')).toBe('skimmed');
+    expect(ratingFor(700, 'balanced')).toBe('excellent');
+    expect(ratingFor(701, 'relaxed')).toBe('skimmed');
+    expect(ratingFor(1100, 'challenge')).toBe('excellent');
+    expect(ratingFor(1200, 'challenge')).toBe('skimmed');
+  });
+
   it('timerViolations counts only in strict mode', () => {
     const times = [25, 10, 30];
     expect(timerViolations(times, { ...config, timer: 'strict' })).toBe(2); // limit 19

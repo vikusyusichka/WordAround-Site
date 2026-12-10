@@ -33,7 +33,8 @@ function ReadingLanding() {
       <div className="flex flex-col gap-8">
         <ReadingProgressCard />
 
-        <section className="flex flex-col gap-4">
+        {/* On a phone the modes come first, today's goal after them (QA). */}
+        <section className="flex flex-col gap-4 max-sm:order-first">
           <h2 className="text-[21px] font-bold text-(--color-primary-blue-dark) lg:text-[26px]">
             {t('reading.sectionTitle')}
           </h2>

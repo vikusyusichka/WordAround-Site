@@ -167,9 +167,11 @@ function SavedPracticeScreen() {
                     <span className={chip}>{findLanguage(session.languageId).title}</span>
                     <span className={chip}>{session.level}</span>
                     <span className={chip}>
-                      {session.result
+                      {/* A practice without questions has nothing to score:
+                          it reads "Completed", not 0% (QA). */}
+                      {session.result && session.result.totalQuestions > 0
                         ? `${session.result.comprehensionPercent}%`
-                        : t(`listening.saved.status.${session.status}`)}
+                        : t(`listening.saved.status.${session.result ? 'completed' : session.status}`)}
                     </span>
                   </div>
                   <span className="text-[12px] font-medium text-(--color-muted-text)">

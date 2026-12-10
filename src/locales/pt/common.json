@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Pesquisar",
       "label": "Pesquisar conjuntos, pastas e testes públicos"
-    }
+    },
+    "reviewSet": "Rever de novo"
   },
   "categories": {
     "speaking": "Oralidade",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Esta verificação encontrou {{count}} erro. Ao guardá-lo, torna-se uma nota que volta para revisão.",
       "autoSaveConfirmBody_other": "Esta verificação encontrou {{count}} erros. Ao guardá-los, tornam-se notas que voltam para revisão.",
       "newTopicConfirmTitle": "Começar um novo tema?",
-      "newTopicConfirmBody": "O que você escreveu para este tema será apagado."
+      "newTopicConfirmBody": "O que você escreveu para este tema será apagado.",
+      "aiCostNote": "Gerar um tema, uma dica e a correção da redação gastam uma ação de IA cada. «{{translate}}» e «{{synonym}}» não."
     },
     "grammar": {
       "subtitle": "Organize a gramática por tema com notas claras e estruturadas.",
@@ -1349,7 +1351,8 @@
         "excellent": "Excelente",
         "balanced": "Na meta",
         "fast": "Quase lá",
-        "tooSlow": "Demasiado lenta"
+        "tooSlow": "Demasiado lenta",
+        "skimmed": "Rápido demais para contar"
       },
       "result": {
         "average": "PPM médias",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} falhas de tempo"
       },
       "tryAgain": "Tentar novamente",
-      "backToSetup": "Voltar à configuração"
+      "backToSetup": "Voltar à configuração",
+      "skimmedHint": "Ninguém consegue ler tão rápido. Dê tempo a cada parte antes de continuar."
     },
     "story": {
       "title": "Modo história",

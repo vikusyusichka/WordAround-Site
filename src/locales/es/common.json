@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Buscar",
       "label": "Buscar conjuntos, carpetas y pruebas públicos"
-    }
+    },
+    "reviewSet": "Repasar de nuevo"
   },
   "categories": {
     "speaking": "Expresión oral",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Esta revisión encontró {{count}} error. Al guardarlo se convierte en una nota que vuelve para repasar.",
       "autoSaveConfirmBody_other": "Esta revisión encontró {{count}} errores. Al guardarlos se convierten en notas que vuelven para repasar.",
       "newTopicConfirmTitle": "¿Empezar otro tema?",
-      "newTopicConfirmBody": "Se borrará lo que has escrito para este tema."
+      "newTopicConfirmBody": "Se borrará lo que has escrito para este tema.",
+      "aiCostNote": "Generar un tema, una pista y la corrección de la redacción gastan una acción de IA cada uno. «{{translate}}» y «{{synonym}}» no."
     },
     "grammar": {
       "subtitle": "Organiza la gramática por temas con notas claras y estructuradas.",
@@ -1349,7 +1351,8 @@
         "excellent": "Excelente",
         "balanced": "En el objetivo",
         "fast": "Casi lo tienes",
-        "tooSlow": "Demasiado lenta"
+        "tooSlow": "Demasiado lenta",
+        "skimmed": "Demasiado rápido para contar"
       },
       "result": {
         "average": "PPM media",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} fallos de tiempo"
       },
       "tryAgain": "Intentar de nuevo",
-      "backToSetup": "Volver a la configuración"
+      "backToSetup": "Volver a la configuración",
+      "skimmedHint": "Nadie puede leer tan rápido. Dale tiempo a cada parte antes de seguir."
     },
     "story": {
       "title": "Modo historia",

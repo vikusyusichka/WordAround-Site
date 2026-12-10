@@ -330,7 +330,8 @@
     "search": {
       "placeholder": "Search",
       "label": "Search public sets, folders and tests"
-    }
+    },
+    "reviewSet": "Review again"
   },
   "categories": {
     "speaking": "Speaking",
@@ -660,7 +661,8 @@
         "remove": "Remove {{word}}"
       },
       "newTopicConfirmTitle": "Start a new topic?",
-      "newTopicConfirmBody": "What you have written for this topic will be cleared."
+      "newTopicConfirmBody": "What you have written for this topic will be cleared.",
+      "aiCostNote": "Generating a topic, a hint and checking the essay each use one AI action. {{translate}} and {{synonym}} don't."
     },
     "grammar": {
       "subtitle": "Organize grammar by topic with clear, structured notes.",
@@ -1445,7 +1447,8 @@
         "excellent": "Excellent",
         "balanced": "On target",
         "fast": "Almost there",
-        "tooSlow": "Too slow"
+        "tooSlow": "Too slow",
+        "skimmed": "Too fast to count"
       },
       "result": {
         "average": "Average WPM",
@@ -1454,7 +1457,8 @@
         "violations_other": "{{count}} timer misses"
       },
       "tryAgain": "Try again",
-      "backToSetup": "Back to setup"
+      "backToSetup": "Back to setup",
+      "skimmedHint": "That's faster than anyone can read. Give each part time before you go on."
     },
     "story": {
       "title": "Story Mode",
@@ -2277,7 +2281,8 @@
         "full": "Full test",
         "sample": "Sample task"
       },
-      "noMaterial": "No practice material for this part yet."
+      "noMaterial": "No practice material for this part yet.",
+      "practiseInApp": "Practice this skill"
     }
   },
   "memorize": {
@@ -2333,7 +2338,9 @@
       "hardWords": "Hard words",
       "mistakes_one": "{{count}} mistake",
       "mistakes_other": "{{count}} mistakes",
-      "practiceHard": "Practice hard words"
+      "practiceHard": "Practice hard words",
+      "nextStep": "To keep these words, check yourself with a Test tomorrow, then again in a few days.",
+      "nextStepHard": "Practice the hard words now, then check yourself with a Test tomorrow."
     },
     "settings": {
       "title": "Memorize settings",
@@ -2785,7 +2792,8 @@
     "folderTitle": "Share folder",
     "folderNote": "Sharing a folder also shares its private sets by link, so the folder’s link opens them all.",
     "testTitle": "Share test",
-    "testNote": "Taking the test needs an account: you’ll see each person’s name and result."
+    "testNote": "Taking the test needs an account: you’ll see each person’s name and result.",
+    "folderSetsStillShared": "These sets are still shared on their own, so their links keep working: {{names}}. To close one, open the set, press “Share” and choose “Private”."
   },
   "sharedSet": {
     "pageTitle": "Shared set",
@@ -2898,7 +2906,7 @@
         "transcription": "The free plan transcribes one audio or video file a week.",
         "tooLong": "The free plan transcribes files up to 3 minutes long."
       },
-      "renewsTomorrow": "The free allowance renews tomorrow.",
+      "renewsTomorrow": "The free allowance renews at {{time}}, in {{left}}.",
       "renewsOn": "The free allowance renews on {{date}}.",
       "premiumLine": "With Premium there is no limit.",
       "later": "Not now",
@@ -2911,12 +2919,16 @@
       "story": "Free new stories left today: {{left}} of {{limit}}",
       "transcription": "Free transcriptions left this week: {{left}} of {{limit}} (files up to {{minutes}} min)",
       "storyChapters": "The first {{chapters}} chapters are free; each one after that uses an AI action. Left today: {{left}} of {{limit}}",
-      "renewsTomorrow": "renews tomorrow",
+      "renewsTomorrow": "renews at {{time}}, in {{left}}",
       "renewsOn": "renews on {{date}}"
     },
     "locked": {
       "back": "Back to Speaking"
     },
-    "details": "What Premium adds and what you’ve used"
+    "details": "What Premium adds and what you’ve used",
+    "duration": {
+      "hoursMinutes": "{{h}} h {{m}} min",
+      "minutes": "{{m}} min"
+    }
   }
 }

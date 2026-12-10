@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Serĉi",
       "label": "Serĉi publikajn arojn, dosierujojn kaj testojn"
-    }
+    },
+    "reviewSet": "Ripeti denove"
   },
   "categories": {
     "speaking": "Parolado",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Ĉi tiu kontrolo trovis {{count}} eraron. Konservi ĝin faras el ĝi noton kiu revenas por revizio.",
       "autoSaveConfirmBody_other": "Ĉi tiu kontrolo trovis {{count}} erarojn. Konservi ilin faras el ili notojn kiuj revenas por revizio.",
       "newTopicConfirmTitle": "Ĉu komenci novan temon?",
-      "newTopicConfirmBody": "Kion vi skribis por ĉi tiu temo, estos forviŝita."
+      "newTopicConfirmBody": "Kion vi skribis por ĉi tiu temo, estos forviŝita.",
+      "aiCostNote": "Nova temo, sugesto kaj kontrolo de la eseo uzas po unu AI-agon. „{{translate}}“ kaj „{{synonym}}“ ne."
     },
     "grammar": {
       "subtitle": "Ordigu la gramatikon laŭ temoj per klaraj, strukturitaj notoj.",
@@ -1349,7 +1351,8 @@
         "excellent": "Bonege",
         "balanced": "Ĉe la celo",
         "fast": "Preskaŭ tie",
-        "tooSlow": "Tro malrapida"
+        "tooSlow": "Tro malrapida",
+        "skimmed": "Tro rapide por taksi"
       },
       "result": {
         "average": "Meza VPM",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} tempaj maltrafoj"
       },
       "tryAgain": "Provi denove",
-      "backToSetup": "Reen al la agordo"
+      "backToSetup": "Reen al la agordo",
+      "skimmedHint": "Neniu povas legi tiel rapide. Donu tempon al ĉiu parto antaŭ ol daŭrigi."
     },
     "story": {
       "title": "Rakonta reĝimo",

@@ -31,6 +31,17 @@ describe('defaults', () => {
 });
 
 describe('persistence', () => {
+  it('picks up a theme changed in another tab', () => {
+    localStorage.setItem(PREFERENCE_KEYS.theme, 'dark');
+    window.dispatchEvent(new StorageEvent('storage', { key: PREFERENCE_KEYS.theme, newValue: 'dark' }));
+    expect(usePreferences.getState().theme).toBe('dark');
+
+    /* Some other site key leaves the store alone. */
+    usePreferences.setState({ theme: 'light' });
+    window.dispatchEvent(new StorageEvent('storage', { key: 'something.else', newValue: 'x' }));
+    expect(usePreferences.getState().theme).toBe('light');
+  });
+
   it('writes the theme under the iOS UserDefaults key', () => {
     usePreferences.getState().setTheme('light');
     expect(localStorage.getItem(PREFERENCE_KEYS.theme)).toBe('light');

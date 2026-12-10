@@ -265,6 +265,22 @@ describe('Test from a set', () => {
       await takeTest(vi.fn(), 1);
       expect(screen.getByRole('status')).toHaveTextContent('Homework not countedIt needs at least 100%.');
     });
+
+    /* QA: with one card there is nothing to set up, yet the student had to
+       press Start, then Start test on a screen with nothing to choose. */
+    it('with nothing to choose, starts straight away', () => {
+      saveSetTestSettings({ count: 5, direction: 'wordToTranslation', types: ['choice'] });
+      const one = makeSet({ cards: [cards[0]] });
+      render(
+        <Harness
+          set={one}
+          homework={{ assignment: { ...homework, sets: [{ id: 's1', title: 'Animals', cards: 1 }] }, onBack: vi.fn() }}
+        />,
+      );
+      expect(screen.queryByRole('button', { name: 'Start test' })).not.toBeInTheDocument();
+      expect(questions()).toHaveLength(1);
+      expect(within(questions()[0]).getByRole('textbox')).toBeInTheDocument();
+    });
   });
 
   it('a set without full cards has nothing to test', () => {

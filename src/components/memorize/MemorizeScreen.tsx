@@ -565,10 +565,18 @@ const WordList = ({
               className="flex items-center gap-3 px-4 py-3"
               style={i > 0 ? { borderTop: `1px solid ${fade(theme.borderColor, 30)}` } : undefined}
             >
-              <span className="min-w-0 flex-1 truncate text-[15px] font-bold" style={{ color: theme.titleColor }}>
+              {/* Wrap on a phone rather than cut a short word to "ga…" (QA);
+                  one line with an ellipsis once the row is wide. */}
+              <span
+                className="min-w-0 flex-1 text-[15px] font-bold break-words md:truncate"
+                style={{ color: theme.titleColor }}
+              >
                 {card.word}
               </span>
-              <span className="min-w-0 flex-1 truncate text-right text-[15px] font-medium" style={{ color: theme.mutedTextColor }}>
+              <span
+                className="min-w-0 flex-1 text-right text-[15px] font-medium break-words md:truncate"
+                style={{ color: theme.mutedTextColor }}
+              >
                 {card.translation}
               </span>
               {trailing?.(id)}
@@ -643,6 +651,11 @@ const FinishView = ({
           {t('memorize.finish.correctOf', { correct: session.correctAnswers, total: session.answers })}
         </span>
       </div>
+      {/* What to do next: QA's newcomer finished a round and didn't know
+          whether, or when, to come back. */}
+      <p className="max-w-[420px] text-center text-[15px] leading-snug font-semibold" style={{ color: theme.mutedTextColor }}>
+        {hard.length > 0 ? t('memorize.finish.nextStepHard') : t('memorize.finish.nextStep')}
+      </p>
       <WordList
         title={t('memorize.finish.hardWords')}
         ids={hard}

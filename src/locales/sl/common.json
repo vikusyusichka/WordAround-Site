@@ -333,7 +333,8 @@
     "search": {
       "placeholder": "Iskanje",
       "label": "Iskanje javnih kompletov, map in testov"
-    }
+    },
+    "reviewSet": "Ponovi še enkrat"
   },
   "categories": {
     "speaking": "Govorjenje",
@@ -629,7 +630,8 @@
       "autoSaveConfirmBody_two": "To preverjanje je našlo {{count}} napaki. S shranjevanjem postaneta zapiska, ki se vrneta v ponavljanje.",
       "autoSaveConfirmBody_few": "To preverjanje je našlo {{count}} napake. S shranjevanjem postanejo zapiski, ki se vrnejo v ponavljanje.",
       "newTopicConfirmTitle": "Začnem novo temo?",
-      "newTopicConfirmBody": "Kar ste napisali za to temo, bo izbrisano."
+      "newTopicConfirmBody": "Kar ste napisali za to temo, bo izbrisano.",
+      "aiCostNote": "Nova tema, namig in preverjanje eseja porabijo vsak po eno dejanje z UI. »{{translate}}« in »{{synonym}}« ne."
     },
     "grammar": {
       "subtitle": "Slovnico uredite po temah z jasnimi, strukturiranimi zapiski.",
@@ -1393,7 +1395,8 @@
         "excellent": "Odlično",
         "balanced": "Na cilju",
         "fast": "Skoraj tam",
-        "tooSlow": "Prepočasi"
+        "tooSlow": "Prepočasi",
+        "skimmed": "Prehitro za oceno"
       },
       "result": {
         "average": "Povprečje besed/min",
@@ -1404,7 +1407,8 @@
         "violations_few": "{{count}} prekoračitve časa"
       },
       "tryAgain": "Poskusi znova",
-      "backToSetup": "Nazaj na nastavitve"
+      "backToSetup": "Nazaj na nastavitve",
+      "skimmedHint": "Tako hitro ne bere nihče. Vsakemu delu namenite čas, preden nadaljujete."
     },
     "story": {
       "title": "Način zgodbe",

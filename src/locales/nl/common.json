@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Zoeken",
       "label": "Zoek openbare sets, mappen en toetsen"
-    }
+    },
+    "reviewSet": "Opnieuw herhalen"
   },
   "categories": {
     "speaking": "Spreken",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Deze controle vond {{count}} fout. Door hem op te slaan wordt het een notitie die terugkomt om te herhalen.",
       "autoSaveConfirmBody_other": "Deze controle vond {{count}} fouten. Door ze op te slaan worden het notities die terugkomen om te herhalen.",
       "newTopicConfirmTitle": "Nieuw onderwerp beginnen?",
-      "newTopicConfirmBody": "Wat je voor dit onderwerp hebt geschreven, wordt gewist."
+      "newTopicConfirmBody": "Wat je voor dit onderwerp hebt geschreven, wordt gewist.",
+      "aiCostNote": "Een nieuw onderwerp, een hint en het nakijken van je essay kosten elk één AI-actie. ‘{{translate}}’ en ‘{{synonym}}’ niet."
     },
     "grammar": {
       "subtitle": "Orden grammatica per onderwerp met heldere, gestructureerde notities.",
@@ -1349,7 +1351,8 @@
         "excellent": "Uitstekend",
         "balanced": "Op schema",
         "fast": "Bijna",
-        "tooSlow": "Te langzaam"
+        "tooSlow": "Te langzaam",
+        "skimmed": "Te snel om te tellen"
       },
       "result": {
         "average": "Gemiddelde WPM",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} keer buiten de tijd"
       },
       "tryAgain": "Opnieuw proberen",
-      "backToSetup": "Terug naar de instellingen"
+      "backToSetup": "Terug naar de instellingen",
+      "skimmedHint": "Zo snel kan niemand lezen. Neem voor elk deel de tijd voordat je verdergaat."
     },
     "story": {
       "title": "Verhaalmodus",

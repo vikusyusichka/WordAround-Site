@@ -127,10 +127,10 @@ export const NoteToSetSheet = ({
                       className="size-5 shrink-0 accent-(--color-primary-blue)"
                     />
                     <span className="flex min-w-0 flex-col">
-                      <span className="truncate text-[14px] font-bold text-(--color-primary-blue-dark)">
+                      <span className="text-[14px] font-bold break-words text-(--color-primary-blue-dark) md:truncate">
                         {pair.word}
                       </span>
-                      <span className="truncate text-[13px] font-semibold text-(--color-text-secondary)">
+                      <span className="text-[13px] font-semibold break-words text-(--color-text-secondary) md:truncate">
                         {pair.translation}
                       </span>
                     </span>

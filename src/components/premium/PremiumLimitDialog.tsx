@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
-import { renewalDate } from '@/components/premium/renewal';
+import { renewalText } from '@/components/premium/renewal';
 import { usePremium } from '@/hooks/usePremium';
 import { usePremiumStore, type LimitPrompt } from '@/stores/premiumStore';
 
@@ -41,11 +41,9 @@ const LimitDialog = ({ prompt }: { prompt: LimitPrompt }) => {
   const tooLong = prompt.reason === 'too-long';
   const titleKey = tooLong ? 'tooLong' : prompt.kind;
 
-  const renewLine = (() => {
-    if (tooLong) return null;
-    const date = renewalDate(usage, prompt.kind, Date.now(), i18n.resolvedLanguage);
-    return date ? t('premium.limit.renewsOn', { date }) : t('premium.limit.renewsTomorrow');
-  })();
+  const renewLine = tooLong
+    ? null
+    : renewalText(usage, prompt.kind, Date.now(), i18n.resolvedLanguage, t, 'limit');
 
   return (
     <div

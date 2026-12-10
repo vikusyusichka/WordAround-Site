@@ -52,6 +52,7 @@ export const Route = createFileRoute('/_authed/practice/reading/speed/')({
 });
 
 const RATING_COLOR: Record<string, string> = {
+  skimmed: 'var(--color-accent-amber)',
   excellent: 'var(--color-accent-green)',
   balanced: 'var(--color-primary-blue)',
   fast: 'var(--color-accent-amber)',
@@ -429,6 +430,11 @@ function SpeedReadingScreen() {
               >
                 {t(`reading.speed.rating.${session.result.rating}`)}
               </span>
+              {session.result.rating === 'skimmed' && (
+                <p className="max-w-[340px] text-center text-[13px] font-medium text-(--color-text-secondary)">
+                  {t('reading.speed.skimmedHint')}
+                </p>
+              )}
               <div className="flex items-baseline gap-6">
                 <div className="flex flex-col items-center">
                   <span className="text-[36px] font-extrabold text-(--color-primary-blue-dark)">

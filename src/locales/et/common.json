@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Otsi",
       "label": "Otsi avalikke komplekte, kaustu ja teste"
-    }
+    },
+    "reviewSet": "Korda uuesti"
   },
   "categories": {
     "speaking": "Rääkimine",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "See kontroll leidis {{count}} vea. Salvestamisel saab sellest märge, mis tuleb kordamiseks tagasi.",
       "autoSaveConfirmBody_other": "See kontroll leidis {{count}} viga. Salvestamisel saavad neist märkmed, mis tulevad kordamiseks tagasi.",
       "newTopicConfirmTitle": "Kas alustada uut teemat?",
-      "newTopicConfirmBody": "Selle teema jaoks kirjutatu kustutatakse."
+      "newTopicConfirmBody": "Selle teema jaoks kirjutatu kustutatakse.",
+      "aiCostNote": "Uus teema, vihje ja essee kontroll kasutavad igaüks ühe tehisaru toimingu. „{{translate}}“ ja „{{synonym}}“ mitte."
     },
     "grammar": {
       "subtitle": "Korralda grammatika teemade kaupa selgeteks, struktureeritud märkmeteks.",
@@ -1349,7 +1351,8 @@
         "excellent": "Suurepärane",
         "balanced": "Eesmärgil",
         "fast": "Peaaegu kohal",
-        "tooSlow": "Liiga aeglane"
+        "tooSlow": "Liiga aeglane",
+        "skimmed": "Liiga kiire, et arvestada"
       },
       "result": {
         "average": "Keskmine sõna/min",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} ajaületust"
       },
       "tryAgain": "Proovi uuesti",
-      "backToSetup": "Tagasi seadete juurde"
+      "backToSetup": "Tagasi seadete juurde",
+      "skimmedHint": "Nii kiiresti ei suuda keegi lugeda. Anna igale osale aega, enne kui edasi lähed."
     },
     "story": {
       "title": "Lugude režiim",

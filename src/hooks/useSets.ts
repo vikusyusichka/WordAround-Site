@@ -29,12 +29,17 @@ import { useUid } from '@/hooks/useUid';
 
 export const setsKey = (uid: string | null) => ['sets', uid] as const;
 
+/* The library is read again when the tab comes back (once it is older than
+   the 30 s stale time): a set or folder added or removed in another tab, or
+   on the phone, showed up only after a reload (QA). Unchanged data keeps its
+   objects, so nothing on screen re-renders for nothing. */
 export const useSetsQuery = () => {
   const uid = useUid();
   return useQuery({
     queryKey: setsKey(uid),
     queryFn: () => setService.fetchSets(uid as string),
     enabled: !!uid,
+    refetchOnWindowFocus: true,
   });
 };
 
@@ -45,6 +50,7 @@ export const useFolderSetsQuery = (folderID: string) => {
     queryKey: ['sets', uid, 'folder', folderID],
     queryFn: () => setService.fetchSetsByFolder(folderID, uid as string),
     enabled: !!uid,
+    refetchOnWindowFocus: true,
   });
 };
 

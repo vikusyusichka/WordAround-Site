@@ -141,11 +141,14 @@ function ContinueLearningCard({ set }: { set: FlashcardSet }) {
   const preview = mapSetToPreview(set, t('sets.cardCount', { count: set.cards.length }), mastered);
   /* The card prints the unit as given; the mapper's is the English fallback. */
   const item = { ...preview, unit: t('sets.cardsUnit', { count: preview.totalValue }) };
+  /* Every card learned: "Continue learning" on a 1/1 set left a newcomer
+     unsure what was left to do (QA). It says review instead. */
+  const allLearned = !isLoading && set.cards.length > 0 && mastered >= set.cards.length;
   return (
     <ProgressCard
       item={item}
       layout="action"
-      title={t('home.continueLearning')}
+      title={allLearned ? t('home.reviewSet') : t('home.continueLearning')}
       subtitle={preview.title}
       actionSystemName="arrow.right"
       pending={isLoading}

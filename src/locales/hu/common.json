@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Keresés",
       "label": "Nyilvános csomagok, mappák és tesztek keresése"
-    }
+    },
+    "reviewSet": "Ismételd át újra"
   },
   "categories": {
     "speaking": "Beszéd",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Ez az ellenőrzés {{count}} hibát talált. Ha mented, jegyzet lesz belőle, amely visszatér ismétlésre.",
       "autoSaveConfirmBody_other": "Ez az ellenőrzés {{count}} hibát talált. Ha mented őket, jegyzetek lesznek belőlük, amelyek visszatérnek ismétlésre.",
       "newTopicConfirmTitle": "Új témát kezdesz?",
-      "newTopicConfirmBody": "Amit ehhez a témához írtál, törlődik."
+      "newTopicConfirmBody": "Amit ehhez a témához írtál, törlődik.",
+      "aiCostNote": "Az új téma, a tipp és az esszé ellenőrzése egy-egy MI-műveletet használ. A „{{translate}}” és a „{{synonym}}” nem."
     },
     "grammar": {
       "subtitle": "Rendezd a nyelvtant témák szerint, világos, tagolt jegyzetekbe.",
@@ -1349,7 +1351,8 @@
         "excellent": "Kiváló",
         "balanced": "Célon",
         "fast": "Majdnem",
-        "tooSlow": "Túl lassú"
+        "tooSlow": "Túl lassú",
+        "skimmed": "Túl gyors az értékeléshez"
       },
       "result": {
         "average": "Átlag szó/perc",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} időtúllépés"
       },
       "tryAgain": "Újra",
-      "backToSetup": "Vissza a beállításokhoz"
+      "backToSetup": "Vissza a beállításokhoz",
+      "skimmedHint": "Ilyen gyorsan senki sem tud olvasni. Adj időt minden résznek, mielőtt továbblépsz."
     },
     "story": {
       "title": "Történet mód",

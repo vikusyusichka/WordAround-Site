@@ -330,7 +330,8 @@
     "search": {
       "placeholder": "Meklēt",
       "label": "Meklēt publiskus komplektus, mapes un testus"
-    }
+    },
+    "reviewSet": "Atkārtot vēlreiz"
   },
   "categories": {
     "speaking": "Runāšana",
@@ -622,7 +623,8 @@
       "autoSaveConfirmBody_other": "Šī pārbaude atrada {{count}} kļūdas. Saglabājot tās kļūst par piezīmēm, kas atgriežas atkārtošanai.",
       "autoSaveConfirmBody_zero": "Šī pārbaude atrada {{count}} kļūdu. Saglabājot tās kļūst par piezīmēm, kas atgriežas atkārtošanai.",
       "newTopicConfirmTitle": "Sākt jaunu tēmu?",
-      "newTopicConfirmBody": "Šai tēmai uzrakstītais tiks izdzēsts."
+      "newTopicConfirmBody": "Šai tēmai uzrakstītais tiks izdzēsts.",
+      "aiCostNote": "Jauna tēma, padoms un esejas pārbaude katrs izmanto vienu MI darbību. “{{translate}}” un “{{synonym}}” ne."
     },
     "grammar": {
       "subtitle": "Sakārtojiet gramatiku pa tēmām skaidrās, strukturētās piezīmēs.",
@@ -1371,7 +1373,8 @@
         "excellent": "Teicami",
         "balanced": "Mērķī",
         "fast": "Gandrīz",
-        "tooSlow": "Pārāk lēni"
+        "tooSlow": "Pārāk lēni",
+        "skimmed": "Pārāk ātri, lai ieskaitītu"
       },
       "result": {
         "average": "Vidēji vārdi/min",
@@ -1381,7 +1384,8 @@
         "violations_zero": "{{count}} laika pārsniegumu"
       },
       "tryAgain": "Mēģināt vēlreiz",
-      "backToSetup": "Atpakaļ uz iestatījumiem"
+      "backToSetup": "Atpakaļ uz iestatījumiem",
+      "skimmedHint": "Tik ātri neviens nespēj lasīt. Veltiet laiku katrai daļai, pirms turpināt."
     },
     "story": {
       "title": "Stāsta režīms",

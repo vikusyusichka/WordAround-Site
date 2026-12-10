@@ -40,7 +40,9 @@ function SpeakingLanding() {
           subtitle={t('speaking.today.subtitle')}
         />
 
-        <section className="flex flex-col gap-4">
+        {/* On a phone the modes come first and today's goal after them: the
+            last mode (Pronunciation) sat a long scroll down (QA). */}
+        <section className="flex flex-col gap-4 max-sm:order-first">
           <h2 className="text-[21px] font-bold text-(--color-primary-blue-dark) lg:text-[26px]">
             {t('speaking.sectionTitle')}
           </h2>

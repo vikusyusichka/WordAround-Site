@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Søk",
       "label": "Søk i offentlige sett, mapper og tester"
-    }
+    },
+    "reviewSet": "Repeter igjen"
   },
   "categories": {
     "speaking": "Muntlig",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Denne sjekken fant {{count}} feil. Lagrer du den, blir den et notat som kommer tilbake til repetisjon.",
       "autoSaveConfirmBody_other": "Denne sjekken fant {{count}} feil. Lagrer du dem, blir de notater som kommer tilbake til repetisjon.",
       "newTopicConfirmTitle": "Starte et nytt tema?",
-      "newTopicConfirmBody": "Det du har skrevet til dette temaet, blir slettet."
+      "newTopicConfirmBody": "Det du har skrevet til dette temaet, blir slettet.",
+      "aiCostNote": "Et nytt emne, et hint og sjekk av teksten bruker én AI-handling hver. «{{translate}}» og «{{synonym}}» gjør ikke det."
     },
     "grammar": {
       "subtitle": "Ordne grammatikken etter tema med tydelige, strukturerte notater.",
@@ -1349,7 +1351,8 @@
         "excellent": "Utmerket",
         "balanced": "På målet",
         "fast": "Nesten der",
-        "tooSlow": "For sakte"
+        "tooSlow": "For sakte",
+        "skimmed": "For raskt til å telle"
       },
       "result": {
         "average": "Snitt ord/min",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} overskredne tider"
       },
       "tryAgain": "Prøv igjen",
-      "backToSetup": "Tilbake til oppsettet"
+      "backToSetup": "Tilbake til oppsettet",
+      "skimmedHint": "Så raskt kan ingen lese. Gi hver del tid før du går videre."
     },
     "story": {
       "title": "Historiemodus",

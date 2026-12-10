@@ -333,7 +333,8 @@
     "search": {
       "placeholder": "Hľadať",
       "label": "Hľadať verejné sady, priečinky a testy"
-    }
+    },
+    "reviewSet": "Zopakovať znova"
   },
   "categories": {
     "speaking": "Hovorenie",
@@ -626,7 +627,8 @@
       "autoSaveConfirmBody_other": "Táto kontrola našla {{count}} chýb. Uložením z nich vzniknú poznámky, ktoré sa vrátia na opakovanie.",
       "autoSaveConfirmBody_few": "Táto kontrola našla {{count}} chyby. Uložením z nich vzniknú poznámky, ktoré sa vrátia na opakovanie.",
       "newTopicConfirmTitle": "Začať novú tému?",
-      "newTopicConfirmBody": "Čo ste k tejto téme napísali, sa vymaže."
+      "newTopicConfirmBody": "Čo ste k tejto téme napísali, sa vymaže.",
+      "aiCostNote": "Nová téma, nápoveda aj kontrola eseje stoja každá jednu akciu AI. „{{translate}}“ a „{{synonym}}“ nie."
     },
     "grammar": {
       "subtitle": "Usporiadajte gramatiku podľa tém do prehľadných štruktúrovaných poznámok.",
@@ -1375,7 +1377,8 @@
         "excellent": "Výborné",
         "balanced": "V cieli",
         "fast": "Skoro tam",
-        "tooSlow": "Príliš pomalé"
+        "tooSlow": "Príliš pomalé",
+        "skimmed": "Príliš rýchlo na hodnotenie"
       },
       "result": {
         "average": "Priemer slov/min",
@@ -1385,7 +1388,8 @@
         "violations_few": "{{count}} nedodržania času"
       },
       "tryAgain": "Skúsiť znova",
-      "backToSetup": "Späť na nastavenia"
+      "backToSetup": "Späť na nastavenia",
+      "skimmedHint": "Takto rýchlo nikto čítať nedokáže. Dajte každej časti čas, než budete pokračovať."
     },
     "story": {
       "title": "Režim príbehu",

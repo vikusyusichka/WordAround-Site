@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Søg",
       "label": "Søg i offentlige sæt, mapper og tests"
-    }
+    },
+    "reviewSet": "Repetér igen"
   },
   "categories": {
     "speaking": "Tale",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Tjekket fandt {{count}} fejl. Gemmer du den, bliver den til en note, der vender tilbage til repetition.",
       "autoSaveConfirmBody_other": "Tjekket fandt {{count}} fejl. Gemmer du dem, bliver de til noter, der vender tilbage til repetition.",
       "newTopicConfirmTitle": "Start et nyt emne?",
-      "newTopicConfirmBody": "Det, du har skrevet til dette emne, bliver slettet."
+      "newTopicConfirmBody": "Det, du har skrevet til dette emne, bliver slettet.",
+      "aiCostNote": "Et nyt emne, et tip og tjek af stilen bruger hver én AI-handling. »{{translate}}« og »{{synonym}}« gør ikke."
     },
     "grammar": {
       "subtitle": "Organisér grammatikken efter emne med klare, strukturerede noter.",
@@ -1349,7 +1351,8 @@
         "excellent": "Fremragende",
         "balanced": "På målet",
         "fast": "Næsten der",
-        "tooSlow": "For langsomt"
+        "tooSlow": "For langsomt",
+        "skimmed": "For hurtigt til at tælle"
       },
       "result": {
         "average": "Gennemsnit ord/min.",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} overskredne tider"
       },
       "tryAgain": "Prøv igen",
-      "backToSetup": "Tilbage til opsætningen"
+      "backToSetup": "Tilbage til opsætningen",
+      "skimmedHint": "Så hurtigt kan ingen læse. Giv hver del tid, før du går videre."
     },
     "story": {
       "title": "Historietilstand",

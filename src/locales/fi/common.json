@@ -327,7 +327,8 @@
     "search": {
       "placeholder": "Hae",
       "label": "Hae julkisia settejä, kansioita ja testejä"
-    }
+    },
+    "reviewSet": "Kertaa uudelleen"
   },
   "categories": {
     "speaking": "Puhuminen",
@@ -615,7 +616,8 @@
       "autoSaveConfirmBody_one": "Tarkistus löysi {{count}} virheen. Kun tallennat sen, siitä tulee muistiinpano, joka palaa kertaukseen.",
       "autoSaveConfirmBody_other": "Tarkistus löysi {{count}} virhettä. Kun tallennat ne, niistä tulee muistiinpanoja, jotka palaavat kertaukseen.",
       "newTopicConfirmTitle": "Aloitetaanko uusi aihe?",
-      "newTopicConfirmBody": "Tähän aiheeseen kirjoittamasi teksti poistetaan."
+      "newTopicConfirmBody": "Tähän aiheeseen kirjoittamasi teksti poistetaan.",
+      "aiCostNote": "Uusi aihe, vihje ja esseen tarkistus käyttävät kukin yhden tekoälytoiminnon. ”{{translate}}” ja ”{{synonym}}” eivät käytä."
     },
     "grammar": {
       "subtitle": "Järjestä kielioppi aiheittain selkeiksi, jäsennellyiksi muistiinpanoiksi.",
@@ -1349,7 +1351,8 @@
         "excellent": "Erinomainen",
         "balanced": "Tavoitteessa",
         "fast": "Melkein perillä",
-        "tooSlow": "Liian hidas"
+        "tooSlow": "Liian hidas",
+        "skimmed": "Liian nopea laskettavaksi"
       },
       "result": {
         "average": "Keskiarvo sanaa/min",
@@ -1358,7 +1361,8 @@
         "violations_other": "{{count}} aikaylitystä"
       },
       "tryAgain": "Yritä uudelleen",
-      "backToSetup": "Takaisin asetuksiin"
+      "backToSetup": "Takaisin asetuksiin",
+      "skimmedHint": "Näin nopeasti kukaan ei pysty lukemaan. Anna jokaiselle osalle aikaa ennen kuin jatkat."
     },
     "story": {
       "title": "Tarinatila",

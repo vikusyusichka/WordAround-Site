@@ -92,6 +92,20 @@ export const SetTestScreen = ({ set, theme, test, onExit, homework }: SetTestScr
     scrollRef.current?.scrollTo({ top: 0 });
   }, [test.phase]);
 
+  /* Homework that leaves nothing to choose — the count is fixed and the set
+     makes only one kind of question — starts at once: the settings screen
+     in between was one more tap with nothing on it to decide (QA). Once per
+     visit, so "Change settings" after the results still shows it. */
+  const autoStarted = useRef(false);
+  const nothingToChoose =
+    !!homework && test.maxCount > 0 && test.minCount >= test.maxCount && test.allowedTypes.length <= 1;
+  const { phase, start } = test;
+  useEffect(() => {
+    if (autoStarted.current || !nothingToChoose || phase !== 'setup') return;
+    autoStarted.current = true;
+    start();
+  }, [nothingToChoose, phase, start]);
+
   const total = test.questions.length;
   const answered = total - unansweredCount(test.questions, test.answers);
   /* Leaving with answers given loses them, so it asks first — whichever way

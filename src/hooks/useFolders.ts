@@ -16,6 +16,8 @@ export const useFoldersQuery = () => {
     queryKey: foldersKey(uid),
     queryFn: () => folderService.fetchFolders(uid as string),
     enabled: !!uid,
+    /* Read again when the tab comes back: see useSetsQuery (QA). */
+    refetchOnWindowFocus: true,
   });
 };
 

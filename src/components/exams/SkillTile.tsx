@@ -6,6 +6,7 @@
    empty page (QA) — just a line saying so. On a phone the tile is compact:
    Continue is the arrow beside the skill's name rather than a button row of
    its own. */
+import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
@@ -16,6 +17,14 @@ import type { ExamSkill, ExamVariant } from '@/lib/exams/types';
 import { useDuration } from './useDuration';
 import { SkillBar } from './SkillBar';
 import { CARD } from './ui';
+
+/** Where WordAround practises each skill. */
+const PRACTICE_ROUTE = {
+  reading: '/practice/reading',
+  listening: '/practice/listening',
+  writing: '/practice/writing',
+  speaking: '/practice/speaking',
+} as const satisfies Record<ExamSkill, string>;
 
 interface SkillTileProps {
   skill: ExamSkill;
@@ -70,7 +79,19 @@ export const SkillTile = ({ skill, variant, progress, last, lastLabel, empty, on
       {empty ? (
         <p className="text-[14px] font-semibold text-(--color-muted-text)">{t('exams.page.noTestsYet')}</p>
       ) : noMaterial ? (
-        <p className="text-[14px] font-semibold text-(--color-muted-text)">{t('exams.page.noMaterial')}</p>
+        /* Nothing official to do yet (DELE: the Cervantes models are
+           offline): a way to practise the skill meanwhile, so the candidate
+           isn't left with nowhere to start (QA). */
+        <div className="flex flex-col items-start gap-2.5">
+          <p className="text-[14px] font-semibold text-(--color-muted-text)">{t('exams.page.noMaterial')}</p>
+          <Link
+            to={PRACTICE_ROUTE[skill]}
+            className="flex h-10 items-center gap-1.5 rounded-xl bg-(--skill-accent-soft) px-4 text-[14px] font-bold text-(--skill-accent-text) active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
+          >
+            {t('exams.page.practiseInApp')}
+            <Icon name="arrow.right" className="size-4" />
+          </Link>
+        </div>
       ) : (
         <div className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-3 text-[13px] font-semibold text-(--color-muted-text)">
