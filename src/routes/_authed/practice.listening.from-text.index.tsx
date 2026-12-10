@@ -59,11 +59,27 @@ function ListenFromTextSetup() {
   ]);
   const [title, setTitle] = useState('');
   const [text, setText] = useState('');
-  const [validation, setValidation] = useState<string | null>(null);
+  /* Set by a refused start; the message follows the text as it is now, so
+     fixing the text clears it (as in Reading's Add text, QA). */
+  const [triedToStart, setTriedToStart] = useState(false);
   const [isStarting, setIsStarting] = useState(false);
 
   /* Real words only, as in Reading: dots or emoji are not words (QA). */
   const wordCount = useMemo(() => readingWordCount(text), [text]);
+
+  /* iOS validation order + messages. */
+  const trimmedLength = text.trim().length;
+  const problem =
+    trimmedLength === 0
+      ? 'empty'
+      : trimmedLength < LISTENING_MIN_CHARACTERS
+        ? 'tooShort'
+        : trimmedLength > LISTENING_MAX_CHARACTERS
+          ? 'tooLong'
+          : addQuestions && wordCount < LISTENING_MIN_WORDS_FOR_QUESTIONS
+            ? 'tooFewWords'
+            : null;
+  const validation = triedToStart && problem ? t(`listening.fromText.validation.${problem}`) : null;
 
   const toggleType = (type: ListeningQuestionType) => {
     setQuestionTypes((prev) => {
@@ -75,19 +91,10 @@ function ListenFromTextSetup() {
   };
 
   const startListening = async () => {
-    const trimmed = text.trim();
-    /* iOS validation order + messages. */
-    if (trimmed.length === 0) return setValidation(t('listening.fromText.validation.empty'));
-    if (trimmed.length < LISTENING_MIN_CHARACTERS) {
-      return setValidation(t('listening.fromText.validation.tooShort'));
+    if (problem) {
+      setTriedToStart(true);
+      return;
     }
-    if (trimmed.length > LISTENING_MAX_CHARACTERS) {
-      return setValidation(t('listening.fromText.validation.tooLong'));
-    }
-    if (addQuestions && wordCount < LISTENING_MIN_WORDS_FOR_QUESTIONS) {
-      return setValidation(t('listening.fromText.validation.tooFewWords'));
-    }
-    setValidation(null);
     setIsStarting(true);
 
     const estimatedMinutes = listeningEstimatedMinutes(wordCount);
@@ -104,7 +111,7 @@ function ListenFromTextSetup() {
       elapsedSeconds: 0,
       progress: 0,
       playbackPosition: 0,
-      text: trimmed,
+      text: text.trim(),
       voiceSpeed,
       voiceType,
       showTextWhileListening: showText,

@@ -122,13 +122,19 @@ function AddTextScreen() {
   const [focus, setFocus] = useState<ReadingFocus>('mainIdea');
   const [questionTypes, setQuestionTypes] = useState<ReadingQuestionType[]>(DEFAULT_QUESTION_TYPES);
   const [assistance, setAssistance] = useState<ReadingAssistanceOptions>(DEFAULT_ASSISTANCE);
-  const [validation, setValidation] = useState<'empty' | 'tooShort' | null>(null);
+  /* Set by a refused save. The message itself is worked out from the text
+     as it is now, so it changes or goes as the text is fixed — it used to
+     stay ("Add at least 20 words.") over a 50-word text until Save (QA). */
+  const [triedToSave, setTriedToSave] = useState(false);
   const [showMore, setShowMore] = useState(
     () => typeof window !== 'undefined' && window.matchMedia?.('(min-width: 768px)').matches === true,
   );
   const keyboardInset = useKeyboardInset();
 
   const wordCount = useMemo(() => readingWordCount(content), [content]);
+  const problem: 'empty' | 'tooShort' | null =
+    content.trim().length === 0 ? 'empty' : wordCount < MIN_WORDS ? 'tooShort' : null;
+  const validation = triedToSave ? problem : null;
   const detected = useMemo(
     () => (content.trim().length > 0 ? detectLevel(content) : 'A1'),
     [content],
@@ -255,15 +261,10 @@ function AddTextScreen() {
   };
 
   const handleSave = (start: boolean) => {
-    if (content.trim().length === 0) {
-      setValidation('empty');
+    if (problem) {
+      setTriedToSave(true);
       return;
     }
-    if (wordCount < MIN_WORDS) {
-      setValidation('tooShort');
-      return;
-    }
-    setValidation(null);
     void saveModeLanguage(uid, 'myTexts', languageId).catch(() => {});
 
     const normalized = normalizeReadingText(content);
