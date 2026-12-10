@@ -12,7 +12,6 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '@/components/primitives/Icon';
 import {
   GOAL_OPTIONS,
-  clearTodayGoal,
   readTodayGoal,
   setTodayGoal,
   type DailyGoal,
@@ -43,30 +42,40 @@ export const DailyGoalCard = ({ onChange, className = '' }: DailyGoalCardProps) 
   const [goal, setGoal] = useState<DailyGoal | null>(() => readTodayGoal());
   /* Picking a skill shows its targets before anything is committed. */
   const [pending, setPending] = useState<DailyPracticeSkill | null>(null);
+  /* Change opens the picker over the goal without touching it: the goal is
+     only replaced once a new skill and amount are chosen. It used to be
+     cleared on Change, so cancelling left no goal at all (QA). */
+  const [editing, setEditing] = useState(false);
+  const picking = goal === null || editing;
 
   const commit = (next: DailyGoal) => {
     setTodayGoal(next);
     setGoal(next);
     setPending(null);
+    setEditing(false);
     onChange?.();
   };
 
-  const reset = () => {
-    clearTodayGoal();
-    setGoal(null);
+  const startChange = () => {
     setPending(null);
-    onChange?.();
+    setEditing(true);
   };
 
-  const changeButton = (extra: string) => (
-    <button
-      type="button"
-      onClick={reset}
-      className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold text-(--color-primary-blue) transition-colors hover:bg-(--color-home-nav-sel-bg) focus-visible:outline-none md:text-[14px] ${extra}`}
-    >
-      {t('home.dailyGoal.change')}
-    </button>
-  );
+  const cancelChange = () => {
+    setPending(null);
+    setEditing(false);
+  };
+
+  const headerButton = (extra: string) =>
+    goal !== null && (
+      <button
+        type="button"
+        onClick={editing ? cancelChange : startChange}
+        className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold text-(--color-primary-blue) transition-colors hover:bg-(--color-home-nav-sel-bg) focus-visible:outline-none md:text-[14px] ${extra}`}
+      >
+        {editing ? t('common.cancel') : t('home.dailyGoal.change')}
+      </button>
+    );
 
   return (
     <section
@@ -89,18 +98,18 @@ export const DailyGoalCard = ({ onChange, className = '' }: DailyGoalCardProps) 
             )}
           </h2>
           <p className="text-[14px] font-medium text-(--color-text-secondary) @max-[15rem]:hidden md:text-[15px]">
-            {goal ? t('home.dailyGoal.chosenBody') : t('home.dailyGoal.body')}
+            {picking ? t('home.dailyGoal.body') : t('home.dailyGoal.chosenBody')}
           </p>
         </div>
 
         {/* Beside the title when there is room; under the goal in a square. */}
-        {goal && changeButton('@max-[15rem]:hidden')}
+        {headerButton('@max-[15rem]:hidden')}
       </div>
 
-      {goal ? (
+      {goal && !editing ? (
         <>
           <ChosenGoal goal={goal} />
-          {changeButton('hidden self-start -ml-3 -mt-1 @max-[15rem]:block @max-[15rem]:py-1 @max-[15rem]:leading-tight')}
+          {headerButton('hidden self-start -ml-3 -mt-1 @max-[15rem]:block @max-[15rem]:py-1 @max-[15rem]:leading-tight')}
         </>
       ) : (
         <div className="flex flex-col gap-3">
@@ -132,13 +141,18 @@ export const DailyGoalCard = ({ onChange, className = '' }: DailyGoalCardProps) 
             })}
           </div>
 
+          {/* In a square, where the header's Cancel is hidden: back to the
+              goal there was, until an amount is picked. */}
+          {editing && !pending && headerButton('hidden self-start -ml-3 -mt-1 @max-[15rem]:block @max-[15rem]:py-1 @max-[15rem]:leading-tight')}
+
           {pending && (
             <div className="flex flex-col gap-2">
               {/* Only in a square, where the skills are hidden: which one was
                   picked, and the way back to the four. */}
               <button
                 type="button"
-                onClick={() => setPending(null)}
+                /* While changing a goal, this Cancel keeps the goal there was. */
+                onClick={editing ? cancelChange : () => setPending(null)}
                 className="hidden max-w-full items-center gap-1.5 self-start rounded-full py-1 pr-2 text-[13px] font-semibold text-(--color-primary-blue) focus-visible:outline-none @max-[15rem]:flex"
               >
                 <Icon name="arrow.left" className="size-4 shrink-0" />
