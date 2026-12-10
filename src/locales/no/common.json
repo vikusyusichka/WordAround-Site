@@ -558,6 +558,9 @@
           "synonyms": "Synonymer"
         },
         "relevanceHint": "Viser om teksten bruker nøkkelordene i emnet. Under 60 begrenser det også den samlede poengsummen – bruk ord fra emnetittelen.",
+        "totalCapped": "Så lenge relevansen er under {{below}}, blir den samlede poengsummen høyst {{cap}}.",
+        "topicWordsFound": "Ord fra emnet du bruker: {{words}}",
+        "topicWordsMissing": "Ord fra emnet som fortsatt mangler: {{words}}",
         "missingPoints": "Teksten din mangler en del av oppgaven:",
         "allPoints": "Teksten din svarer på alle delene av oppgaven.",
         "pointsUnchecked": "Oppgavens deler kunne ikke sjekkes denne gangen.",
@@ -1718,8 +1721,13 @@
       "nextPhrase": "Neste frase",
       "finish": "Fullfør",
       "changeSettings": "Endre innstillinger",
-      "done": "{{count}} ferdige",
       "allDone": "Alle frasene er øvd på!",
+      "progress": "{{done}} av {{total}} øvd",
+      "practisedBadge": "Øvd",
+      "summarySome": "Du øvde på {{done}} av {{total}} fraser.",
+      "summaryNone": "Denne gangen øvde du ikke på noen fraser.",
+      "countsWhenRecorded": "En frase teller når du tar opp deg selv mens du gjentar den.",
+      "countsWhenListened": "En frase teller når du lytter til den og gjentar den høyt.",
       "newSet": "Nytt sett"
     },
     "pronunciation": {

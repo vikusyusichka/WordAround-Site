@@ -22,7 +22,7 @@ import {
   useDeleteReadingItem,
   useReadingItemsQuery,
   useRenameReadingItem,
-  useSaveReadingItem,
+  useAddReadingItem,
 } from '@/hooks/useReadingItems';
 import { useUid } from '@/hooks/useUid';
 import { useReadingLanguage } from '@/hooks/useReadingLanguage';
@@ -62,7 +62,7 @@ function FromSetsScreen() {
   const navigate = useNavigate();
   const uid = useUid();
   const { data: items, isLoading, isError } = useReadingItemsQuery('reading-from-sets');
-  const saveItem = useSaveReadingItem();
+  const saveItem = useAddReadingItem();
   const renameItem = useRenameReadingItem();
   const deleteItem = useDeleteReadingItem();
   const [renameTarget, setRenameTarget] = useState<ReadingLibraryItem | null>(null);

@@ -558,6 +558,9 @@
           "synonyms": "Sinonimoj"
         },
         "relevanceHint": "Montras, ĉu via teksto uzas la ŝlosilvortojn de la temo. Sub 60 ĝi ankaŭ limigas la tutan poentaron – uzu vortojn el la titolo de la temo.",
+        "totalCapped": "Dum la rilateco estas sub {{below}}, la tuto ne superas {{cap}}.",
+        "topicWordsFound": "Uzitaj vortoj de la temo: {{words}}",
+        "topicWordsMissing": "Ankoraŭ ne uzitaj vortoj de la temo: {{words}}",
         "missingPoints": "Al via eseo mankas parto de la tasko:",
         "allPoints": "Via eseo plenumas ĉiujn partojn de la tasko.",
         "pointsUnchecked": "Ĉi-foje ne eblis kontroli la partojn de la tasko.",
@@ -1718,8 +1721,13 @@
       "nextPhrase": "Sekva frazo",
       "finish": "Fini",
       "changeSettings": "Ŝanĝi la agordojn",
-      "done": "{{count}} faritaj",
       "allDone": "Ĉiuj frazoj ekzercitaj!",
+      "progress": "{{done}} el {{total}} ekzercitaj",
+      "practisedBadge": "Ekzercita",
+      "summarySome": "Vi ekzercis {{done}} el {{total}} frazoj.",
+      "summaryNone": "Ĉi-foje vi ekzercis neniun frazon.",
+      "countsWhenRecorded": "Frazo kalkuliĝas, kiam vi registras vin ripetante ĝin.",
+      "countsWhenListened": "Frazo kalkuliĝas, kiam vi aŭskultas kaj laŭte ripetas ĝin.",
       "newSet": "Nova aro"
     },
     "pronunciation": {

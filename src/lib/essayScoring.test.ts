@@ -4,10 +4,37 @@ import type { GrammarIssue } from './essayTypes';
 import {
   MISSING_POINT_TOTAL_CAP,
   normalizedWords,
+  relevanceCapFor,
   sameWordFamily,
   scoreEssay,
   topicProfileFor,
+  topicWordsFor,
 } from './essayScoring';
+
+describe('topicWordsFor', () => {
+  it('splits the topic words into used (in any form) and not used', () => {
+    const { found, missing } = topicWordsFor('We travelled to a big city and visited a museum.', 'My best trip');
+    expect(found).toEqual(expect.arrayContaining(['travel', 'visited', 'city', 'museum']));
+    expect(missing).toEqual(expect.arrayContaining(['trip', 'journey', 'hotel']));
+    expect(found).not.toContain('because'); // task words are not topic words
+  });
+
+  it('uses the title words for a topic outside the known list', () => {
+    expect(topicWordsFor('Machines help scientists.', 'Robotics research')).toEqual({
+      found: [],
+      missing: ['robotics', 'research'],
+    });
+  });
+});
+
+describe('relevanceCapFor', () => {
+  it('matches the limits scoreEssay applies', () => {
+    expect(relevanceCapFor(10)).toEqual({ cap: 42, below: 25 });
+    expect(relevanceCapFor(41)).toEqual({ cap: 58, below: 45 });
+    expect(relevanceCapFor(59)).toEqual({ cap: 72, below: 60 });
+    expect(relevanceCapFor(60)).toBeNull();
+  });
+});
 
 const noIssues: GrammarIssue[] = [];
 

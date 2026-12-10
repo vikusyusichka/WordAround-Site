@@ -582,6 +582,9 @@
           "synonyms": "Synonyme"
         },
         "relevanceHint": "Zeigt, ob dein Text die Schlüsselwörter des Themas enthält. Liegt der Wert unter 60, wird auch die Gesamtpunktzahl begrenzt – verwende Wörter aus dem Thementitel.",
+        "totalCapped": "Solange der Themenbezug unter {{below}} liegt, bleibt die Gesamtpunktzahl bei höchstens {{cap}}.",
+        "topicWordsFound": "Verwendete Themenwörter: {{words}}",
+        "topicWordsMissing": "Noch nicht verwendete Themenwörter: {{words}}",
         "missingPoints": "In deinem Aufsatz fehlt ein Teil der Aufgabe:",
         "allPoints": "Dein Aufsatz erfüllt alle Teile der Aufgabe.",
         "pointsUnchecked": "Die Teile der Aufgabe konnten diesmal nicht geprüft werden.",
@@ -1819,8 +1822,13 @@
       "nextPhrase": "Nächster Satz",
       "finish": "Beenden",
       "changeSettings": "Einstellungen ändern",
-      "done": "{{count}} geschafft",
       "allDone": "Alle Sätze geübt!",
+      "progress": "{{done}} von {{total}} geübt",
+      "practisedBadge": "Geübt",
+      "summarySome": "Du hast {{done}} von {{total}} Sätzen geübt.",
+      "summaryNone": "Diesmal hast du keinen Satz geübt.",
+      "countsWhenRecorded": "Ein Satz zählt, sobald du dich beim Nachsprechen aufnimmst.",
+      "countsWhenListened": "Ein Satz zählt, sobald du ihn anhörst und laut nachsprichst.",
       "newSet": "Neues Set"
     },
     "pronunciation": {
@@ -2286,7 +2294,7 @@
         "sample": "Beispielaufgabe"
       },
       "noMaterial": "Für diesen Teil gibt es noch kein Übungsmaterial.",
-      "practiseInApp": "Diese Fertigkeit üben"
+      "generalPractice": "Allgemeines Üben, nicht im Prüfungsformat"
     }
   },
   "memorize": {

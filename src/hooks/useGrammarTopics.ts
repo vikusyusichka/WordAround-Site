@@ -15,6 +15,7 @@ import {
 } from '@/lib/grammarTemplates';
 import type { GrammarNoteTopic } from '@/lib/models';
 import { useGrammarSettings } from '@/stores/grammarSettingsStore';
+import { useSingleFlightMutation } from '@/hooks/useSingleFlightMutation';
 import { useUid } from '@/hooks/useUid';
 
 export const grammarTopicsKey = (uid: string | null) => ['grammarTopics', uid] as const;
@@ -40,7 +41,7 @@ export interface TopicInput {
 export const useCreateTopic = () => {
   const qc = useQueryClient();
   const uid = useUid();
-  return useMutation({
+  return useSingleFlightMutation({
     mutationFn: async (input: TopicInput) => {
       const topic = makeGrammarTopic({
         ownerUID: uid as string,
@@ -65,7 +66,7 @@ export const useCreateTopicFromTemplate = () => {
   const qc = useQueryClient();
   const uid = useUid();
   const allowQuickQuizzes = useGrammarSettings((s) => s.allowQuickQuizzes);
-  return useMutation({
+  return useSingleFlightMutation({
     mutationFn: async (raw: GrammarTopicTemplate) => {
       const tpl = allowQuickQuizzes ? raw : topicTemplateWithoutQuizBlocks(raw);
       const topic = topicFromTemplate(tpl, { ownerUID: uid as string });

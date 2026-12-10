@@ -333,6 +333,31 @@ const calculateRelevanceScore = (words: string[], topic: string): number => {
   return clamp(score);
 };
 
+/** The topic words Relevance looked for, split into those the essay uses (in
+    any form) and those it doesn't — what the score card shows under a low
+    Relevance. Two essays both stuck at 58/100 gave the learner no clue which
+    words were missing (QA). Task words ("because", "like") are left out: they
+    say little about the topic. */
+export const topicWordsFor = (text: string, topic: string): { found: string[]; missing: string[] } => {
+  const unique = [...new Set(normalizedWords(text))];
+  const profile = topicProfileFor(topic);
+  const found: string[] = [];
+  const missing: string[] = [];
+  for (const keyword of [...profile.requiredKeywords, ...profile.supportingKeywords]) {
+    (unique.some((w) => sameWordFamily(w, keyword)) ? found : missing).push(keyword);
+  }
+  return { found, missing };
+};
+
+/** The most the total can be at this Relevance, and the Relevance it would
+    take to lift that limit; null when Relevance limits nothing. */
+export const relevanceCapFor = (relevance: number): { cap: number; below: number } | null => {
+  if (relevance < 25) return { cap: 42, below: 25 };
+  if (relevance < 45) return { cap: 58, below: 45 };
+  if (relevance < RELEVANCE_CAP_BELOW) return { cap: 72, below: RELEVANCE_CAP_BELOW };
+  return null;
+};
+
 /** An essay that leaves out part of its task is at most "Very good", however
     clean its language: 95/100 for an essay without the opinion the task asked
     for read as a finished job (QA). */
@@ -423,9 +448,8 @@ export const scoreEssay = (input: EssayScoringInput): EssayScore => {
   let total = Math.round(weighted - issuePenalty);
 
   /* Relevance floor rules (iOS post-weight caps). */
-  if (relevance < 25) total = Math.min(total, 42);
-  else if (relevance < 45) total = Math.min(total, 58);
-  else if (relevance < RELEVANCE_CAP_BELOW) total = Math.min(total, 72);
+  const relevanceCap = relevanceCapFor(relevance);
+  if (relevanceCap) total = Math.min(total, relevanceCap.cap);
   if (input.taskPoints?.some((p) => !p.covered)) total = Math.min(total, MISSING_POINT_TOTAL_CAP);
 
   total = clamp(total);

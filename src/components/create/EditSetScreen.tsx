@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
+import { LeaveGuardDialog } from '@/components/shell/LeaveGuardDialog';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { Icon } from '@/components/primitives/Icon';
@@ -15,6 +16,7 @@ import { CreateSection } from './CreateSection';
 import { SetInfoFields } from './SetInfoFields';
 import { SetPreviewCard } from './SetPreviewCard';
 import { ThemedScreen } from './ThemedScreen';
+import { useLeaveGuard } from '@/hooks/useLeaveGuard';
 import { useUpdateSet } from '@/hooks/useSets';
 import { useMySharedSets, visibilityOf } from '@/hooks/useSharedSets';
 import { DEFAULT_SET_ICON } from '@/lib/iconSuggester';
@@ -26,7 +28,8 @@ import type { ShareVisibility } from '@/lib/sharing';
 
 interface EditSetScreenProps {
   set: FlashcardSet;
-  onClose: () => void;
+  /** Leaves the form; returns the navigation, so the leave guard can let it through. */
+  onClose: () => unknown;
 }
 
 const valuesFrom = (set: FlashcardSet, visibility: ShareVisibility): SetInfoValues => ({
@@ -83,6 +86,15 @@ const EditSetForm = ({
   const theme = themeForColor(values.colorId);
   const patch = (p: Partial<SetInfoValues>) => setValues((v) => ({ ...v, ...p }));
 
+  /* Back (or any link) with something changed asks first, as New set does.
+     QA: Back from here dropped a retyped name without a word. Cancel and a
+     finished save leave on purpose. */
+  const isDirty = (Object.keys(values) as (keyof SetInfoValues)[]).some(
+    (key) => values[key] !== base.values[key],
+  );
+  const guard = useLeaveGuard(isDirty);
+  const close = () => void guard.leave(onClose);
+
   const save = (force: boolean) => {
     const errorKey = validateSetInfo(values);
     if (errorKey) {
@@ -92,7 +104,7 @@ const EditSetForm = ({
     setValidationKey(null);
     updateSet.mutate(
       { set: base.set, baseValues: base.values, values, force },
-      { onSuccess: onClose },
+      { onSuccess: close },
     );
   };
 
@@ -140,7 +152,7 @@ const EditSetForm = ({
           </button>
           <button
             type="button"
-            onClick={onClose}
+            onClick={close}
             className="h-14 rounded-[24px] bg-(--color-surface) px-6 text-[15px] font-semibold transition-colors hover:bg-(--color-hover-wash) focus-visible:outline-none md:h-[66px]"
             style={{ color: theme.mutedTextColor }}
           >
@@ -162,6 +174,7 @@ const EditSetForm = ({
           onCancel={() => updateSet.reset()}
         />
       )}
+      <LeaveGuardDialog blocker={guard.blocker} />
     </ContentContainer>
   );
 };

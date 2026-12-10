@@ -14,6 +14,7 @@ import { SetupSection } from '@/components/practice/SetupSection';
 import { OptionPill, OptionPillGroup } from '@/components/practice/OptionPill';
 import { StartButton } from '@/components/practice/StartButton';
 import { saveListeningSession } from '@/lib/listeningStore';
+import { readingWordCount } from '@/lib/readingTextAnalyzer';
 import {
   LISTENING_MAX_CHARACTERS,
   LISTENING_MIN_CHARACTERS,
@@ -61,10 +62,8 @@ function ListenFromTextSetup() {
   const [validation, setValidation] = useState<string | null>(null);
   const [isStarting, setIsStarting] = useState(false);
 
-  const wordCount = useMemo(
-    () => text.split(/\s+/).filter((w) => w.length > 0).length,
-    [text],
-  );
+  /* Real words only, as in Reading: dots or emoji are not words (QA). */
+  const wordCount = useMemo(() => readingWordCount(text), [text]);
 
   const toggleType = (type: ListeningQuestionType) => {
     setQuestionTypes((prev) => {

@@ -120,7 +120,7 @@ function SetDetailPage() {
      itself rather than reopening the editor. */
   const closeEditor = () => {
     setIsEditing(false);
-    void navigate({ to: '/sets/$id', params: { id }, search: {}, replace: true });
+    return navigate({ to: '/sets/$id', params: { id }, search: {}, replace: true });
   };
 
   if (isEditing && isOwner) return <EditSetScreen set={set} onClose={closeEditor} />;

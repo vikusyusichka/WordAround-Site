@@ -558,6 +558,9 @@
           "synonyms": "Eş anlamlılar"
         },
         "relevanceHint": "Metninin konunun anahtar kelimelerini kullanıp kullanmadığını gösterir. 60’ın altında toplam puanı da sınırlar – konu başlığındaki kelimeleri kullan.",
+        "totalCapped": "Konuya uygunluk {{below}} altında kaldıkça toplam puan en fazla {{cap}} olur.",
+        "topicWordsFound": "Kullandığın konu kelimeleri: {{words}}",
+        "topicWordsMissing": "Henüz kullanmadığın konu kelimeleri: {{words}}",
         "missingPoints": "Kompozisyonunda görevin bir kısmı eksik:",
         "allPoints": "Kompozisyonun görevin tüm maddelerini karşılıyor.",
         "pointsUnchecked": "Görevin maddeleri bu sefer kontrol edilemedi.",
@@ -1718,8 +1721,13 @@
       "nextPhrase": "Sonraki cümle",
       "finish": "Bitir",
       "changeSettings": "Ayarları değiştir",
-      "done": "{{count}} tamamlandı",
       "allDone": "Tüm cümleler çalışıldı!",
+      "progress": "{{done}}/{{total}} çalışıldı",
+      "practisedBadge": "Çalışıldı",
+      "summarySome": "Çalışılan cümleler: {{done}}/{{total}}.",
+      "summaryNone": "Bu sefer hiçbir cümleyi çalışmadın.",
+      "countsWhenRecorded": "Bir cümle, onu tekrar ederken kendini kaydettiğinde sayılır.",
+      "countsWhenListened": "Bir cümle, onu dinleyip yüksek sesle tekrar ettiğinde sayılır.",
       "newSet": "Yeni set"
     },
     "pronunciation": {

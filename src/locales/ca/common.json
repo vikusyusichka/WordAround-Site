@@ -558,6 +558,9 @@
           "synonyms": "Sinònims"
         },
         "relevanceHint": "Indica si el teu text fa servir les paraules clau del tema. Per sota de 60, també limita la puntuació total: fes servir paraules del títol del tema.",
+        "totalCapped": "Mentre la rellevància sigui inferior a {{below}}, el total no passa de {{cap}}.",
+        "topicWordsFound": "Paraules del tema que fas servir: {{words}}",
+        "topicWordsMissing": "Paraules del tema que encara no fas servir: {{words}}",
         "missingPoints": "A la teva redacció li falta part de la tasca:",
         "allPoints": "La teva redacció compleix totes les parts de la tasca.",
         "pointsUnchecked": "Aquesta vegada no s’han pogut comprovar les parts de la tasca.",
@@ -1718,8 +1721,13 @@
       "nextPhrase": "Frase següent",
       "finish": "Acaba",
       "changeSettings": "Canvia la configuració",
-      "done": "{{count}} fetes",
       "allDone": "Has practicat totes les frases!",
+      "progress": "{{done}} de {{total}} practicades",
+      "practisedBadge": "Practicada",
+      "summarySome": "Has practicat {{done}} de {{total}} frases.",
+      "summaryNone": "Aquesta vegada no has practicat cap frase.",
+      "countsWhenRecorded": "Una frase compta quan t’enregistres repetint-la.",
+      "countsWhenListened": "Una frase compta quan l’escoltes i la repeteixes en veu alta.",
       "newSet": "Grup nou"
     },
     "pronunciation": {

@@ -10,7 +10,7 @@ import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { ReadingLanguagePicker } from '@/components/reading/ReadingLanguagePicker';
 import { ReadingModePage } from '@/components/reading/ReadingModePage';
-import { useSaveReadingItem } from '@/hooks/useReadingItems';
+import { useAddReadingItem } from '@/hooks/useReadingItems';
 import { useKeyboardInset } from '@/hooks/useKeyboardInset';
 import { useLeaveGuard } from '@/hooks/useLeaveGuard';
 import { Icon } from '@/components/primitives/Icon';
@@ -97,7 +97,7 @@ function AddTextScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const uid = useUid();
-  const saveItem = useSaveReadingItem();
+  const saveItem = useAddReadingItem();
 
   const [content, setContent] = useState('');
   const [title, setTitle] = useState('');

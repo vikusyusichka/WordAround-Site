@@ -558,6 +558,9 @@
           "synonyms": "Synonymer"
         },
         "relevanceHint": "Viser, om din tekst bruger emnets nøgleord. Under 60 begrænser det også den samlede score – brug ord fra emnets titel.",
+        "totalCapped": "Så længe relevansen er under {{below}}, bliver den samlede score højst {{cap}}.",
+        "topicWordsFound": "Ord fra emnet, du bruger: {{words}}",
+        "topicWordsMissing": "Ord fra emnet, der stadig mangler: {{words}}",
         "missingPoints": "Din stil mangler en del af opgaven:",
         "allPoints": "Din stil opfylder alle dele af opgaven.",
         "pointsUnchecked": "Opgavens dele kunne ikke kontrolleres denne gang.",
@@ -1718,8 +1721,13 @@
       "nextPhrase": "Næste sætning",
       "finish": "Afslut",
       "changeSettings": "Skift indstillinger",
-      "done": "{{count}} færdige",
       "allDone": "Alle sætninger er trænet!",
+      "progress": "{{done}} af {{total}} øvet",
+      "practisedBadge": "Øvet",
+      "summarySome": "Du øvede {{done}} af {{total}} sætninger.",
+      "summaryNone": "Denne gang øvede du ingen sætninger.",
+      "countsWhenRecorded": "En sætning tæller, når du optager dig selv, mens du gentager den.",
+      "countsWhenListened": "En sætning tæller, når du lytter til den og gentager den højt.",
       "newSet": "Nyt sæt"
     },
     "pronunciation": {

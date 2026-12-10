@@ -558,6 +558,9 @@
           "synonyms": "Synonymer"
         },
         "relevanceHint": "Visar om texten använder ämnets nyckelord. Under 60 begränsas också totalpoängen – använd ord från ämnets rubrik.",
+        "totalCapped": "Så länge relevansen är under {{below}} blir totalen högst {{cap}}.",
+        "topicWordsFound": "Ord från ämnet som du använder: {{words}}",
+        "topicWordsMissing": "Ord från ämnet som saknas än: {{words}}",
         "missingPoints": "Din uppsats saknar en del av uppgiften:",
         "allPoints": "Din uppsats tar upp alla delar av uppgiften.",
         "pointsUnchecked": "Uppgiftens delar kunde inte kontrolleras den här gången.",
@@ -1718,8 +1721,13 @@
       "nextPhrase": "Nästa fras",
       "finish": "Avsluta",
       "changeSettings": "Ändra inställningar",
-      "done": "{{count}} klara",
       "allDone": "Alla fraser är övade!",
+      "progress": "{{done}} av {{total}} övade",
+      "practisedBadge": "Övad",
+      "summarySome": "Du övade på {{done}} av {{total}} fraser.",
+      "summaryNone": "Den här gången övade du inte på någon fras.",
+      "countsWhenRecorded": "En fras räknas när du spelar in dig själv medan du upprepar den.",
+      "countsWhenListened": "En fras räknas när du lyssnar på den och upprepar den högt.",
       "newSet": "Nytt set"
     },
     "pronunciation": {

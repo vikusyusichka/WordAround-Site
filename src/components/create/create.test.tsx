@@ -32,6 +32,15 @@ vi.mock('@/hooks/useSets', () => ({
   }),
 }));
 vi.mock('@/hooks/useFolders', () => ({ useFoldersQuery: () => ({ data: [] }) }));
+/* The leave guard needs a router; the test only needs to know when it's on. */
+const guard = vi.hoisted(() => ({ dirty: [] as boolean[] }));
+vi.mock('@/hooks/useLeaveGuard', () => ({
+  useLeaveGuard: (isDirty: boolean) => {
+    guard.dirty.push(isDirty);
+    return { blocker: { status: 'idle' }, leave: async (go: () => unknown) => void (await go()) };
+  },
+}));
+vi.mock('@/components/shell/LeaveGuardDialog', () => ({ LeaveGuardDialog: () => null }));
 vi.mock('@/hooks/useSharedSets', () => ({
   useMySharedSets: () => ({ data: new Map(), isLoading: false }),
   visibilityOf: () => 'private',
@@ -200,6 +209,21 @@ describe('EditSetScreen', () => {
 
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  /* QA: Back from Edit set dropped a retyped name without asking. */
+  it('asks before leaving once something is changed', async () => {
+    const user = userEvent.setup();
+    guard.dirty.length = 0;
+    render(<EditSetScreen set={existingSet} onClose={vi.fn()} />);
+    expect(guard.dirty.at(-1)).toBe(false);
+
+    const title = screen.getByDisplayValue('Travel');
+    await user.type(title, '!');
+    expect(guard.dirty.at(-1)).toBe(true);
+
+    await user.type(title, '{Backspace}');
+    expect(guard.dirty.at(-1)).toBe(false);
   });
 
   it('asks before saving over a change made in another tab', async () => {

@@ -57,6 +57,27 @@ const warnOnce = (what: string, error: unknown) => {
 const refreshViews = () =>
   void queryClient.invalidateQueries({ queryKey: [ACTIVITY_QUERY_ROOT] });
 
+/** Key of one learner's exercises on these sets and tests (what homework
+    progress is counted from). */
+export const refEventsKey = (uid: string | null, refIds: string[]) =>
+  [ACTIVITY_QUERY_ROOT, 'refs', uid, [...refIds].sort().join(',')] as const;
+
+/* Invalidating only marks a list stale: the class page, not on screen while
+   the test ran, showed its old "0/3" for a moment on the way back before the
+   new read landed (QA). The new exercise goes into every cached list it
+   belongs to straight away; the refetch then confirms it. */
+const addToCachedRefLists = (uid: string, event: ActivityEvent) => {
+  const refId = event.refId;
+  if (!refId) return;
+  queryClient.setQueriesData<ActivityEvent[]>(
+    {
+      queryKey: [ACTIVITY_QUERY_ROOT, 'refs', uid],
+      predicate: (q) => String(q.queryKey[3] ?? '').split(',').includes(refId),
+    },
+    (old) => (old ? withoutReplaced([...old.filter((e) => e.id !== event.id), event]) : old),
+  );
+};
+
 /** Add time spent to the day totals. Resolves false if it was not saved.
     Time of an account no longer signed in is dropped (resolves true): the
     save that ran after signing out was refused by the rules and showed up
@@ -151,6 +172,7 @@ export const logActivity = (
   /* The page showing it can refresh at once: a read now already includes
      this write, even before the server has it. */
   const committing = batch.commit();
+  addToCachedRefLists(uid, event);
   refreshViews();
   committing.catch((error: unknown) => warnOnce('an exercise', error));
   /* The time in the app is saved with it (useActivityTracker), so a teacher

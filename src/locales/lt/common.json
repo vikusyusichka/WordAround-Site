@@ -563,6 +563,9 @@
           "synonyms": "Sinonimai"
         },
         "relevanceHint": "Rodo, ar jūsų tekste vartojami temos raktažodžiai. Jei mažiau nei 60, ribojamas ir bendras įvertinimas – vartokite žodžius iš temos pavadinimo.",
+        "totalCapped": "Kol atitikimas temai mažesnis nei {{below}}, bendras įvertinimas neviršija {{cap}}.",
+        "topicWordsFound": "Pavartoti temos žodžiai: {{words}}",
+        "topicWordsMissing": "Dar nepavartoti temos žodžiai: {{words}}",
         "missingPoints": "Jūsų rašinyje trūksta dalies užduoties:",
         "allPoints": "Rašinys atlieka visus užduoties punktus.",
         "pointsUnchecked": "Šį kartą užduoties punktų patikrinti nepavyko.",
@@ -1742,8 +1745,13 @@
       "nextPhrase": "Kita frazė",
       "finish": "Baigti",
       "changeSettings": "Keisti nustatymus",
-      "done": "Atlikta: {{count}}",
       "allDone": "Visos frazės išbandytos!",
+      "progress": "Atlikta {{done}} iš {{total}}",
+      "practisedBadge": "Atlikta",
+      "summarySome": "Pasipraktikuotos frazės: {{done}} iš {{total}}.",
+      "summaryNone": "Šį kartą nepasipraktikavote nė vienos frazės.",
+      "countsWhenRecorded": "Frazė įskaitoma, kai įsirašote ją kartodami.",
+      "countsWhenListened": "Frazė įskaitoma, kai ją išklausote ir garsiai pakartojate.",
       "newSet": "Naujas rinkinys"
     },
     "pronunciation": {

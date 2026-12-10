@@ -410,7 +410,9 @@ function ImportVideoScreen() {
               accent={ACCENT}
               accentDark={ACCENT_DARK}
               disabled={!media}
-              sticky={!!media}
+              /* Pinned from the start, not only once a file is chosen: before
+                 that it sat far below the first screen on a phone (QA). */
+              sticky
               allowance="transcription"
               onClick={() => void startProcessing()}
             />

@@ -567,6 +567,9 @@
           "synonyms": "Synonyma"
         },
         "relevanceHint": "Ukazuje, zda text používá klíčová slova tématu. Pod 60 omezuje i celkové hodnocení – použijte slova z názvu tématu.",
+        "totalCapped": "Dokud je relevance pod {{below}}, celkové hodnocení nepřesáhne {{cap}}.",
+        "topicWordsFound": "Použitá slova tématu: {{words}}",
+        "topicWordsMissing": "Slova tématu, která zatím chybí: {{words}}",
         "missingPoints": "Ve vaší eseji chybí část zadání:",
         "allPoints": "Esej splňuje všechny body zadání.",
         "pointsUnchecked": "Body zadání se tentokrát nepodařilo zkontrolovat.",
@@ -1746,8 +1749,13 @@
       "nextPhrase": "Další fráze",
       "finish": "Dokončit",
       "changeSettings": "Změnit nastavení",
-      "done": "Hotovo: {{count}}",
       "allDone": "Všechny fráze procvičené!",
+      "progress": "Procvičeno {{done}} z {{total}}",
+      "practisedBadge": "Procvičeno",
+      "summarySome": "Procvičené fráze: {{done}} z {{total}}.",
+      "summaryNone": "Tentokrát jste neprocvičili žádnou frázi.",
+      "countsWhenRecorded": "Fráze se počítá, jakmile se nahrajete, jak ji opakujete.",
+      "countsWhenListened": "Fráze se počítá, jakmile si ji poslechnete a nahlas zopakujete.",
       "newSet": "Nová sada"
     },
     "pronunciation": {

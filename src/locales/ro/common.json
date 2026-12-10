@@ -566,6 +566,9 @@
           "synonyms": "Sinonime"
         },
         "relevanceHint": "Arată dacă textul tău folosește cuvintele-cheie ale temei. Sub 60 limitează și scorul total – folosește cuvinte din titlul temei.",
+        "totalCapped": "Cât timp relevanța este sub {{below}}, totalul nu trece de {{cap}}.",
+        "topicWordsFound": "Cuvinte din temă folosite: {{words}}",
+        "topicWordsMissing": "Cuvinte din temă încă nefolosite: {{words}}",
         "missingPoints": "Din eseul tău lipsește o parte a sarcinii:",
         "allPoints": "Eseul tău îndeplinește toate punctele sarcinii.",
         "pointsUnchecked": "De data aceasta, punctele sarcinii nu au putut fi verificate.",
@@ -1745,8 +1748,13 @@
       "nextPhrase": "Fraza următoare",
       "finish": "Termină",
       "changeSettings": "Schimbă setările",
-      "done": "{{count}} gata",
       "allDone": "Toate frazele au fost exersate!",
+      "progress": "{{done}} din {{total}} exersate",
+      "practisedBadge": "Exersată",
+      "summarySome": "Ai exersat {{done}} din {{total}} fraze.",
+      "summaryNone": "De data aceasta nu ai exersat nicio frază.",
+      "countsWhenRecorded": "O frază contează când te înregistrezi repetând-o.",
+      "countsWhenListened": "O frază contează când o asculți și o repeți cu voce tare.",
       "newSet": "Set nou"
     },
     "pronunciation": {

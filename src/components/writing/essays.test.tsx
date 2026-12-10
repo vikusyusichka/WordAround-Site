@@ -268,6 +268,44 @@ describe('EssayScoreCard', () => {
     card({ status: 'checked', points: [] });
     expect(screen.queryByText(/part of the task|parts of the task/)).not.toBeInTheDocument();
   });
+
+  /* QA: two drafts both stuck at 58/100 with Relevance 41 and nothing to say
+     why; the second one only added who the trip was with. */
+  it('says when Relevance holds the total down, and which topic words are missing', () => {
+    render(
+      <EssayScoreCard
+        score={{ ...goodScore, total: 58, relevance: 41, qualityLabel: 'Good' }}
+        wordCount={106}
+        issues={[]}
+        usedHints={0}
+        usedTranslations={0}
+        usedSynonyms={0}
+        taskCheck={{ status: 'checked', points: [{ point: 'Say who you went with', covered: true }] }}
+        text="Last summer I went to the sea with my brother. We visited an old town."
+        topic="A trip I remember"
+      />,
+    );
+    expect(screen.getByTestId('essay-relevance-cap')).toHaveTextContent(
+      'While Relevance is under 45, the total can’t go above 58.',
+    );
+    const words = screen.getByTestId('essay-topic-words');
+    expect(words).toHaveTextContent('Topic words you used: went, visited');
+    expect(words).toHaveTextContent(/Topic words not used yet: trip, travel, journey, city/);
+  });
+
+  it('says nothing about a limit when Relevance does not set the total', () => {
+    render(
+      <EssayScoreCard
+        score={{ ...goodScore, total: 40, relevance: 50, qualityLabel: 'Needs work' }}
+        wordCount={106}
+        issues={[]}
+        usedHints={0}
+        usedTranslations={0}
+        usedSynonyms={0}
+      />,
+    );
+    expect(screen.queryByTestId('essay-relevance-cap')).not.toBeInTheDocument();
+  });
 });
 
 describe('GrammarIssueCard', () => {

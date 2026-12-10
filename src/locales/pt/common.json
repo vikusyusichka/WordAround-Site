@@ -558,6 +558,9 @@
           "synonyms": "Sinónimos"
         },
         "relevanceHint": "Mostra se o seu texto usa as palavras-chave do tema. Abaixo de 60, também limita a pontuação total — use palavras do título do tema.",
+        "totalCapped": "Enquanto a relevância estiver abaixo de {{below}}, o total não passa de {{cap}}.",
+        "topicWordsFound": "Palavras do tema usadas: {{words}}",
+        "topicWordsMissing": "Palavras do tema ainda não usadas: {{words}}",
         "missingPoints": "Falta parte da tarefa na sua redação:",
         "allPoints": "Sua redação cumpre todas as partes da tarefa.",
         "pointsUnchecked": "Desta vez não foi possível verificar as partes da tarefa.",
@@ -1718,8 +1721,13 @@
       "nextPhrase": "Frase seguinte",
       "finish": "Terminar",
       "changeSettings": "Alterar definições",
-      "done": "{{count}} feitas",
       "allDone": "Praticou todas as frases!",
+      "progress": "{{done}} de {{total}} praticadas",
+      "practisedBadge": "Praticada",
+      "summarySome": "Você praticou {{done}} de {{total}} frases.",
+      "summaryNone": "Desta vez nenhuma frase foi praticada.",
+      "countsWhenRecorded": "Uma frase conta quando você se grava repetindo-a.",
+      "countsWhenListened": "Uma frase conta quando você a ouve e a repete em voz alta.",
       "newSet": "Novo grupo"
     },
     "pronunciation": {

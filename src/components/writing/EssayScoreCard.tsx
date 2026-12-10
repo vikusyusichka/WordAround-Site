@@ -4,7 +4,7 @@
    single blue (not per-threshold) and tints only the header by quality. */
 import { useTranslation } from 'react-i18next';
 
-import { RELEVANCE_CAP_BELOW } from '@/lib/essayScoring';
+import { RELEVANCE_CAP_BELOW, relevanceCapFor, topicWordsFor } from '@/lib/essayScoring';
 import { missingPoints, type EssayTaskCheck } from '@/lib/essayTaskCheck';
 import type { EssayQualityLabel, EssayScore, GrammarIssue } from '@/lib/essayTypes';
 
@@ -17,6 +17,10 @@ interface EssayScoreCardProps {
   usedSynonyms: number;
   /** Which parts of the task the essay does; null before a check. */
   taskCheck?: EssayTaskCheck | null;
+  /** The checked essay and its topic: with them a low Relevance lists the
+      topic words found and missing. */
+  text?: string;
+  topic?: string;
 }
 
 const QUALITY_KEY: Record<EssayQualityLabel, string> = {
@@ -60,12 +64,52 @@ const NOTE_CLASS = '-mt-1 text-[12px] font-medium text-(--color-text-secondary) 
 
 /** Under Relevance: what the task asked for that the essay leaves out, or a
     word on why Relevance is low, or that the parts were not checked. */
+/** The total held at Relevance's limit: said outright, since two essays both
+    stuck at 58 with nothing to say why looked like the check ignored the
+    second draft (QA). Only when the limit is what set the total. */
+const CapNote = ({ relevance, total }: { relevance: number; total: number }) => {
+  const { t } = useTranslation();
+  const cap = relevanceCapFor(relevance);
+  if (!cap || total < cap.cap) return null;
+  return (
+    <p className="-mt-1 text-[12px] font-bold text-(--color-accent-coral-text) md:text-[13px]" data-testid="essay-relevance-cap">
+      {t('writing.essays.score.totalCapped', { cap: cap.cap, below: cap.below })}
+    </p>
+  );
+};
+
+/** Which of the topic's words the essay uses and which it doesn't. */
+const TopicWords = ({ text, topic }: { text: string; topic: string }) => {
+  const { t } = useTranslation();
+  const { found, missing } = topicWordsFor(text, topic);
+  if (missing.length === 0) return null;
+  const list = (words: string[]) => words.join(', ');
+  return (
+    <div className="-mt-1 flex flex-col gap-0.5 text-[12px] font-medium md:text-[13px]" data-testid="essay-topic-words">
+      {found.length > 0 && (
+        <p className="text-(--color-text-secondary)">
+          {t('writing.essays.score.topicWordsFound', { words: list(found) })}
+        </p>
+      )}
+      <p className="text-(--color-primary-blue-dark)">
+        {t('writing.essays.score.topicWordsMissing', { words: list(missing) })}
+      </p>
+    </div>
+  );
+};
+
 const RelevanceNote = ({
   relevance,
+  total,
   taskCheck,
+  text,
+  topic,
 }: {
   relevance: number;
+  total: number;
   taskCheck: EssayTaskCheck | null | undefined;
+  text?: string;
+  topic?: string;
 }) => {
   const { t } = useTranslation();
   const missing = missingPoints(taskCheck);
@@ -73,6 +117,7 @@ const RelevanceNote = ({
   if (missing.length > 0) {
     return (
       <div className="-mt-1 flex flex-col gap-1" data-testid="essay-missing-points">
+        <CapNote relevance={relevance} total={total} />
         <span className="text-[12px] font-bold text-(--color-accent-coral-text) md:text-[13px]">
           {t('writing.essays.score.missingPoints')}
         </span>
@@ -85,13 +130,14 @@ const RelevanceNote = ({
     );
   }
 
+  const low = relevance < RELEVANCE_CAP_BELOW;
   return (
     <>
+      <CapNote relevance={relevance} total={total} />
       {/* Below 60 relevance also caps the total (essayScoring); without a
           word on it a low total with perfect grammar looked arbitrary (QA). */}
-      {relevance < RELEVANCE_CAP_BELOW && (
-        <p className={NOTE_CLASS}>{t('writing.essays.score.relevanceHint')}</p>
-      )}
+      {low && <p className={NOTE_CLASS}>{t('writing.essays.score.relevanceHint')}</p>}
+      {low && text && topic && <TopicWords text={text} topic={topic} />}
       {taskCheck?.status === 'checked' && taskCheck.points.length > 0 && (
         <p className={NOTE_CLASS}>{t('writing.essays.score.allPoints')}</p>
       )}
@@ -123,6 +169,8 @@ export const EssayScoreCard = ({
   usedTranslations,
   usedSynonyms,
   taskCheck,
+  text,
+  topic,
 }: EssayScoreCardProps) => {
   const { t } = useTranslation();
   const tint = TINT[score.qualityLabel];
@@ -158,7 +206,13 @@ export const EssayScoreCard = ({
         <ScoreRow labelKey="writing.essays.score.category.length" value={score.length} />
         <ScoreRow labelKey="writing.essays.score.category.complexity" value={score.complexity} />
         <ScoreRow labelKey="writing.essays.score.category.relevance" value={score.relevance} />
-        <RelevanceNote relevance={score.relevance} taskCheck={taskCheck} />
+        <RelevanceNote
+          relevance={score.relevance}
+          total={score.total}
+          taskCheck={taskCheck}
+          text={text}
+          topic={topic}
+        />
         <ScoreRow labelKey="writing.essays.score.category.independence" value={score.independence} />
       </div>
 

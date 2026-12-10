@@ -563,6 +563,9 @@
           "synonyms": "Sinonimi"
         },
         "relevanceHint": "Pokazuje koristi li vaš tekst ključne riječi teme. Ispod 60 ograničava i ukupnu ocjenu – koristite riječi iz naslova teme.",
+        "totalCapped": "Dok je povezanost s temom ispod {{below}}, ukupna ocjena ne prelazi {{cap}}.",
+        "topicWordsFound": "Korištene riječi teme: {{words}}",
+        "topicWordsMissing": "Riječi teme koje još nedostaju: {{words}}",
         "missingPoints": "U vašem eseju nedostaje dio zadatka:",
         "allPoints": "Esej ispunjava sve točke zadatka.",
         "pointsUnchecked": "Točke zadatka ovaj put nije bilo moguće provjeriti.",
@@ -1742,8 +1745,13 @@
       "nextPhrase": "Sljedeća fraza",
       "finish": "Završi",
       "changeSettings": "Promijeni postavke",
-      "done": "Gotovo: {{count}}",
       "allDone": "Sve su fraze uvježbane!",
+      "progress": "Uvježbano {{done}} od {{total}}",
+      "practisedBadge": "Uvježbano",
+      "summarySome": "Uvježbane fraze: {{done}} od {{total}}.",
+      "summaryNone": "Ovaj put niste uvježbali nijednu frazu.",
+      "countsWhenRecorded": "Fraza se računa kad se snimite dok je ponavljate.",
+      "countsWhenListened": "Fraza se računa kad je poslušate i ponovite naglas.",
       "newSet": "Novi set"
     },
     "pronunciation": {

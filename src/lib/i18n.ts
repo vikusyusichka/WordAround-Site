@@ -44,6 +44,15 @@ export const setAppLanguage = async (lng: string): Promise<void> => {
   await i18n.changeLanguage(lng);
 };
 
+/* The page says which language it is in, so screen readers pronounce it in
+   that language and the browser offers to translate the right way. index.html
+   ships `lang="en"`; without this a Ukrainian or German interface still
+   announced itself as English (QA). Registered before init so the stored
+   language sets it on the first load too. */
+i18n.on('languageChanged', (lng) => {
+  if (typeof document !== 'undefined' && lng) document.documentElement.lang = lng;
+});
+
 const initPromise = i18n
   .use(LanguageDetector)
   .use(initReactI18next)

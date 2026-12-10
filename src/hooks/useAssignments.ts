@@ -12,7 +12,7 @@ import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/rea
 import { CLASSES_QUERY_ROOT, useMyMemberships } from '@/hooks/useClasses';
 import { currentOwnerName } from '@/hooks/useSharedSets';
 import { useUid } from '@/hooks/useUid';
-import { ACTIVITY_QUERY_ROOT, fetchActivityEventsForRefs } from '@/lib/activity/activityStore';
+import { fetchActivityEventsForRefs, refEventsKey } from '@/lib/activity/activityStore';
 import type { ActivityEvent } from '@/lib/activity/model';
 import { createAssignment, deleteAssignment, fetchAssignments } from '@/lib/assignments/assignmentService';
 import {
@@ -32,9 +32,6 @@ import { applyFolderVisibility, fetchSharedFolder } from '@/lib/sharedFolderServ
 import { applySetVisibility, fetchSharedSet, isSharedCopyStale, publishSet } from '@/lib/sharedSetService';
 
 export const assignmentsKey = (classId: string) => [CLASSES_QUERY_ROOT, 'assignments', classId] as const;
-
-const refEventsKey = (uid: string | null, refIds: string[]) =>
-  [ACTIVITY_QUERY_ROOT, 'refs', uid, [...refIds].sort().join(',')] as const;
 
 const refIdsOf = (assignments: Assignment[]): string[] => [...new Set(assignments.flatMap(assignmentRefIds))];
 

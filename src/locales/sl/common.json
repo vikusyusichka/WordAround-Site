@@ -568,6 +568,9 @@
           "synonyms": "Sopomenke"
         },
         "relevanceHint": "Pokaže, ali besedilo uporablja ključne besede teme. Pod 60 omeji tudi skupno oceno – uporabite besede iz naslova teme.",
+        "totalCapped": "Dokler je ustreznost pod {{below}}, skupna ocena ne preseže {{cap}}.",
+        "topicWordsFound": "Uporabljene besede teme: {{words}}",
+        "topicWordsMissing": "Besede teme, ki še manjkajo: {{words}}",
         "missingPoints": "V vašem eseju manjka del naloge:",
         "allPoints": "Esej izpolni vse točke naloge.",
         "pointsUnchecked": "Točk naloge tokrat ni bilo mogoče preveriti.",
@@ -1766,8 +1769,13 @@
       "nextPhrase": "Naslednja fraza",
       "finish": "Zaključi",
       "changeSettings": "Spremeni nastavitve",
-      "done": "Opravljeno: {{count}}",
       "allDone": "Vse fraze so odvadene!",
+      "progress": "Opravljeno {{done}} od {{total}}",
+      "practisedBadge": "Opravljeno",
+      "summarySome": "Vadili ste fraze: {{done}} od {{total}}.",
+      "summaryNone": "Tokrat niste vadili nobene fraze.",
+      "countsWhenRecorded": "Fraza šteje, ko se posnamete, kako jo ponavljate.",
+      "countsWhenListened": "Fraza šteje, ko jo poslušate in ponovite na glas.",
       "newSet": "Nov komplet"
     },
     "pronunciation": {

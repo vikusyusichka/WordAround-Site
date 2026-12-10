@@ -194,9 +194,9 @@ function ShadowingSession({
           >
             ← {t('speaking.shadowing.changeSettings')}
           </button>
-          {s.completedCount > 0 && (
+          {s.practisedCount > 0 && (
             <span className="text-[13px] font-semibold text-(--color-text-secondary)">
-              {t('speaking.shadowing.done', { count: s.completedCount })}
+              {t('speaking.shadowing.progress', { done: s.practisedCount, total: s.total })}
             </span>
           )}
         </div>
@@ -225,9 +225,17 @@ function ShadowingSession({
         {!s.isLoading && !s.error && s.current && (
           <>
             <div className="flex flex-col gap-3 rounded-2xl bg-(--color-surface) p-5 shadow-[0_2px_10px_rgba(0,0,0,0.05)]">
-              <span className="w-fit rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: tint(ACCENT, 7.8), color: ACCENT }}>
-                {t('speaking.shadowing.phrase')}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="w-fit rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: tint(ACCENT, 7.8), color: ACCENT }}>
+                  {t('speaking.shadowing.phrase')}
+                </span>
+                {s.isCurrentPractised && (
+                  <span className="flex items-center gap-1 text-[12px] font-bold text-(--color-accent-indigo-text)">
+                    <Icon name="checkmark.circle.fill" className="size-[13px]" />
+                    {t('speaking.shadowing.practisedBadge')}
+                  </span>
+                )}
+              </div>
               <p className="text-[22px] font-bold leading-snug text-(--color-primary-blue-dark)">
                 {s.current.text}
               </p>
@@ -273,7 +281,7 @@ function ShadowingSession({
               </button>
               <button
                 type="button"
-                onClick={s.markDone}
+                onClick={s.advance}
                 className="h-11 flex-1 rounded-2xl text-[14px] font-semibold text-white shadow-[0_6px_12px_rgba(138,92,224,0.25)] transition-transform active:scale-[0.98]"
                 style={{ background: ACCENT }}
               >
@@ -283,12 +291,32 @@ function ShadowingSession({
           </>
         )}
 
-        {!s.isLoading && !s.error && s.total > 0 && s.completedCount === s.total && (
-          <div className="flex flex-col items-center gap-3 rounded-2xl bg-(--color-surface) px-4 py-6 text-center shadow-[0_2px_10px_rgba(0,0,0,0.05)]">
-            <Icon name="checkmark.seal.fill" className="size-[26px]" style={{ color: ACCENT }} />
+        {!s.isLoading && !s.error && s.total > 0 && s.finished && (
+          <div
+            role="status"
+            className="flex flex-col items-center gap-3 rounded-2xl bg-(--color-surface) px-4 py-6 text-center shadow-[0_2px_10px_rgba(0,0,0,0.05)]"
+          >
+            <Icon
+              name={s.practisedCount === s.total ? 'checkmark.seal.fill' : 'waveform'}
+              className="size-[26px]"
+              style={{ color: ACCENT }}
+            />
             <span className="text-[16px] font-bold text-(--color-primary-blue-dark)">
-              {t('speaking.shadowing.allDone')}
+              {s.practisedCount === s.total
+                ? t('speaking.shadowing.allDone')
+                : s.practisedCount > 0
+                  ? t('speaking.shadowing.summarySome', { done: s.practisedCount, total: s.total })
+                  : t('speaking.shadowing.summaryNone')}
             </span>
+            {s.practisedCount < s.total && (
+              <span className="text-[13px] font-medium text-(--color-text-secondary)">
+                {t(
+                  s.recorder.supported
+                    ? 'speaking.shadowing.countsWhenRecorded'
+                    : 'speaking.shadowing.countsWhenListened',
+                )}
+              </span>
+            )}
             <button
               type="button"
               onClick={s.reload}

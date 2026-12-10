@@ -86,9 +86,11 @@ export const SkillTile = ({ skill, variant, progress, last, lastLabel, empty, on
           <p className="text-[14px] font-semibold text-(--color-muted-text)">{t('exams.page.noMaterial')}</p>
           <Link
             to={PRACTICE_ROUTE[skill]}
-            className="flex h-10 items-center gap-1.5 rounded-xl bg-(--skill-accent-soft) px-4 text-[14px] font-bold text-(--skill-accent-text) active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
+            className="flex min-h-10 items-center gap-1.5 rounded-xl bg-(--skill-accent-soft) px-4 py-2 text-left text-[14px] leading-snug font-bold text-(--skill-accent-text) active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
           >
-            {t('exams.page.practiseInApp')}
+            {/* Said plainly: this is the app's everyday practice of the
+                skill, not a task in the exam's format (QA). */}
+            {t('exams.page.generalPractice')}
             <Icon name="arrow.right" className="size-4" />
           </Link>
         </div>

@@ -16,8 +16,11 @@ const letterWords = (text: string, minLength = 1): string[] =>
     .split(/[^\p{L}]+/u)
     .filter((w) => w.length >= minLength);
 
+/** Whitespace-separated pieces with at least one letter or digit in them.
+    Dots, dashes and emoji alone are not words: 22 dots passed the 20-word
+    minimum for a text to read (QA). */
 export const readingWordCount = (text: string): number =>
-  text.split(/\s+/).filter((w) => w.length > 0).length;
+  text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
 export const estimatedReadingMinutes = (wordCount: number): number =>
   Math.max(1, Math.ceil(wordCount / WORDS_PER_MINUTE));

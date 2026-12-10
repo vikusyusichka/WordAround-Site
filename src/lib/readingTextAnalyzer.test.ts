@@ -17,6 +17,12 @@ describe('word count + minutes + preview', () => {
     expect(readingWordCount('   ')).toBe(0);
   });
 
+  it('counts only pieces with a letter or digit in them', () => {
+    expect(readingWordCount('. . . . . . . . . . . . . . . . . . . . . .')).toBe(0);
+    expect(readingWordCount('😀 😀 😀 🎉 🎉')).toBe(0);
+    expect(readingWordCount('Hola — ¿qué tal? 😀 Tengo 25 años…')).toBe(6);
+  });
+
   it('estimated minutes = ceil(words/180), min 1', () => {
     expect(estimatedReadingMinutes(10)).toBe(1);
     expect(estimatedReadingMinutes(180)).toBe(1);

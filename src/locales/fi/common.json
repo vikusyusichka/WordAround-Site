@@ -558,6 +558,9 @@
           "synonyms": "Synonyymit"
         },
         "relevanceHint": "Kertoo, käyttääkö tekstisi aiheen avainsanoja. Alle 60 rajoittaa myös kokonaispisteitä – käytä aiheen otsikon sanoja.",
+        "totalCapped": "Niin kauan kuin aiheeseen sopivuus on alle {{below}}, kokonaispisteet ovat enintään {{cap}}.",
+        "topicWordsFound": "Käyttämäsi aiheen sanat: {{words}}",
+        "topicWordsMissing": "Aiheen sanat, joita et ole vielä käyttänyt: {{words}}",
         "missingPoints": "Esseestäsi puuttuu osa tehtävästä:",
         "allPoints": "Esseesi tekee tehtävän kaikki osat.",
         "pointsUnchecked": "Tehtävän osia ei tällä kertaa voitu tarkistaa.",
@@ -1718,8 +1721,13 @@
       "nextPhrase": "Seuraava fraasi",
       "finish": "Lopeta",
       "changeSettings": "Vaihda asetuksia",
-      "done": "{{count}} valmiina",
       "allDone": "Kaikki fraasit harjoiteltu!",
+      "progress": "{{done}}/{{total}} harjoiteltu",
+      "practisedBadge": "Harjoiteltu",
+      "summarySome": "Harjoitellut fraasit: {{done}}/{{total}}.",
+      "summaryNone": "Tällä kertaa et harjoitellut yhtään fraasia.",
+      "countsWhenRecorded": "Fraasi lasketaan, kun nauhoitat itsesi toistamassa sitä.",
+      "countsWhenListened": "Fraasi lasketaan, kun kuuntelet sen ja toistat sen ääneen.",
       "newSet": "Uusi setti"
     },
     "pronunciation": {

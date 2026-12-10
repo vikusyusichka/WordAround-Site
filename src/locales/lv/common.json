@@ -563,6 +563,9 @@
           "synonyms": "Sinonīmi"
         },
         "relevanceHint": "Parāda, vai jūsu tekstā ir tēmas atslēgvārdi. Ja vērtība ir zem 60, tiek ierobežots arī kopvērtējums — izmantojiet vārdus no tēmas nosaukuma.",
+        "totalCapped": "Kamēr atbilstība tēmai ir zem {{below}}, kopvērtējums nepārsniedz {{cap}}.",
+        "topicWordsFound": "Izmantotie tēmas vārdi: {{words}}",
+        "topicWordsMissing": "Tēmas vārdi, kas vēl trūkst: {{words}}",
         "missingPoints": "Jūsu esejā trūkst daļas no uzdevuma:",
         "allPoints": "Eseja izpilda visus uzdevuma punktus.",
         "pointsUnchecked": "Šoreiz uzdevuma punktus neizdevās pārbaudīt.",
@@ -1742,8 +1745,13 @@
       "nextPhrase": "Nākamā frāze",
       "finish": "Pabeigt",
       "changeSettings": "Mainīt iestatījumus",
-      "done": "Izdarīts: {{count}}",
       "allDone": "Visas frāzes izmēģinātas!",
+      "progress": "Izdarīts {{done}} no {{total}}",
+      "practisedBadge": "Izdarīts",
+      "summarySome": "Vingrinātās frāzes: {{done}} no {{total}}.",
+      "summaryNone": "Šoreiz jūs nevingrinājāt nevienu frāzi.",
+      "countsWhenRecorded": "Frāze tiek ieskaitīta, kad ierakstāt sevi, to atkārtojot.",
+      "countsWhenListened": "Frāze tiek ieskaitīta, kad to noklausāties un skaļi atkārtojat.",
       "newSet": "Jauns komplekts"
     },
     "pronunciation": {

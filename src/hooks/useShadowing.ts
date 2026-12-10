@@ -30,7 +30,12 @@ export const useShadowing = (setup: ShadowingSetup) => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const [completedIds, setCompletedIds] = useState<string[]>([]);
+  /* A phrase counts as practised once the learner recorded themselves on it
+     — or, in a browser that cannot record at all, listened to it. Moving on
+     with "Next phrase" is not practice: walking through all eight without a
+     sound read "All phrases practised!" and banked 8 in Stats (QA). */
+  const [practisedIds, setPractisedIds] = useState<string[]>([]);
+  const [finished, setFinished] = useState(false);
 
   const recorder = useVoiceRecorder();
   const locale = voiceLocaleFor(setup.languageId);
@@ -54,7 +59,8 @@ export const useShadowing = (setup: ShadowingSetup) => {
       .then((result) => {
         setPhrases(result);
         setIndex(0);
-        setCompletedIds([]);
+        setPractisedIds([]);
+        setFinished(false);
         sessionStartedAtRef.current = Date.now();
         recordedRef.current = false;
         rememberShadowingPhrases(
@@ -81,8 +87,19 @@ export const useShadowing = (setup: ShadowingSetup) => {
 
   const current = phrases[index] ?? null;
 
+  const markPractised = useCallback((id: string) => {
+    setPractisedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  }, []);
+
+  /* A take recorded on this phrase is what makes it practised. */
+  const currentId = current?.id ?? null;
+  useEffect(() => {
+    if (currentId && recorder.hasRecording) markPractised(currentId);
+  }, [currentId, recorder.hasRecording, markPractised]);
+
   const listen = useCallback(() => {
     if (!current) return;
+    if (!recorder.supported) markPractised(current.id);
     stopListeningSpeech();
     setIsSpeaking(true);
     speakListening(current.text, {
@@ -91,7 +108,7 @@ export const useShadowing = (setup: ShadowingSetup) => {
       voiceType: 'default',
       onEnd: () => setIsSpeaking(false),
     });
-  }, [current, locale]);
+  }, [current, locale, recorder.supported, markPractised]);
 
   const goTo = useCallback(
     (next: number) => {
@@ -99,31 +116,33 @@ export const useShadowing = (setup: ShadowingSetup) => {
       stopListeningSpeech();
       setIsSpeaking(false);
       recorder.reset();
+      setFinished(false);
       setIndex(next);
     },
     [phrases.length, recorder],
   );
 
-  const markDone = useCallback(() => {
+  /** "Next phrase", or "Finish" on the last one. */
+  const advance = useCallback(() => {
     if (!current) return;
-    setCompletedIds((prev) => (prev.includes(current.id) ? prev : [...prev, current.id]));
     if (index < phrases.length - 1) goTo(index + 1);
+    else setFinished(true);
   }, [current, index, phrases.length, goTo]);
 
   /* iOS records the session's wall-clock seconds from ShadowingViewModel's
-     endSession. The web screen has no end button — working through the last
-     phrase is what ends it, so that is where the practice is banked. */
+     endSession; here "Finish" ends it. Only the phrases actually practised
+     are banked, and a session with none banks nothing. */
   useEffect(() => {
-    if (recordedRef.current || phrases.length === 0) return;
-    if (completedIds.length < phrases.length) return;
+    if (!finished || recordedRef.current) return;
+    if (practisedIds.length === 0) return;
     const startedAt = sessionStartedAtRef.current;
     if (startedAt === null) return;
-    const practised = Math.round((Date.now() - startedAt) / 1000);
-    if (practised <= 0) return;
+    const seconds = Math.round((Date.now() - startedAt) / 1000);
+    if (seconds <= 0) return;
     recordedRef.current = true;
-    recordPractice({ skill: 'speaking', value: practised, sourceModeID: 'shadowing' });
-    logActivity({ kind: 'speaking', mode: 'shadowing', durationSec: practised, items: phrases.length });
-  }, [completedIds.length, phrases.length]);
+    recordPractice({ skill: 'speaking', value: seconds, sourceModeID: 'shadowing' });
+    logActivity({ kind: 'speaking', mode: 'shadowing', durationSec: seconds, items: practisedIds.length });
+  }, [finished, practisedIds.length]);
 
   useEffect(() => {
     return () => stopListeningSpeech();
@@ -137,13 +156,14 @@ export const useShadowing = (setup: ShadowingSetup) => {
     isLoading,
     error,
     isSpeaking,
-    completedCount: completedIds.length,
-    isCurrentDone: current ? completedIds.includes(current.id) : false,
+    practisedCount: practisedIds.length,
+    isCurrentPractised: current ? practisedIds.includes(current.id) : false,
+    finished,
     recorder,
     listen,
     next: () => goTo(index + 1),
     previous: () => goTo(index - 1),
-    markDone,
+    advance,
     reload: load,
   };
 };

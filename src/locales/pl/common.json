@@ -592,6 +592,9 @@
           "synonyms": "Synonimy"
         },
         "relevanceHint": "Pokazuje, czy tekst zawiera słowa kluczowe tematu. Poniżej 60 ogranicza też wynik ogólny — używaj słów z tytułu tematu.",
+        "totalCapped": "Dopóki trafność jest poniżej {{below}}, wynik ogólny nie przekroczy {{cap}}.",
+        "topicWordsFound": "Użyte słowa z tematu: {{words}}",
+        "topicWordsMissing": "Słowa z tematu, których jeszcze nie użyto: {{words}}",
         "missingPoints": "W wypracowaniu brakuje części zadania:",
         "allPoints": "Wypracowanie realizuje wszystkie punkty zadania.",
         "pointsUnchecked": "Tym razem nie udało się sprawdzić punktów zadania.",
@@ -1889,8 +1892,13 @@
       "nextPhrase": "Następny zwrot",
       "finish": "Zakończ",
       "changeSettings": "Zmień ustawienia",
-      "done": "ukończono {{count}}",
       "allDone": "Wszystkie zwroty przećwiczone!",
+      "progress": "Przećwiczone: {{done}} z {{total}}",
+      "practisedBadge": "Przećwiczone",
+      "summarySome": "Przećwiczone zwroty: {{done}} z {{total}}.",
+      "summaryNone": "Tym razem nie przećwiczono żadnego zwrotu.",
+      "countsWhenRecorded": "Zwrot się liczy, gdy nagrasz siebie, jak go powtarzasz.",
+      "countsWhenListened": "Zwrot się liczy, gdy go odsłuchasz i powtórzysz na głos.",
       "newSet": "Nowy zestaw"
     },
     "pronunciation": {
@@ -2370,7 +2378,7 @@
         "sample": "Przykładowe zadanie"
       },
       "noMaterial": "Dla tej części nie ma jeszcze materiałów.",
-      "practiseInApp": "Ćwicz tę umiejętność"
+      "generalPractice": "Ogólna praktyka, nie w formacie egzaminu"
     }
   },
   "memorize": {

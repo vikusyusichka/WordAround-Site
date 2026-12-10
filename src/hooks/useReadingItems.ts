@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import * as storage from '@/lib/readingStorageService';
 import type { ReadingLibraryItem } from '@/lib/models';
+import { useSingleFlightMutation } from '@/hooks/useSingleFlightMutation';
 import { useUid } from '@/hooks/useUid';
 
 export const readingItemsKey = (uid: string | null, modeID?: string) =>
@@ -21,15 +22,21 @@ const invalidate = (qc: ReturnType<typeof useQueryClient>) => {
   qc.invalidateQueries({ queryKey: ['readingItems'] });
 };
 
+const saveItem = async (item: ReadingLibraryItem) => {
+  await storage.saveReadingItem(item);
+  return item;
+};
+
+/** Saves an item as it is now — progress, chapters, edits. */
 export const useSaveReadingItem = () => {
   const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (item: ReadingLibraryItem) => {
-      await storage.saveReadingItem(item);
-      return item;
-    },
-    onSuccess: () => invalidate(qc),
-  });
+  return useMutation({ mutationFn: saveItem, onSuccess: () => invalidate(qc) });
+};
+
+/** Adds a new item: a double click on Save adds it once, not twice (QA). */
+export const useAddReadingItem = () => {
+  const qc = useQueryClient();
+  return useSingleFlightMutation({ mutationFn: saveItem, onSuccess: () => invalidate(qc) });
 };
 
 export const useRenameReadingItem = () => {

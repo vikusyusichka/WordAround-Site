@@ -16,6 +16,7 @@ import {
 } from '@/lib/grammarReview';
 import { grammarSettingsSnapshot } from '@/stores/grammarSettingsStore';
 import type { GrammarNote, GrammarNoteTopic } from '@/lib/models';
+import { useSingleFlightMutation } from '@/hooks/useSingleFlightMutation';
 import { useUid } from '@/hooks/useUid';
 
 export const grammarNotesKey = (uid: string | null, topicId: string) =>
@@ -107,7 +108,7 @@ const syncNotesCount = async (uid: string, topicId: string) => {
 export const useCreateNote = () => {
   const qc = useQueryClient();
   const uid = useUid();
-  return useMutation({
+  return useSingleFlightMutation({
     mutationFn: async (note: GrammarNote) => {
       await noteService.createNote(note);
       await syncNotesCount(uid as string, note.topicId);
@@ -204,7 +205,7 @@ export const useReorderNotes = () => {
 export const useCreateQuickNote = () => {
   const qc = useQueryClient();
   const uid = useUid();
-  return useMutation({
+  return useSingleFlightMutation({
     mutationFn: async ({ draft, topic }: { draft: QuickNoteDraft; topic: GrammarNoteTopic }) => {
       const note = await saveQuickNote(draft, { uid: uid as string, topic });
       await enrolInReview(uid as string, note);

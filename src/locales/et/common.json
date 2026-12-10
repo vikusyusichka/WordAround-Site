@@ -558,6 +558,9 @@
           "synonyms": "Sünonüümid"
         },
         "relevanceHint": "Näitab, kas su tekst kasutab teema märksõnu. Alla 60 piirab see ka koondtulemust – kasuta teema pealkirja sõnu.",
+        "totalCapped": "Kuni teemakohasus on alla {{below}}, on koondtulemus kõige rohkem {{cap}}.",
+        "topicWordsFound": "Kasutatud teema sõnad: {{words}}",
+        "topicWordsMissing": "Teema sõnad, mis veel puuduvad: {{words}}",
         "missingPoints": "Sinu esseest puudub osa ülesandest:",
         "allPoints": "Sinu essee täidab ülesande kõik punktid.",
         "pointsUnchecked": "Ülesande punkte ei õnnestunud seekord kontrollida.",
@@ -1718,8 +1721,13 @@
       "nextPhrase": "Järgmine fraas",
       "finish": "Lõpeta",
       "changeSettings": "Muuda seadeid",
-      "done": "Tehtud: {{count}}",
       "allDone": "Kõik fraasid harjutatud!",
+      "progress": "{{done}}/{{total}} harjutatud",
+      "practisedBadge": "Harjutatud",
+      "summarySome": "Harjutatud fraasid: {{done}}/{{total}}.",
+      "summaryNone": "Seekord ei harjutanud sa ühtegi fraasi.",
+      "countsWhenRecorded": "Fraas läheb arvesse, kui salvestad end seda kordamas.",
+      "countsWhenListened": "Fraas läheb arvesse, kui kuulad selle ära ja kordad valjult.",
       "newSet": "Uus komplekt"
     },
     "pronunciation": {

@@ -558,6 +558,9 @@
           "synonyms": "Synoniemen"
         },
         "relevanceHint": "Laat zien of je tekst de kernwoorden van het onderwerp gebruikt. Onder de 60 begrenst dit ook de totaalscore — gebruik woorden uit de titel van het onderwerp.",
+        "totalCapped": "Zolang de relevantie onder {{below}} ligt, komt de totaalscore niet boven {{cap}}.",
+        "topicWordsFound": "Gebruikte woorden uit het onderwerp: {{words}}",
+        "topicWordsMissing": "Nog niet gebruikte woorden uit het onderwerp: {{words}}",
         "missingPoints": "Je essay mist een deel van de opdracht:",
         "allPoints": "Je essay behandelt alle onderdelen van de opdracht.",
         "pointsUnchecked": "De onderdelen van de opdracht konden deze keer niet worden gecontroleerd.",
@@ -1718,8 +1721,13 @@
       "nextPhrase": "Volgende zin",
       "finish": "Afronden",
       "changeSettings": "Instellingen wijzigen",
-      "done": "{{count}} gedaan",
       "allDone": "Alle zinnen geoefend!",
+      "progress": "{{done}} van {{total}} geoefend",
+      "practisedBadge": "Geoefend",
+      "summarySome": "Je hebt {{done}} van de {{total}} zinnen geoefend.",
+      "summaryNone": "Deze keer heb je geen zinnen geoefend.",
+      "countsWhenRecorded": "Een zin telt zodra je jezelf opneemt terwijl je hem herhaalt.",
+      "countsWhenListened": "Een zin telt zodra je hem beluistert en hardop herhaalt.",
       "newSet": "Nieuwe reeks"
     },
     "pronunciation": {

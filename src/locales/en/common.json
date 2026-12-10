@@ -578,6 +578,9 @@
           "synonyms": "Synonyms"
         },
         "relevanceHint": "Shows whether your essay uses the key words of the topic. Below 60 it also caps the total score — use words from the topic title.",
+        "totalCapped": "While Relevance is under {{below}}, the total can’t go above {{cap}}.",
+        "topicWordsFound": "Topic words you used: {{words}}",
+        "topicWordsMissing": "Topic words not used yet: {{words}}",
         "missingPoints": "Your essay leaves out part of the task:",
         "allPoints": "Your essay does every part of the task.",
         "pointsUnchecked": "The parts of the task couldn’t be checked this time.",
@@ -1815,8 +1818,13 @@
       "nextPhrase": "Next phrase",
       "finish": "Finish",
       "changeSettings": "Change settings",
-      "done": "{{count}} done",
       "allDone": "All phrases practised!",
+      "progress": "{{done}} of {{total}} practised",
+      "practisedBadge": "Practised",
+      "summarySome": "You practised {{done}} of {{total}} phrases.",
+      "summaryNone": "No phrases practised this time.",
+      "countsWhenRecorded": "A phrase counts once you record yourself repeating it.",
+      "countsWhenListened": "A phrase counts once you listen to it and repeat it out loud.",
       "newSet": "New set"
     },
     "pronunciation": {
@@ -2282,7 +2290,7 @@
         "sample": "Sample task"
       },
       "noMaterial": "No practice material for this part yet.",
-      "practiseInApp": "Practice this skill"
+      "generalPractice": "General practice, not in exam format"
     }
   },
   "memorize": {

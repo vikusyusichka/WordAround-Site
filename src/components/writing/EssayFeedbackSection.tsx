@@ -11,6 +11,9 @@ import type { EssayScore, GrammarIssue } from '@/lib/essayTypes';
 interface EssayFeedbackSectionProps {
   score: EssayScore;
   taskCheck?: EssayTaskCheck | null;
+  /** The checked essay and its topic, for the topic words under Relevance. */
+  text?: string;
+  topic?: string;
   issues: GrammarIssue[];
   wordCount: number;
   usedHints: number;
@@ -23,6 +26,8 @@ interface EssayFeedbackSectionProps {
 export const EssayFeedbackSection = ({
   score,
   taskCheck,
+  text,
+  topic,
   issues,
   wordCount,
   usedHints,
@@ -37,6 +42,8 @@ export const EssayFeedbackSection = ({
       <EssayScoreCard
         score={score}
         taskCheck={taskCheck}
+        text={text}
+        topic={topic}
         wordCount={wordCount}
         issues={issues}
         usedHints={usedHints}

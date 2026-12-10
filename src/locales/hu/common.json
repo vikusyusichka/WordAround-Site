@@ -558,6 +558,9 @@
           "synonyms": "Szinonimák"
         },
         "relevanceHint": "Megmutatja, hogy a szöveged használja-e a téma kulcsszavait. 60 alatt az összpontszámot is korlátozza – használj szavakat a téma címéből.",
+        "totalCapped": "Amíg a témához illés {{below}} alatt van, az összpontszám legfeljebb {{cap}}.",
+        "topicWordsFound": "Használt szavak a témából: {{words}}",
+        "topicWordsMissing": "A téma még nem használt szavai: {{words}}",
         "missingPoints": "Az esszédből hiányzik a feladat egy része:",
         "allPoints": "Az esszéd a feladat minden pontját teljesíti.",
         "pointsUnchecked": "A feladat pontjait most nem sikerült ellenőrizni.",
@@ -1718,8 +1721,13 @@
       "nextPhrase": "Következő mondat",
       "finish": "Befejezés",
       "changeSettings": "Beállítások módosítása",
-      "done": "{{count}} kész",
       "allDone": "Minden mondatot begyakoroltál!",
+      "progress": "{{done}}/{{total}} gyakorolva",
+      "practisedBadge": "Gyakorolva",
+      "summarySome": "Gyakorolt mondatok: {{done}}/{{total}}.",
+      "summaryNone": "Ezúttal egy mondatot sem gyakoroltál.",
+      "countsWhenRecorded": "Egy mondat akkor számít, ha felveszed magad, miközben elismétled.",
+      "countsWhenListened": "Egy mondat akkor számít, ha meghallgatod és hangosan elismétled.",
       "newSet": "Új csomag"
     },
     "pronunciation": {
