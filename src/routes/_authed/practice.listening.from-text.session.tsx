@@ -176,7 +176,18 @@ function ListenFromTextSession() {
     startSpeaking(true);
   };
 
+  /* Nothing is counted until the text has been played: Finish straight away
+     logged "Listening completed — 0m 0s" in Saved Practice and Stats (QA). */
+  const [notHeard, setNotHeard] = useState(false);
+  const heard = playback !== 'idle' || elapsedSeconds > 0;
+  const refuseUnheard = () => {
+    if (heard) return false;
+    setNotHeard(true);
+    return true;
+  };
+
   const checkAnswers = () => {
+    if (refuseUnheard()) return;
     if (Object.keys(selectedAnswers).length === 0) {
       setCheckError(true);
       return;
@@ -187,7 +198,7 @@ function ListenFromTextSession() {
   };
 
   const finishPractice = () => {
-    if (!session) return;
+    if (!session || refuseUnheard()) return;
     stopListeningSpeech();
     const result = makeListeningResult({
       questions: session.questions,
@@ -386,6 +397,11 @@ function ListenFromTextSession() {
             {checkError && (
               <p role="alert" className="text-[14px] font-semibold text-(--color-cs-red)">
                 {t('listening.session.answerFirst')}
+              </p>
+            )}
+            {notHeard && !heard && (
+              <p role="alert" className="text-[14px] font-semibold text-(--color-cs-red)">
+                {t('listening.session.listenFirst')}
               </p>
             )}
 

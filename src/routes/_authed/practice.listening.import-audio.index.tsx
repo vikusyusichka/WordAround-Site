@@ -87,6 +87,7 @@ function ImportAudioScreen() {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [hasChecked, setHasChecked] = useState(false);
   const [checkError, setCheckError] = useState(false);
+  const [notHeard, setNotHeard] = useState(false);
   const [rate, setRate] = useState<ListeningVoiceSpeed>('normal');
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -293,7 +294,17 @@ function ImportAudioScreen() {
     if (audioRef.current) audioRef.current.playbackRate = VOICE_SPEED_META[speed].playbackRate;
   };
 
+  /* Nothing is counted until the recording has been played (QA: Finish
+     straight away logged a completed practice of 0m 0s). */
+  const heard = isPlaying || elapsedSeconds > 0 || currentTime > 0;
+  const refuseUnheard = () => {
+    if (heard) return false;
+    setNotHeard(true);
+    return true;
+  };
+
   const checkAnswers = () => {
+    if (refuseUnheard()) return;
     if (Object.keys(selectedAnswers).length === 0) {
       setCheckError(true);
       return;
@@ -304,6 +315,7 @@ function ImportAudioScreen() {
   };
 
   const finishPractice = () => {
+    if (refuseUnheard()) return;
     audioRef.current?.pause();
     const finalResult = makeListeningResult({
       questions,
@@ -623,6 +635,11 @@ function ImportAudioScreen() {
             {checkError && (
               <p role="alert" className="text-[14px] font-semibold text-(--color-cs-red)">
                 {t('listening.session.answerFirst')}
+              </p>
+            )}
+            {notHeard && !heard && (
+              <p role="alert" className="text-[14px] font-semibold text-(--color-cs-red)">
+                {t('listening.session.listenFirst')}
               </p>
             )}
 

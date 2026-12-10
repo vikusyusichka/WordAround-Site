@@ -70,7 +70,12 @@ export const useEssaySession = () => {
       dispatch({ type: 'GENERATION_FAIL', error: t('writing.essays.error.emptyCustomTopic') });
       return;
     }
-    if (!allowAI('ai')) return;
+    /* The limit dialog opens too, but once it is closed the page itself has
+       to say why no topic came (QA: the click seemed to do nothing). */
+    if (!allowAI('ai')) {
+      dispatch({ type: 'GENERATION_FAIL', error: t('premium.limit.title.ai') });
+      return;
+    }
 
     dispatch({ type: 'GENERATION_START' });
     try {
