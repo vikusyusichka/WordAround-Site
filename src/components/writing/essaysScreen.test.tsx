@@ -61,6 +61,15 @@ vi.mock('@/lib/activity/activityStore', async (importOriginal) => ({
 vi.mock('@/hooks/useSets', () => ({
   useSetsQuery: () => ({ data: fakes.sets, isLoading: false }),
 }));
+/* The leave guard needs a router; the test only needs to know when it's on. */
+const guard = vi.hoisted(() => ({ dirty: [] as boolean[] }));
+vi.mock('@/hooks/useLeaveGuard', () => ({
+  useLeaveGuard: (isDirty: boolean) => {
+    guard.dirty.push(isDirty);
+    return { blocker: { status: 'idle' }, leave: async (go: () => unknown) => void (await go()) };
+  },
+}));
+vi.mock('@/components/shell/LeaveGuardDialog', () => ({ LeaveGuardDialog: () => null }));
 vi.mock('@/hooks/useSaveMistake', () => ({
   useSaveMistake: () => ({ stateFor: () => 'idle', reasonFor: () => null, save: fakes.saveMistake }),
 }));
@@ -153,6 +162,23 @@ describe('EssaysScreen — every button', () => {
     );
     expect(await screen.findByText('City life')).toBeInTheDocument();
     expect(editor()).toHaveValue('');
+  });
+
+  /* QA: leaving the page cleared the essay and the topic without a word. */
+  it('asks before leaving once an essay or a topic of your own is written', async () => {
+    const user = userEvent.setup();
+    renderScreen();
+    await screen.findByText('Rainy days');
+    expect(guard.dirty.at(-1)).toBe(false);
+
+    fireEvent.change(editor(), { target: { value: 'It rained all day long.' } });
+    expect(guard.dirty.at(-1)).toBe(true);
+    fireEvent.change(editor(), { target: { value: '' } });
+    expect(guard.dirty.at(-1)).toBe(false);
+
+    await user.click(screen.getByRole('tab', { name: 'My topic' }));
+    await user.type(screen.getByPlaceholderText('Write your own essay topic...'), 'gardening');
+    expect(guard.dirty.at(-1)).toBe(true);
   });
 
   it('My topic: type a topic, generate, then back on Suggested a new task is made', async () => {

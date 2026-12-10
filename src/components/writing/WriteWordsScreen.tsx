@@ -7,6 +7,8 @@ import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
+import { LeaveGuardDialog } from '@/components/shell/LeaveGuardDialog';
+import { useLeaveGuard } from '@/hooks/useLeaveGuard';
 import { WriteWordsCard } from './WriteWordsCard';
 import { WriteWordsControls } from './WriteWordsControls';
 import { WriteWordsFeedback } from './WriteWordsFeedback';
@@ -39,6 +41,14 @@ export const WriteWordsScreen = ({ setId }: WriteWordsScreenProps) => {
     useWriteWords(setId);
   const inputRef = useRef<HTMLInputElement>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  /* A round under way — an answer typed, or words already done — is asked
+     about before Back or the browser's Back drops it (QA: both left at once
+     and the answer was gone). A finished round leaves freely. */
+  const midRound =
+    hasExercises &&
+    resultType(state) === null &&
+    (state.typedAnswer.trim().length > 0 || state.currentIndex > 0);
+  const guard = useLeaveGuard(midRound);
 
   /* Refocus the input after every advance so the user can just keep typing. */
   useEffect(() => {
@@ -221,6 +231,7 @@ export const WriteWordsScreen = ({ setId }: WriteWordsScreenProps) => {
         onSelectDifficulty={actions.setDifficulty}
         onClose={() => setSettingsOpen(false)}
       />
+      <LeaveGuardDialog blocker={guard.blocker} />
     </>
   );
 };

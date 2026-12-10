@@ -27,6 +27,8 @@ import { useEssaySession } from '@/hooks/useEssaySession';
 import { Icon } from '@/components/primitives/Icon';
 import { useSaveMistake } from '@/hooks/useSaveMistake';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
+import { LeaveGuardDialog } from '@/components/shell/LeaveGuardDialog';
+import { useLeaveGuard } from '@/hooks/useLeaveGuard';
 import { useGrammarSettings } from '@/stores/grammarSettingsStore';
 import { isPremiumAccount } from '@/stores/premiumStore';
 import { AllowanceHint } from '@/components/premium/AllowanceHint';
@@ -41,6 +43,11 @@ import {
 export const EssaysScreen = () => {
   const { t } = useTranslation();
   const { state, dispatch, generateTopic, requestHint, checkEssay } = useEssaySession();
+  /* Leaving with an essay written, or a topic of your own typed, asks first:
+     both lived only on this page and leaving cleared them (QA). */
+  const guard = useLeaveGuard(
+    state.essayText.trim() !== '' || (state.topicMode === 'custom' && state.customTopicText.trim() !== ''),
+  );
   const [assistModal, setAssistModal] = useState<AssistanceModalType | null>(null);
   /* Hint dialog (iOS assistance modal in .hint mode) and the two-step
      Sets flow: pick a set, then pick words from it. */
@@ -424,6 +431,7 @@ export const EssaysScreen = () => {
         }}
         onDone={() => setHintSet(null)}
       />
+      <LeaveGuardDialog blocker={guard.blocker} />
     </div>
   );
 };

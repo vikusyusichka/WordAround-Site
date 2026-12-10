@@ -151,7 +151,9 @@ function AddTextScreen() {
   /* The text and its title are the work worth protecting; the setup pills
      below are quick to pick again. */
   const guard = useLeaveGuard(content.trim() !== '' || title.trim() !== '');
-  const goBack = () => void guard.leave(() => navigate({ to: '/practice/reading/my-texts' }));
+  /* Back asks first when there is text (QA: it went straight out and the
+     draft was gone); only a finished save leaves without asking. */
+  const goBack = () => void navigate({ to: '/practice/reading/my-texts' });
 
   /* Pasted or imported text: pre-select the language it is written in. A
      language the learner picked by hand wins (the hook ignores the suggestion). */
@@ -309,7 +311,7 @@ function AddTextScreen() {
             }),
           );
         } else {
-          goBack();
+          void guard.leave(() => navigate({ to: '/practice/reading/my-texts' }));
         }
       },
     });

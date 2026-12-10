@@ -8,7 +8,9 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { ContentContainer } from '@/components/shell/ContentContainer';
+import { LeaveGuardDialog } from '@/components/shell/LeaveGuardDialog';
 import { PageHeader } from '@/components/shell/PageHeader';
+import { useLeaveGuard } from '@/hooks/useLeaveGuard';
 import { LanguagePicker } from '@/components/practice/LanguagePicker';
 import { SetupSection } from '@/components/practice/SetupSection';
 import { OptionPill, OptionPillGroup } from '@/components/practice/OptionPill';
@@ -63,6 +65,9 @@ function ListenFromTextSetup() {
      fixing the text clears it (as in Reading's Add text, QA). */
   const [triedToStart, setTriedToStart] = useState(false);
   const [isStarting, setIsStarting] = useState(false);
+  /* A pasted text or a title is asked about before leaving (QA: Back went
+     out and the form came back empty). Starting the practice doesn't ask. */
+  const guard = useLeaveGuard(text.trim() !== '' || title.trim() !== '');
 
   /* Real words only, as in Reading: dots or emoji are not words (QA). */
   const wordCount = useMemo(() => readingWordCount(text), [text]);
@@ -129,10 +134,12 @@ function ListenFromTextSetup() {
       JSON.stringify({ questionCount, questionTypes }),
     );
     setIsStarting(false);
-    void navigate({
-      to: '/practice/listening/from-text/session',
-      search: { sid: session.id },
-    });
+    void guard.leave(() =>
+      navigate({
+        to: '/practice/listening/from-text/session',
+        search: { sid: session.id },
+      }),
+    );
   };
 
   return (
@@ -282,6 +289,7 @@ function ListenFromTextSetup() {
           onClick={() => void startListening()}
         />
       </div>
+      <LeaveGuardDialog blocker={guard.blocker} />
     </ContentContainer>
   );
 }

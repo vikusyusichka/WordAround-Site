@@ -64,15 +64,15 @@ function NewTestPage() {
   const [isDirty, setIsDirty] = useState(false);
   const guard = useLeaveGuard(isDirty);
 
-  /* Back to where "Create a test" was pressed. */
+  /* Back to where "Create a test" was pressed. Back and Cancel ask first
+     when something was entered (QA: they went straight out and the draft was
+     gone); only a finished save leaves without asking. */
   const back = () =>
-    void guard.leave(() =>
-      exam
-        ? skill
-          ? navigate({ to: '/exams/$examId/$skill', params: { examId: exam.id, skill }, search: { view: 'own' } })
-          : navigate({ to: '/exams/$examId', params: { examId: exam.id }, search: { view: 'own' } })
-        : navigate({ to: '/exams', search: { tab: 'custom' } }),
-    );
+    void (exam
+      ? skill
+        ? navigate({ to: '/exams/$examId/$skill', params: { examId: exam.id, skill }, search: { view: 'own' } })
+        : navigate({ to: '/exams/$examId', params: { examId: exam.id }, search: { view: 'own' } })
+      : navigate({ to: '/exams', search: { tab: 'custom' } }));
 
   return (
     <ContentContainer>
