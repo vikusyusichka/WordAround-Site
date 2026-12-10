@@ -89,4 +89,15 @@ export const i18nReady: Promise<void> = (async () => {
   }
 })();
 
+/* Dev server only: when the English strings change, an open tab takes them in.
+   Without this the screens hot-updated but the strings did not, so a newly
+   added key showed as its raw name until a full reload (QA). */
+if (import.meta.hot) {
+  import.meta.hot.accept('../locales/en/common.json', (mod) => {
+    if (!mod) return;
+    i18n.addResourceBundle('en', 'common', mod.default as Record<string, unknown>, true, true);
+    void i18n.changeLanguage(i18n.language);
+  });
+}
+
 export default i18n;
