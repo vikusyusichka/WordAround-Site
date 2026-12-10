@@ -15,12 +15,15 @@ import { Icon } from '@/components/primitives/Icon';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { useGoToSignIn } from '@/hooks/useGoToSignIn';
 import { useSaveSharedCopy, useSharedSet } from '@/hooks/useSharedSets';
+import { passHomework, type HomeworkSearch } from '@/lib/assignments/model';
 import type { Flashcard } from '@/lib/models';
 import { themeForHex, type SetTheme } from '@/lib/setColors';
 import { speakSequence } from '@/lib/speech';
 import { useSessionStore } from '@/stores/sessionStore';
 
-export const SharedSetPage = ({ setId }: { setId: string }) => {
+/** `homework`: reached from a folder set-test assignment — the Test button
+    hands it on, so the test asks for the questions the teacher set. */
+export const SharedSetPage = ({ setId, homework }: { setId: string; homework?: HomeworkSearch }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const goToSignIn = useGoToSignIn();
@@ -133,6 +136,7 @@ export const SharedSetPage = ({ setId }: { setId: string }) => {
           <Link
             to="/sets/$id/test"
             params={{ id: set.id }}
+            search={passHomework(homework) ?? {}}
             className={`${primaryButton} sm:col-span-2`}
             style={{ background: theme.sectionBackground, color: theme.titleColor }}
           >

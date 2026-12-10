@@ -347,17 +347,40 @@ export interface HomeworkSearch {
   assignment?: string;
 }
 
+const searchText = (v: unknown): string | undefined => (typeof v === 'string' && v ? v : undefined);
+
+/** Reads ?class=…&assignment=… for the pages a homework test passes through. */
+export const homeworkSearch = (search: Record<string, unknown>): HomeworkSearch => ({
+  class: searchText(search.class),
+  assignment: searchText(search.assignment),
+});
+
+/** Only a complete pair is passed on. */
+export const passHomework = (h: HomeworkSearch | undefined): HomeworkSearch | undefined =>
+  h?.class && h.assignment ? { class: h.class, assignment: h.assignment } : undefined;
+
+/** Whether this assignment's work includes a test on this set. */
+export const coversSet = (a: Pick<Assignment, 'type' | 'targetId' | 'sets'>, setId: string): boolean =>
+  a.type === 'folder' ? a.sets.some((s) => s.id === setId) : a.type === 'set' && a.targetId === setId;
+
 /** Where a student starts the work. A set test also gets the assignment, so
-    it starts with enough questions and says at the end whether it counted. */
+    it starts with enough questions and says at the end whether it counted —
+    for a folder too, carried through the folder and set pages to the test
+    (QA: a folder's test offered 2 questions of 9 and never said why it
+    didn't count). */
 export const startLink = (
   a: Pick<Assignment, 'type' | 'targetId' | 'mode'> & Partial<Pick<Assignment, 'id' | 'classId'>>,
 ):
   | { to: '/sets/$id' | '/sets/$id/memorize'; params: { id: string } }
   | { to: '/sets/$id/test'; params: { id: string }; search?: HomeworkSearch }
-  | { to: '/f/$folderId'; params: { folderId: string } }
+  | { to: '/f/$folderId'; params: { folderId: string }; search?: HomeworkSearch }
   | { to: '/t/$testId'; params: { testId: string } } => {
   if (a.type === 'customTest') return { to: '/t/$testId', params: { testId: a.targetId } };
-  if (a.type === 'folder') return { to: '/f/$folderId', params: { folderId: a.targetId } };
+  if (a.type === 'folder') {
+    return a.mode === 'setTest' && a.id && a.classId
+      ? { to: '/f/$folderId', params: { folderId: a.targetId }, search: { class: a.classId, assignment: a.id } }
+      : { to: '/f/$folderId', params: { folderId: a.targetId } };
+  }
   if (a.mode === 'memorize') return { to: '/sets/$id/memorize', params: { id: a.targetId } };
   if (a.mode === 'setTest') {
     return a.id && a.classId

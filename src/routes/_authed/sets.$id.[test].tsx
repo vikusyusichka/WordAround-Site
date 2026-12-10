@@ -4,8 +4,9 @@
    keep "test" a plain path segment for the router while stopping the test
    runner from taking this page for a test file (*.test.tsx).
 
-   ?class=…&assignment=… — started from homework: the test asks at least the
-   questions the teacher set, and the result says whether it counted. */
+   ?class=…&assignment=… — started from homework (a set, or one of a
+   folder's sets): the test asks at least the questions the teacher set, and
+   the result says whether it counted. */
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
@@ -13,18 +14,13 @@ import { SetTestScreen } from '@/components/setTest/SetTestScreen';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { useClassAssignments } from '@/hooks/useAssignments';
 import { useSetTest } from '@/hooks/useSetTest';
-import type { Assignment, HomeworkSearch } from '@/lib/assignments/model';
+import { coversSet, homeworkSearch, type Assignment, type HomeworkSearch } from '@/lib/assignments/model';
 import { useStudySet } from '@/hooks/useStudySet';
 import type { FlashcardSet } from '@/lib/models';
 import { themeForHex } from '@/lib/setColors';
 
-const text = (v: unknown): string | undefined => (typeof v === 'string' && v ? v : undefined);
-
 export const Route = createFileRoute('/_authed/sets/$id/test')({
-  validateSearch: (search: Record<string, unknown>): HomeworkSearch => ({
-    class: text(search.class),
-    assignment: text(search.assignment),
-  }),
+  validateSearch: (search: Record<string, unknown>): HomeworkSearch => homeworkSearch(search),
   component: SetTestPage,
 });
 
@@ -37,7 +33,7 @@ function SetTestPage() {
   /* The homework, when the test was started from one: a class I can't read
      (or work since removed) just means a plain test. */
   const assignments = useClassAssignments(classId, !!search.assignment);
-  const assignment = assignments.data?.find((a) => a.id === search.assignment && a.targetId === id);
+  const assignment = assignments.data?.find((a) => a.id === search.assignment && coversSet(a, id));
   const waitingForHomework = !!classId && !!search.assignment && assignments.isLoading;
   /* My own set or someone else's shared one — a test works for both. */
   const { set, isLoading } = useStudySet(id);

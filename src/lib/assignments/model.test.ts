@@ -8,6 +8,9 @@ import {
   assignmentProgress,
   assignmentTally,
   countsFor,
+  coversSet,
+  homeworkSearch,
+  passHomework,
   progressByAssignment,
   endOfDay,
   sortForStudent,
@@ -274,5 +277,34 @@ describe('starting the work', () => {
     expect(startLink({ ...base, mode: 'any' })).toEqual({ to: '/sets/$id', params: { id: 'set1' } });
     expect(startLink({ ...base, type: 'folder', targetId: 'f1' })).toEqual({ to: '/f/$folderId', params: { folderId: 'f1' } });
     expect(startLink({ ...base, type: 'customTest', targetId: 't1' })).toEqual({ to: '/t/$testId', params: { testId: 't1' } });
+  });
+
+  /* QA: a folder's test offered 2 questions of 9 and never said it wouldn't
+     count — the folder link now carries the homework on to each set's test. */
+  it('carries a folder set-test homework through the folder', () => {
+    expect(startLink({ ...base, type: 'folder', targetId: 'f1', mode: 'setTest' })).toEqual({
+      to: '/f/$folderId',
+      params: { folderId: 'f1' },
+      search: { class: 'c1', assignment: 'a1' },
+    });
+    expect(startLink({ type: 'folder', targetId: 'f1', mode: 'setTest' })).toEqual({ to: '/f/$folderId', params: { folderId: 'f1' } });
+  });
+
+  it('knows which sets a homework covers', () => {
+    const folder: Assignment = { ...base, type: 'folder', targetId: 'f1', sets: [{ id: 's1', title: 'A' }, { id: 's2', title: 'B' }] };
+    expect(coversSet(folder, 's2')).toBe(true);
+    expect(coversSet(folder, 'f1')).toBe(false);
+    expect(coversSet(folder, 's3')).toBe(false);
+    expect(coversSet(base, 'set1')).toBe(true);
+    expect(coversSet(base, 'other')).toBe(false);
+    expect(coversSet({ ...base, type: 'customTest', targetId: 't1', sets: [] }, 't1')).toBe(false);
+  });
+
+  it('reads and passes on only a complete homework search', () => {
+    expect(homeworkSearch({ class: 'c1', assignment: 'a1', x: 1 })).toEqual({ class: 'c1', assignment: 'a1' });
+    expect(homeworkSearch({ class: '', assignment: 5 })).toEqual({ class: undefined, assignment: undefined });
+    expect(passHomework({ class: 'c1', assignment: 'a1' })).toEqual({ class: 'c1', assignment: 'a1' });
+    expect(passHomework({ class: 'c1' })).toBeUndefined();
+    expect(passHomework(undefined)).toBeUndefined();
   });
 });

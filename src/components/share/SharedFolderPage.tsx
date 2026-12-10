@@ -10,13 +10,16 @@ import { AuthorLink } from '@/components/share/AuthorLink';
 import { SharedPageStatus } from '@/components/share/SharedPageStatus';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { useSharedFolder, useSharedFolderSets } from '@/hooks/useSharedFolders';
+import { passHomework, type HomeworkSearch } from '@/lib/assignments/model';
 import { previewOfShared } from '@/lib/sharedPreview';
 import { themeForHex } from '@/lib/setColors';
 import { useSessionStore } from '@/stores/sessionStore';
 
 const EMPTY: string[] = [];
 
-export const SharedFolderPage = ({ folderId }: { folderId: string }) => {
+/** `homework`: opened from a folder set-test assignment — handed on to each
+    set, so its Test knows which homework it is for. */
+export const SharedFolderPage = ({ folderId, homework }: { folderId: string; homework?: HomeworkSearch }) => {
   const { t } = useTranslation();
   const folder = useSharedFolder(folderId);
   const sets = useSharedFolderSets(folder.data?.setIds ?? EMPTY);
@@ -102,6 +105,7 @@ export const SharedFolderPage = ({ folderId }: { folderId: string }) => {
               key={set.id}
               to="/s/$setId"
               params={{ setId: set.id }}
+              search={passHomework(homework) ?? {}}
               className="rounded-[22px] text-left transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none md:rounded-[26px]"
             >
               <SetItem
