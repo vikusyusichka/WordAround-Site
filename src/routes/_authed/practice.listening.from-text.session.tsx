@@ -8,7 +8,6 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { ContentContainer } from '@/components/shell/ContentContainer';
-import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { ListeningResultView } from '@/components/listening/ListeningResultView';
 import { Icon } from '@/components/primitives/Icon';
@@ -250,6 +249,7 @@ function ListenFromTextSession() {
   return (
     <ContentContainer accent={{ accent: 'var(--color-accent-steel)', accentDark: 'var(--color-accent-steel-text)' }} fluid>
       <PageHeader
+        back={{ label: t('nav.listening'), onClick: goBack, phoneOnly: true }}
         title={session.title}
         subtitle={t('listening.fromText.title')}
         actions={
@@ -262,7 +262,6 @@ function ListenFromTextSession() {
       />
 
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
-        <MobileBackButton label={t('nav.listening')} onClick={goBack} />
 
         {showResult && result ? (
           <ListeningResultView

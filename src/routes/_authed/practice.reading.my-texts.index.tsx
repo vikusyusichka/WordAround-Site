@@ -6,7 +6,6 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Plus } from '@phosphor-icons/react';
 
-import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { ItemActionDialogs } from '@/components/shell/ItemActionDialogs';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { ReadingModePage } from '@/components/reading/ReadingModePage';
@@ -50,6 +49,7 @@ function MyTextsScreen() {
   return (
     <ReadingModePage mode="myTexts">
       <PageHeader
+        back={{ label: t('nav.reading'), onClick: () => void navigate({ to: '/practice/reading' }), phoneOnly: true }}
         title={t('reading.myTexts.title')}
         subtitle={t('reading.myTexts.subtitle')}
         actions={
@@ -65,7 +65,6 @@ function MyTextsScreen() {
       />
 
       <div className="flex flex-col gap-6">
-        <MobileBackButton label={t('nav.reading')} onClick={() => void navigate({ to: '/practice/reading' })} />
 
         {isLoading && (
           <p className="py-10 text-center text-[15px] font-medium text-(--color-text-secondary)">

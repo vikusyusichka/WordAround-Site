@@ -7,7 +7,6 @@ import { useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { CreateQuizSheet } from '@/components/grammar/CreateQuizSheet';
@@ -181,6 +180,7 @@ function QuizRoute() {
   return (
     <ContentContainer fluid>
       <PageHeader
+        back={{ label: screen === 'list' ? note.title : t('writing.grammar.quiz.title'), onClick: () => { if (screen === 'list') { goToEditor(); } else { setScreen('list'); } } }}
         title={note.title}
         subtitle={t('writing.grammar.quiz.title')}
         actions={
@@ -197,17 +197,6 @@ function QuizRoute() {
       />
 
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
-        <BackLink
-          label={screen === 'list' ? note.title : t('writing.grammar.quiz.title')}
-          onClick={() => {
-            if (screen === 'list') {
-              goToEditor();
-            } else {
-              setScreen('list');
-            }
-          }}
-        />
-
         {screen === 'list' && (
           <>
             {isLoading && (

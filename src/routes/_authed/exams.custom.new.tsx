@@ -7,7 +7,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { TestEditor } from '@/components/customTests/TestEditor';
-import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { LeaveGuardDialog } from '@/components/shell/LeaveGuardDialog';
 import { PageHeader } from '@/components/shell/PageHeader';
@@ -77,8 +76,7 @@ function NewTestPage() {
 
   return (
     <ContentContainer>
-      <BackLink label={exam ? exam.name : t('exams.tabs.custom')} onClick={back} className="mb-4" />
-      <PageHeader title={t('exams.custom.newTitle')} subtitle={t('exams.custom.newSubtitle')} />
+      <PageHeader back={{ label: exam ? exam.name : t('exams.tabs.custom'), onClick: back }} title={t('exams.custom.newTitle')} subtitle={t('exams.custom.newSubtitle')} />
       <TestEditor
         initial={initial}
         isSaving={saveTest.isPending}

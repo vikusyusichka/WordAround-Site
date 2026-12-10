@@ -7,7 +7,6 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Plus } from '@phosphor-icons/react';
 
-import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { ItemActionDialogs } from '@/components/shell/ItemActionDialogs';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { SetupSection } from '@/components/practice/SetupSection';
@@ -141,6 +140,7 @@ function FromSetsScreen() {
   return (
     <ReadingModePage mode="fromSets" className="max-w-(--size-setup-max)">
       <PageHeader
+        back={{ label: t('nav.reading'), onClick: () => void navigate({ to: '/practice/reading' }), phoneOnly: true }}
         title={t('reading.fromSets.title')}
         subtitle={t('reading.fromSets.subtitle')}
         actions={
@@ -156,7 +156,6 @@ function FromSetsScreen() {
       />
 
       <div className="flex max-w-(--size-setup-max) flex-col gap-6">
-        <MobileBackButton label={t('nav.reading')} onClick={() => void navigate({ to: '/practice/reading' })} />
 
         {/* Creation card (after a set is picked) */}
         {selectedSet && (

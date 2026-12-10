@@ -10,7 +10,6 @@ import { TestStatus } from '@/components/customTests/TestStatus';
 import { TestShareDialog } from '@/components/share/TestShareDialog';
 import { CARD, PRIMARY_BUTTON, SECONDARY_BUTTON, SECTION_TITLE } from '@/components/exams/ui';
 import { Icon } from '@/components/primitives/Icon';
-import { BackLink } from '@/components/shell/BackLink';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
@@ -51,12 +50,8 @@ function TestPage() {
 
   return (
     <ContentContainer>
-      <BackLink
-        label={t('exams.tabs.custom')}
-        onClick={() => void navigate({ to: '/exams', search: { tab: 'custom' } })}
-        className="mb-4"
-      />
       <PageHeader
+        back={{ label: t('exams.tabs.custom'), onClick: () => void navigate({ to: '/exams', search: { tab: 'custom' } }) }}
         title={data.title}
         subtitle={data.ownerName ? t('exams.custom.byAuthor', { name: data.ownerName }) : undefined}
       />

@@ -8,7 +8,6 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { ContentContainer } from '@/components/shell/ContentContainer';
-import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { ItemActionDialogs } from '@/components/shell/ItemActionDialogs';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { Icon } from '@/components/primitives/Icon';
@@ -69,9 +68,8 @@ function SavedPracticeScreen() {
   if (reviewSession?.result) {
     return (
       <ContentContainer accent={{ accent: 'var(--color-accent-rose)', accentDark: 'var(--color-accent-rose-text)' }} fluid>
-        <PageHeader title={reviewSession.title} subtitle={t('listening.saved.title')} />
+        <PageHeader back={{ label: t('listening.saved.title'), onClick: () => setReviewSession(null), phoneOnly: true }} title={reviewSession.title} subtitle={t('listening.saved.title')} />
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
-          <MobileBackButton label={t('listening.saved.title')} onClick={() => setReviewSession(null)} />
           <ListeningResultView
             result={reviewSession.result}
             subtitle={reviewSession.title}
@@ -90,10 +88,9 @@ function SavedPracticeScreen() {
 
   return (
     <ContentContainer accent={{ accent: 'var(--color-accent-rose)', accentDark: 'var(--color-accent-rose-text)' }} fluid>
-      <PageHeader title={t('listening.saved.title')} subtitle={t('listening.saved.subtitle')} />
+      <PageHeader back={{ label: t('nav.listening'), onClick: () => void navigate({ to: '/practice/listening' }), phoneOnly: true }} title={t('listening.saved.title')} subtitle={t('listening.saved.subtitle')} />
 
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
-        <MobileBackButton label={t('nav.listening')} onClick={() => void navigate({ to: '/practice/listening' })} />
 
         {sessions === null && (
           <p className="py-10 text-center text-[15px] font-medium text-(--color-text-secondary)">

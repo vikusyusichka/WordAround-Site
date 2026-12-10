@@ -268,21 +268,22 @@ function StudyScreen({ set, readOnly, onEdit }: StudyScreenProps) {
           with a phone's width; on a monitor that line left the title stranded
           under a row that was otherwise empty.
 
-          Below sm the title drops to its own line anyway: back, the icon and
-          two buttons leave about a hundred pixels on a 390px screen, which is
-          a few characters of a name. */}
+          Below sm the set actions take a line of their own above: back, the
+          icon and the buttons left about a hundred pixels on a 390px screen,
+          which is a few characters of a name. Back stays on the title's line,
+          left of it, as on every other screen. */}
       <div className="mb-6 flex flex-wrap items-center gap-x-3.5 gap-y-3">
         <button
           type="button"
           onClick={goBack}
           aria-label={readOnly ? t('sharedSet.back') : t('sets.backToSets')}
-          className={`${iconBtn} order-1 shrink-0`}
+          className={`${iconBtn} order-4 shrink-0 sm:order-1`}
           style={{ background: theme.fieldBackground, color: theme.titleColor }}
         >
           <CaretLeft size={18} weight="bold" />
         </button>
 
-        <div className="order-2 ml-auto flex shrink-0 gap-2 sm:order-4 sm:ml-0">
+        <div className="order-1 ml-auto flex shrink-0 gap-2 sm:order-4 sm:ml-0">
           {readOnly ? (
             <button
               type="button"
@@ -333,7 +334,7 @@ function StudyScreen({ set, readOnly, onEdit }: StudyScreenProps) {
         <div aria-hidden className="order-3 basis-full sm:hidden" />
 
         <span
-          className="order-4 grid size-12 shrink-0 place-items-center rounded-2xl sm:order-2"
+          className="order-5 grid size-12 shrink-0 place-items-center rounded-2xl sm:order-2"
           style={{ background: theme.accent }}
         >
           <Icon
@@ -341,7 +342,7 @@ function StudyScreen({ set, readOnly, onEdit }: StudyScreenProps) {
             className="size-6 text-white"
           />
         </span>
-        <div className="order-5 flex min-w-0 flex-1 flex-col sm:order-3">
+        <div className="order-6 flex min-w-0 flex-1 flex-col sm:order-3">
           <h1 className="truncate text-[28px] font-bold lg:text-[32px]" style={{ color: theme.titleColor }}>
             {set.title}
           </h1>

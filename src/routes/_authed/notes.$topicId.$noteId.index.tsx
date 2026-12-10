@@ -9,7 +9,6 @@ import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
-import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { AddBlockMenu } from '@/components/grammar/AddBlockMenu';
@@ -362,6 +361,7 @@ function NoteEditor({ topicId, topic, existing, isNew }: NoteEditorProps) {
   return (
     <ContentContainer fluid>
       <PageHeader
+        back={{ label: topic?.title ?? t('nav.notes'), onClick: goBack }}
         title={topic?.title ?? t('nav.notes')}
         subtitle={isNew ? t('writing.grammar.newNote') : t('writing.grammar.editor.subtitle')}
         actions={
@@ -464,8 +464,6 @@ function NoteEditor({ topicId, topic, existing, isNew }: NoteEditorProps) {
       />
 
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
-        <BackLink label={topic?.title ?? t('nav.notes')} onClick={goBack} />
-
         <input
           ref={titleInputRef}
           value={state.title}

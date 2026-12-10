@@ -7,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 import { AllowanceLocked } from '@/components/premium/AllowanceLocked';
 import { hasAIAllowance } from '@/stores/premiumStore';
 import { ContentContainer } from '@/components/shell/ContentContainer';
-import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { Icon } from '@/components/primitives/Icon';
 import { SpeakingInputBar } from '@/components/speaking/SpeakingInputBar';
@@ -109,9 +108,8 @@ function ConversationSession({
   if (convo.finished) {
     return (
       <ContentContainer fluid>
-        <PageHeader title={contextTitle(context)} subtitle={t('speaking.conversation.title')} />
+        <PageHeader back={{ label: t('nav.speaking'), onClick: onExit, phoneOnly: true }} title={contextTitle(context)} subtitle={t('speaking.conversation.title')} />
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
-          <MobileBackButton label={t('nav.speaking')} onClick={onExit} />
           {convo.isGeneratingFeedback || !convo.feedback ? (
             <p className="py-16 text-center text-[15px] font-medium text-(--color-text-secondary)">
               {t('speaking.result.generating')}
@@ -134,6 +132,7 @@ function ConversationSession({
   return (
     <ContentContainer fluid>
       <PageHeader
+        back={{ label: t('nav.speaking'), onClick: onExit, phoneOnly: true }}
         title={contextTitle(context)}
         subtitle={t('speaking.conversation.title')}
         actions={
@@ -150,8 +149,7 @@ function ConversationSession({
       />
 
       <div className="mx-auto flex min-h-[calc(100dvh-13rem)] w-full max-w-2xl flex-col gap-4">
-        <div className="flex items-center justify-between sm:justify-end">
-          <MobileBackButton label={t('nav.speaking')} onClick={onExit} />
+        <div className="flex items-center justify-end">
           <button
             type="button"
             onClick={convo.endConversation}

@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 
 import { AssignmentForm } from '@/components/assignments/AssignmentForm';
 import { UnavailableClassView } from '@/components/classes/StudentClassView';
-import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { useClassDetail } from '@/hooks/useClasses';
@@ -51,8 +50,7 @@ function AssignPage() {
 
   return (
     <ContentContainer>
-      <BackLink label={cls.name} onClick={backToClass} className="mb-4" />
-      <PageHeader title={t('assignments.form.title')} subtitle={t('assignments.form.subtitle', { name: cls.name })} />
+      <PageHeader back={{ label: cls.name, onClick: backToClass }} title={t('assignments.form.title')} subtitle={t('assignments.form.subtitle', { name: cls.name })} />
       <AssignmentForm classId={cls.id} onDone={backToClass} onCancel={backToClass} />
     </ContentContainer>
   );

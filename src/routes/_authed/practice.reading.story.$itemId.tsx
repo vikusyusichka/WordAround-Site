@@ -6,7 +6,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { ReadingQuestionSection } from '@/components/reading/ReadingQuestionSection';
@@ -219,6 +218,7 @@ function StorySession({
   return (
     <ReadingModePage mode="story">
       <PageHeader
+        back={{ label: t('reading.story.title'), onClick: onExit, phoneOnly: true }}
         title={itemSnapshot.title}
         subtitle={
           progress.totalChaptersTarget > 0
@@ -231,7 +231,6 @@ function StorySession({
       />
 
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
-        <MobileBackButton label={t('reading.story.title')} onClick={onExit} />
 
         {!chapter && (
           <GrammarNotesEmptyState title={t('reading.notFound')} body="" />

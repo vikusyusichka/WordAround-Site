@@ -7,7 +7,6 @@ import { useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { ReadingModePage } from '@/components/reading/ReadingModePage';
 import { ReadingQuestionSection } from '@/components/reading/ReadingQuestionSection';
@@ -116,6 +115,7 @@ function ReadingSessionScreen({ item, onReadAgain }: ReadingSessionScreenProps) 
   return (
     <ReadingModePage mode={readingThemeKeyForModeId(item.modeID)}>
       <PageHeader
+        back={{ label: libraryTitle, onClick: goBack, phoneOnly: true }}
         title={item.title}
         subtitle={libraryTitle}
         actions={
@@ -128,7 +128,6 @@ function ReadingSessionScreen({ item, onReadAgain }: ReadingSessionScreenProps) 
       />
 
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
-        <MobileBackButton label={libraryTitle} onClick={goBack} />
 
         {state.phase === 'reading' && (
           <>

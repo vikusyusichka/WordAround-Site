@@ -6,7 +6,6 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { LeaveGuardDialog } from '@/components/shell/LeaveGuardDialog';
-import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { ReadingLanguagePicker } from '@/components/reading/ReadingLanguagePicker';
 import { ReadingModePage } from '@/components/reading/ReadingModePage';
@@ -319,12 +318,12 @@ function AddTextScreen() {
   return (
     <ReadingModePage mode="myTexts" className="max-w-(--size-setup-max)">
       <PageHeader
+        back={{ label: t('reading.myTexts.title'), onClick: goBack, phoneOnly: true }}
         title={t('reading.addText.title')}
         subtitle={t('reading.addText.subtitle')}
       />
 
       <div className="flex w-full max-w-(--size-setup-max) flex-col gap-5">
-        <MobileBackButton label={t('reading.myTexts.title')} onClick={goBack} />
 
         {/* Language — first: Generate / Explore write in it, Photo reads it,
             and for pasted text it is the text's language (auto-detected). */}

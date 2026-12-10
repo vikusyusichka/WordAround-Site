@@ -6,7 +6,6 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/primitives/Icon';
-import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { NOTE_TYPES, NOTE_TYPE_META } from '@/lib/grammarMeta';
@@ -101,6 +100,7 @@ function NotesSettings() {
   return (
     <ContentContainer fluid>
       <PageHeader
+        back={{ label: t('nav.notes'), onClick: () => void navigate({ to: '/notes' }) }}
         title={t('writing.grammar.settings.title')}
         subtitle={t('writing.grammar.settings.subtitle')}
         actions={
@@ -112,12 +112,6 @@ function NotesSettings() {
             {t('writing.grammar.settings.reset')}
           </button>
         }
-      />
-
-      <BackLink
-        label={t('nav.notes')}
-        onClick={() => void navigate({ to: '/notes' })}
-        className="mb-4"
       />
 
       <div className="flex max-w-[760px] flex-col gap-5">

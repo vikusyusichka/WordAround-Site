@@ -8,7 +8,6 @@ import { Plus } from '@phosphor-icons/react';
 
 import { Icon } from '@/components/primitives/Icon';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
-import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { ViewToggle } from '@/components/shell/ViewToggle';
@@ -130,6 +129,7 @@ function GrammarTopicDetail() {
   return (
     <ContentContainer fluid>
       <PageHeader
+        back={{ label: t('nav.notes'), onClick: () => void navigate({ to: '/notes' }) }}
         title={topic?.title ?? t('nav.notes')}
         subtitle={topic?.description || undefined}
         actions={
@@ -166,12 +166,6 @@ function GrammarTopicDetail() {
             </div>
           </div>
         }
-      />
-
-      <BackLink
-        label={t('nav.notes')}
-        onClick={() => void navigate({ to: '/notes' })}
-        className="mb-4"
       />
 
       <div className="mb-4 flex flex-col gap-3">

@@ -4,7 +4,6 @@
    defaults to the exam's first one. */
 import { useTranslation } from 'react-i18next';
 
-import { BackLink } from '@/components/shell/BackLink';
 import { PageHeader } from '@/components/shell/PageHeader';
 import type { ExamView } from '@/lib/exams/overview';
 
@@ -32,8 +31,7 @@ export const ExamPageHeader = ({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <BackLink label={backLabel} onClick={onBack} className="mb-4" />
-        <PageHeader title={title} subtitle={subtitle} />
+        <PageHeader back={{ label: backLabel, onClick: onBack }} title={title} subtitle={subtitle} />
       </div>
       <SegmentedControl<ExamView>
         label={t('exams.page.view.label')}

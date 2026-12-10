@@ -9,7 +9,6 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { ContentContainer } from '@/components/shell/ContentContainer';
-import { MobileBackButton } from '@/components/shell/MobileBackButton';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { Icon } from '@/components/primitives/Icon';
 import { LanguagePicker } from '@/components/practice/LanguagePicker';
@@ -354,12 +353,12 @@ function ImportAudioScreen() {
   return (
     <ContentContainer accent={{ accent: ACCENT, accentDark: ACCENT_DARK }} fluid className="max-w-(--size-setup-max)">
       <PageHeader
+        back={{ label: t('nav.listening'), onClick: goBack, phoneOnly: true }}
         title={t('listening.importAudio.title')}
         subtitle={t('listening.importAudio.subtitle')}
       />
 
       <div className="flex w-full max-w-(--size-setup-max) flex-col gap-5">
-        <MobileBackButton label={t('nav.listening')} onClick={goBack} />
 
         {screen === 'setup' && (
           <>

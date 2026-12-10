@@ -11,7 +11,6 @@ import { ClassFormDialog } from '@/components/classes/ClassFormDialog';
 import { ClassRoster, type StudentStats } from '@/components/classes/ClassRoster';
 import { InviteCard } from '@/components/classes/InviteCard';
 import { MoreMenu } from '@/components/primitives/MoreMenu';
-import { BackLink } from '@/components/shell/BackLink';
 import { ConfirmDialog } from '@/components/shell/ConfirmDialog';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { useStudentsActivity } from '@/hooks/useActivity';
@@ -76,8 +75,8 @@ export const TeacherClassView = ({ cls, range, onRangeChange }: TeacherClassView
 
   return (
     <>
-      <BackLink label={t('classes.title')} onClick={() => void navigate({ to: '/classes' })} className="mb-4" />
       <PageHeader
+        back={{ label: t('classes.title'), onClick: () => void navigate({ to: '/classes' }) }}
         title={cls.name}
         subtitle={t('classes.teacherLine', { name: cls.teacherName || t('classes.unnamedTeacher') })}
         actions={

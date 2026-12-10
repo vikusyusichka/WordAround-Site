@@ -9,7 +9,6 @@ import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { ReviewSessionScreen } from '@/components/grammar/ReviewSessionScreen';
@@ -127,13 +126,12 @@ function ReviewRoute() {
   return (
     <ContentContainer fluid>
       <PageHeader
+        back={{ label: t('nav.notes'), onClick: goHome }}
         title={t('writing.grammar.review.title')}
         subtitle={t('writing.grammar.review.subtitle')}
       />
 
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 lg:max-w-4xl xl:max-w-5xl">
-        <BackLink label={t('nav.notes')} onClick={goHome} />
-
         {isLoading && (
           <p className="py-10 text-center text-[15px] font-medium text-(--color-text-secondary)">
             {t('writing.grammar.loading')}

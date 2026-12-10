@@ -33,7 +33,9 @@ export const TeacherStudentView = ({ cls, studentUid, range, onRangeChange }: Te
   const navigate = useNavigate();
   const members = useClassMembers(cls.id);
   const member = members.data?.find((m) => m.uid === studentUid);
-  const back = <BackLink label={cls.name} onClick={() => void navigate({ to: '/classes/$id', params: { id: cls.id } })} className="mb-4" />;
+  const toClass = () => void navigate({ to: '/classes/$id', params: { id: cls.id } });
+  /* Error states have no page header to sit in. */
+  const back = <BackLink label={cls.name} onClick={toClass} className="mb-4" />;
 
   if (members.isError && !members.data) {
     return (
@@ -76,8 +78,7 @@ export const TeacherStudentView = ({ cls, studentUid, range, onRangeChange }: Te
 
   return (
     <>
-      {back}
-      <PageHeader title={name} subtitle={t('classes.studentPage.subtitle', { className: cls.name, date: joined })} />
+      <PageHeader back={{ label: cls.name, onClick: toClass }} title={name} subtitle={t('classes.studentPage.subtitle', { className: cls.name, date: joined })} />
       <p className="mb-6 flex items-start gap-2 rounded-2xl bg-(--color-home-nav-sel-bg) px-4 py-3 text-[14px] leading-snug font-medium text-(--color-primary-blue-dark)">
         <Info size={18} weight="bold" aria-hidden className="mt-0.5 shrink-0" />
         {t('classes.studentPage.privacyNote')}

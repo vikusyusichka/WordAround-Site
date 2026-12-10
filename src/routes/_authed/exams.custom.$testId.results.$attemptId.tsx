@@ -6,7 +6,6 @@ import { useTranslation } from 'react-i18next';
 import { AttemptReview } from '@/components/customTests/AttemptReview';
 import { TestStatus } from '@/components/customTests/TestStatus';
 import { PRIMARY_BUTTON, SECONDARY_BUTTON } from '@/components/exams/ui';
-import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { useAttempt } from '@/hooks/useCustomTests';
@@ -29,8 +28,7 @@ function ResultPage() {
 
   return (
     <ContentContainer>
-      <BackLink label={attempt.data.testTitle} onClick={toTest} className="mb-4" />
-      <PageHeader title={t('exams.custom.result.title')} subtitle={attempt.data.testTitle} />
+      <PageHeader back={{ label: attempt.data.testTitle, onClick: toTest }} title={t('exams.custom.result.title')} subtitle={attempt.data.testTitle} />
       <AttemptReview attempt={attempt.data} showName={!isMine} />
       <div className="mt-6 flex flex-wrap gap-3">
         {isMine && (

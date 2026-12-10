@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 
 import { TestEditor } from '@/components/customTests/TestEditor';
 import { TestStatus } from '@/components/customTests/TestStatus';
-import { BackLink } from '@/components/shell/BackLink';
 import { ContentContainer } from '@/components/shell/ContentContainer';
 import { PageHeader } from '@/components/shell/PageHeader';
 import { useCustomTest, useSaveTest } from '@/hooks/useCustomTests';
@@ -29,8 +28,7 @@ function EditTestPage() {
 
   return (
     <ContentContainer>
-      <BackLink label={test.data.title} onClick={back} className="mb-4" />
-      <PageHeader title={t('exams.custom.editTitle')} />
+      <PageHeader back={{ label: test.data.title, onClick: back }} title={t('exams.custom.editTitle')} />
       <TestEditor
         initial={test.data}
         isSaving={saveTest.isPending}

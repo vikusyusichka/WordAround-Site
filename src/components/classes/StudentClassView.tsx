@@ -52,8 +52,7 @@ export const StudentClassView = ({ cls, membership, memberships }: StudentClassV
 
   return (
     <>
-      <BackLink label={t('classes.title')} onClick={() => void navigate({ to: '/classes' })} className="mb-4" />
-      <PageHeader title={cls.name} subtitle={t('classes.teacherLine', { name: teacherName })} />
+      <PageHeader back={{ label: t('classes.title'), onClick: () => void navigate({ to: '/classes' }) }} title={cls.name} subtitle={t('classes.teacherLine', { name: teacherName })} />
 
       <div className="flex max-w-2xl flex-col gap-6">
         <StudentClassAssignments classId={cls.id} />
