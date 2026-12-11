@@ -3037,20 +3037,24 @@
         "conversation": "Darmowa rozmowa z AI na dziś została wykorzystana",
         "story": "Darmowa opowieść na dziś została wykorzystana",
         "transcription": "Darmowa transkrypcja na ten tydzień została wykorzystana",
-        "tooLong": "Ten plik jest za długi dla planu darmowego"
+        "tooLong": "Ten plik jest za długi dla planu darmowego",
+        "fairUse": "Osiągnięto dzisiejszy limit uczciwego korzystania"
       },
       "body": {
         "ai": "Plan darmowy daje 5 działań AI dziennie: tematy, podpowiedzi i sprawdzanie punktów zadania w wypracowaniach, teksty od AI, quizy AI i ocenę mówienia.",
         "conversation": "Plan darmowy daje jedną rozmowę lub debatę z AI dziennie.",
         "story": "Plan darmowy daje jedną nową opowieść dziennie. Rozpoczęte opowieści toczą się dalej jak zwykle.",
         "transcription": "Plan darmowy pozwala przepisać jeden plik audio lub wideo w tygodniu.",
-        "tooLong": "Plan darmowy przepisuje pliki do 3 minut."
+        "tooLong": "Plan darmowy przepisuje pliki do 3 minut.",
+        "fairUse": "Premium ma bardzo wysoki dzienny limit, żeby AI działało szybko dla wszystkich. Odnawia się o północy, a wszystko inne działa jak zwykle."
       },
       "renewsTomorrow": "Darmowy limit odnowi się o {{time}}, za {{left}}.",
       "renewsOn": "Darmowy limit odnowi się {{date}}.",
       "premiumLine": "Z Premium nie ma limitu.",
       "later": "Nie teraz",
-      "seePremium": "Zobacz Premium"
+      "seePremium": "Zobacz Premium",
+      "premiumLineTrial": "Premium nie ma dziennego limitu, a pierwszy miesiąc jest za darmo.",
+      "ok": "OK"
     },
     "feedbackLimited": "Darmowe działania AI na dziś się skończyły, więc to podstawowa ocena. Pełną ocenę od AI daje Premium.",
     "hint": {
@@ -3069,6 +3073,144 @@
     "duration": {
       "hoursMinutes": "{{h}} godz. {{m}} min",
       "minutes": "{{m}} min"
+    }
+  },
+  "billing": {
+    "page": {
+      "subtitle": "AI bez limitów, na szybszych modelach"
+    },
+    "notOnYet": "Płatności nie są jeszcze włączone. Poniżej ceny, które będzie mieć Premium.",
+    "status": {
+      "trial": "Darmowy miesiąc"
+    },
+    "state": {
+      "pastDue": "Ostatnia płatność nie przeszła. Zaktualizuj kartę w „Zarządzaj subskrypcją”, żeby zachować Premium.",
+      "cancelled": "Anulowano: Premium działa do {{date}} i nic więcej nie zostanie pobrane.",
+      "trial": "Za darmo do {{date}}, potem {{price}} {{per}}.",
+      "renews": "Odnawia się {{date}}: {{price}} {{per}}."
+    },
+    "per": {
+      "monthly": "miesięcznie",
+      "yearly": "rocznie"
+    },
+    "plan": {
+      "monthly": {
+        "name": "Miesięcznie",
+        "billed": "Płatność co miesiąc"
+      },
+      "yearly": {
+        "name": "Rocznie",
+        "billed": "{{price}} raz w roku"
+      }
+    },
+    "choosePlan": "Wybierz plan",
+    "trialBadge": "Pierwsze {{days}} dni za darmo",
+    "save": "Oszczędzasz {{percent}}%",
+    "button": {
+      "tryFree": "Wypróbuj miesiąc za darmo",
+      "get": "Kup Premium",
+      "manage": "Zarządzaj subskrypcją",
+      "startTrial": "Zacznij darmowy miesiąc",
+      "subscribe": "Subskrybuj: {{price}} {{per}}"
+    },
+    "opening": "Otwieranie…",
+    "activating": "Włączamy Premium…",
+    "fine": {
+      "trial": {
+        "monthly": "Dziś płacisz {{zero}}. {{date}} pobierzemy {{price}}, potem co miesiąc, aż anulujesz. Anuluj przed {{date}}, a nie zapłacisz nic.",
+        "yearly": "Dziś płacisz {{zero}}. {{date}} pobierzemy {{price}} za rok, potem co roku, aż anulujesz. Anuluj przed {{date}}, a nie zapłacisz nic."
+      },
+      "paid": {
+        "monthly": "{{price}} dziś, potem co miesiąc, aż anulujesz.",
+        "yearly": "{{price}} dziś za rok, potem co roku, aż anulujesz."
+      },
+      "secure": "Bezpieczna płatność przez Paddle."
+    },
+    "done": {
+      "title": "Premium włączone",
+      "body": "Dziękujemy! AI działa teraz dla Ciebie bez dziennych limitów. Subskrypcję znajdziesz w Profilu → Premium."
+    },
+    "slow": {
+      "title": "Płatność otrzymana",
+      "body": "Premium włączy się w ciągu minuty lub dwóch. Jeśli nie, odśwież stronę. Nie zapłacisz dwa razy."
+    },
+    "manageNote": "Anuluj, zmień plan lub kartę albo pobierz faktury na stronie Paddle.",
+    "seePlans": "Plany i szczegóły",
+    "error": {
+      "checkout": "Nie udało się otworzyć okna płatności. Sprawdź połączenie i spróbuj ponownie.",
+      "portal": "Nie udało się otworzyć strony subskrypcji. Sprawdź połączenie i spróbuj ponownie.",
+      "unavailable": "Płatności nie są jeszcze skonfigurowane na tej stronie."
+    },
+    "whatYouGet": "Co daje Premium",
+    "perk": {
+      "ai": "Teksty od AI, tematy, podpowiedzi i sprawdzanie wypracowań, quizy AI i ocena mówienia bez dziennego limitu",
+      "conversation": "Rozmowy z AI, debaty i nowe opowieści, ile tylko chcesz",
+      "transcription": "Transkrypcje własnych nagrań audio i wideo, także długich",
+      "pronunciation": "Automatyczna ocena wymowy, głoska po głosce",
+      "models": "Szybsze i dokładniejsze modele AI niż w planie darmowym"
+    },
+    "freeStays": "Wszystko, co robisz sam, zostaje za darmo: zestawy, nauka, testy, notatki, czytanie, udostępnianie i klasy.",
+    "faq": {
+      "when": {
+        "q": "Kiedy zostanę obciążony?",
+        "a": "Nie dziś. Pierwsze {{days}} dni są za darmo; pierwsza płatność zostanie pobrana, gdy się skończą, a datę widać przed zapłatą. Każde konto dostaje darmowy miesiąc raz."
+      },
+      "cancel": {
+        "q": "Jak anulować?",
+        "a": "W każdej chwili: Profil → Premium → Zarządzaj subskrypcją. Premium działa do końca opłaconego okresu i nic więcej nie zostanie pobrane."
+      },
+      "refund": {
+        "q": "Czy mogę odzyskać pieniądze?",
+        "a": "Tak. Poproś w ciągu 14 dni od dowolnej płatności, a dostaniesz zwrot w całości. W e-mailu z potwierdzeniem od Paddle jest do tego link."
+      },
+      "classes": {
+        "q": "Czy moi uczniowie potrzebują Premium?",
+        "a": "Nie. Dołączanie do klasy i odrabianie zadań jest zawsze za darmo, dla uczniów i nauczycieli."
+      }
+    }
+  },
+  "legal": {
+    "updated": "Ostatnia zmiana: {{date}}",
+    "subscription": {
+      "short": "Warunki subskrypcji",
+      "title": "Warunki subskrypcji Premium",
+      "subtitle": "Ceny, darmowy miesiąc, anulowanie i zwroty",
+      "seller": {
+        "title": "Kto sprzedaje Premium",
+        "body": "Proces zamówienia prowadzi nasz sprzedawca internetowy Paddle.com. Paddle.com jest sprzedawcą (Merchant of Record) wszystkich naszych zamówień. Paddle odpowiada na wszystkie pytania dotyczące płatności i obsługuje zwroty."
+      },
+      "prices": {
+        "title": "Ceny",
+        "body": "Premium kosztuje {{monthly}} miesięcznie lub {{yearly}} rocznie. Przed zapłatą Paddle pokazuje dokładną kwotę dla Twojego kraju, z VAT lub podatkiem od sprzedaży, jeśli obowiązuje."
+      },
+      "trial": {
+        "title": "Darmowy miesiąc",
+        "body": "Nowa subskrypcja zaczyna się od {{days}} darmowych dni, raz na konto. Do rozpoczęcia potrzebna jest karta płatnicza. Jeśli nie anulujesz przed końcem darmowych dni, pierwsza płatność zostanie pobrana w dniu ich końca; datę widać przed potwierdzeniem."
+      },
+      "renewal": {
+        "title": "Odnowienie",
+        "body": "Subskrypcja odnawia się automatycznie co miesiąc lub co rok, aż ją anulujesz. Jeśli cena kiedyś się zmieni, napiszemy do Ciebie przed kolejną płatnością i będziesz mógł anulować wcześniej."
+      },
+      "cancel": {
+        "title": "Anulowanie",
+        "body": "Możesz anulować w każdej chwili w Profilu → Premium → Zarządzaj subskrypcją lub z linku w dowolnym potwierdzeniu Paddle. Premium działa do końca opłaconego okresu i kolejne płatności nie są pobierane."
+      },
+      "refunds": {
+        "title": "Zwroty",
+        "body": "Jeśli nie jesteś zadowolony, poproś o zwrot w ciągu 14 dni od dowolnej płatności, a dostaniesz go w całości. Paddle zwraca pieniądze na kartę, którą płaciłeś. Nie ogranicza to Twoich praw konsumenta wynikających z prawa Twojego kraju."
+      },
+      "fairUse": {
+        "title": "Uczciwe korzystanie",
+        "body": "Premium nie ma limitów, na które trafisz przy zwykłej nauce. Żeby usługa była szybka dla wszystkich, bardzo intensywne korzystanie jest ograniczone, np. setki zapytań do AI dziennie lub ponad pięć godzin transkrypcji w miesiącu."
+      },
+      "free": {
+        "title": "Co zostaje za darmo",
+        "body": "Wszystko, co robisz sam, jest za darmo bez subskrypcji: zestawy, foldery, nauka, testy, notatki, czytanie własnych tekstów, udostępnianie i klasy. Uczniowie nigdy nie potrzebują Premium do zadań domowych."
+      },
+      "contact": {
+        "title": "Pytania",
+        "body": "W sprawie płatności lub potwierdzenia wejdź na paddle.net i użyj adresu e-mail z potwierdzenia. W innych sprawach zobacz dane kontaktowe w naszym Regulaminie: {{terms}}"
+      }
     }
   }
 }

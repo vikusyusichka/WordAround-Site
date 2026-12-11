@@ -1,4 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { signalServerLimit } from '@/lib/premium/limitSignal';
 
 /* Only the signed-in uid is read from the session store. */
 const session = vi.hoisted(() => ({
@@ -28,7 +30,7 @@ const useUp = (kind: Parameters<typeof countAI>[0], times: number) => {
 beforeEach(() => {
   localStorage.clear();
   session.state = { kind: 'authenticated', user: { uid: 'learner' } };
-  usePremiumStore.setState({ premiumAccounts: [], usage: {}, prompt: null });
+  usePremiumStore.setState({ premiumAccounts: [], billing: {}, usage: {}, prompt: null });
 });
 
 describe('free plan', () => {
@@ -143,6 +145,75 @@ describe('deleted account', () => {
       'someone-else',
     ]);
     expect(JSON.parse(localStorage.getItem(PREMIUM_USAGE_KEY) ?? '{}').learner).toBeUndefined();
+  });
+});
+
+describe('Premium from a subscription (payment on)', () => {
+  const subscribed = {
+    premium: true,
+    status: 'active' as const,
+    plan: 'monthly' as const,
+    trialEndsAt: null,
+    renewsAt: Date.now() + 86_400_000,
+    cancelAtPeriodEnd: false,
+    trialAvailable: false,
+  };
+
+  beforeEach(() => {
+    vi.stubEnv('VITE_BILLING_ENABLED', 'true');
+    usePremiumStore.setState({ billing: {} });
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('ignores the test switch', () => {
+    usePremiumStore.getState().setPremium('learner', true);
+    useUp('ai', 5);
+    expect(allowAI('ai')).toBe(false);
+  });
+
+  it('lifts the limits for a subscriber the Worker confirmed', () => {
+    usePremiumStore.getState().setBilling('learner', subscribed);
+    useUp('ai', 20);
+    expect(allowAI('ai')).toBe(true);
+    expect(allowTranscription(3600)).toBe(true);
+  });
+
+  it('closes an open free-plan prompt once the subscription starts', () => {
+    useUp('ai', 5);
+    allowAI('ai');
+    usePremiumStore.getState().setBilling('learner', subscribed);
+    expect(usePremiumStore.getState().prompt).toBeNull();
+  });
+
+  it('brings the limits back when the subscription ends', () => {
+    usePremiumStore.getState().setBilling('learner', subscribed);
+    useUp('ai', 5);
+    usePremiumStore.getState().setBilling('learner', { ...subscribed, premium: false, status: 'canceled' });
+    expect(allowAI('ai')).toBe(false);
+  });
+
+  it('forgets the status of a deleted account', () => {
+    usePremiumStore.getState().setBilling('learner', subscribed);
+    usePremiumStore.getState().forgetAccount('learner');
+    expect(usePremiumStore.getState().billing.learner).toBeUndefined();
+  });
+});
+
+describe('the Worker turning a request down', () => {
+  it('opens the free-plan prompt for a free account', () => {
+    signalServerLimit('story');
+    expect(usePremiumStore.getState().prompt).toEqual({ kind: 'story', reason: 'used-up' });
+  });
+
+  it('opens the fair-use prompt for a Premium account', () => {
+    usePremiumStore.getState().setPremium('learner', true);
+    signalServerLimit('ai');
+    expect(usePremiumStore.getState().prompt).toEqual({ kind: 'ai', reason: 'fair-use' });
+  });
+
+  it('reads an unknown kind as the shared AI pool', () => {
+    signalServerLimit('something-new');
+    expect(usePremiumStore.getState().prompt?.kind).toBe('ai');
   });
 });
 

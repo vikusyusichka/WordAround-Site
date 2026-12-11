@@ -2906,20 +2906,24 @@
         "conversation": "Today's free AI conversation is used",
         "story": "Today's free story is used",
         "transcription": "This week's free transcription is used",
-        "tooLong": "This file is too long for the free plan"
+        "tooLong": "This file is too long for the free plan",
+        "fairUse": "You’ve reached today’s fair-use limit"
       },
       "body": {
         "ai": "The free plan has 5 AI actions a day: essay topics, hints and task checks, generated texts, AI quizzes and speaking feedback.",
         "conversation": "The free plan has one AI conversation or debate a day.",
         "story": "The free plan has one new story a day. Stories you have already started go on as usual.",
         "transcription": "The free plan transcribes one audio or video file a week.",
-        "tooLong": "The free plan transcribes files up to 3 minutes long."
+        "tooLong": "The free plan transcribes files up to 3 minutes long.",
+        "fairUse": "Premium has a very high daily limit so the AI stays fast for everyone. It resets at midnight; everything else works as usual."
       },
       "renewsTomorrow": "The free allowance renews at {{time}}, in {{left}}.",
       "renewsOn": "The free allowance renews on {{date}}.",
       "premiumLine": "With Premium there is no limit.",
       "later": "Not now",
-      "seePremium": "See Premium"
+      "seePremium": "See Premium",
+      "premiumLineTrial": "Premium has no daily limit, and the first month is free.",
+      "ok": "OK"
     },
     "feedbackLimited": "Today's free AI actions are used up, so this is basic feedback. Premium gives full AI feedback.",
     "hint": {
@@ -2938,6 +2942,144 @@
     "duration": {
       "hoursMinutes": "{{h}} h {{m}} min",
       "minutes": "{{m}} min"
+    }
+  },
+  "billing": {
+    "page": {
+      "subtitle": "The AI without limits, on faster models"
+    },
+    "notOnYet": "Payment isn’t switched on yet. The plans below are what Premium will cost.",
+    "status": {
+      "trial": "Free month"
+    },
+    "state": {
+      "pastDue": "The last payment didn’t go through. Update your card in Manage subscription to keep Premium.",
+      "cancelled": "Cancelled: Premium stays on until {{date}}, and you won’t be charged again.",
+      "trial": "Free month until {{date}}, then {{price}} {{per}}.",
+      "renews": "Renews on {{date}}: {{price}} {{per}}."
+    },
+    "per": {
+      "monthly": "a month",
+      "yearly": "a year"
+    },
+    "plan": {
+      "monthly": {
+        "name": "Monthly",
+        "billed": "Billed every month"
+      },
+      "yearly": {
+        "name": "Yearly",
+        "billed": "{{price}} billed once a year"
+      }
+    },
+    "choosePlan": "Choose a plan",
+    "trialBadge": "First {{days}} days free",
+    "save": "Save {{percent}}%",
+    "button": {
+      "tryFree": "Try a month free",
+      "get": "Get Premium",
+      "manage": "Manage subscription",
+      "startTrial": "Start my free month",
+      "subscribe": "Subscribe: {{price}} {{per}}"
+    },
+    "opening": "Opening…",
+    "activating": "Turning on Premium…",
+    "fine": {
+      "trial": {
+        "monthly": "Today you pay {{zero}}. On {{date}} you’ll be charged {{price}}, then every month until you cancel. Cancel before {{date}} and you pay nothing.",
+        "yearly": "Today you pay {{zero}}. On {{date}} you’ll be charged {{price}} for the year, then every year until you cancel. Cancel before {{date}} and you pay nothing."
+      },
+      "paid": {
+        "monthly": "{{price}} today, then every month until you cancel.",
+        "yearly": "{{price}} today for the year, then every year until you cancel."
+      },
+      "secure": "Secure payment by Paddle."
+    },
+    "done": {
+      "title": "Premium is on",
+      "body": "Thank you! The AI now works for you without daily limits. Your subscription is in Profile → Premium."
+    },
+    "slow": {
+      "title": "Payment received",
+      "body": "Premium will turn on within a minute or two. If it hasn’t, reload the page. You won’t be charged twice."
+    },
+    "manageNote": "Cancel, switch plan, change your card or download invoices on Paddle’s page.",
+    "seePlans": "Plans and details",
+    "error": {
+      "checkout": "Couldn’t open the payment window. Check your connection and try again.",
+      "portal": "Couldn’t open the subscription page. Check your connection and try again.",
+      "unavailable": "Payment isn’t set up on this site yet."
+    },
+    "whatYouGet": "What Premium adds",
+    "perk": {
+      "ai": "Generated texts, essay topics, hints and checks, AI quizzes and speaking feedback with no daily limit",
+      "conversation": "AI conversations, debates and new stories as often as you like",
+      "transcription": "Transcripts of your own audio and video, long files too",
+      "pronunciation": "Automatic pronunciation scores, sound by sound",
+      "models": "Faster, more accurate AI models than the free plan"
+    },
+    "freeStays": "Everything you do yourself stays free: sets, studying, tests, notes, reading, sharing and classes.",
+    "faq": {
+      "when": {
+        "q": "When will I be charged?",
+        "a": "Not today. The first {{days}} days are free; the first payment is taken when they end, and the date is shown before you pay. Each account gets the free month once."
+      },
+      "cancel": {
+        "q": "How do I cancel?",
+        "a": "Any time, in Profile → Premium → Manage subscription. Premium stays on until the end of the time you’ve paid for, and nothing more is charged."
+      },
+      "refund": {
+        "q": "Can I get my money back?",
+        "a": "Yes. Ask within 14 days of any payment and you get it back in full. The receipt email from Paddle has a link for it."
+      },
+      "classes": {
+        "q": "Do my students need Premium?",
+        "a": "No. Joining a class and doing homework is always free, for students and teachers."
+      }
+    }
+  },
+  "legal": {
+    "updated": "Last updated {{date}}",
+    "subscription": {
+      "short": "Subscription terms",
+      "title": "Premium subscription terms",
+      "subtitle": "Prices, the free month, cancelling and refunds",
+      "seller": {
+        "title": "Who sells Premium",
+        "body": "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns."
+      },
+      "prices": {
+        "title": "Prices",
+        "body": "Premium costs {{monthly}} a month or {{yearly}} a year. Before you pay, Paddle shows the exact amount for your country, with any VAT or sales tax that applies."
+      },
+      "trial": {
+        "title": "The free month",
+        "body": "A new subscription starts with {{days}} days free, once per account. A payment card is needed to start it. If you don’t cancel before the free days end, the first payment is taken on the day they end; the date is shown before you confirm."
+      },
+      "renewal": {
+        "title": "Renewal",
+        "body": "A subscription renews automatically every month or every year until you cancel it. If the price ever changes, we tell you by email before the next payment, and you can cancel before it applies."
+      },
+      "cancel": {
+        "title": "Cancelling",
+        "body": "You can cancel at any time in Profile → Premium → Manage subscription, or from the link in any Paddle receipt. Premium stays on until the end of the period you have paid for, and no further payments are taken."
+      },
+      "refunds": {
+        "title": "Refunds",
+        "body": "If you are not happy, ask for a refund within 14 days of any payment and you get it back in full. Paddle returns the money to the card you paid with. This does not limit your rights as a consumer under the law of your country."
+      },
+      "fairUse": {
+        "title": "Fair use",
+        "body": "Premium has no limits you would meet in normal learning. To keep the service fast for everyone, very heavy use is capped, for example hundreds of AI requests in one day or more than five hours of transcription in a month."
+      },
+      "free": {
+        "title": "What stays free",
+        "body": "Everything you do yourself stays free without a subscription: sets, folders, studying, tests, notes, reading your own texts, sharing and classes. Students never need Premium for homework."
+      },
+      "contact": {
+        "title": "Questions",
+        "body": "For anything about a payment or a receipt, go to paddle.net and use the email address from your receipt. For anything else, see the contact details in our Terms: {{terms}}"
+      }
     }
   }
 }

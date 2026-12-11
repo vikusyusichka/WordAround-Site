@@ -57,6 +57,19 @@ describe('generateText', () => {
     });
   });
 
+  it('reports a Worker limit (402) and throws ai/limit', async () => {
+    const { onServerLimit } = await import('@/lib/premium/limitSignal');
+    const heard = vi.fn();
+    const stop = onServerLimit(heard);
+    mockFetchOnce({ status: 402 }, { error: 'limit', kind: 'conversation' });
+    await expect(generateText({ prompt: 'p', task: 't' })).rejects.toMatchObject({
+      code: 'ai/limit',
+      status: 402,
+    });
+    expect(heard).toHaveBeenCalledWith('conversation');
+    stop();
+  });
+
   it('throws ai/empty-response when text is missing/blank', async () => {
     mockFetchOnce({ status: 200 }, { text: '   ' });
     await expect(generateText({ prompt: 'p', task: 't' })).rejects.toMatchObject({

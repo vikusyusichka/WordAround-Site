@@ -22,9 +22,10 @@ import { SurfaceCard } from '@/components/primitives/SurfaceCard';
 import { ProfileSubScreenHeader } from '@/components/profile/ProfileSubScreenHeader';
 import { SectionTitle } from '@/components/profile/SectionTitle';
 import { SettingsRow } from '@/components/profile/SettingsRow';
+import { billingEnabled } from '@/lib/premium/billingFlag';
 import { PRIVACY_URL, TERMS_URL } from '@/lib/profileLinks';
 
-export type ProfileSubScreen = 'language' | 'appearance' | 'notifications';
+export type ProfileSubScreen = 'language' | 'appearance' | 'notifications' | 'premium';
 
 interface ProfileSubScreenLayoutProps {
   active: ProfileSubScreen;
@@ -80,8 +81,17 @@ export const ProfileSubScreenLayout = ({
                 icon="bell.fill"
                 title={t('profile.row.notifications')}
                 isActive={active === 'notifications'}
+                showsDivider={billingEnabled()}
                 onClick={() => void navigate({ to: '/profile/notifications' })}
               />
+              {billingEnabled() && (
+                <SettingsRow
+                  icon="crown.fill"
+                  title={t('premium.title')}
+                  isActive={active === 'premium'}
+                  onClick={() => void navigate({ to: '/profile/premium' })}
+                />
+              )}
             </SurfaceCard>
           </div>
 
@@ -94,7 +104,19 @@ export const ProfileSubScreenLayout = ({
                 href={PRIVACY_URL}
                 showsDivider
               />
-              <SettingsRow icon="doc.text.fill" title={t('profile.row.terms')} href={TERMS_URL} />
+              <SettingsRow
+                icon="doc.text.fill"
+                title={t('profile.row.terms')}
+                href={TERMS_URL}
+                showsDivider={billingEnabled()}
+              />
+              {billingEnabled() && (
+                <SettingsRow
+                  icon="doc.text.fill"
+                  title={t('legal.subscription.short')}
+                  onClick={() => void navigate({ to: '/legal/subscription' })}
+                />
+              )}
             </SurfaceCard>
           </div>
         </nav>

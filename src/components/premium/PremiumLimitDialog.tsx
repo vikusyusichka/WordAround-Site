@@ -3,8 +3,8 @@
    wherever the AI action was started, so no screen carries its own copy.
 
    It appears only at the moment a limit is hit — never as a banner in
-   advance. "See Premium" goes to Profile, where the Premium card is; that is
-   where a checkout will go once there is payment. */
+   advance. "See Premium" goes to the Premium page with the plans when payment
+   is on, and to the Premium card in Profile in test mode. */
 import { useEffect, useRef } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +14,7 @@ import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { renewalText } from '@/components/premium/renewal';
 import { usePremium } from '@/hooks/usePremium';
+import { billingEnabled } from '@/lib/premium/billingFlag';
 import { usePremiumStore, type LimitPrompt } from '@/stores/premiumStore';
 
 export const PREMIUM_ACCENT = 'var(--color-accent-amber)';
@@ -39,11 +40,20 @@ const LimitDialog = ({ prompt }: { prompt: LimitPrompt }) => {
   }, []);
 
   const tooLong = prompt.reason === 'too-long';
-  const titleKey = tooLong ? 'tooLong' : prompt.kind;
+  /* A subscriber over the hidden cap: nothing to sell, just say when. */
+  const fairUse = prompt.reason === 'fair-use';
+  const titleKey = tooLong ? 'tooLong' : fairUse ? 'fairUse' : prompt.kind;
 
-  const renewLine = tooLong
-    ? null
-    : renewalText(usage, prompt.kind, Date.now(), i18n.resolvedLanguage, t, 'limit');
+  const renewLine =
+    tooLong || fairUse
+      ? null
+      : renewalText(usage, prompt.kind, Date.now(), i18n.resolvedLanguage, t, 'limit');
+
+  const seePremium = () => {
+    close();
+    if (billingEnabled()) void navigate({ to: '/profile/premium' });
+    else void navigate({ to: '/profile', hash: 'premium' });
+  };
 
   return (
     <div
@@ -77,9 +87,11 @@ const LimitDialog = ({ prompt }: { prompt: LimitPrompt }) => {
         <div className="flex flex-col gap-2 text-[15px] leading-[1.45] font-medium text-(--color-text-secondary)">
           <p>{t(`premium.limit.body.${titleKey}`)}</p>
           {renewLine && <p>{renewLine}</p>}
-          <p className="font-bold" style={{ color: PREMIUM_ACCENT_TEXT }}>
-            {t('premium.limit.premiumLine')}
-          </p>
+          {!fairUse && (
+            <p className="font-bold" style={{ color: PREMIUM_ACCENT_TEXT }}>
+              {billingEnabled() ? t('premium.limit.premiumLineTrial') : t('premium.limit.premiumLine')}
+            </p>
+          )}
         </div>
 
         <div className="mt-1 flex flex-wrap justify-end gap-3">
@@ -89,19 +101,18 @@ const LimitDialog = ({ prompt }: { prompt: LimitPrompt }) => {
             onClick={close}
             className="h-11 rounded-2xl border border-(--color-auth-field-border) bg-(--color-surface) px-5 text-[15px] font-semibold text-(--color-text-secondary) transition-colors hover:bg-(--color-hover-wash) focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:outline-none"
           >
-            {t('premium.limit.later')}
+            {fairUse ? t('premium.limit.ok') : t('premium.limit.later')}
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              close();
-              void navigate({ to: '/profile', hash: 'premium' });
-            }}
-            className="flex h-11 items-center gap-2 rounded-2xl bg-(--color-primary-blue-solid) px-5 text-[15px] font-semibold text-white shadow-[0_5px_10px_rgba(43,92,250,0.20)] transition-transform hover:brightness-105 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:ring-offset-2 focus-visible:outline-none"
-          >
-            <Icon name="crown.fill" className="size-[14px]" />
-            {t('premium.limit.seePremium')}
-          </button>
+          {!fairUse && (
+            <button
+              type="button"
+              onClick={seePremium}
+              className="flex h-11 items-center gap-2 rounded-2xl bg-(--color-primary-blue-solid) px-5 text-[15px] font-semibold text-white shadow-[0_5px_10px_rgba(43,92,250,0.20)] transition-transform hover:brightness-105 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-(--color-home-brand) focus-visible:ring-offset-2 focus-visible:outline-none"
+            >
+              <Icon name="crown.fill" className="size-[14px]" />
+              {t('premium.limit.seePremium')}
+            </button>
+          )}
         </div>
       </div>
     </div>

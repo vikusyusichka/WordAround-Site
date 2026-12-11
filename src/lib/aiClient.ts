@@ -5,6 +5,7 @@
 import { env } from '@/lib/env';
 import { cleanJSONText } from '@/lib/aiTextCleaner';
 import { fetchWithTimeout, FetchTimeoutError } from '@/lib/fetchWithTimeout';
+import { isLimitBody, signalServerLimit } from '@/lib/premium/limitSignal';
 import { workerHeaders } from '@/lib/workerAuth';
 
 const DEFAULT_TIMEOUT_MS = 45_000;
@@ -26,7 +27,10 @@ export interface AIClientError extends Error {
     | 'ai/network'
     | 'ai/server-error'
     | 'ai/empty-response'
-    | 'ai/malformed-json';
+    | 'ai/malformed-json'
+    /** The Worker turned the request down over a daily or fair-use limit;
+        the limit prompt is already open. */
+    | 'ai/limit';
   status?: number;
 }
 
@@ -73,6 +77,13 @@ export const generateText = async (
       throw makeError('ai/server-error', `Server returned ${response.status}`, response.status);
     }
     throw makeError('ai/malformed-json', 'Server response was not valid JSON');
+  }
+
+  /* Over a limit the Worker counts itself: the limit prompt opens wherever
+     the request came from (premiumStore listens). */
+  if (response.status === 402 && isLimitBody(envelope)) {
+    signalServerLimit(envelope.kind);
+    throw makeError('ai/limit', 'AI limit reached', 402);
   }
 
   if (!response.ok) {

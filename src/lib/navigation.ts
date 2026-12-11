@@ -201,6 +201,9 @@ export const pageCopyForPath = (pathname: string): PageCopy => {
   if (pathname.startsWith('/t/')) return { titleKey: 'sharedTest.pageTitle', subtitleKey: 'sharedTest.pageSubtitle' };
   if (pathname.startsWith('/u/')) return { titleKey: 'author.title', subtitleKey: 'author.subtitle' };
   if (pathname.startsWith('/discover')) return { titleKey: 'discover.title', subtitleKey: 'discover.subtitle' };
+  if (pathname.startsWith('/legal/subscription')) {
+    return { titleKey: 'legal.subscription.title', subtitleKey: 'legal.subscription.subtitle' };
+  }
   if (pathname.startsWith('/stats')) return { titleKey: 'stats.title', subtitleKey: 'stats.subtitle' };
   if (pathname.startsWith('/classes')) return { titleKey: 'classes.title', subtitleKey: 'classes.subtitle' };
   if (pathname.startsWith('/join/')) return { titleKey: 'classes.join.pageTitle', subtitleKey: 'classes.subtitle' };

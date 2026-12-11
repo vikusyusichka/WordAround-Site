@@ -5,6 +5,7 @@
 import { env } from '@/lib/env';
 import { findLanguage } from '@/lib/essayTypes';
 import { fetchWithTimeout } from '@/lib/fetchWithTimeout';
+import { isLimitBody, signalServerLimit } from '@/lib/premium/limitSignal';
 import { workerHeaders } from '@/lib/workerAuth';
 
 export interface ListeningSubtitleCue {
@@ -75,8 +76,15 @@ export const transcribeMedia = async (
   if (!response.ok) {
     let serverMessage = '';
     try {
-      serverMessage = ((await response.json()) as { error?: string }).error ?? '';
-    } catch {
+      const body = (await response.json()) as unknown;
+      if (response.status === 402 && isLimitBody(body)) {
+        /* Over the Worker's own count: the limit prompt says why. */
+        signalServerLimit('transcription');
+        throw new TranscriptionError('server', 'Transcription limit reached.');
+      }
+      serverMessage = (body as { error?: string }).error ?? '';
+    } catch (e) {
+      if (e instanceof TranscriptionError) throw e;
       /* non-JSON error body */
     }
     if (response.status === 413) {

@@ -1,11 +1,16 @@
-/* Premium status and the free plan's counts — TEST MODE, no payment.
+/* Premium status and the free plan's counts.
 
-   Premium is a switch in Profile, kept in this browser for the signed-in
-   account; the counts of AI actions are kept here too. Both stand in for the
-   server: once the Worker checks who is calling, it counts AI actions itself
-   and reads Premium from entitlements/{uid}, which only billing can write.
-   Until then a limit counted in the browser can be got round — fine for
-   trying the plan out, not for taking money.
+   Two ways Premium is decided, picked by VITE_BILLING_ENABLED
+   (lib/premium/billingFlag.ts):
+   - off — TEST MODE: Premium is a switch in Profile, kept in this browser for
+     the signed-in account. No payment.
+   - on — Premium is what the Worker says the account's subscription gives
+     (`billing`, filled by useBillingSync from GET /api/billing/status). The
+     switch is ignored. The Worker also enforces the limits itself and picks
+     the paid AI models only for real subscribers, so nothing here can be got
+     round to get them.
+   The counts of AI actions are kept in this browser either way: they drive
+   the "N left" hints and the limit prompt.
 
    Call sites use the three helpers at the bottom, not the store:
      if (!allowAI('ai')) return;   // before the AI call; opens the prompt
@@ -13,6 +18,7 @@
      countAI('ai');                // after it succeeded */
 import { create } from 'zustand';
 
+import type { BillingStatus } from '@/lib/billing';
 import {
   FREE_TRANSCRIPTION_MAX_SECONDS,
   isAllowanceKind,
@@ -21,13 +27,16 @@ import {
   type AllowanceKind,
   type UsageEntry,
 } from '@/lib/premium/allowance';
+import { billingEnabled } from '@/lib/premium/billingFlag';
+import { onServerLimit } from '@/lib/premium/limitSignal';
 import { useSessionStore } from '@/stores/sessionStore';
 
 export const PREMIUM_ACCOUNTS_KEY = 'wa.premium.testAccounts';
 export const PREMIUM_USAGE_KEY = 'wa.premium.usage';
 
-/** `too-long` — the file is over the free plan's transcription length. */
-export type LimitReason = 'used-up' | 'too-long';
+/** `too-long` — the file is over the free plan's transcription length.
+    `fair-use` — a Premium account went over the Worker's hidden cap. */
+export type LimitReason = 'used-up' | 'too-long' | 'fair-use';
 
 export interface LimitPrompt {
   kind: AllowanceKind;
@@ -75,10 +84,15 @@ const readUsage = (): UsageByAccount => {
 };
 
 interface PremiumState {
+  /** Test switch (billing off). */
   premiumAccounts: string[];
+  /** What the Worker reported per account (billing on). Not stored: it is
+      asked again on every visit. */
+  billing: Record<string, BillingStatus>;
   usage: UsageByAccount;
   prompt: LimitPrompt | null;
   setPremium: (uid: string, on: boolean) => void;
+  setBilling: (uid: string, status: BillingStatus) => void;
   record: (uid: string, kind: AllowanceKind, at?: number) => void;
   /** Test aid: forget today's (and this week's) counts for the account. */
   resetUsage: (uid: string) => void;
@@ -90,6 +104,7 @@ interface PremiumState {
 
 export const usePremiumStore = create<PremiumState>((set, get) => ({
   premiumAccounts: readAccounts(),
+  billing: {},
   usage: readUsage(),
   prompt: null,
 
@@ -99,6 +114,15 @@ export const usePremiumStore = create<PremiumState>((set, get) => ({
     writeJSON(PREMIUM_ACCOUNTS_KEY, premiumAccounts);
     /* Turning Premium on answers an open "limit reached" prompt. */
     set({ premiumAccounts, prompt: on ? null : get().prompt });
+  },
+
+  setBilling: (uid, status) => {
+    const prompt = get().prompt;
+    set({
+      billing: { ...get().billing, [uid]: status },
+      /* A subscription that just started answers an open free-plan prompt. */
+      prompt: status.premium && prompt?.reason !== 'fair-use' ? null : prompt,
+    });
   },
 
   record: (uid, kind, at = Date.now()) => {
@@ -119,7 +143,9 @@ export const usePremiumStore = create<PremiumState>((set, get) => ({
   forgetAccount: (uid) => {
     get().setPremium(uid, false);
     get().resetUsage(uid);
-    set({ prompt: null });
+    const billing = { ...get().billing };
+    delete billing[uid];
+    set({ billing, prompt: null });
   },
 
   showPrompt: (prompt) => set({ prompt }),
@@ -131,8 +157,26 @@ const signedInUid = (): string | null => {
   return s.kind === 'authenticated' ? s.user.uid : null;
 };
 
+/** Premium from the state given — shared by the helpers below and the
+    usePremium hook's selector, so both always agree. */
+export const premiumIn = (
+  state: Pick<PremiumState, 'premiumAccounts' | 'billing'>,
+  uid: string | null,
+): boolean => {
+  if (uid === null) return false;
+  return billingEnabled() ? state.billing[uid]?.premium === true : state.premiumAccounts.includes(uid);
+};
+
 export const hasPremium = (uid: string | null): boolean =>
-  uid !== null && usePremiumStore.getState().premiumAccounts.includes(uid);
+  premiumIn(usePremiumStore.getState(), uid);
+
+/* The Worker turned a request down over a limit. For a Premium account that
+   is the hidden fair-use cap, not the free plan. */
+onServerLimit((kind) => {
+  usePremiumStore
+    .getState()
+    .showPrompt({ kind, reason: hasPremium(signedInUid()) ? 'fair-use' : 'used-up' });
+});
 
 /** Premium for whoever is signed in now. */
 export const isPremiumAccount = (): boolean => hasPremium(signedInUid());

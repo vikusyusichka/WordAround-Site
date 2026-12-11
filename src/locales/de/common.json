@@ -2910,20 +2910,24 @@
         "conversation": "Das kostenlose KI-Gespräch für heute ist verbraucht",
         "story": "Die kostenlose Geschichte für heute ist verbraucht",
         "transcription": "Die kostenlose Transkription für diese Woche ist verbraucht",
-        "tooLong": "Diese Datei ist zu lang für den kostenlosen Plan"
+        "tooLong": "Diese Datei ist zu lang für den kostenlosen Plan",
+        "fairUse": "Du hast das heutige Fair-Use-Limit erreicht"
       },
       "body": {
         "ai": "Der kostenlose Plan hat 5 KI-Aktionen pro Tag: Aufsatzthemen, Tipps und Prüfung der Aufgabenteile, KI-Texte, KI-Quizze und Feedback zum Sprechen.",
         "conversation": "Der kostenlose Plan hat ein KI-Gespräch oder eine Debatte pro Tag.",
         "story": "Der kostenlose Plan hat eine neue Geschichte pro Tag. Begonnene Geschichten gehen wie gewohnt weiter.",
         "transcription": "Der kostenlose Plan transkribiert eine Audio- oder Videodatei pro Woche.",
-        "tooLong": "Der kostenlose Plan transkribiert Dateien bis 3 Minuten."
+        "tooLong": "Der kostenlose Plan transkribiert Dateien bis 3 Minuten.",
+        "fairUse": "Premium hat ein sehr hohes Tageslimit, damit die KI für alle schnell bleibt. Es wird um Mitternacht zurückgesetzt; alles andere funktioniert wie gewohnt."
       },
       "renewsTomorrow": "Das kostenlose Kontingent erneuert sich um {{time}}, in {{left}}.",
       "renewsOn": "Das kostenlose Kontingent erneuert sich am {{date}}.",
       "premiumLine": "Mit Premium gibt es keine Grenze.",
       "later": "Nicht jetzt",
-      "seePremium": "Premium ansehen"
+      "seePremium": "Premium ansehen",
+      "premiumLineTrial": "Premium hat kein Tageslimit, und der erste Monat ist kostenlos.",
+      "ok": "OK"
     },
     "feedbackLimited": "Die kostenlosen KI-Aktionen für heute sind aufgebraucht, daher ist das ein einfaches Feedback. Vollständiges KI-Feedback gibt es mit Premium.",
     "hint": {
@@ -2942,6 +2946,144 @@
     "duration": {
       "hoursMinutes": "{{h}} Std. {{m}} Min.",
       "minutes": "{{m}} Min."
+    }
+  },
+  "billing": {
+    "page": {
+      "subtitle": "Die KI ohne Limits, mit schnelleren Modellen"
+    },
+    "notOnYet": "Die Bezahlung ist noch nicht eingeschaltet. Unten siehst du, was Premium kosten wird.",
+    "status": {
+      "trial": "Gratismonat"
+    },
+    "state": {
+      "pastDue": "Die letzte Zahlung ist fehlgeschlagen. Aktualisiere deine Karte unter „Abo verwalten“, um Premium zu behalten.",
+      "cancelled": "Gekündigt: Premium bleibt bis {{date}} aktiv, danach wird nichts mehr abgebucht.",
+      "trial": "Gratis bis {{date}}, danach {{price}} {{per}}.",
+      "renews": "Verlängert sich am {{date}}: {{price}} {{per}}."
+    },
+    "per": {
+      "monthly": "pro Monat",
+      "yearly": "pro Jahr"
+    },
+    "plan": {
+      "monthly": {
+        "name": "Monatlich",
+        "billed": "Monatliche Zahlung"
+      },
+      "yearly": {
+        "name": "Jährlich",
+        "billed": "{{price}} einmal im Jahr"
+      }
+    },
+    "choosePlan": "Wähle einen Plan",
+    "trialBadge": "Die ersten {{days}} Tage gratis",
+    "save": "{{percent}} % sparen",
+    "button": {
+      "tryFree": "Einen Monat gratis testen",
+      "get": "Premium holen",
+      "manage": "Abo verwalten",
+      "startTrial": "Gratismonat starten",
+      "subscribe": "Abonnieren: {{price}} {{per}}"
+    },
+    "opening": "Wird geöffnet…",
+    "activating": "Premium wird eingeschaltet…",
+    "fine": {
+      "trial": {
+        "monthly": "Heute zahlst du {{zero}}. Am {{date}} werden {{price}} abgebucht, danach jeden Monat, bis du kündigst. Kündigst du vor dem {{date}}, zahlst du nichts.",
+        "yearly": "Heute zahlst du {{zero}}. Am {{date}} werden {{price}} für das Jahr abgebucht, danach jedes Jahr, bis du kündigst. Kündigst du vor dem {{date}}, zahlst du nichts."
+      },
+      "paid": {
+        "monthly": "{{price}} heute, danach jeden Monat, bis du kündigst.",
+        "yearly": "{{price}} heute für das Jahr, danach jedes Jahr, bis du kündigst."
+      },
+      "secure": "Sichere Zahlung über Paddle."
+    },
+    "done": {
+      "title": "Premium ist aktiv",
+      "body": "Danke! Die KI arbeitet jetzt ohne Tageslimit für dich. Dein Abo findest du unter Profil → Premium."
+    },
+    "slow": {
+      "title": "Zahlung erhalten",
+      "body": "Premium wird in ein bis zwei Minuten aktiv. Falls nicht, lade die Seite neu. Es wird nicht doppelt abgebucht."
+    },
+    "manageNote": "Kündigen, Plan oder Karte ändern und Rechnungen laden kannst du auf der Seite von Paddle.",
+    "seePlans": "Pläne und Details",
+    "error": {
+      "checkout": "Das Zahlungsfenster konnte nicht geöffnet werden. Prüfe deine Verbindung und versuche es erneut.",
+      "portal": "Die Abo-Seite konnte nicht geöffnet werden. Prüfe deine Verbindung und versuche es erneut.",
+      "unavailable": "Die Bezahlung ist auf dieser Seite noch nicht eingerichtet."
+    },
+    "whatYouGet": "Was Premium dazugibt",
+    "perk": {
+      "ai": "KI-Texte, Aufsatzthemen, Tipps und Prüfungen, KI-Quizze und Feedback zum Sprechen ohne Tageslimit",
+      "conversation": "KI-Gespräche, Debatten und neue Geschichten, so oft du willst",
+      "transcription": "Transkripte deiner eigenen Audio- und Videodateien, auch langer",
+      "pronunciation": "Automatische Aussprachebewertung, Laut für Laut",
+      "models": "Schnellere, genauere KI-Modelle als im kostenlosen Plan"
+    },
+    "freeStays": "Alles, was du selbst machst, bleibt kostenlos: Sets, Lernen, Tests, Notizen, Lesen, Teilen und Klassen.",
+    "faq": {
+      "when": {
+        "q": "Wann wird abgebucht?",
+        "a": "Nicht heute. Die ersten {{days}} Tage sind gratis; die erste Zahlung wird an ihrem Ende abgebucht, und das Datum siehst du vor dem Bezahlen. Jedes Konto bekommt den Gratismonat einmal."
+      },
+      "cancel": {
+        "q": "Wie kündige ich?",
+        "a": "Jederzeit unter Profil → Premium → Abo verwalten. Premium bleibt bis zum Ende der bezahlten Zeit aktiv, danach wird nichts mehr abgebucht."
+      },
+      "refund": {
+        "q": "Bekomme ich mein Geld zurück?",
+        "a": "Ja. Frag innerhalb von 14 Tagen nach einer Zahlung, und du bekommst den vollen Betrag zurück. In der Beleg-E-Mail von Paddle ist ein Link dafür."
+      },
+      "classes": {
+        "q": "Brauchen meine Schüler Premium?",
+        "a": "Nein. Einer Klasse beitreten und Hausaufgaben machen ist immer kostenlos, für Schüler und Lehrkräfte."
+      }
+    }
+  },
+  "legal": {
+    "updated": "Zuletzt geändert: {{date}}",
+    "subscription": {
+      "short": "Abo-Bedingungen",
+      "title": "Bedingungen für das Premium-Abo",
+      "subtitle": "Preise, Gratismonat, Kündigung und Erstattung",
+      "seller": {
+        "title": "Wer Premium verkauft",
+        "body": "Unser Bestellprozess wird von unserem Online-Händler Paddle.com abgewickelt. Paddle.com ist der Merchant of Record für alle unsere Bestellungen. Paddle beantwortet alle Fragen zu Zahlungen und wickelt Erstattungen ab."
+      },
+      "prices": {
+        "title": "Preise",
+        "body": "Premium kostet {{monthly}} pro Monat oder {{yearly}} pro Jahr. Vor dem Bezahlen zeigt Paddle den genauen Betrag für dein Land, mit Mehrwert- oder Umsatzsteuer, falls sie anfällt."
+      },
+      "trial": {
+        "title": "Der Gratismonat",
+        "body": "Ein neues Abo beginnt mit {{days}} Gratistagen, einmal pro Konto. Zum Starten ist eine Zahlungskarte nötig. Kündigst du nicht vor dem Ende der Gratistage, wird die erste Zahlung an diesem Tag abgebucht; das Datum siehst du vor der Bestätigung."
+      },
+      "renewal": {
+        "title": "Verlängerung",
+        "body": "Das Abo verlängert sich automatisch jeden Monat oder jedes Jahr, bis du kündigst. Ändert sich der Preis einmal, schreiben wir dir vor der nächsten Zahlung, und du kannst vorher kündigen."
+      },
+      "cancel": {
+        "title": "Kündigung",
+        "body": "Du kannst jederzeit unter Profil → Premium → Abo verwalten kündigen oder über den Link in jedem Beleg von Paddle. Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv, weitere Zahlungen werden nicht abgebucht."
+      },
+      "refunds": {
+        "title": "Erstattung",
+        "body": "Bist du nicht zufrieden, bitte innerhalb von 14 Tagen nach einer Zahlung um Erstattung, und du bekommst den vollen Betrag zurück. Paddle überweist das Geld auf die Karte, mit der du bezahlt hast. Deine Verbraucherrechte nach dem Recht deines Landes bleiben davon unberührt."
+      },
+      "fairUse": {
+        "title": "Fair Use",
+        "body": "Premium hat keine Limits, auf die du beim normalen Lernen stößt. Damit der Dienst für alle schnell bleibt, ist sehr intensive Nutzung begrenzt, zum Beispiel Hunderte KI-Anfragen an einem Tag oder mehr als fünf Stunden Transkription im Monat."
+      },
+      "free": {
+        "title": "Was kostenlos bleibt",
+        "body": "Alles, was du selbst machst, bleibt ohne Abo kostenlos: Sets, Ordner, Lernen, Tests, Notizen, eigene Texte lesen, Teilen und Klassen. Schüler brauchen für Hausaufgaben nie Premium."
+      },
+      "contact": {
+        "title": "Fragen",
+        "body": "Bei Fragen zu einer Zahlung oder einem Beleg geh auf paddle.net und nutze die E-Mail-Adresse aus dem Beleg. Für alles andere findest du die Kontaktdaten in unseren Nutzungsbedingungen: {{terms}}"
+      }
     }
   }
 }

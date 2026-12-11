@@ -14,6 +14,7 @@ import { MobileNav } from '@/components/shell/MobileNav';
 import { OfflineBanner } from '@/components/shell/OfflineBanner';
 import { PremiumLimitDialog } from '@/components/premium/PremiumLimitDialog';
 import { Sidebar } from '@/components/shell/Sidebar';
+import { useBillingSync } from '@/hooks/useBillingSync';
 import { showsCreateFab } from '@/lib/navigation';
 import { useUiStore } from '@/stores/uiStore';
 
@@ -27,6 +28,8 @@ export const AppShell = ({ children }: AppShellProps) => {
   const isCreateMenuOpen = useUiStore((s) => s.isCreateMenuOpen);
   const toggleCreateMenu = useUiStore((s) => s.toggleCreateMenu);
   const closeCreateMenu = useUiStore((s) => s.closeCreateMenu);
+  /* Premium from the account's subscription, when payment is on. */
+  useBillingSync();
 
   /* The create FAB only belongs to the library hubs (see showsCreateFab), and
      it steps aside while the drawer is open. Where it does show, the main

@@ -12,6 +12,19 @@
       "autoPort": true
     },
     {
+      "name": "web-billing",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--mode",
+        "billing"
+      ],
+      "port": 5174,
+      "autoPort": true
+    },
+    {
       "name": "web-prod",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
