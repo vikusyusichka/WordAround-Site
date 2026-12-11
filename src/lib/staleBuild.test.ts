@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import {
+  STALE_RELOAD_DELAYS_MS,
   STALE_RELOAD_KEY,
   STALE_RELOAD_WINDOW_MS,
   claimStaleBuildReload,
@@ -40,30 +41,49 @@ describe('isStaleBuildError', () => {
 describe('claimStaleBuildReload', () => {
   beforeEach(() => resetStaleBuildDecision());
 
-  it('reloads the first time and records when', () => {
+  /* Each failed page load asks once; the page then reloads after the delay. */
+  const failUntilGivenUp = (storage: ReturnType<typeof memoryStorage>, start: number) => {
+    const delays: (number | null)[] = [];
+    let now = start;
+    for (let i = 0; i < 6; i++) {
+      resetStaleBuildDecision();
+      const delay = claimStaleBuildReload(storage, now);
+      delays.push(delay);
+      if (delay === null) break;
+      now += delay + 1_500; // the reload itself takes a moment
+    }
+    return delays;
+  };
+
+  it('reloads at once the first time and records when', () => {
     const storage = memoryStorage();
-    expect(claimStaleBuildReload(storage, 1_000_000)).toBe(true);
-    expect(storage.getItem(STALE_RELOAD_KEY)).toBe('1000000');
+    expect(claimStaleBuildReload(storage, 1_000_000)).toBe(0);
+    expect(storage.getItem(STALE_RELOAD_KEY)).toBe('1000000:1');
   });
 
   it('gives the same answer for the rest of the page load', () => {
     const storage = memoryStorage();
-    expect(claimStaleBuildReload(storage, 1_000_000)).toBe(true);
-    expect(claimStaleBuildReload(storage, 1_000_001)).toBe(true);
+    expect(claimStaleBuildReload(storage, 1_000_000)).toBe(0);
+    expect(claimStaleBuildReload(storage, 1_000_001)).toBe(0);
   });
 
-  it('does not reload again straight after a reload that did not help', () => {
-    const storage = memoryStorage();
-    claimStaleBuildReload(storage, 1_000_000);
-    resetStaleBuildDecision(); // the page reloaded
-    expect(claimStaleBuildReload(storage, 1_000_000 + 2_000)).toBe(false);
+  /* QA: right after a deploy one reload was not enough — the new file had
+     not reached this edge yet, and the error showed. */
+  it('tries again with longer pauses while the deploy spreads, then gives up', () => {
+    expect(failUntilGivenUp(memoryStorage(), 1_000_000)).toEqual([...STALE_RELOAD_DELAYS_MS, null]);
   });
 
-  it('reloads again for a later deploy', () => {
+  it('a reload that works ends the series; a later deploy starts a new one', () => {
     const storage = memoryStorage();
     claimStaleBuildReload(storage, 1_000_000);
     resetStaleBuildDecision();
-    expect(claimStaleBuildReload(storage, 1_000_000 + STALE_RELOAD_WINDOW_MS + 1)).toBe(true);
+    expect(claimStaleBuildReload(storage, 1_000_000 + STALE_RELOAD_WINDOW_MS + 1)).toBe(0);
+  });
+
+  it('counts a record from before tries were counted as one reload', () => {
+    const storage = memoryStorage();
+    storage.setItem(STALE_RELOAD_KEY, '1000000');
+    expect(claimStaleBuildReload(storage, 1_002_000)).toBe(STALE_RELOAD_DELAYS_MS[1]);
   });
 
   it('does not reload when there is nowhere to record the attempt', () => {
@@ -75,6 +95,6 @@ describe('claimStaleBuildReload', () => {
         throw new Error('blocked');
       },
     };
-    expect(claimStaleBuildReload(broken, 1_000_000)).toBe(false);
+    expect(claimStaleBuildReload(broken, 1_000_000)).toBeNull();
   });
 });

@@ -5,10 +5,13 @@
    the import fails with "Failed to fetch dynamically imported module".
 
    Reloading fixes it: the fresh page comes from the new build and asks for the
-   new files. So on that error the app reloads once by itself rather than
-   showing an error screen. "Once" is the important part — if the file really
-   is missing, a reload would fail the same way, and reloading again would loop
-   forever. A second failure within the window shows the error instead. */
+   new files. So on that error the app reloads by itself rather than showing an
+   error screen. In the first minute after a deploy the new files may not have
+   reached this edge yet, so one reload is not always enough (QA saw exactly
+   that): it tries a few times, waiting longer each time. The limit is the
+   important part — if the file really is missing, every reload fails the same
+   way, and reloading without end would loop forever. After the last try the
+   error shows instead. */
 
 /** Each browser words a failed dynamic import differently. */
 const STALE_BUILD_MESSAGES = [
@@ -23,37 +26,49 @@ export const isStaleBuildError = (error: unknown): boolean => {
   return STALE_BUILD_MESSAGES.some((m) => message.toLowerCase().includes(m.toLowerCase()));
 };
 
+/* Stored as "<time of the last reload>:<reloads so far>". */
 export const STALE_RELOAD_KEY = 'wa.staleBuildReloadAt';
 
-/** A reload this recent means the last one did not help. */
-export const STALE_RELOAD_WINDOW_MS = 15_000;
+/** How long to wait before each reload of one series: the first at once,
+    then longer, ~35 s in all — enough for a deploy to reach every edge. */
+export const STALE_RELOAD_DELAYS_MS = [0, 4_000, 10_000, 20_000] as const;
+
+/** A reload this recent belongs to the same series; an older one was a
+    previous deploy, and a new series starts. */
+export const STALE_RELOAD_WINDOW_MS = 60_000;
 
 /* Decided once per page load. React may render the error screen more than
    once (StrictMode does it on purpose); the second render must not read the
-   timestamp the first one just wrote and change its mind. */
-let decidedThisLoad: boolean | null = null;
+   record the first one just wrote and change its mind. */
+let decidedThisLoad: number | null | undefined;
 
-/** True when the page should reload to pick up the new build. Records the
-    attempt, so it answers true at most once per window. */
+/** How long to wait before reloading to pick up the new build, or null when
+    the tries are used up (show the error). Records the attempt. */
 export const claimStaleBuildReload = (
   storage: Pick<Storage, 'getItem' | 'setItem'> | undefined = globalThis.sessionStorage,
   now: number = Date.now(),
-): boolean => {
-  if (decidedThisLoad !== null) return decidedThisLoad;
+): number | null => {
+  if (decidedThisLoad !== undefined) return decidedThisLoad;
   try {
-    if (!storage) return (decidedThisLoad = false);
-    const last = Number(storage.getItem(STALE_RELOAD_KEY) ?? 0);
-    if (now - last < STALE_RELOAD_WINDOW_MS) return (decidedThisLoad = false);
-    storage.setItem(STALE_RELOAD_KEY, String(now));
-    return (decidedThisLoad = true);
+    if (!storage) return (decidedThisLoad = null);
+    const [lastText, countText] = (storage.getItem(STALE_RELOAD_KEY) ?? '').split(':');
+    const last = Number(lastText) || 0;
+    /* A record from before tries were counted stands for one reload. */
+    const sameSeries = now - last < STALE_RELOAD_WINDOW_MS;
+    const done = sameSeries ? Number(countText ?? 1) || 1 : 0;
+    const delay = STALE_RELOAD_DELAYS_MS[done];
+    if (delay === undefined) return (decidedThisLoad = null);
+    /* Recorded as of the reload itself, so the wait does not eat the window. */
+    storage.setItem(STALE_RELOAD_KEY, `${now + delay}:${done + 1}`);
+    return (decidedThisLoad = delay);
   } catch {
     /* No storage (private mode, blocked site data): without a record of the
        last attempt there is no guard against a loop, so do not reload. */
-    return (decidedThisLoad = false);
+    return (decidedThisLoad = null);
   }
 };
 
 /** Tests only. */
 export const resetStaleBuildDecision = () => {
-  decidedThisLoad = null;
+  decidedThisLoad = undefined;
 };
